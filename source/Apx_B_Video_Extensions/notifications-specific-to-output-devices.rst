@@ -11,10 +11,14 @@ OSPM may ignore any of these notifications if, for example the current
 user does not have permission to change the state of the output device.
 These notifications are only valid for Output Devices.
 
+.. _notification-values-for-output-devices:
+
 **Table B-8: Notification Values for Output Devices**
 
 .. list-table::
-   :widths: auto
+   :class: longtable
+   :header-rows: 1
+   :widths: 15 85
    
    *
      - **Value**
@@ -34,6 +38,3 @@ These notifications are only valid for Output Devices.
    *
      - 0x89
      - Display Device Off. Used to notify OSPM that the device should be put in an off state, one that is not active or visible to the user, usually D3, but possibly D1 or D2. Used to notify OSPM that the user pressed a low power button or key associated with putting the device in an off state. There is no need for a corresponding "device on" notification, for two reasons. First, OSPM may choose to toggle device state when this event is pressed multiple times. Second, OSPM may (and probably will) choose to turn the monitor on whenever the user types on the keyboard, moves the mouse, or otherwise indicates that he or she is attempting to interact with the machine.
-
-
-.. <end of file>

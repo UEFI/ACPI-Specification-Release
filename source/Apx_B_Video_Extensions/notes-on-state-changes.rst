@@ -27,7 +27,7 @@ display_switching = 0.
 
 The platform runtime firmware, in order to track the state of these
 devices, will have three global variable to track the state of these
-devices. There are currently initialized to::
+devices. There are currently initialized to:
 
    crt_active - 0
    panel_active - 1
@@ -37,7 +37,7 @@ The user now presses the display toggle switch, which would switch the
 TV output to the CRT.
 
 The platform runtime firmware first updates three temporary variables
-representing the desired state of output devices::
+representing the desired state of output devices:
 
    want_crt_active - 1
    want_panel_active - 1
@@ -67,5 +67,3 @@ If the display-switching variable is set to 1, then the platform runtime
 firmware would not send the event, but instead would automatically
 reprogram the devices to switch outputs. Any legacy display notification
 mechanism could also be performed at this time.
-
-.. <end of file>

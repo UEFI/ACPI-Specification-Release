@@ -16,10 +16,14 @@ driver, and OS to smoothly support these features.
 Systems containing a built-in display adapter are required to implement
 the ACPI Extensions for Display Adapters.
 
+.. _video-extension-object-requirements:
+
 **Table B-1: Video Extension Object Requirements**
 
 .. list-table::
-   :widths: auto
+   :class: longtable
+   :header-rows: 1
+   :widths: 10 30 60
    
    *
      - **Method**
@@ -77,5 +81,3 @@ the ACPI Extensions for Display Adapters.
      - \_DSS
      - Device state set
      - Required if the system supports display switching (via hotkey).
-
-.. <end of file>

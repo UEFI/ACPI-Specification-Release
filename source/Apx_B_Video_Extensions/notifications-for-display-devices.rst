@@ -15,7 +15,9 @@ These notifications are valid for Display Devices
 **Table B-4: Notifications for Display Devices**
 
 .. list-table::
-   :widths: auto
+   :class: longtable
+   :header-rows: 1
+   :widths: 15 85
    
    *
      - **Value**

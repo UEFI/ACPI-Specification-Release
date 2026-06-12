@@ -1,3 +1,5 @@
+.. highlight:: none 
+
 .. _display-specific-methods:
 
 Display-specific Methods
@@ -103,16 +105,16 @@ These devices fall into two categories:
    Capture. They just attach to VGA and their power management closely
    relates to VGA.
 
-Both ACPI and the video driver have the ability to program and configure
-output devices. This means that both ACPI and the video driver must
-enumerate the devices using the same IDs. To solve this problem, the
-_DOD method returns a list of devices attached to the graphics adapter,
-along with device-specific configuration information. This information
+Both ACPI and the video driver have the ability to program and configure 
+output devices. This means that both ACPI and the video driver must 
+enumerate the devices using the same IDs. To solve this problem, the 
+_DOD method returns a list of devices attached to the graphics adapter, 
+along with device-specific configuration information. This information 
 will allow the cooperation between ACPI components and the video driver.
 
-Every child device enumerated in the ACPI namespace under the graphics
-adapter must be specified in this list of devices. Each display device
-must have its own ID, which is unique with respect to any other
+Every child device enumerated in the ACPI namespace under the graphics 
+adapter must be specified in this list of devices. Each display device 
+must have its own ID, which is unique with respect to any other 
 attachable devices enumerated.
 
 **Arguments:**
@@ -123,7 +125,7 @@ attachable devices enumerated.
 
    A **Package** containing a variable-length list of **Integers**, each of which
    contains the 32-bit device attribute of a child device 
-   (See table below: *Video Output Device Attributes*)
+   (See :ref:`Table B-2 <video-output-device-attributes>` below).
 
 **Example**
 
@@ -141,32 +143,29 @@ attachable devices enumerated.
       )
    }
 
+.. _video-output-device-attributes:
 
 **Table B-2: Video Output Device Attributes**
 
-.. list-table::
-   :widths: auto
+.. list-table:: 
+   :class: longtable
+   :header-rows: 1
+   :widths: 15 85
    
    * - **Bits**
      - **Definition**
    * - 15:0
-     - 
-       **Device ID**. The device ID must match the ID's specified by Video Chip Vendors. They must also be unique under VGA namespace:
-
-       Bits [3:0] **Display Index**: A zero-based instance of the Display, when multiple displays of the same type are attached, regardless of where it is associated. Starting from the first adapter and its first display of the type on the first integrated internal device and then incrementing per device-function according to its relative port number. 
-
-       Bits [7:4] **Display Port Attachment**: This field differentiates displays of the same type attached at different points of one adapter. The zero-based number scheme is specific to each Video Chip Vendors' implementation.
-
-       Bits [11:8] **Display Type**: Decribes the specific type of Display Technology in use::
-
-         0 – Other
-         1 – VGA* CRT or VESA* Compatible Analog Monitor
-         2 – TV/HDTV or other Analog-Video Monitor
-         3 – External Digital Monitor (See Note 1.)
-         4 – Internal/Integrated Digital Flat Panel (See Note 2.) 
-         5-15 – Reserved for future use
-
-       Bits [15:12] Chipset-vendor specific
+     - | **Device ID**. The device ID must match the ID's specified by Video Chip Vendors. They must also be unique under VGA namespace:
+       | Bits [3:0] **Display Index**: A zero-based instance of the Display, when multiple displays of the same type are attached, regardless of where it is associated. Starting from the first adapter and its first display of the type on the first integrated internal device and then incrementing per device-function according to its relative port number. 
+       | Bits [7:4] **Display Port Attachment**: This field differentiates displays of the same type attached at different points of one adapter. The zero-based number scheme is specific to each Video Chip Vendors' implementation.
+       | Bits [11:8] **Display Type**: Decribes the specific type of Display Technology in use (see notes below table)::
+       |   0 – Other
+       |   1 – VGA* CRT or VESA* Compatible Analog Monitor
+       |   2 – TV/HDTV or other Analog-Video Monitor
+       |   3 – External Digital Monitor
+       |   4 – Internal/Integrated Digital Flat Panel
+       |   5-15 – Reserved for future use
+       | Bits [15:12] Chipset-vendor specific
    * - 16
      - Platform boot firmware can detect the device.
    * - 17
@@ -176,10 +175,9 @@ attachable devices enumerated.
    * - 30:21
      - *Reserved* (must be 0)
    * - 31
-     - Device ID Scheme::
-
-         1 - Uses the bit-field definitions above (bits 15:0)
-         0 - Other scheme, contact the Video Chip Vendor
+     - | Device ID Scheme:
+       |   1 - Uses the bit-field definitions above (bits 15:0)
+       |   0 - Other scheme, contact the Video Chip Vendor
 
 As mentioned in the above table, a "Pipe" or "Head" refers to a unique
 display content stream e.g. at a particular color-depth, resolution, and
@@ -194,13 +192,17 @@ the same.
 .. figure:: Apx_B_Video_Extensions-2.png
    :name: example-display-architecture
 
-   **Example Display Architecture**
+   **Fig. B-1: Example Display Architecture**
 
 
-**Table B-3: Example Device Ids**
+.. _example-device-ids:
+
+**Table B-3: Example Device IDs**
 
 .. list-table::
-   :widths: auto
+   :class: longtable
+   :header-rows: 1
+   :widths: 20 80
 
    *
      - **Bits**
@@ -375,6 +377,8 @@ add-in AGP device to be posted.
 
       Method (_SPD, 1) { // Make the motherboard device the device to post }
 
+
+.. highlight:: none
  
 .. _vpo-video-post-options:
 
@@ -395,11 +399,9 @@ are implemented. This method will be used in conjunction with \_GPD and \_SPD.
 
    An **Integer** containing the options that are implemented and available::
 
-     Bit [0] - Posting the motherboard VGA device is an option. (Bit [0] should always be set)
+     Bit [0] - Posting the motherboard VGA device is an option. 
+               (Bit [0] should always be set)
      Bit [1] - Posting a PCI VGA device is an option.
      Bit [2] - Posting an AGP VGA device is an option.
      Bit [3] - Posting a PCI-Express VGA device is an option.
      Bits [31:4] - Reserved (must be zero)
-
-
-.. <end of file>
