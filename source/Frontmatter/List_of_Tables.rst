@@ -1,4 +1,11 @@
-.. Rubric:: **List of Tables**
+.. only:: html
+
+	List of Tables
+	---------------
+
+.. only:: latex
+
+	**List of Tables**
 
 .. chapter 1
 
@@ -451,8 +458,8 @@
 - :numref:`generic-communications-channel-shared-memory-region-table` :ref:`generic-communications-channel-shared-memory-region-table`
 - :numref:`generic-communications-channel-command-field-table` :ref:`generic-communications-channel-command-field-table`
 - :numref:`generic-communications-channel-status-field-table` :ref:`generic-communications-channel-status-field-table`
-- :numref:`master-slave-communications-channel-shared-memory-region` :ref:`master-slave-communications-channel-shared-memory-region`
-- :numref:`master-slave-communications-channel-flags` :ref:`master-slave-communications-channel-flags`
+- :numref:`initiator-responder-communications-channel-shared-memory-region` :ref:`initiator-responder-communications-channel-shared-memory-region`
+- :numref:`initiator-responder-communications-channel-flags` :ref:`initiator-responder-communications-channel-flags`
 - :numref:`reduced-pcc-subspace-shared-memory-region-table` :ref:`reduced-pcc-subspace-shared-memory-region-table` 
 
 .. chapter 15

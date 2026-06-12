@@ -1,11 +1,116 @@
-.. Rubric:: **Revision History**
+.. only:: html
+
+   Revision History
+   -----------------
+
+.. only:: latex
+
+   **Revision History**
+
+Many people have contributed to the contents of this specification, including the following:
+
+  * ACPI Specification Working Group (ASWG)
+  * Tianocore Community Members
+  * Others as noted in the Revision History below
+
 
 .. csv-table:: **Changes in this release**
    :delim: |
    :class: longtable
-   :widths: 10 58 32
+   :widths: 15 45 40
 
-   **Revision** | **Mantis # / Description** | **Affected Content**
+   **ACPI Rev #** | **Issue / Description / Submitter** | **Affected Content**
+   6.5 | 2122 DTPR signature reservation | :numref:`description-header-signatures-for-tables-defined-by-acpi`
+   6.5 | 2151 Reserve an \_SB._OSC bit and an OperationRegion Subtype for Platform Runtime Mechanism (PRM) | :numref:`operation-region-address-space-identifiers`, :numref:`platform-wide-osc-capabilities-dword-2`
+   6.5 | 2152 Code first: Add the Virtual I/O Translation (VIOT) Table (Al Stone and others) | :numref:`virtual-io-translation-table`
+   6.5 | 2162 Reserve ACPI table signature for SVKL | :numref:`description-header-signatures-for-tables-reserved-by-acpi`
+   6.5 | 2177 Reserve ACPI table signature for CCEL | :numref:`description-header-signatures-for-tables-reserved-by-acpi`
+   6.5 | 2188 Code First: Add 'CXL Root Object' _HID (Vishal Verma) | :numref:`system-description-table-header`, :numref:`acpi-device-ids`
+   6.5 | 2195 Remove section 9.7 Embedded Controller Device | :ref:`deprecated-content`
+   6.5 | 2196 Introduce unaccepted memory type - AddressRangeUnaccepted | :numref:`address-range-types`
+   6.5 | 2198 Clarification to Address Space ID | :numref:`generic-address-structure-gas`
+   6.5 | 2203 Code First: Add APIC Structures for Loongarch in MADT (LV Jianmin) | :numref:`multiple-apic-description-table-madt`, :numref:`core-pic-structure` & sections following.
+   6.5 | 2206 Add new PERSISTENT_CPU_CACHES bits to FADT Fixed Feature Flags table | :numref:`fixed-acpi-description-table-fixed-feature-flags`
+   6.5 | 2210 Update reference link for the PnP BIOS Spec | :numref:`crs-current-resource-settings`
+   6.5 | 2215 Update to S4 language | :numref:`firmware-acpi-control-structure-facs-table`, :numref:`operating-system-initiated-s4-transition`
+   6.5 | 2224 Code First - _DSC Deepest State for Configuration (Rafael Wysocki) | :numref:`device-power-management-child-objects`, :numref:`dsc-deepest-state-for-configuration`
+   6.5 | 2228 Code First - RASF Gen2 (Samer El-Haj-Mahmoud) | :numref:`acpi-system-description-tables`, :numref:`description-header-signatures-for-tables-defined-by-acpi`, :numref:`acpi-ras2-feature-table-ras2`
+   6.5 | 2233 Connection Sharing update for Serial Bus Connection Descriptor | :numref:`i2c-serial-bus-connection-resource-descriptor`, :numref:`genericserialbus-connection-descriptors-table`, :numref:`i2cserialbusv2-i2c-serial-bus-connection-resource-descriptor-version-2-macro`
+   6.5 | 2236 Code First: Generic Port, performance data for hotplug memory (Dan Williams) | :numref:`system-resource-affinity-table-srat`, :numref:`generic-initiator-affinity-structure`, :numref:`flags-generic-initiator-affinity-structure`, :numref:`generic-port-affinity-structure`
+   6.5 | 2239 Code First - RAS2 Error Record Local Address to System Physical Address Conversion (Samer El-Haj-Mahmoud) | :numref:`platform-ras-feature-bitmap-for-memory-ras`, :numref:`logical-to-physical-address-translation-service`
+   6.5 | 2241 Reserve ACPI Device ID for Audio Composition Device | :numref:`acpi-device-ids`
+   6.5 | 2245 Code First - DSD property for uefi-clock-frequency (Samer El-Haj-Mahmoud) | :numref:`large-resource-items`, :numref:`clock-input-resource-descriptor`, :numref:`clock-input-resource-descriptor-macro`
+   6.5 | 2248 Adding WDDT name reservation into spec | :numref:`description-header-signatures-for-tables-reserved-by-acpi`
+   6.5 | 2250 Reserve APMT table name | :numref:`description-header-signatures-for-tables-reserved-by-acpi`
+   6.5 | 2253 Clarification - Time and Alarm Device methods requirements (Samer El-Haj-Mahmoud) | :numref:`gcp-get-capability`, :numref:`gws-get-wake-alarm-status`, :numref:`cws-clear-wake-alarm-status`, :numref:`stp-set-expired-timer-wake-policy`, :numref:`stv-set-timer-value`, :numref:`tip-expired-timer-wake-policy`, :numref:`tiv-timer-values`
+   6.5 | 2258 Deprecate CDIT/CRAT  | :ref:`deprecated-content`
+   6.5 | 2261 Reserve KEYP table name | :numref:`description-header-signatures-for-tables-defined-by-acpi`
+   6.5 | 2267 Code first - EINJ updates for CXL (Thanunathan Rangarajan) | :numref:`error-type-definition`
+   6.5 | 2268 Updated ECR for adding APIC structures for Loongarch in MADT | :numref:`multiple-apic-description-table-madt`, :numref:`core-pic-structure` & sections following.
+   6.5 | 2272 Code First - Allow FFH OpRegion (Samer El-Haj-Mahmoud) | :numref:`operation-region-address-space-identifiers`, :numref:`declaring-ffh-operation-regions`, :numref:`platform-wide-osc-capabilities-dword-2`
+   6.5 | 2275 MHSP table signature reservation | :numref:`description-header-signatures-for-tables-defined-by-acpi`
+   6.5 | 2281 Reserve "AGDI" table signature | :numref:`description-header-signatures-for-tables-defined-by-acpi`
+   6.5 | 2285 Code First - MADT GICC new flags (Samer El-Haj-Mahmoud) | :numref:`gicc-cpu-interface-flags`
+   6.5 | 2287 Code First - EINJv2 (Harb Abdulhamid and others) | :numref:`error-injection-actions`, :numref:`injection-instruction-entries`, :numref:`error-injection-version-2-operation`
+   6.5 | 2293 _ADR and _UPC changes, _PDO addition for USB4 and USB-C | :numref:`related-documents`, :numref:`ospm-usb-support-field`, :numref:`upc-return-package-values`, :numref:`usb-2.0-host-controllers-and-_upc-and-_pld`, :numref:`superseed-usb-port-and-connector-mapping`
+   6.5 | 2294 Reset Reason Health Record | :numref:`reset-reason-health-record`
+   6.5 | 2296 Reserve "NBFT" table signature | :numref:`description-header-signatures-for-tables-defined-by-acpi`
+   6.5 | 2297 Miscellaneous GUIDed Table Entries definition | :numref:`universally-unique-identifiers-uuids`, :numref:`description-header-signatures-for-tables-defined-by-acpi`, :numref:`miscellaneous-guided-table-entries`
+   6.5 | 2298 Reserve "SWFT" table signature | :numref:`description-header-signatures-for-tables-defined-by-acpi`
+   6.5 | 2303 Code First - Armv9 TRBE Support (Thanunathan Rangarajan) | :numref:`gicc-structure`
+   6.5 | 2309 Update of FADT Minor Version | :numref:`fadt-format`
+   6.5 | 2312 Update to the HEST table and adding new error source descriptor | :numref:`hardware-error-source-table-hest`
+   6.5 | 2314 Code First - Add confidential computing extension for ACPI (Jiewen Yao) | :numref:`cc-event-log-acpi-table`, :numref:`storage-volume-key-location-table`
+   6.5 | 2316 Add an "attribution" link to the ACPI spec | See top of this Revision History list. 
+   6.5 | 2322 File name references consistency (upper/lower case) | throughout the spec
+   6.5 | 2328 Add ACPI Burst Mode Opt-Out | :numref:`embedded-controller-device-object-control-methods`
+   6.5 | 2331 IAPC_BOOT_ARCH's description in FADT table points to an incorrect table | :numref:`fadt-format`
+   6.5 | 2332 EISAID macro corrections | :numref:`cbr-cxl-host-bridge-register-info`, :numref:`interrupt-resource-descriptor-macro`
+   6.5 | 2333 USB power data object (_PDO) | :numref:`pdo-usb-power-data-object`
+   6.5 | 2334 Power Button Override clarification | :numref:`feature-programming-model-summary`
+   6.5 | 2335 Comments on review draft | :numref:`reset-reason-health-record`, :numref:`reset-reason-health-record-structure`
+   6.5 | 2338 Table name reservation (IERS) | :numref:`description-header-signatures-for-tables-reserved-by-acpi`
+   6.5 | 2345 draft spec feedback | :numref:`generic-initiator-affinity-structure`, :numref:`flags-generic-initiator-affinity-structure`, and miscellaneous corrections
+   6.5 | 2346 Inclusive language update for ACPI spec | :numref:`principle-of-inclusive-terminology`
+
+
+.. csv-table:: **Changes in previous releases**
+   :delim: |
+   :class: longtable
+   :widths: 15 50 35
+
+   **ACPI Rev #** | **Issue # / Description** | **Affected Content**
+   6.4 A | 2179 \_BPT control method: arg2's description is incomplete in ACPI 6.4 draft | :numref:`bpt-battery-power-threshold`
+   6.4 A | 2181 Missing new ACPI 6.4 predefined names in Table 5.173: Predefined ACPI Names | :numref:`predefined-acpi-names`
+   6.4 A | 2187 Some parts of FPDT and SDEV sections should be re-ordered | :numref:`secure-device-structures`
+   6.4 A | 2193 Remove section 9.4 | :ref:`deprecated-content`
+   6.4 A | 2194 Remove deprecated content in section 8.4 | :ref:`deprecated-content`
+   6.4 A | 2195 Remove section 9.7 | :ref:`deprecated-content`
+   6.4 A | 2198 Clarification to Address Space ID | :numref:`generic-address-structure-gas`
+   6.4 A | 2211 Two corrections to the Buffer 0 Return Value table | :numref:`buffer-0-return-value`
+   6.4 A | 2216 Incorrect DBPG2 reference | :numref:`description-header-signatures-for-tables-reserved-by-acpi`
+   6.4 A | 2219 PPTT is missing in DESCRIPTION_HEADER Signatures for tables defined by ACPI | :numref:`description-header-signatures-for-tables-defined-by-acpi`
+   6.4 A | 2220 Document meaning behind \_MEM attributes | :numref:`type-specific-attributes`
+   6.4 A | 2221 Document architecture mapping for extended attributes in Type Specific Attributes | :numref:`type-specific-attributes`
+   6.4 A | 2223 Code First - correct _DMA resource type example | :numref:`dma-direct-memory-access`
+   6.4 A | 2242 Note misplaced in the Memory Resource Flag Definitions table (resource type=0) | :numref:`memory-resource-flag-resource-type-0-definitions`, plus other sections of chapter 6. 
+   6.4 A | 2244 shareable (10 used) or sharable (3 used) in ACPI spec 6.4 | :numref:`fadt-format`, :numref:`predefined-acpi-names`, :numref:`upc-usb-port-capabilities`
+   6.4 A | 2254 Incorrect link in 6.4.3.7 Generic Register Descriptor | :numref:`generic-register-descriptor`
+   6.4 A | 2257 What is meant by handling an error. | :numref:`ia-32-architecture-machine-check-exception-structure`
+   6.4 A | 2273 \_STA and \_DIS Clarifications | :numref:`dis-disable`, :numref:`sta-device-status`
+   6.4 A | 2274 Code First - Update HW Error Notification Structure to reference SDEI | :numref:`hardware-error-notification-structure`
+   6.4 A | 2276 Pin Group Configuration Descriptor: Resource Identifier binary encoding incorrect | :numref:`pin-group-configuration-descriptor-description`
+   6.4 A | 2282 Code first - Fix incorrect reference to "Memory Aggregator Device" | :numref:`pin-group-configuration-descriptor-description`
+   6.4 A | 2283 Code first - BGRT table "valid" field typo | :numref:`boot-graphics-resource-table-fields`
+   6.4 A | 2284 Inclusive language rename for PCCT sub-space types 3 & 4 | :numref:`pcc-subspace-structure-type-3-and-type-4`, :numref:`initiator-responder-communications-channel-shared-memory-region`, :numref:`initiator-responder-communications-channel-flags`, :numref:`doorbell-protocol`, :numref:`platform-notification-for-subspace-types-0-1-and-2`, :numref:`platform-notification-for-Responder-pcc-subspaces-type-4`
+   6.4 A | 2299 Correction for Device Power Management Objects | :numref:`device-power-management-objects`
+   6.4 A | 2301 Invalid section reference in CopyObject ASL operator definition | :numref:`copyobject-copy-and-store-object`
+   6.4 A | 2304 \_PLD content missing in table 6.4, spec rev 6.4 | :numref:`buffer-0-return-value`
+   6.4 A | 2305 Remove orphaned reference to deprecated PPTT Type 0 | :numref:`processor-hierarchy-node-structure-type-0`
+   6.4 A | 2307 Missing note numbers in Appendix B table B3 | :ref:`video-extensions`
+   6.4 A | 2308 Update/Clarification to \_STA | :numref:`sta-device-status`
+   6.4 A | 2310 FADT Format clarifications | :numref:`fadt-format`
+   6.4 A | 2323 Update of FADT Minor Version for ACPI 6.4 Errata A | :numref:`fadt-format`
    6.4 | 1933 Remove obsolete DDBHandle data type | :numref:`asl-reference`, :numref:`aml-specification`
    6.4 | 1975 NFIT PMTT Memory Topology | :numref:`platform-memory-topology-table-pmtt`, :numref:`nvdimm-device`
    6.4 | 1988 VDIMM SPA Location Cookie | :numref:`spa-range-structure`
@@ -34,7 +139,7 @@
    6.4 | 2126 Rename SBSA Generic Watchdog and move the spec link to the UEFI website | :numref:`generic-timer-description-table-gtdt`, :numref:`platform-timer-type-structures`, and :numref:`arm-generic-watchdog-structure`
    6.4 | 2127 BDAT name reservation | :numref:`description-header-signatures-for-tables-reserved-by-acpi`
    6.4 | 2133 Remove reference to DMA Protection Policy Table (DPPT) | :numref:`description-header-signatures-for-tables-defined-by-acpi`
-   6.4 | 2137 Extend \_DDC to support greater than 256 byte buffer return | :numref:`ddc-return-the-edid-for-this-device`
+   6.4 | 2137 Extend \_DDC to support greater than 256 byte buffer return | :ref:`ddc-return-the-edid-for-this-device`
    6.4 | 2138 ACPI-based Identifiers for Caches | :numref:`processor-properties-topology-table`, :numref:`processor-hierarchy-node-structure-type-0`, :numref:`cache-type-structure-table`, :numref:`cache-structure-flags`
    6.4 | 2144 Clarify SSDT load order | :numref:`definition-blocks`
    6.4 | 2146 Error in the HMAT System Locality Latency and Bandwidth Information Structure | :numref:`system-locality-latency-and-bandwidth-information-structure-1`
@@ -56,12 +161,7 @@
    6.4 | 2187 Some parts of SDEV sections should be re-ordered | :numref:`secure-device-structures`
    6.4 | 2191 Feedback on ACPI 6.4 draft | *various sections*
    6.4 | 2197 Typos in the t-state dependency and p-state dependency tables | :numref:`tstatedependency-package-values`, :numref:`pstatedependency-package-values`
-
-.. csv-table:: **Changes in previous releases**
-   :delim: |
-   :widths: 15 50 35
-
-   **Revision Number** | **Mantis # / Description** | **Affected Content**
+       | | 
    6.3 A | 1952 Serious issues with Generic Serial Bus chapters | :numref:`control-methods-and-the-acpi-source-language-asl`
    6.3 A | 1972 Add links to grammar definitions  | :numref:`asl-language-grammar`, :numref:`aml-grammar-definition`, :numref:`tdl-grammar-specification`
    6.3 A | 1973 Change name of TypeXOpcodes for clarity | :numref:`asl-language-grammar`, :numref:`aml-grammar-definition`
@@ -91,8 +191,8 @@
    6.3 A | 2112 \_TZP questions and issues | :numref:`tzp-thermal-zone-polling`
    6.3 A | 2113 Label tables in the OS Initiated section of Idle State Coordination | :numref:`os-initiated`, :numref:`os-initiated-request-semantics`
    6.3 A | 2115 Duplicate definition of RawDataBufferTerm | :numref:`asl-primary-terminal-terms`
-   6.3 A | 2123 Interrupt Polarity _LL values do not agree between chapters | :numref:`interrupt-interrupt-resource-descriptor-macro` and :numref:`irq-interrupt-resource-descriptor-macro`
-   6.3 A | 2128 Some changes from ECR 1588 are missing in ACPI 6.3 | :numref:`interrupt-interrupt-resource-descriptor-macro`
+   6.3 A | 2123 Interrupt Polarity _LL values do not agree between chapters | :numref:`interrupt-resource-descriptor-macro` and :numref:`irq-interrupt-resource-descriptor-macro`
+   6.3 A | 2128 Some changes from ECR 1588 are missing in ACPI 6.3 | :numref:`interrupt-resource-descriptor-macro`
    6.3 A | 2140 Incorrect offsets in PCC Subspace Structures type 3 and 4 | :numref:`pcc-subspace-structure-type-3-and-type-4`
    6.3 A | 2141 Typos in Chapters 5 and 17 | Revision History, :numref:`local-apic-flags`, :numref:`online-hot-plug`, and :numref:`online-hot-plug-1`
    6.3 A | 2145 Error in the PCC Type 3 and 4 subspace description | :numref:`pcc-subspace-structure-type-3-and-type-4`

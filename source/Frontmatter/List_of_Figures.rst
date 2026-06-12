@@ -1,10 +1,17 @@
-.. Rubric:: **List of Figures**
+.. only:: html
 
-- :numref:`acpi-overview` :ref:`acpi-overview`
-- :numref:`acpi-structure` :ref:`acpi-structure`
-- :numref:`asl-and-aml` :ref:`asl-and-aml`
-- :numref:`acpi-initialization-figure` :ref:`acpi-initialization-figure`
-- :numref:`runtime-thermal-event` :ref:`runtime-thermal-event`
+   List of Figures
+   ----------------
+
+.. only:: latex
+   
+   **List of Figures**
+
+- :ref:`acpi-overview`
+- :ref:`acpi-structure`
+- :ref:`asl-and-aml`
+- :ref:`acpi-initialization-figure`
+- :ref:`runtime-thermal-event`
 
 - :numref:`ospm-acpi-global-system` :ref:`ospm-acpi-global-system`
 - :numref:`global-system-power-states-and-transitions` :ref:`global-system-power-states-and-transitions`
@@ -88,14 +95,14 @@
 - :numref:`smart-battery-subsystem-devices` :ref:`smart-battery-subsystem-devices`
 - :numref:`smart-battery-device-virtual-registers` :ref:`smart-battery-device-virtual-registers`
 - :numref:`communication-flow-of-the-doorbell-protocol` :ref:`communication-flow-of-the-doorbell-protocol`
-- :numref:`communication-flow-for-notifications-on-slave-subspaces` :ref:`communication-flow-for-notifications-on-slave-subspaces`
+- :numref:`communication-flow-for-notifications-on-responder-subspaces` :ref:`communication-flow-for-notifications-on-responder-subspaces`
 - :numref:`example-sleeping-states` :ref:`example-sleeping-states`
 - :numref:`platform-firmware-initialization` :ref:`platform-firmware-initialization`
 - :numref:`example-physical-memory-map` :ref:`example-physical-memory-map`
 - :numref:`memory-as-configured-after-boot` :ref:`memory-as-configured-after-boot`
 - :numref:`os-initialization` :ref:`os-initialization`
 - :numref:`apei-error-flow-example-with-external-ras-controller` :ref:`apei-error-flow-example-with-external-ras-controller`
-- :ref:`example-display-architecture`
+- :ref:`Fig. B-1 Example Display Architecture<example-display-architecture>`
 
 .. raw:: latex
 
