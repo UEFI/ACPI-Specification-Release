@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _power-resource-objects-and-the-power-management-models:
 
 Power Resource Objects and the Power Management Models
@@ -19,8 +21,9 @@ power management models.
 
 .. list-table:: Power Resource Object Provisions for Information and Control
    :name: power-resource-object-provisions-for-information-and-control
-   :widths: 20 10 20 15 35
-		
+   :class: longtable
+   :widths: 20 15 20 15 30
+
    - 
       - **Power management function to be performed**
       - **System entity performing it**

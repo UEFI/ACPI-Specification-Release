@@ -1,7 +1,11 @@
+.. sectnum:: 
+   :prefix: A-
+   :start: 3
+
 .. _default-device-class:
 
 Default Device Class
----------------------
+-------------------------
 
 The requirements expressed in this section apply to all devices, even if
 there is a separate, class-specific power management definition that
@@ -9,9 +13,8 @@ identifies additional requirements.
 
 **Table A-1: Default Power State Definitions**
 
-.. list-table::
-   :name: default-power-state-definitions
-   :widths: auto
+.. list-table:: 
+   :widths: 15 85
 
    *
      - **State**
@@ -35,8 +38,10 @@ identifies additional requirements.
 Default Power Management Policy
 ################################
 
+**Table A-2: Default Power Management Policy**
+
 .. list-table:: 
-   :widths: auto
+   :widths: 10 10 80
 
    *
      - **Present State**
@@ -72,5 +77,3 @@ All devices must support the D0 and D3 states. Functionality available
 in D0 must be available after returning to D0 from D3 without requiring
 a system reboot or any user intervention. This requirement applies
 whether or not power is removed from the device during D3.
-
-.. <end of file>

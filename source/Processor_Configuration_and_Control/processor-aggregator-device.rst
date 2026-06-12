@@ -13,6 +13,7 @@ The Plug and Play ID of the Processor Aggregator Device is ACPI000C.
 
 
 .. list-table:: **Processor Aggregator Device Objects**
+   :name: processor-aggregator-device-objects
    :widths: auto
 
    *
@@ -129,5 +130,3 @@ from an OSPM context for the following reasons:
       example. for licensing reasons)
 
 Logical processors critical to OS function (for example, the BSP) cannot be idled. 
-
-.. <end of file>

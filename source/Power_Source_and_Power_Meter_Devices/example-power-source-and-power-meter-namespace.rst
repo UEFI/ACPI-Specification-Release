@@ -8,6 +8,7 @@ batteries associated with a docking station which itself has an AC adapter.
 
 .. figure:: Power_Source_and_Power_Meter_Devices-8.png
    :name: power-meter-and-power-sourcedocking-namespace-example
+   :scale: 65 %
 
    **Power Meter and Power Source/Docking Namespace Example**
 

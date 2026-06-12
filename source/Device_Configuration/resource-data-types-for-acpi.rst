@@ -1,10 +1,11 @@
+.. highlight:: none
+
 .. _resource-data-types-for-acpi:
 
 Resource Data Types for ACPI
 -----------------------------
 
-The \_CRS, \_PRS, and \_SRS control methods use packages of resource
-descriptors to describe the resource requirements of devices.
+The \_CRS, \_PRS, and \_SRS control methods use packages of resource descriptors to describe the resource requirements of devices.
 
 
 .. _asl-macros-for-resource-descriptors:
@@ -25,7 +26,7 @@ A small resource data type may be 2 to 8 bytes in size and adheres to the follow
 
 .. list-table:: Small Resource Data Type Tag Bit Definitions
    :name: small-resource-data-type-tag-bit-definitions
-   :widths: 15 85
+   :widths: auto
    
    * - **Offset**
      - **Field Description**
@@ -35,15 +36,14 @@ A small resource data type may be 2 to 8 bytes in size and adheres to the follow
      - Data bytes (Length 0 - 7)
 
 
-The following small information items are currently defined for Plug and
-Play devices:
+The following small information items are currently defined for Plug and Play devices:
 
 .. list-table:: Small Resource Items
-   :name: small-resource-itms
-   :widths: 85 15
+   :name: small-resource-items
+   :widths: auto
 
-   * - Small Item Name
-     - Value
+   * - **Small Item Name**
+     - **Value**
    * - *Reserved*
      - 0x00-0x03
    * - IRQ Format Descriptor
@@ -94,22 +94,21 @@ each separate interrupt required.
    * - Byte 2
      - IRQ mask bits[15:8], \_INT  Bit [0] represents IRQ8, bit[1] is IRQ9, and so on.
    * - Byte 3
-     - IRQ Information. Each bit, when set, indicates this device is capable of driving a certain type of interrupt. (Optional--if not included then assume edge sensitive, high true interrupts.) These bits can be used both for reporting and setting IRQ resources. *Note:* This descriptor is meant for describing interrupts that are connected to PIC-compatible interrupt controllers, which can only be programmed for Active-High-Edge-Triggered or Active-Low-Level-Triggered interrupts. Any other combination is invalid. The Extended Interrupt Descriptor can be used to describe other combinations.  ::
-	 
-	 Bit [7:6] Reserved (must be 0)  
-	 Bit [5] Wake Capability, \_WKC  
-	   0x0 = Not Wake Capable: This interrupt is not capable of waking the system.  
-	   0x1 = Wake Capable: This interrupt is capable of waking the system from a  low-power idle state or a system sleep state.  
-	 Bit [4] Interrupt Sharing, \_SHR  
-	   0x0 = Exclusive: This interrupt is not shared with other devices.  
-	   0x1 = Shared: This interrupt is shared with other devices.  
-	 Bit [3] Interrupt Polarity, \_LL  
-	   0 Active-High - This interrupt is sampled when the signal is high, or true  
-	   1 Active-Low - This interrupt is sampled when the signal is low, or false. 
-	 Bit [2:1] *Ignored*  
-	 Bit [0] Interrupt Mode, \_HE  
-	   0 Level-Triggered - Interrupt is triggered in response to signal in a low state.  
-	   1 Edge-Triggered - Interrupt is triggered in response to a change in signal state from low to high.
+     - | IRQ Information. Each bit, when set, indicates this device is capable of driving a certain type of interrupt. (Optional--if not included then assume edge sensitive, high true interrupts.) These bits can be used both for reporting and setting IRQ resources. *Note:* This descriptor is meant for describing interrupts that are connected to PIC-compatible interrupt controllers, which can only be programmed for Active-High-Edge-Triggered or Active-Low-Level-Triggered interrupts. Any other combination is invalid. The Extended Interrupt Descriptor can be used to describe other combinations:
+       | Bit [7:6] Reserved (must be 0)  
+       | Bit [5] Wake Capability, \_WKC  
+       |   0x0 = Not Wake Capable: This interrupt is not capable of waking the system.  
+       |   0x1 = Wake Capable: This interrupt is capable of waking the system from a  low-power idle state or a system sleep state.  
+       | Bit [4] Interrupt Sharing, \_SHR  
+       |   0x0 = Exclusive: This interrupt is not shared with other devices.  
+       |   0x1 = Shared: This interrupt is shared with other devices.  
+       | Bit [3] Interrupt Polarity, \_LL  
+       |   0 Active-High - This interrupt is sampled when the signal is high, or true  
+       |   1 Active-Low - This interrupt is sampled when the signal is low, or false. 
+       | Bit [2:1] *Ignored*  
+       | Bit [0] Interrupt Mode, \_HE  
+       |   0 Level-Triggered - Interrupt is triggered in response to signal in a low state.  
+       |   1 Edge-Triggered - Interrupt is triggered in response to a change in signal state from low to high.
 
 .. NOTE:: Low true, level sensitive interrupts may be electrically shared, but the process of how this might work is beyond the scope of this specification.
 
@@ -138,23 +137,21 @@ The DMA data structure indicates that the device uses a DMA channel and supplies
    * - Byte 1
      - DMA channel mask bits [7:0] (channels 0 - 7), \_DMA - Bit [0] is channel 0, etc.
    * - Byte 2
-     - ::
-	 
-	 Bit [7] Reserved (must be 0)  
-	 Bits [6:5] DMA channel speed supported, \_TYP 
-	   00 Indicates compatibility mode
-	   01 Indicates Type A DMA as described in the EISA
-	   10 Indicates Type B DMA
-	   11 Indicates Type F
-	 Bits [4:3] *Ignored*  
-	 Bit [2] Logical device bus master status, \_BM 
-	   0 Logical device is not a bus master 
-	   1 Logical device is a bus master  
-	 Bits [1:0] DMA transfer type preference, \_SIZ 
-	   00 8-bit only 
-	   01 8- and 16-bit 
-	   10 16-bit only 
-	   11 *Reserved*
+     - | Bit [7] Reserved (must be 0)  
+       | Bits [6:5] DMA channel speed supported, \_TYP:
+       |   00 Indicates compatibility mode
+       |   01 Indicates Type A DMA as described in the EISA
+       |   10 Indicates Type B DMA
+       |   11 Indicates Type F
+       | Bits [4:3] *Ignored*
+       | Bit [2] Logical device bus master status, \_BM:
+       |   0 Logical device is not a bus master 
+       |   1 Logical device is a bus master  
+       | Bits [1:0] DMA transfer type preference, \_SIZ:
+       |   00 8-bit only 
+       |   01 8- and 16-bit 
+       |   10 16-bit only 
+       |   11 *Reserved*
 
 See :ref:`dma-dma-resource-descriptor-macro` for a description of the ASL macro that creates a DMA descriptor.
 
@@ -181,7 +178,9 @@ dependent functions refer to the next section.
    * - Offset
      - Field Name
    * - Byte 0
-     - Value = 0x30 or 0x31 (0011000nB) - Type = 0, small item name = 0x6, Length = 0 or 1
+     - | Value = 0x30 or 0x31 (0011000nB) 
+       | Type = 0, small item name = 0x6
+       | Length = 0 or 1
 
 Start Dependent Function fields may be of length 0 or 1 bytes. The extra
 byte is optionally used to denote the compatibility or
@@ -207,9 +206,17 @@ function priority is 'acceptable'. This byte is defined as:
    * - Bits
      - Definition
    * - 1:0
-     - Compatibility priority. Acceptable values are:  0 Good configuration: Highest Priority and preferred configuration  1 Acceptable configuration: Lower Priority but acceptable configuration  2 Sub-optimal configuration: Functional configuration but not optimal  3 Reserved
+     - | Compatibility priority. Acceptable values are:
+       |   0 Good configuration: Highest Priority and preferred configuration
+       |   1 Acceptable configuration: Lower Priority but acceptable configuration
+       |   2 Sub-optimal configuration: Functional configuration but not optimal
+       |   3 Reserved
    * - 3:2
-     - Performance/robustness. Acceptable values are:  0 Good configuration: Highest Priority and preferred configuration  1 Acceptable configuration: Lower Priority but acceptable configuration  2 Sub-optimal configuration: Functional configuration but not optimal  3 Reserved
+     - | Performance/robustness. Acceptable values are:
+       |   0 Good configuration: Highest Priority and preferred configuration
+       |   1 Acceptable configuration: Lower Priority but acceptable configuration
+       |   2 Sub-optimal configuration: Functional configuration but not optimal
+       |   3 Reserved
    * - 7:4
      - Reserved (must be 0)
 
@@ -265,7 +272,7 @@ the same fixed I/O value.
 
 .. list-table:: I/O Port Descriptor Definition
    :name: io-port-descriptor-definition
-   :widths: 10 20 70
+   :widths: 10 35 55
 
    * - Offset
      - Field Name
@@ -305,12 +312,12 @@ Fixed Location I/O Port Descriptor
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Type 0, Small Item Name 0x9, Length = 3**
-      
+
 This descriptor is used to describe 10-bit I/O locations.
 
 .. list-table:: Fixed-Location I/O Port Descriptor Definition
    :name: fixed-location-io-port-descriptor-definition
-   :widths: 15 20 70
+   :widths: 10 35 55
 
    *
      - Offset
@@ -382,10 +389,10 @@ not supported.)
 
 
 
-.. _vendor-defined-descriptor:
+.. _vendor-defined-descriptor-type0:
 
-Vendor-Defined Descriptor
-$$$$$$$$$$$$$$$$$$$$$$$$$$$
+Vendor-Defined Descriptor, Type 0
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Type 0, Small Item Name 0xE, Length = 1 to 7**
 
@@ -451,14 +458,16 @@ length field allowing up to 64 KB of data.
 
 .. list-table:: Large Resource Data Type Tag Bit Definitions
    :name: large-resource-data-type-tag-bit-definitions
-   :widths: auto
+   :widths: 20 40
 
    *
      - Offset
      - Field Name
    *
      - Byte 0
-     - Value = 1xxxxxxxB - Type = 1 (Large item), Large item name = xxxxxxxB
+     - | Value = 1xxxxxxxB
+       | Type = 1 (Large item)
+       | Large item name = xxxxxxxB
    *
      - Byte 1
      - Length of data items bits[7:0]
@@ -474,7 +483,8 @@ The following large information items are currently defined:
 
 .. list-table:: Large Resource Items
    :name: large-resource-items
-   :widths: auto
+   :class: longtable
+   :widths: 40 20
    
    *
      - Large Item Name
@@ -553,12 +563,13 @@ resources within a 24-bit address space
 
 .. list-table:: 24-bit Memory Range Descriptor Definition
    :name: 24-bit-memory-range-descriptor-definition
-   :widths: auto
+   :class: longtable
+   :widths: 10 35 55
 
    *
-     - Offset
-     - Field Name, ASL Field Name
-     - Definition
+     - **Offset**
+     - **Field Name, ASL Field Name**
+     - **Definition**
    *
      - Byte 0
      - 24-bit Memory Range Descriptor
@@ -574,7 +585,11 @@ resources within a 24-bit address space
    *
      - Byte 3
      - Information
-     - This field provides extra information about this memory.  Bit [7:1] *Ignored*  Bit [0] Write status, \_RW 1 writeable (read/write) 0 non-writeable (read-only)
+     - | This field provides extra information about this memory:
+       | Bit [7:1] *Ignored*  
+       | Bit [0] Write status, \_RW: 
+       |   1 writeable (read/write) 
+       |   0 non-writeable (read-only)
    *
      - Byte 4
      - Range minimum base address, \_MIN, bits[7:0]
@@ -623,10 +638,10 @@ See :ref:`memory24-memory-resource-descriptor-macro` for a description of the AS
 that creates a 24-bit Memory descriptor.
 
 
-.. _vendor-defined-descriptor-1:
+.. _vendor-defined-descriptor-type1:
 
-Vendor-Defined Descriptor
-$$$$$$$$$$$$$$$$$$$$$$$$$$$
+Vendor-Defined Descriptor, Type 1
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 **Type 1, Large Item Value 0x4**
 
@@ -634,7 +649,7 @@ The vendor defined resource data type is for vendor use.
 
 .. list-table:: Large Vendor-Defined Resource Descriptor Definition
    :name: large-vendor-defined-resource-descriptor-definition
-   :widths: auto
+   :widths: 15 30 55
 
    *
      - Offset
@@ -673,7 +688,7 @@ vendor descriptors use these fields prior to Vendor Defined Data.
 See VendorLong for a description of the ASL macro that creates a long vendor-defined resource descriptor.
 
 
-.. _bit-memory-range-descriptor-1:
+.. _32-bit-memory-range-descriptor:
 
 32-Bit Memory Range Descriptor
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -684,12 +699,12 @@ This memory range descriptor describes a device's memory resources within a 32-b
 
 .. list-table:: 32-Bit Memory Range Descriptor Definition
    :name: 32-bit-memory-range-descriptor-definition
-   :widths: 10 20 70
+   :widths: 15 30 55
 
    *
-     - Offset
-     - Field Name
-     - Definition
+     - **Offset**
+     - **Field Name**
+     - **Definition**
    *
      - Byte 0
      - 32-bit Memory Range Descriptor
@@ -705,7 +720,11 @@ This memory range descriptor describes a device's memory resources within a 32-b
    *
      - Byte 3
      - Information
-     - This field provides extra information about this memory.  Bit [7:1] *Ignored*  Bit [0] Write status, \_RW 1 writeable (read/write) 0 non-writeable (read-only)
+     - | This field provides extra information about this memory:
+       | Bit [7:1] *Ignored*  
+       | Bit [0] Write status, \_RW:
+       |   1 writeable (read/write) 
+       |   0 non-writeable (read-only)
    *
      - Byte 4
      - Range minimum base address, \_MIN, bits [7:0]
@@ -771,8 +790,7 @@ This memory range descriptor describes a device's memory resources within a 32-b
      - Range length, \_LEN bits [31:24]
      - This field contains Bits [31:24] of the memory range length. The range length provides the length of the memory range in 1-byte blocks.
 
-.. NOTE:: Mixing of 24-bit and 32-bit memory descriptors on the same device is
-   not allowed.
+.. NOTE:: Mixing of 24-bit and 32-bit memory descriptors on the same device is not allowed.
 
 See :ref:`memory32-memory-resource-descriptor-macro` for a description of the ASL macro that creates a 32-bit Memory descriptor.
 
@@ -787,12 +805,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 This memory range descriptor describes a device's memory resources within a 32-bit address space.
 
 .. list-table:: 32-bit Fixed-Location Memory Range Descriptor Definition
+   :name: 32-bit-Fixed-Location-Memory-Range-Descriptor-Definition
    :widths: auto
 
    *
-     - Offset
-     - Field Name
-     - Definition
+     - **Offset**
+     - **Field Name**
+     - **Definition**
    *
      - Byte 0
      - 32-bit Fixed Memory Range Descriptor
@@ -861,7 +880,10 @@ some RISC processors. These descriptors can describe various kinds of
 resources. The following table defines the valid combination of each
 field and how they should be interpreted.
 
-.. table:: Valid combination of Address Space Descriptors fields
+.. table:: Valid Combination of Address Space Descriptor Fields
+   :name: Valid-Combination-of-Address-Space-Descriptor-Fields
+   :class: longtable
+   :widths: 10 10 10 70
 
    +-------+-------+-------+-------------------------------------------+
    | \_LEN | \_MIF | \_MAF | Definition                                |
@@ -965,6 +987,8 @@ The QWORD address space descriptor is used to report resource usage in a
 64-bit address space (like memory and I/O).
 
 .. list-table:: QWORD Address Space Descriptor Definition
+   :name: QWORD-Address-Space-Descriptor-Definition
+   :class: longtable
    :widths: 10 25 65
 
    *
@@ -990,7 +1014,17 @@ The QWORD address space descriptor is used to report resource usage in a
    *
      - Byte 4
      - General Flags
-     - Flags that are common to all resource types:  Bits [7:4] Reserved (must be 0)  Bit [3] Max Address Fixed, \_MAF:  1 The specified maximum address is fixed  0 The specified maximum address is not fixed  and can be changed  Bit [2] Min Address Fixed,_MIF:  1 The specified minimum address is fixed  0 The specified minimum address is not fixed  and can be changed  Bit [1] Decode Type, \_DEC:  1 This bridge subtractively decodes this address  (top level bridges only)  0 This bridge positively decodes this address  Bit [0] Ignored
+     - | Flags that are common to all resource types:  
+       | Bits [7:4] Reserved (must be 0)
+       | Bit [3] Max Address Fixed, \_MAF:
+       |   1 The specified maximum address is fixed
+       |   0 The specified maximum address is not fixed  and can be changed
+       | Bit [2] Min Address Fixed,_MIF:
+       |   1 The specified minimum address is fixed
+       |   0 The specified minimum address is not fixed  and can be changed
+       | Bit [1] Decode Type, \_DEC:
+       |   1 This bridge subtractively decodes this address (top level bridges only)
+       |   0 This bridge positively decodes this address  Bit [0] Ignored
    *
      - Byte 5
      - Type Specific Flags
@@ -1163,8 +1197,8 @@ The QWORD address space descriptor is used to report resource usage in a
      - String
      - Resource Source
      - (Optional) If present, the device that uses this descriptor consumes its resources from the resources produced by the named device object. If not present, the device consumes its resources out of a global pool.
-	 
-	 
+
+
 See QWordIO, QWordMemory, and ASL_QWordAddressSpace for a description of the ASL macros that creates a QWORD Address Space descriptor.
 
 
@@ -1179,6 +1213,7 @@ The DWORD address space descriptor is used to report resource usage in a 32-bit 
 
 .. list-table:: **DWORD Address Space Descriptor Definition**
    :name: dword-address-space-descriptor-definition
+   :class: longtable
    :widths: 10 25 65
 
    *
@@ -1200,11 +1235,27 @@ The DWORD address space descriptor is used to report resource usage in a 32-bit 
    *
      - Byte 3
      - Resource Type
-     - Indicates which type of resource this descriptor describes. Defined values are:  0 Memory range 1 I/O range 2 Bus number range 3-191 Reserved  192-255 Hardware Vendor Defined
+     - | Indicates which type of resource this descriptor describes. Defined values are:
+       |   0 Memory range 
+       |   1 I/O range 
+       |   2 Bus number range 
+       |   3-191 Reserved  
+       |   192-255 Hardware Vendor Defined
    *
      - Byte 4
      - General Flags
-     - Flags that are common to all resource types:  Bits [7:4] Reserved (must be 0)  Bit [3] Max Address Fixed, \_MAF:  1 The specified maximum address is fixed  0 The specified maximum address is not fixed  and can be changed  Bit [2] Min Address Fixed,_MIF:  1 The specified minimum address is fixed  0 The specified minimum address is not fixed  and can be changed  Bit [1] Decode Type, \_DEC:  1 This bridge subtractively decodes this address  (top level bridges only)  0 This bridge positively decodes this address  Bit [0] Ignored
+     - | Flags that are common to all resource types:  
+       | Bits [7:4] Reserved (must be 0)
+       | Bit [3] Max Address Fixed, \_MAF:  
+       |   1 The specified maximum address is fixed  
+       |   0 The specified maximum address is not fixed  and can be changed  
+       | Bit [2] Min Address Fixed,_MIF:  
+       |   1 The specified minimum address is fixed  
+       |   0 The specified minimum address is not fixed  and can be changed  
+       | Bit [1] Decode Type, \_DEC:  
+       |   1 This bridge subtractively decodes this address (top level bridges only)  
+       |   0 This bridge positively decodes this address  
+       | Bit [0] Ignored
    *
      - Byte 5
      - Type Specific Flags
@@ -1310,13 +1361,11 @@ Word Address Space Descriptor
 
 The WORD address space descriptor is used to report resource usage in a 16-bit address space (like memory and I/O).
 
-.. NOTE::  This descriptor is exactly the same as the DWORD descriptor specified
-   in :ref:`end-dependent-functions-descriptor`; the only differences
-   is that the address fields are 16 bits wide rather than 32 bits wide.
-
-.. TODO: check link above
+.. NOTE::  This descriptor is exactly the same as the DWORD descriptor specified in :ref:`end-dependent-functions-descriptor`; the only difference is that the address fields are 16 bits wide rather than 32 bits wide.
 
 .. list-table:: WORD Address Space Descriptor Definition
+   :name: word-address-space-descriptor-definition
+   :class: longtable
    :widths: 10 25 65
 
    *
@@ -1338,11 +1387,26 @@ The WORD address space descriptor is used to report resource usage in a 16-bit a
    *
      - Byte 3
      - Resource Type
-     - Indicates which type of resource this descriptor describes. Defined values are:  0 Memory range 1 I/O range 2 Bus number range 3-191 Reserved  192-255 Hardware Vendor Defined
+     - | Indicates which type of resource this descriptor describes. Defined values are:
+       |   0 Memory range 
+       |   1 I/O range 
+       |   2 Bus number range 
+       |   3-191 Reserved  
+       |   192-255 Hardware Vendor Defined
    *
      - Byte 4
      - General Flags
-     - Flags that are common to all resource types:  Bits [7:4] Reserved (must be 0)  Bit [3] Max Address Fixed, \_MAF:  1 The specified maximum address is fixed  0 The specified maximum address is not fixed  and can be changed  Bit [2] Min Address Fixed,_MIF:  1 The specified minimum address is fixed  0 The specified minimum address is not fixed  and can be changed  Bit [1] Decode Type, \_DEC:  1 This bridge subtractively decodes this address  (top level bridges only)  0 This bridge positively decodes this address  Bit [0] Ignored
+     - | Flags that are common to all resource types:  
+       | Bit [3] Max Address Fixed, \_MAF:
+       |   1 The specified maximum address is fixed
+       |   0 The specified maximum address is not fixed  and can be changed
+       | Bit [2] Min Address Fixed,_MIF:
+       |   1 The specified minimum address is fixed
+       |   0 The specified minimum address is not fixed  and can be changed
+       | Bit [1] Decode Type, \_DEC:
+       |   1 This bridge subtractively decodes this address (top level bridges only)
+       |   0 This bridge positively decodes this address
+       | Bit [0] *Ignored*
    *
      - Byte 5
      - Type Specific Flags
@@ -1409,12 +1473,14 @@ Extended Address Space Descriptor
 The Extended Address Space descriptor is used to report resource usage in the address space (like memory and I/O).
 
 .. list-table:: Extended Address Space Descriptor Definition
+   :name: Extended-Address-Space-Descriptor-Definition
+   :class: longtable
    :widths: 10 25 65
 
    *
-     - Offset
-     - Field Name
-     - Definition
+     - **Offset**
+     - **Field Name**
+     - **Definition**
    *
      - Byte 0
      - Extended Address Space Descriptor
@@ -1430,11 +1496,29 @@ The Extended Address Space descriptor is used to report resource usage in the ad
    *
      - Byte 3
      - Resource Type
-     - Indicates which type of resource this descriptor describes. Defined values are:  0 Memory range 1 I/O range 2 Bus number range 3-191 Reserved  192-255 Hardware Vendor Defined
+     - | Indicates which type of resource this descriptor describes. Defined values are:
+       |   0 Memory range 
+       |   1 I/O range 
+       |   2 Bus number range 
+       |   3-191 Reserved  
+       |   192-255 Hardware Vendor Defined
    *
      - Byte 4
      - General Flags
-     - Flags that are common to all resource types:  Bits [7:4] Reserved (must be 0)  Bit [3] Max Address Fixed, \_MAF:  1 The specified maximum address is fixed  0 The specified maximum address is not fixed  and can be changed  Bit [2] Min Address Fixed,_MIF:  1 The specified minimum address is fixed  0 The specified minimum address is not fixed  and can be changed  Bit [1] Decode Type, \_DEC:  1 This bridge subtractively decodes this address  (top level bridges only)  0 This bridge positively decodes this address  Bit [0] Consumer/Producer:  1-This device consumes this resource  0-This device produces and consumes this resource
+     - | Flags that are common to all resource types:
+       | Bits [7:4] Reserved (must be 0)
+       | Bit [3] Max Address Fixed, \_MAF:
+       |   1 The specified maximum address is fixed
+       |   0 The specified maximum address is not fixed  and can be changed
+       | Bit [2] Min Address Fixed,_MIF:
+       |   1 The specified minimum address is fixed
+       |   0 The specified minimum address is not fixed and can be changed
+       | Bit [1] Decode Type, \_DEC:
+       |   1 This bridge subtractively decodes this address (top level bridges only)
+       |   0 This bridge positively decodes this address
+       | Bit [0] Consumer/Producer:
+       |   1-This device consumes this resource
+       |   0-This device produces and consumes this resource
    *
      - Byte 5
      - Type Specific Flags
@@ -1610,7 +1694,7 @@ The Extended Address Space descriptor is used to report resource usage in the ad
    *
      - Byte 48
      - Type Specific Attribute, \_ATT bits[7:0]
-     - Attributes that are specific to each resource type. The meaning of the attributes in this field depends on the value of the Resource Type field (see above). For the Memory Resource Type definition, see Section 6.4.3.5.4.1. For other Resource Types, this field is reserved to 0. 
+     - Attributes that are specific to each resource type. The meaning of the attributes in this field depends on the value of the Resource Type field (see above). For the Memory Resource Type definition, see :ref:`Type Specific Attributes <type-specific-attributes>`. For other Resource Types, this field is reserved to 0. 
    *
      - Byte 49
      - Type Specific Attribute, \_ATT bits[15:8]
@@ -1641,8 +1725,7 @@ The Extended Address Space descriptor is used to report resource usage in the ad
      - 
 
 See :ref:`extendedspace-extended-address-space-resource-descriptor-macro` for
-a description of the ASL macro that creates an Extended Address Space
-descriptor.
+a description of the ASL macro that creates an Extended Address Space descriptor.
 
 
 .. _type-specific-attributes:
@@ -1670,7 +1753,8 @@ following tables:
 
 .. list-table:: **Memory Resource Flag (Resource Type = 0) Definitions**
    :name: memory-resource-flag-resource-type-0-definitions
-   :widths: 10 90
+   :class: longtable
+   :widths: 20 80
 
    *
      - Bits
@@ -1680,43 +1764,33 @@ following tables:
      - Reserved (must be 0)
    *
      - Bit [5]
-     - 
-       Memory to I/O Translation, \_TTP::
-
-         1 TypeTranslation: This resource, which is memory on the secondary side of the bridge, is  I/O on the primary side of the bridge.  
-         0 TypeStatic: This resource, which is memory on the secondary side of the bridge, is also  memory on the primary side of the bridge.
+     - | Memory to I/O Translation, \_TTP:
+       |   1 TypeTranslation: This resource, which is memory on the secondary side of the bridge, is I/O on the primary side of the bridge. 
+       |   0 TypeStatic: This resource, which is memory on the secondary side of the bridge, is also  memory on the primary side of the bridge.
    *
      - Bits [4:3]
-     - 
-       Memory attributes, \_MTP. These bits are only defined if this memory resource describes system RAM (see *System Address Map Interfaces*)::
-
-         0 - AddressRangeMemory
-         1 - AddressRangeReserved
-         2 - AddressRangeACPI
-         3 - AddressRangeNVS
+     - | Memory attributes, \_MTP. These bits are only defined if this memory resource describes system RAM (see *System Address Map Interfaces*):
+       |   0 - AddressRangeMemory
+       |   1 - AddressRangeReserved
+       |   2 - AddressRangeACPI
+       |   3 - AddressRangeNVS
    *
      - Bits [2:1]
-     - 
-       Memory attributes, \_MEM::
-
-         0 - The memory is non-cacheable
-         1 - The memory is cacheable
-         2 - The memory is cacheable and supports write combining
-         3 - The memory is cacheable and prefetchable. (Note: OSPM ignores this field in the Extended address space descriptor. 
-             Instead it uses the Type Specific Attributes field to determine memory attributes.)
+     - | Memory attributes, \_MEM:
+       |   0 - The memory is non-cacheable
+       |   1 - The memory is cacheable
+       |   2 - The memory is cacheable and supports write combining
+       |   3 - The memory is cacheable and prefetchable. Note: OSPM ignores this field in the Extended address space descriptor. Instead it uses the Type Specific Attributes field to determine memory attributes.
    *
      - Bit [0]
-     - 
-       Write status, \_RW::
-
-         1 - This memory range is read-write.
-         0 - This memory range is read-only.
-
+     - | Write status, \_RW:
+       |   1 - This memory range is read-write
+       |   0 - This memory range is read-only
 
 .. list-table:: **I/O Resource Flag (Resource Type = 1) Definitions**
    :name: io-resource-flag-resource-type-1-definitions
-   :widths: 10 90
-
+   :widths: 20 80
+   
    *
      - Bits
      - Meaning
@@ -1735,18 +1809,19 @@ following tables:
    *
      - Bit [1:0]
      - \_RNG  3 Memory window covers the entire range  2 ISARangesOnly. This flag is for bridges on systems with multiple bridges. Setting this bit means the memory window specified in this descriptor is limited to the ISA I/O addresses that fall within the specified window. The ISA I/O ranges are: n000-n0FF, n400-n4FF, n800-n8FF, nC00-nCFF. This bit can only be set for bridges entirely configured throughACPI namespace.  1 NonISARangesOnly. This flag is for bridges on systems with multiple bridges. Setting this bit means the memory window specified in this descriptor is limited to the non-ISA I/O addresses that fall within the specified window. The non-ISA I/O ranges are: n100-n3FF, n500-n7FF, n900-nBFF, nD00-nFFF. This bit can only be set for bridges entirely configured through ACPI namespace.  0 Reserved
-	 
+
 
 .. list-table:: **Bus Number Range Resource Flag (Resource Type = 2) Definitions**
+   :name: bus-number-range-resource-flag-resource-type-2-definitions
    :widths: 10 50
 
    *
-     - Bits
-     - Meaning
+     - **Bits**
+     - **Meaning**
    *
      - Bit [7:0]
      - Reserved (must be 0)
-	 
+
 
 .. _extended-interrupt-descriptor:
 
@@ -1761,12 +1836,14 @@ To specify multiple interrupt numbers, this descriptor allows vendors to
 list an array of possible interrupt numbers, any one of which can be used.
 
 .. list-table:: **Extended Interrupt Descriptor Definition**
-   :widths: 10 20 70
+   :name: extended-interrupt-descriptor-definition
+   :class: longtable
+   :widths: 15 25 60
 
    *
-     - Offset
-     - Field Name
-     - Definition
+     - **Offset**
+     - **Field Name**
+     - **Definition**
    *
      - Byte 0
      - Extended Interrupt Descriptor
@@ -1782,7 +1859,23 @@ list an array of possible interrupt numbers, any one of which can be used.
    *
      - Byte 3
      - Interrupt Vector Flags
-     - Interrupt Vector Information.  Bit [7:5] Reserved (must be 0)  Bit [4] Wake Capability, \_WKC  0x0 = Not Wake Capable: This interrupt is not capable of waking the system.  0x1 = Wake Capable: This interrupt is capable of waking the  system from a low-power idle state or a system sleep state.  Bit [3] Interrupt Sharing, \_SHR  0x0 = Exclusive: This interrupt is not shared with other devices.  0x1 = Shared: This interrupt is shared with other devices.  Bit [2] Interrupt Polarity, *\_LL*  0 Active-High: This interrupt is sampled when the signal is high,  or true.  1 Active-Low: This interrupt is sampled when the signal is low, or  false.  Bit [1] Interrupt Mode, *\_HE*  0 Level-Triggered: Interrupt is triggered in response to the signal  being in either a high or low state.  1 Edge-Triggered: This interrupt is triggered in response to a  change in signal state, either high to low or low to high.  Bit [0] Consumer/Producer:  1 This device consumes this resource  0 This device produces this resource
+     - | Interrupt Vector Information:
+       | Bit [7:5] Reserved (must be 0)
+       | Bit [4] Wake Capability, \_WKC:
+       |   0x0 = Not Wake Capable: This interrupt is not capable of waking the system.
+       |   0x1 = Wake Capable: This interrupt is capable of waking the system from a low-power idle state or a system sleep state.
+       | Bit [3] Interrupt Sharing, \_SHR:
+       |   0x0 = Exclusive: This interrupt is not shared with other devices.
+       |   0x1 = Shared: This interrupt is shared with other devices.
+       | Bit [2] Interrupt Polarity, \_LL:
+       |   0 Active-High: This interrupt is sampled when the signal is high, or true.
+       |   1 Active-Low: This interrupt is sampled when the signal is low, or  false.
+       | Bit [1] Interrupt Mode, \_HE:
+       |   0 Level-Triggered: Interrupt is triggered in response to the signal being in either a high or low state.
+       |   1 Edge-Triggered: This interrupt is triggered in response to a change in signal state, either high to low or low to high.
+       | Bit [0] Consumer/Producer:
+       |   1 This device consumes this resource
+       |   0 This device produces this resource
    *
      - Byte 4
      - Interrupt table length
@@ -1816,14 +1909,10 @@ list an array of possible interrupt numbers, any one of which can be used.
      - Resource Source
      - (Optional) If present, the device that uses this descriptor consumes its resources from the resources produces by the named device object. If not present, the device consumes its resources out of a global pool.
 
-.. NOTE:: Low true, level sensitive interrupts may be electrically shared, the
-   process of how this might work is beyond the scope of this specification.
+.. NOTE:: Low true, level sensitive interrupts may be electrically shared, the process of how this might work is beyond the scope of this specification.
 
-If the OS is running using the 8259 interrupt model, only interrupt
-number values of 0-15 will be used, and interrupt numbers greater than
-15 will be ignored.
-
-See the Interrupt section for a description of the ASL macro that creates an Extended Interrupt descriptor.
+If the OS is running using the 8259 interrupt model, only interrupt number values of 0-15 will be used, and interrupt numbers greater than
+15 will be ignored. See the Interrupt section for a description of the ASL macro that creates an Extended Interrupt descriptor.
 
 
 .. _generic-register-descriptor:
@@ -1834,16 +1923,17 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 **Type 1, Large Item Value 0x2**
 
 The generic register descriptor describes the location of a fixed width
-register within any of the ACPI-defined address spaces. See :ref:`generic-register-descriptor`  for
-details.
+register within any of the ACPI-defined address spaces. See :ref:`generic-register-descriptor` for details.
 
 .. list-table:: **Generic Register Descriptor Definition**
-   :widths: 10 20 70
+   :name: Generic-Register-Descriptor-Definition
+   :class: longtable
+   :widths: 15 25 60
 
    *
-     - Offset
-     - Field Name, ASL Field Name
-     - Definition
+     - **Offset**
+     - **Field Name, ASL Field Name**
+     - **Definition**
    *
      - Byte 0
      - Generic Register Descriptor
@@ -1858,20 +1948,37 @@ details.
      - Value = 0x00
    *
      - Byte 3
-     - Address Space ID,  \_ASI
-     - The address space where the data structure or register exists. Defined values are:  0x00 System Memory  0x01 System I/O  0x02 PCI Configuration Space  0x03 Embedded Controller  0x04 SMBus  0x05 SystemCMOS  0x06 PciBarTarget  0x07 IPMI  0x08 GeneralPurposeIO  0x09 GenericSerialBus  0x0A PCC  0x7F Functional Fixed Hardware
+     - Address Space ID, \_ASI
+     - | The address space where the data structure or register exists. Defined values are:
+       |   0x00 System Memory  
+       |   0x01 System I/O  
+       |   0x02 PCI Configuration Space  
+       |   0x03 Embedded Controller  
+       |   0x04 SMBus  
+       |   0x05 SystemCMOS  
+       |   0x06 PciBarTarget  
+       |   0x07 IPMI  
+       |   0x08 GeneralPurposeIO  
+       |   0x09 GenericSerialBus  
+       |   0x0A PCC  
+       |   0x7F Functional Fixed Hardware
    *
      - Byte 4
-     - Register Bit Width,  \_RBW
+     - Register Bit Width, \_RBW
      - Indicates the register width in bits.
    *
      - Byte 5
-     - Register Bit Offset,  \_RBO
+     - Register Bit Offset, \_RBO
      - Indicates the offset to the start of the register in bits from the Register Address.
    *
      - Byte 6
      - Access Size, \_ASZ
-     - Specifies access size.  0 - Undefined (legacy reasons)  1 - Byte access  2 - Word access  3 - Dword access  4 - QWord access
+     - | Specifies access size:
+       |   0 - Undefined (legacy reasons)
+       |   1 - Byte access
+       |   2 - Word access
+       |   3 - Dword access
+       |   4 - QWord access
    *
      - Byte 7
      - Register Address, \_ADR bits[7:0]
@@ -1905,7 +2012,7 @@ details.
      - Register Address, \_ADR bits[63:56]
      - 
 
-See :ref:`release-release-a-mutex-synchronization-object`  for a
+See :ref:`release-release-a-mutex-synchronization-object` for a
 description of the Generic Register Resource Descriptor Macro.
 
 
@@ -1940,12 +2047,14 @@ namespace, but the connection must be described in the peripheral
 device's resource objects (PRS, \_CRS, etc.).
 
 .. list-table:: GPIO Connection Descriptor Definition
-   :widths: 20 20 60
+   :name: gpio-connection-descriptor-definition
+   :class: longtable
+   :widths: 15 25 60
 
    *
-     - Offset
-     - Field Name
-     - Definition
+     - **Offset**
+     - **Field Name**
+     - **Definition**
    *
      - Byte 0
      - GPIO Connection Descriptor
@@ -1976,8 +2085,35 @@ device's resource objects (PRS, \_CRS, etc.).
      - Bit [15:8] Reserved (must be 0).
    *
      - Byte 7
-     - Interrupt and IO Flags, bits [7:0]
-     - For Interrupt Connections:  Bit [7:5] Reserved (must be 0)  Bit [4] Wake Capability, \_WKC  0x0 = Not Wake Capable: This interrupt is not  capable of waking the system.  0x1 = Wake Capable: This interrupt is capable of  waking the system from a low-power idle state  or a system sleep state.  Bit [3] Interrupt Sharing, \_SHR  0x0 = Exclusive: This interrupt is not shared with  other devices.  0x1 = Shared: This interrupt is shared with other  devices.  Bit [2:1] Interrupt Polarity, \_POL  0x0 = Active-High: This interrupt is sampled when the signal  is high, or true.  0x1 = Active-Low: This interrupt is sampled when the signal  is low, or false.  0x2 = Active-Both: This interrupt is sampled on both rising  and falling edges. Interrupt mode must be set to  Edge-triggered.  0x3 - Reserved (do not use)  Bit [0] Interrupt Mode, \_MOD  0x0 = Level-Triggered: Interrupt is triggered in response to  the signal being in either a high or low state.  0x1 = Edge-Triggered: This interrupt is triggered in response  to a change in signal state, either high to low or  low to high.    For IO Connections:  Bit [7:4] Reserved (must be 0)  Bit [3] IO Sharing, \_SHR  0x0 = Exclusive: This IO connection is used exclusively by  one device.  0x1 = Shared: This IO connection is shared by two or more  devices.  Bit [2] Reserved (must be 0)  Bit [1:0] IO Restriction \_IOR  0x0 = This pin or pins can be used for either Input or Output.  0x1 = This pin or pins can only be used for Input, and the  pin configuration must be preserved while not in use.  0x2 = This pin or pins can only be used for Output, and the  pin configuration must be preserved while not in use.  0x3 = This pin or pins can be used for either input or output,  but the configuration must be preserved until  explicitly changed.
+     - Interrupt and IO Flags, bits [7:0] for Interrupt Connections
+     - | Bit [7:5] Reserved (must be 0)
+       | Bit [4] Wake Capability, \_WKC: 
+       |   0x0 = Not Wake Capable: This interrupt is not capable of waking the system.
+       |   0x1 = Wake Capable: This interrupt is capable of waking the system from a low-power idle state  or a system sleep state.
+       | Bit [3] Interrupt Sharing, \_SHR: 
+       |   0x0 = Exclusive: This interrupt is not shared with other devices.
+       |   0x1 = Shared: This interrupt is shared with other devices.
+       | Bit [2:1] Interrupt Polarity, \_POL: 
+       |   0x0 = Active-High: This interrupt is sampled when the signal is high, or true.
+       |   0x1 = Active-Low: This interrupt is sampled when the signal is low, or false.
+       |   0x2 = Active-Both: This interrupt is sampled on both rising and falling edges. Interrupt mode must be set to Edge-triggered.
+       |   0x3 - Reserved (do not use)
+       | Bit [0] Interrupt Mode, \_MOD
+       |   0x0 = Level-Triggered: Interrupt is triggered in response to the signal being in either a high or low state.
+       |   0x1 = Edge-Triggered: This interrupt is triggered in response to a change in signal state, either high to low or low to high. 
+   *
+     - Byte 7
+     - Interrupt and IO Flags, bits [7:0] for IO Connections
+     - | Bit [7:4] Reserved (must be 0)
+       | Bit [3] IO Sharing, \_SHR: 
+       |   0x0 = Exclusive: This IO connection is used exclusively by one device.
+       |   0x1 = Shared: This IO connection is shared by two or more  devices.
+       | Bit [2] Reserved (must be 0)
+       | Bit [1:0] IO Restriction \_IOR:
+       |   0x0 = This pin or pins can be used for either Input or Output.
+       |   0x1 = This pin or pins can only be used for Input, and the pin configuration must be preserved while not in use.
+       |   0x2 = This pin or pins can only be used for Output, and the pin configuration must be preserved while not in use.
+       |   0x3 = This pin or pins can be used for either input or output, but the configuration must be preserved until  explicitly changed.
    *
      - Byte 8
      - Interrupt and IO Flags, bits [15:8]
@@ -1985,7 +2121,13 @@ device's resource objects (PRS, \_CRS, etc.).
    *
      - Byte 9
      - Pin Configuration
-     - \_PPI  0x00 = Default Configuration (no configuration is applied)  0x01 = Pull-up  0x02 = Pull-down  0x03 = No Pull  0x04 - 0x7F ; Reserved (do not use)  0x80 - 0xFF ; Vendor-defined values
+     - | \_PPI:
+       |   0x00 = Default Configuration (no configuration is applied)
+       |   0x01 = Pull-up
+       |   0x02 = Pull-down
+       |   0x03 = No Pull
+       |   0x04 - 0x7F; Reserved (do not use)
+       |   0x80 - 0xFF; Vendor-defined values
    *
      - Byte 10
      - Output Drive Strength, bits [7:0]
@@ -2005,7 +2147,8 @@ device's resource objects (PRS, \_CRS, etc.).
    *
      - Byte 14
      - Pin Table Offset[7:0]
-     - Offset to the start of the pin table (low byte). The offset is relative to the start of this descriptor.  NOTE: The number of pins in the table can be calculated from PinCount = (Resource Source Name Offset - Pin Table Offset) / 2
+     - | Offset to the start of the pin table (low byte). The offset is relative to the start of this descriptor.  
+       | NOTE: The number of pins in the table can be calculated from **PinCount = (Resource Source Name Offset - Pin Table Offset) / 2**
    *
      - Byte 15
      - Pin Table Offset[15:8]
@@ -2041,11 +2184,15 @@ device's resource objects (PRS, \_CRS, etc.).
    *
      - Byte PinTableOffset[15:0] + 2n (n is the index into the pin table)
      - Pin Number, bits [7:0]
-     - GPIO controller-relative pin number (low byte). \_PIN[7:0]. Pin numbers are zero-based.  Pin number 0xFFFF = No Pin. OSPM will ignore this pin number.
+     - | GPIO controller-relative pin number (low byte):
+       |   \_PIN[7:0]. Pin numbers are zero-based.
+       |   Pin number 0xFFFF = No Pin. OSPM will ignore this pin number.
    *
      - Byte PinTableOffset[15:0] + 2n + 1 (n is the index into the pin table)
      - Pin Number, bits [15:8]
-     - GPIO controller-relative pin number (high byte). \_PIN[15:8]. Pin numbers are zero-based.  Pin number 0xFFFF = No Pin. OSPM will ignore this pin number.
+     - | GPIO controller-relative pin number (high byte): 
+       |   \_PIN[15:8]. Pin numbers are zero-based. 
+       |   Pin number 0xFFFF = No Pin. OSPM will ignore this pin number.
    *
      - Byte ResourceSourceNameOff set[15:0]
      - Resource Source (length = L)
@@ -2054,7 +2201,7 @@ device's resource objects (PRS, \_CRS, etc.).
      - Byte VendorDataOffset[15:0 ]
      - Vendor-defined Data
      - (Optional)  Data specific to the GPIO controller device supplied by a vendor. This data is provided to the device driver for this GPIO Controller. \_VEN.
-	 
+
 
 .. _genericserialbus-connection-descriptors:
 
@@ -2066,12 +2213,14 @@ GenericSerialBus Connection Descriptors
 All Serial Bus Resource descriptors utilize the following format. For specific bus types, the type-specific fields are used.
 
 .. list-table:: GenericSerialBus Connection Descriptors
+   :name: genericserialbus-connection-descriptors-table
+   :class: longtable
    :widths: 10 20 70
-   
+
    *
-     - Offset
-     - Field Name
-     - Definition
+     - **Offset**
+     - **Field Name**
+     - **Definition**
    *
      - Byte 0
      - Serial Bus Type
@@ -2095,11 +2244,27 @@ All Serial Bus Resource descriptors utilize the following format. For specific b
    *
      - Byte 5
      - Serial Bus Type
-     - Serial Bus Type  Indicates which type of serial bus connection this descriptor describes. Defined values are:  0  1  Reserved  I2C    2 SPI    3 UART    4-191 Reserved    192-255 Hardware Vendor Defined
+     - | Indicates which type of serial bus connection this descriptor describes. Defined values are:  
+       |   0 - Reserved
+       |   1 - I2C
+       |   2 - SPI
+       |   3 - UART
+       |   4-191 - Reserved
+       |   192-255 - Hardware Vendor Defined
    *
      - Byte 6
      - General Flags [7:0]
-     - Flags that are common to all serial bus connection types.  Bits [7:3]  Reserved. Must be 0.  Bit [2]  Connection Sharing, \_SHR  0x0: Exclusive: This Serial Bus connection is used exclusively by one device.  0x1: Shared: This Serial Bus connection is shared by  two or more devices.  Bit [1]  Consumer/Producer:  0x1: This device consumes this resource  0x0: This device produces and consumes this  resource  Bit [0]  Slave Mode.  0x0: The communication over this connection is  initiated by the controller.  0x1: The communication over this connection is  initiated by the device.
+     - | Flags that are common to all serial bus connection types: 
+       | Bits[7:3] Reserved. Must be 0.
+       | Bit[2] Connection Sharing, \_SHR:
+       |   0x0: Exclusive: This Serial Bus connection is used exclusively by one device.
+       |   0x1: Shared: This Serial Bus connection is shared by  two or more devices.
+       | Bit[1] Consumer/Producer:
+       |   0x1: This device consumes this resource
+       |   0x0: This device produces and consumes this resource
+       | Bit[0] Slave Mode:
+       |   0x0: The communication over this connection is initiated by the controller.
+       |   0x1: The communication over this connection is initiated by the device.
    *
      - Byte 7
      - Type Specific Flags, bits[7:0]
@@ -2140,12 +2305,14 @@ I2C Serial Bus Connection Resource Descriptor
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table:: **I2C Serial Bus Connection Descriptor**
+   :name: i2c-serial-bus-connection-descriptor-table
+   :class: longtable
    :widths: 10 20 70
 
    *
-     - Offset
-     - Field Name
-     - Definition
+     - **Offset**
+     - **Field Name**
+     - **Definition**
    *
      - Byte 0
      - I2C Bus Connection Descriptor
@@ -2173,15 +2340,25 @@ I2C Serial Bus Connection Resource Descriptor
    *
      - Byte 6
      - General Flags [7:0]
-     - Flags that are common to all serial bus connection types.  Bits [7:2]  Reserved. Must be 0.  Bit [1]  Consumer/Producer:  0x1: This device consumes this resource  0x0: This device produces and consumes this  resource  Bit [0]  Slave Mode. \_SLV  0x0: The communication over this connection is  initiated by the controller.  0x1: The communication over this connection is  initiated by the device.
+     - | Flags that are common to all serial bus connection types.
+       | Bits [7:2]  Reserved. Must be 0.
+       | Bit [1]  Consumer/Producer:
+       |   0x1: This device consumes this resource.
+       |   0x0: This device produces and consumes this resource.
+       | Bit [0] Slave Mode, \_SLV:
+       |   0x0: The communication over this connection is initiated by the controller.
+       |   0x1: The communication over this connection is initiated by the device.
    *
      - Byte 7
-     - Type Specific Flags, bits[7:0]
-     - Bits[7:1]  Reserved. Must be 0.  Bit [0]  10-bit addressing mode. \_MOD  0x1: The connection uses 10-bit addressing  0x0: The connection uses 7-bit addressing.  Note: If this device is connected to an I3C Host Controller, \_MOD must be 0.
+     - Type Specific Flags, Bits[7:0]:
+     - | Bits[7:1] Reserved. Must be 0.
+       | Bit[0] 10-bit addressing mode, \_MOD:
+       |   0x1: The connection uses 10-bit addressing  
+       |   0x0: The connection uses 7-bit addressing. Note: If this device is connected to an I3C Host Controller, \_MOD must be 0.
    *
      - Byte 8
      - Type Specific Flags, bits[15:8]
-     - Legacy Virtual Register. \_LVR  This field is used to provide LVR data as specified in the MIPI I3C Specification for an I2C device connected to an I3C Host Controller.  For I2C devices on an I2C bus, this field is Reserved and unused.
+     - Legacy Virtual Register, \_LVR  This field is used to provide LVR data as specified in the MIPI I3C Specification for an I2C device connected to an I3C Host Controller.  For I2C devices on an I2C bus, this field is Reserved and unused.
    *
      - Byte 9
      - Type Specific Revision ID
@@ -2213,11 +2390,14 @@ I2C Serial Bus Connection Resource Descriptor
    *
      - Byte 16
      - Slave Address, bits [7:0]
-     - Lower eight bits of the I2C bus address for this connection. \_ADR[7:0]  Bit [7]  In 7-bit addressing mode this is reserved and must be 0. In 10-bit addressing mode this is bit 7 of the address.    Bits [6:0]  The lowest 7 bits of the address. In 7-bit addressing mode this represents the complete address.
+     - | Lower eight bits of the I2C bus address for this connection, \_ADR[7:0]:
+       | Bits[6:0] The lowest 7 bits of the address. In 7-bit addressing mode this represents the complete address.
    *
      - Byte 17
      - Slave Address, bits[15:8]
-     - Upper eight bits of the I2C bus address for this connection. The upper eight bits are to support 10-bit addressing and should be set to 0 if 7-bit addressing is being used. \_ADR[15:8]  Bits [15:10]  Reserved. Must be 0.  Bits [9:8]  In 7-bit addressing mode these are reserved and must be 0. In 10-bit addressing mode these are the highest two bits of the address.
+     - | Upper eight bits of the I2C bus address for this connection. The upper eight bits are to support 10-bit addressing and should be set to 0 if 7-bit addressing is being used. \_ADR[15:8]:
+       | Bits [15:10] Reserved. Must be 0.  
+       | Bits [9:8]  In 7-bit addressing mode these are reserved and must be 0. In 10-bit addressing mode these are the highest two bits of the address.
    *
      - Byte 18
      - Vendor-defined Data
@@ -2238,12 +2418,14 @@ SPI Serial Bus Connection Resource Descriptor
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table:: **SPI Serial Bus Connection Descriptor**
+   :name: spi-serial-bus-connection-descriptor-table
+   :class: longtable
    :widths: 10 20 70
 
    *
-     - Offset
-     - Field Name
-     - Definition
+     - **Offset**
+     - **Field Name**
+     - **Definition**
    *
      - Byte 0
      - SPI Bus Connection Descriptor
@@ -2271,11 +2453,24 @@ SPI Serial Bus Connection Resource Descriptor
    *
      - Byte 6
      - General Flags[7:0]
-     - Flags that are common to all serial bus connection types.  Bits [7:2]  Reserved. Must be 0.  Bit [1]  Consumer/Producer:  0x1: This device consumes this resource  0x0: This device produces and consumes this resource  Bit [0]  Slave Mode. \_SLV  0x0: The communication over this connection is initiated by  the controller.  0x1: The communication over this connection is initiated by  the device.
+     - | Flags that are common to all serial bus connection types.
+       | Bits[7:2]  Reserved. Must be 0.
+       | Bit[1]  Consumer/Producer:
+       |   0x1: This device consumes this resource
+       |   0x0: This device produces and consumes this resource
+       | Bit[0] Slave Mode, \_SLV:
+       |   0x0: The communication over this connection is initiated by the controller.
+       |   0x1: The communication over this connection is initiated by the device.
    *
      - Byte 7
      - Type Specific Flags, bits[7:0]
-     - Bits [7:2]  Reserved (must be 0)  Bit [1]: Device Polarity. \_DPL  1 - The device selection line is active high  0 - The device selection line is active low  Bit [0]: Wire Mode. \_MOD  1 - The connection is over 3 wires  0 - The connection is over 4 wires
+     - | Bits [7:2]  Reserved (must be 0)
+       | Bit[1]: Device Polarity, \_DPL  
+       |   1 - The device selection line is active high  
+       |   0 - The device selection line is active low  
+       | Bit[0]: Wire Mode. \_MOD  
+       |   1 - The connection is over 3 wires  
+       |   0 - The connection is over 4 wires
    *
      - Byte 8
      - Type Specific Flags, bits[15:8]
@@ -2315,11 +2510,15 @@ SPI Serial Bus Connection Resource Descriptor
    *
      - Byte 17
      - Phase
-     - The phase (CPHA) of the clock pulse on which to capture data (the other being used to transmit). \_PHA  0 - First phase  1 - Second phase
+     - | The phase (CPHA) of the clock pulse on which to capture data (the other being used to transmit), \_PHA:
+       |   0 - First phase
+       |   1 - Second phase
    *
      - Byte 18
      - Polarity
-     - The polarity of the clock (CPOL). This value indicates if the clock is low or high during the first phase (see Phase above). \_POL  0 -Start Low  1 -Start High
+     - | The polarity of the clock (CPOL). This value indicates if the clock is low or high during the first phase (see Phase above). \_POL  
+       |   0-Start Low
+       |   1 -Start High
    *
      - Byte 19
      - Device Selection, bits [7:0]
@@ -2340,7 +2539,7 @@ SPI Serial Bus Connection Resource Descriptor
      - String
      - Resource Source (Length = L)
      - Name of the serial bus controller device to which this connection descriptor applies. The name can be a fully qualified path, a relative path, or a simple name segment that utilizes the namespace search rules.
-	 
+
 
 .. _uart-serial-bus-connection-resource-descriptor:
 
@@ -2348,12 +2547,14 @@ UART Serial Bus Connection Resource Descriptor
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table:: **UART Serial Bus Connection Descriptor**
-   :widths: 10 20 70
+   :name: uart-serial-bus-connection-descriptor-table
+   :class: longtable
+   :widths: 15 25 60
 
    *
-     - Offset
-     - Field Name
-     - Definition
+     - **Offset**
+     - **Field Name**
+     - **Definition**
    *
      - Byte 0
      - Serial Bus Connection Descriptor
@@ -2381,11 +2582,33 @@ UART Serial Bus Connection Resource Descriptor
    *
      - Byte 6
      - General Flags [7:0]
-     - Flags that are common to all serial bus connection types.  Bits [17:2]  Reserved. Must be 0.    Bit [1]  Consumer/Producer:  0x1: This device consumes this resource  0x0: This device produces and consumes this  resource    Bit [0]  Slave Mode. \_SLV  0x0: The communication over this connection is initiated by  the controller.  0x1: The communication over this connection is initiated by  the device.
+     - | Flags that are common to all serial bus connection types.
+       | Bits[17:2]  Reserved. Must be 0.
+       | Bit[1]  Consumer/Producer:
+       |   0x1: This device consumes this resource
+       |   0x0: This device produces and consumes this resource
+       | Bit[0] Slave Mode. \_SLV  0x0: The communication over this connection is initiated by the controller:
+       |   0x1: The communication over this connection is initiated by the device.
    *
      - Byte 7
      - Type Specific Flags, bits[7:0]
-     - Bit [7] - Endian-ness. \_END  Little Endian = 0  Big Endian = 1  Bit [6:4] - Data bits. Number of bits per byte. \_LEN  000B - 5 bits  001B - 6 bits  010B - 7 bits  011B - 8 bits  100B - 9 bits  Bits [3:2] - Stop Bits. Number of stop bits per character. \_STB  00B (0) - none  01B (1) - 1  10B (2) - 1.5  11B (3) - 2  Bits [1:0] - Flow control. Indicates type of flow control for the connection. \_FLC  00B (0) - None  01B (1) - Hardware flow control  10B (2) - XON/XOFF
+     - | Bit [7] - Endian-ness. \_END  
+       |   Little Endian = 0  
+       |   Big Endian = 1  
+       | Bit [6:4] - Data bits. Number of bits per byte. \_LEN  
+       |   000B - 5 bits  
+       |   001B - 6 bits  
+       |   010B - 7 bits  
+       |   011B - 8 bits  
+       |   100B - 9 bits  
+       | Bits [3:2] - Stop Bits. Number of stop bits per character. \_STB  
+       |   00B (0) - none  
+       |   01B (1) - 1  
+       |   10B (2) - 1.5  
+       |   11B (3) - 2  Bits [1:0] - Flow control. Indicates type of flow control for the connection. \_FLC  
+       |   00B (0) - None  
+       |   01B (1) - Hardware flow control  
+       |   10B (2) - XON/XOFF
    *
      - Byte 8
      - Type Specific Flags, bits[15:8]
@@ -2441,7 +2664,15 @@ UART Serial Bus Connection Resource Descriptor
    *
      - Byte 21
      - Serial Lines Enabled
-     - Serial lines enabled (Enabled = 1, Disabled = 0). \_LIN  Bit [7] - Request to Send (RTS)  Bit [6] - Clear to Send (CTS)  Bit [5] - Data Terminal Ready (DTR)  Bit [4] - Data Set Ready (DSR)  Bit [3] - Ring Indicator (RI)  Bit [2] - Data Carrier Detect (DTD)  Bit [1] - Reserved. Must be 0.  Bit [0] - Reserved. Must be 0
+     - | Serial lines enabled (Enabled = 1, Disabled = 0), \_LIN:
+       | Bit [7] - Request to Send (RTS)
+       | Bit [6] - Clear to Send (CTS)
+       | Bit [5] - Data Terminal Ready (DTR)
+       | Bit [4] - Data Set Ready (DSR)
+       | Bit [3] - Ring Indicator (RI)
+       | Bit [2] - Data Carrier Detect (DTD)
+       | Bit [1] - Reserved. Must be 0.
+       | Bit [0] - Reserved. Must be 0.
    *
      - Byte 22
      - Vendor Defined Data
@@ -2462,12 +2693,14 @@ Pin Function Descriptor
 $$$$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: **Pin Function Description Definition**
-   :widths: 20 20 60
+   :name: pin-function-description-definition
+   :class: longtable
+   :widths: 30 30 40
 
    *
-     - Byte Offset
-     - Field Name
-     - Description
+     - **Byte Offset**
+     - **Field Name**
+     - **Description**
    *
      - Byte 0
      - Resource Identifier
@@ -2487,7 +2720,9 @@ $$$$$$$$$$$$$$$$$$$$$$$$
    *
      - Byte 4
      - Flags [7:0]
-     - Bit [7:1] - Reserved. Must be 0.  Bit [0] - IO Sharing, \_SHR  0x0 = Exclusive: This function is used exclusively by one device.  0x1 = Shared: This function is shared by two or more devices.
+     - | Bit [7:1] - Reserved. Must be 0.  
+       | Bit [0] - IO Sharing, \_SHR  0x0 = Exclusive: This function is used exclusively by one device.  
+       |   0x1 = Shared: This function is shared by two or more devices.
    *
      - Byte 5
      - Flags [15:8]
@@ -2495,7 +2730,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$
    *
      - Byte 6
      - Pin pull configuration
-     - *Can be one of PullDefault, PullUp, PullDown, PullNone or a vendor-supplied value in the range 128-255.*
+     - Can be one of PullDefault, PullUp, PullDown, PullNone or a vendor-supplied value in the range 128-255.
    *
      - Byte 7
      - Function number (low byte)
@@ -2554,23 +2789,24 @@ $$$$$$$$$$$$$$$$$$$$$$$$
      - (Optional)  Data specific to the GPIO controller device supplied by a vendor. This data is provided to the device driver for this GPIO Controller. \_VEN.
 
 
-
 .. _pin-configuration-descriptor:
 
 Pin Configuration Descriptor
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: **Pin Configuration Descriptor Definition**
-   :widths: 20 20 60
+   :name: pin-configuration-descriptor-definition
+   :class: longtable
+   :widths: 30 30 40
 
    *
-     - Byte Offset
-     - Field Name
-     - Description
+     - **Byte Offset**
+     - **Field Name**
+     - **Description**
    *
      - Byte 0
      - Resource Identifier
-     - Value = 0x8F, (10001111B) - Type = 1, Large item name = 0x0F
+     - Value = 0x8F, (10001110B) - Type = 1, Large item name = 0x0F
    *
      - Byte 1
      - Length, bits[7:0]
@@ -2586,7 +2822,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
    *
      - Byte 4
      - Flags [7:0]
-     - Bit [7:2] - Reserved. Must be 0.  Bit [1] - Consumer/Producer  0x1: This device consumes this resource  0x0: This device produces and consumes this resource  Bit [0] - IO Sharing, \_SHR  0x0 = Exclusive: This function is used exclusively by one device.  0x1 = Shared: This function is shared by two or more devices.
+     - | Bit [7:2] - Reserved. Must be 0.
+       | Bit [1] - Consumer/Producer  
+       |   0x1: This device consumes this resource  
+       |   0x0: This device produces and consumes this resource  
+       | Bit [0] - IO Sharing, \_SHR  
+       |   0x0 = Exclusive: This function is used exclusively by one device.  
+       |   0x1 = Shared: This function is shared by two or more devices.
    *
      - Byte 5
      - Flags [15:8]
@@ -2663,7 +2905,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - Byte VendorDataOffset[15:0 ]
      - Vendor-defined Data, \_VEN
      - (Optional)  Data specific to the pin controller device supplied by a vendor. This data is provided to the device driver for this pin controller.
-	 
+
 
 .. _pin-group-descriptor:
 
@@ -2671,12 +2913,14 @@ Pin Group Descriptor
 $$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: **Pin Group Descriptor Definition**
-   :widths: 20 20 60
+   :name: pin-group-descriptor-definition
+   :class: longtable
+   :widths: 30 30 40
 
    *
-     - Byte Offset
-     - Field Name
-     - Description
+     - **Byte Offset**
+     - **Field Name**
+     - **Description**
    *
      - Byte 0
      - Resource Identifier
@@ -2757,12 +3001,14 @@ Pin Group Function Descriptor
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: **Pin Group Function Descriptor Definition**
-   :widths: 20 20 60
+   :name: pin-group-function-descriptor-definition
+   :class: longtable
+   :widths: 30 30 40
 
    *
-     - Byte Offset
-     - Field Name
-     - Description
+     - **Byte Offset**
+     - **Field Name**
+     - **Description**
    *
      - Byte 0
      - Resource Identifier
@@ -2843,7 +3089,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - Byte VendorDataOffset[15:0 ]
      - Vendor-defined Data, \_VEN
      - (Optional)  Data specific to the GPIO controller device supplied by a vendor. This data is provided to the device driver for this GPIO Controller.
-	 
+
 
 .. _pin-group-configuration-descriptor:
 
@@ -2851,12 +3097,14 @@ Pin Group Configuration Descriptor
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: **Pin Group Configuration Descriptor Description**
+   :name: pin-group-configuration-descriptor-description
+   :class: longtable
    :widths: 20 25 60
 
    *
-     - Byte Offset
-     - Field Name
-     - Description
+     - **Byte Offset**
+     - **Field Name**
+     - **Description**
    *
      - Byte 0
      - Resource Identifier
@@ -2876,7 +3124,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
    *
      - Byte 4
      - Flags [7:0]
-     - Bit [7:2] - Reserved. Must be 0.    Bit [1] - Consumer/Producer  0x1: This device consumes this resource   0x0: This device produces and consumes this resource    Bit [0] - IO Sharing, \_SHR  0x0 = Exclusive: This function is used exclusively by one device.  0x1 = Shared: This function is shared by two or more devices.
+     - | Bit [7:2] - Reserved. Must be 0.
+       | Bit [1] - Consumer/Producer
+       |   0x1: This device consumes this resource
+       |   0x0: This device produces and consumes this resource
+       | Bit [0] - IO Sharing, \_SHR
+       |   0x0 = Exclusive: This function is used exclusively by one device.
+       |   0x1 = Shared: This function is shared by two or more devices.
    *
      - Byte 5
      - Flags [15:8]
@@ -2884,23 +3138,23 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
    *
      - Byte6
      - Pin Configuration Type, \_TYP
-     - The pin configuration type (see `Pin Group Configuration Types and Values. <ACPI_Source_ Language_Reference.ht m#80468>`__).
+     - The pin configuration type (see `Pin Group Configuration Types and Values`).
    *
      - Byte 7
      - Pin Configuration Value, \_VAL, bits [7:0]
-     - The pin configuration value associated with the pin configuration type (see `Pin Group Configuration Types and Values. <ACPI_Source_ Language_Reference.ht m#80468>`__).
+     - The pin configuration value associated with the pin configuration type (see `Pin-Group-Configuration-Types-and-Values`).
    *
      - Byte 8
      - Pin Configuration Value, \_VAL, bits [15:8]
-     - The pin configuration value associated with the pin configuration type (see `Pin Group Configuration Types and Values. <ACPI_Source_ Language_Reference.ht m#80468>`__).
+     - The pin configuration value associated with the pin configuration type (see `Pin-Group-Configuration-Types-and-Values`).
    *
      - Byte 9
      - Pin Configuration Value, \_VAL, bits [23:16]
-     - The pin configuration value associated with the pin configuration type (see `Pin Group Configuration Types and Values. <ACPI_Source_ Language_Reference.ht m#80468>`__).
+     - The pin configuration value associated with the pin configuration type (see `Pin-Group-Configuration-Types-and-Values`).
    *
      - Byte 10
      - Pin Configuration Value, \_VAL, bits [31:24]
-     - The pin configuration value associated with the pin configuration type (see `Pin Group Configuration Types and Values. <ACPI_Source_ Language_Reference.ht m#80468>`__).
+     - The pin configuration value associated with the pin configuration type (see `Pin-Group-Configuration-Types-and-Values`).
    *
      - Byte 11
      - Resource  Source Index
@@ -2949,4 +3203,3 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - Byte VendorDataOffset[15:0 ]
      - Vendor-defined Data, \_VEN
      - (Optional)  Data specific to the pin controller device supplied by a vendor. This data is provided to the device driver for this pin controller.
-

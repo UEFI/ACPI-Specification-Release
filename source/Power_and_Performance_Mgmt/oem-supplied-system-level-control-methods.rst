@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _oem-supplied-system-level-control-methods:
 
 OEM-Supplied System-Level Control Methods
@@ -8,8 +10,9 @@ appropriate for system-level management. These are used by OSPM to
 integrate to the OEM-provided features. The following table lists the
 defined OEM system controls that can be provided.
 
-.. list-table:: BIOS-Supplied Control Methods for System-Level
+.. list-table:: BIOS-Supplied Control Methods for System-Level Functions
    :name: bios-supplied-control-methods-for-system-level-functions
+   :class: longtable
    :widths: auto
 
    - 
@@ -105,7 +108,7 @@ A Package containing an Integer containing register values for sleeping
 
 .. list-table:: System State Package
    :name: system-state-package
-   :widths: auto
+   :widths: 10 10 80
 
    - 
       - **Byte Length**
@@ -553,20 +556,15 @@ S-state
 
 **Return Value Information**
 
-\_WAK returns a package with the following format::
+\_WAK returns a package with the following format:
 
-  Element 0 - An Integer containing a bitfield that represents conditions that occurred during sleep:
-    0x00000000 - Wake was signaled and was successful
-    0x00000001 - Wake was signaled but failed due to lack of power
-    0x00000002 - Wake was signaled but failed due to thermal condition
-    Other values - Reserved
-  Element 1 - An Integer containing the power supply S-state.
+Element 0 - An Integer containing a bitfield that represents conditions that occurred during sleep:
+    
+  - 0x0000001 - Wake was signaled but failed due to lack of power
+  - 0x00000002 - Wake was signaled but failed due to thermal condition
+  - Other values - Reserved
 
-If non-zero, this is the effective S-state the power supply that was
-actually entered. This value is used to detect when the targeted S-state
-was not entered because of too much current being drawn from the power
-supply. For example, this might occur when some active device's current
-consumption pushes the system's power requirements over the low power
-supply mark, thus preventing the deeper system sleeping state from being
-entered as desired.
+Element 1 - An Integer containing the power supply S-state: 
+
+  If non-zero, this is the effective S-state the power supply that was actually entered. This value is used to detect when the targeted S-state was not entered because of too much current being drawn from the power supply. For example, this might occur when some active device's current consumption pushes the system's power requirements over the low power supply mark, thus preventing the deeper system sleeping state from being entered as desired.
 

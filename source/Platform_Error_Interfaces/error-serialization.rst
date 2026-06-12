@@ -33,7 +33,7 @@ The following table details the ERST layout, which system firmware is responsibl
 
 .. list-table:: **Error Record Serialization Table (ERST)**
    :name: error-record-serialization-table
-   :widths: 30 10 10 80
+   :widths: 30 10 10 50
 
    - 
       - **Field**
@@ -152,7 +152,8 @@ Error Record Serialization interface, as shown in the following table.
 
 .. list-table:: Error Record Serialization Actions
    :name: error-record-serialization-actions-table
-   :widths: 10 20 70
+   :class: longtable
+   :widths: 10 40 50
 
    -
       - **Value**
@@ -204,7 +205,7 @@ Error Record Serialization interface, as shown in the following table.
       - Retrieves the number of error records currently stored on the platforms persistent store. The platform is expected to maintain a count of the number of error records resident in its persistent store.
    - 
       - 0xB
-      - BEGIN_DUMMY_WRITE_OPERATION
+      - BEGIN_DUMMY_WRITE-_OPERATION
       - Indicates to the platform that a dummy error record write operation is beginning. This allows the platform to set its operational context. A dummy error record write operation performs no actual transfer of information from the Error Log Address Range to the persistent store.
    - 
       - 0xC
@@ -212,31 +213,34 @@ Error Record Serialization interface, as shown in the following table.
       - Reserved.
    - 
       - 0xD
-      - GET_ERROR_LOG_ADDRESS_RANGE
+      - GET_ERROR_LOG-_ADDRESS_RANGE
       - Returns the 64-bit physical address OSPM uses as the buffer for reading/writing error records.
    - 
       - 0xE
-      - GET_ERROR_LOG_ADDRESS_RANGE_LENGTH
+      - GET_ERROR_LOG-_ADDRESS_RANGE_LENGTH
       - Returns the length in bytes of the Error Log Address Range
    - 
       - 0xF
-      - GET_ERROR_LOG_ADDRESS_RANGE_ATTRIBUTES
-      - Returns attributes that describe the behavior of the error log address range.
-        Bit [0] (0x1) - Reserved.
-        Bit [1] (0x2) - Non-Volatile: Indicates that the error log address range is in non-volatile RAM.
-        Bit [2] (0x4) - Slow: Indicates that the memory in which the error log address range is locates has slow access times.
-        All other bits reserved.
+      - GET_ERROR_LOG-_ADDRESS_RANGE_ATTRIBUTES
+      - | Returns attributes that describe the behavior of the error log address range:
+        | Bit [0] (0x1) - Reserved.
+        | Bit [1] (0x2) - Non-Volatile: Indicates that the error log address range is in non-volatile RAM.
+        | Bit [2] (0x4) - Slow: Indicates that the memory in which the error log address range is locates has slow access times.
+        | All other bits reserved.
    - 
       - 0x10
-      - GET_EXECUTE_OPERATION_TIMINGS
-      - Returns an encoded QWORD : [63:32] value in microseconds that the platform expects would be the maximum amount of time it will take to process and complete an EXECUTE_OPERATION. [31:0] value in microseconds that the platform expects would be the nominal amount of time it will take to process and complete an EXECUTE_OPERATION.
+      - GET_EXECUTE-_OPERATION_TIMINGS
+      - | Returns an encoded QWORD: 
+        | [63:32] value in microseconds that the platform expects would be the maximum amount of time it will take to process and complete an EXECUTE_OPERATION. 
+        | [31:0] value in microseconds that the platform expects would be the nominal amount of time it will take to process and complete an EXECUTE_OPERATION.
 
 
 The following table defines the serialization action status codes returned from GET_COMMAND_STATUS.
 
 .. list-table:: **Command Status Definition**
    :name: command-status-serialization-actions
-   :widths: auto
+   :class: longtable
+   :widths: 10 30
 
    *
      - **Value**
@@ -278,7 +282,8 @@ of a Serialization Instruction Entry.
 
 .. list-table:: **Serialization Instruction Entry**
    :name: serialization-instruction-entry
-   :widths: auto
+   :class: longtable
+   :widths: 20 10 10 60
 
    *  - **Field**
       - **Byte Length**
@@ -307,15 +312,11 @@ of a Serialization Instruction Entry.
    *  - Value
       - 8
       - N+16
-      - Value used with READ_REGISTER_VALUE and
-        WRITE_REGISTER_VALUE instructions.
+      - Value used with READ_REGISTER_VALUE and WRITE_REGISTER_VALUE instructions.
    *  - Mask
       - 8
       - N+24
-      - The bit mask required to obtain the bits
-        corresponding to the serialization instruction
-        in a given bit range defined by the register
-        region.
+      - The bit mask required to obtain the bits corresponding to the serialization instruction in a given bit range defined by the register region.
 
 Register Region is described as a generic address structure. This
 structure describes the physical address of a register as well as the
@@ -341,7 +342,8 @@ the instructions that are supported.
 
 .. list-table:: **Serialization Instructions**
    :name: serialization-instructions
-   :widths: auto
+   :class: longtable
+   :widths: 10 40 50
 
    *  - **Value**
       - **Name**
@@ -410,7 +412,8 @@ flags that can be associated with Serialization Instructions.
 
 .. list-table:: **Instruction Flags**
    :name: instruction-flags
-   :widths: 10 15 50
+   :class: longtable
+   :widths: 10 25 65
 
    - 
       - **Value**
@@ -515,7 +518,8 @@ internal identifier, etc.
 
 .. list-table:: **Error Record Serialization Info**
    :name: error-record-serialization-info
-   :widths: auto
+   :class: longtable
+   :widths: 15 10 10 65
 
    - 
       - **Field**
@@ -611,7 +615,7 @@ steps in response to receiving a write command:
       attempt to locate space in which to write the new record. It may mark
       the existing record as Free and coalesce adjacent free records in
       order to create the necessary space.
-	  
+
 #. Transfers the error record to the selected location on the persistent store.
 #. Updates an internal *Record Count* if a new record was written.
 #. Records the status of the operation so OSPM can retrieve the status

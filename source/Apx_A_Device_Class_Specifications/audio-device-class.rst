@@ -1,7 +1,11 @@
+.. sectnum:: 
+   :prefix: A-
+   :start: 4
+
 .. _audio-device-class:
 
 Audio Device Class
--------------------
+-----------------------
 
 The requirements expressed in this section apply to audio devices
 
@@ -10,8 +14,10 @@ The requirements expressed in this section apply to audio devices
 Audio Device Power State Definitions
 #####################################
 
+**Table A-3: Audio Device Power State Definitions**
+
 .. list-table:: 
-   :widths: auto
+   :widths: 10 15 75
 
    *
      - **State**
@@ -80,8 +86,10 @@ device-specific operational states are defined:
    later resumed.
 -  **Closed**. No file handle is open.
 
+**Table A-4: Audio Device Power Management Policy**
+
 .. list-table:: 
-   :widths: auto
+   :widths: 10 10 80
 
    *
      - **Present State**

@@ -47,10 +47,9 @@ ACPI expects all temperatures to be represented in tenths of degrees.
 This resolution is deemed sufficient to enable OSPM to perform robust
 platform thermal management.
 
-
 .. figure:: Thermal_management-2.png
-   :name: thermal-management-2
-   :scale: 50 %
+   :name: thermal-management-figure
+   :scale: 75 %
 
    **ACPI Thermal Zone**
 

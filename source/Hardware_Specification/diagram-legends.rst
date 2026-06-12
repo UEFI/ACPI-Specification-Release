@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _diagram-legend:
 
 Diagram Legend
@@ -5,30 +7,23 @@ Diagram Legend
 
 The hardware section uses simplified logic diagrams to represent how
 certain aspects of the hardware are implemented. The following symbols
-are used in the logic diagrams to represent programming bits.
+are used in the logic diagrams to represent programming bits:
 
-.. table:: **Diagram Legend**
-   :name: diagram-legend-table
-   :widths: auto
+|Symbol1| Write-only control bit
 
-   +-------------+---------------------------------+
-   | |Symbol1|   |  Write-only control bit         |
-   +-------------+---------------------------------+
-   | |Symbol2|   |  Enable, control, or status bit |
-   +-------------+---------------------------------+
-   | |Symbol3|   |  Sticky status bit              |
-   +-------------+---------------------------------+
-   | |Symbol4|   |  Query value                    |
-   +-------------+---------------------------------+
+|Symbol2| Enable, control, or status bit 
 
-.. |Symbol1| image:: Images/ACPI_Hardware_Specification-3.png 
-             :scale: 150 %
-.. |Symbol2| image:: Images/ACPI_Hardware_Specification-4.png
-             :scale: 150 %
-.. |Symbol3| image:: Images/ACPI_Hardware_Specification-5.png
-             :scale: 150 %
-.. |Symbol4| image:: Images/ACPI_Hardware_Specification-6.png
-             :scale: 150 %
+|Symbol3| Sticky status bit
+
+|Symbol4| Query value
+
+.. |Symbol1| image:: Images/diagram-legend-1.png
+
+.. |Symbol2| image:: Images/diagram-legend-2.png
+
+.. |Symbol3| image:: Images/diagram-legend-3.png
+
+.. |Symbol4| image:: Images/diagram-legend-4.png
 
 The half round symbol with an inverted "V" represents a write-only
 control bit. This bit has the behavior that it generates its control

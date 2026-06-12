@@ -1,3 +1,9 @@
+.. sectnum:: 
+   :prefix: B-
+   :start: 3
+
+.. highlight:: none
+
 .. _Appendix-B-acpi-namespace:
 
 ACPI Namespace
@@ -20,7 +26,7 @@ This is an example of the display-related namespace on an ACPI system:
             |- \_PS1 / PR1
             |- \_PS3
             |- \_DOS        // Method to control display output switching
-            |- \_DOD            // Method to retrieve information about child output devices
+            |- \_DOD        // Method to retrieve information about child output devices
             |- \_ROM        // Method to retrieve the ROM image for this device
             |- \_GPD        // Method for determining which VGA device will post
             |- \_SPD        // Method for controlling which VGA device will post
@@ -59,5 +65,3 @@ This is an example of the display-related namespace on an ACPI system:
 The LCD device represents the built-in output device. Mobile PCs will
 always have a built-in LCD display, but desktop systems that have a
 built-in graphics adapter generally don't have a built-in output device.
-
-.. <end of file>

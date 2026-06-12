@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _generic-hardware-programming-model:
 
 Generic Hardware Programming Model
@@ -49,9 +51,8 @@ In this model the generic feature is described to OSPM through AML code.
 This description takes the form of an object that sits in the ACPI
 Namespace associated with the hardware to which it is adding value.
 
-.. _Generic-Hardware-Feature-Model:
-
-.. figure:: Images/ACPI_Hardware_Specification-2.png
+.. figure:: Images/Generic_hardware_feature_model.PNG
+   :name: Generic-Hardware-Feature-Model
 
    Generic Hardware Feature Model
 

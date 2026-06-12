@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _overview-of-the-system-description-table-architecture:
 
 Overview of the System Description Table Architecture
@@ -10,9 +12,8 @@ which references other description tables that provide
 data to OSPM, supplying it with knowledge of the base system's
 implementation and configuration (see :ref:`root-system-description-pointer-and-table` ).
 
-.. _root-system-description-pointer-and-table:
-
-.. figure:: Images/ACPI_Software_Programming_Model-2.png
+.. figure:: Images/Root_system_description_pointer_and_table.PNG
+   :name: root-system-description-pointer-and-table
 
    Root System Description Pointer and Table
 
@@ -31,9 +32,8 @@ table always refers to the :ref:`differentiated-system-description-table-dsdt`,
 which contains information and descriptions for various system
 features. The relationship between these tables is shown in :ref:`description-table-structures` .
 
-.. _description-table-structures:
-
-.. figure:: Images/ACPI_Software_Programming_Model-3.png
+.. figure:: Images/Description_table_structures.PNG
+   :name: description-table-structures
 
    Description Table Structures
 

@@ -1,11 +1,11 @@
 .. _asl-operator-summary:
 
-ASL Operator Summary
----------------------
+ASL Operators Summary
+----------------------
 
-.. list-table:: **ASL Operators List**
-   :name: asl-operator-summary-list
-   :widths: auto
+.. list-table:: **ASL Operators Summary List**
+   :name: asl-operators-summary-list
+   :widths: 20 80
 
    * - **Operator Name**
      - **Description**
@@ -303,5 +303,3 @@ ASL Operator Summary
      - Integer Bitwise Xor
    * - Zero
      - Constant Zero object 0
-
-.. <end of file>

@@ -24,7 +24,8 @@ states is provided below.
 .. Note:: These CPU states map into the G0 working state, and the Cx states only apply to the G0 state. In the G3 sleeping state, the state of the CPU is undefined. 
 
 .. figure:: Processor_Configuration_and_Control-2.png
-   :name: processor-power-states-1
+   :name: processor-power-states-figure
+   :scale: 75 %
 
    **Processor Power States**
 
@@ -80,6 +81,7 @@ percentage of maximum performance.
 
 .. figure:: Processor_Configuration_and_Control-3.png
    :name: throttling-example
+   :scale: 90 %
 
    **Throttling Example**
 
@@ -92,6 +94,7 @@ the following equation:
 
 .. figure:: Processor_Configuration_and_Control-4.png
    :name: equation-1-duty-cycle-equation
+   :scale: 65 %
 
    **Equation 1 Duty Cycle Equation**
 
@@ -123,6 +126,7 @@ The example logic model is shown below:
 
 .. figure:: Processor_Configuration_and_Control-6.png
    :name: acpi-clock-logic-one-per-processor
+   :scale: 150 %
 
    **ACPI Clock Logic (One per Processor)**
 

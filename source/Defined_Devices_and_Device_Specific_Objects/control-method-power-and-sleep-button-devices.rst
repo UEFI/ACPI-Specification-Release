@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _control-method-power-and-sleep-button-devices:
 
 Control Method Power and Sleep Button Devices

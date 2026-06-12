@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _thermal-objects:
 
 Thermal Objects
@@ -8,7 +10,8 @@ Objects related to thermal management are listed in the following table.
 
 .. list-table:: **Thermal Objects**
    :name: thermal-objects-table
-   :widths: auto
+   :class: longtable
+   :widths: 15 85
 
    * - **Object**
      - **Description**
@@ -186,10 +189,10 @@ dynamically at run time.
 .. Code-block::
 
     Package {
-        Revision,                           // Integer - Current revision is: 0
-        ActiveRelationship[0]               // Package
+        Revision,               // Integer - Current revision is: 0
+        ActiveRelationship[0]   // Package
         ....
-        ActiveRelationship[n]               // Package
+        ActiveRelationship[n]   // Package
     }
 
  
@@ -199,25 +202,26 @@ below:
 .. Code-block::
 
     Package {
-        SourceDevice,                       // Object Reference to a Fan Device Object
-        TargetDevice,                       // Object Reference to a Device Object
-        Weight,                             // Integer
-        AC0MaxLevel,                        // Integer
-        AC1MaxLevel,                        // Integer
-        AC2MaxLevel,                        // Integer
-        AC3MaxLevel,                        // Integer
-        AC4MaxLevel,                        // Integer
-        AC5MaxLevel,                        // Integer
-        AC6MaxLevel,                        // Integer
-        AC7MaxLevel,                        // Integer
-        AC8MaxLevel,                        // Integer
-        AC9MaxLevel                         // Integer
+        SourceDevice,           // Object Reference to a Fan Device Object
+        TargetDevice,           // Object Reference to a Device Object
+        Weight,                 // Integer
+        AC0MaxLevel,            // Integer
+        AC1MaxLevel,            // Integer
+        AC2MaxLevel,            // Integer
+        AC3MaxLevel,            // Integer
+        AC4MaxLevel,            // Integer
+        AC5MaxLevel,            // Integer
+        AC6MaxLevel,            // Integer
+        AC7MaxLevel,            // Integer
+        AC8MaxLevel,            // Integer
+        AC9MaxLevel             // Integer
     }
 
 
-.. list-table:: **Thermal Relationship Package Values**
-   :name: thermal-relationship-package-values
-   :widths: auto
+.. list-table:: **Thermal Relationship Package Values 1**
+   :name: thermal-relationship-package-values-1
+   :class: longtable
+   :widths: 20 20 60
 
    *
      - **Element**
@@ -508,11 +512,10 @@ relative temperature values.
 
 **Return Value:**
 
-    An Integer containing a relative versus absolute indicator
-        
-        0       Temperatures are absolute
+  An Integer containing a relative versus absolute indicator:
 
-        Other   Temperatures are relative
+      0       Temperatures are absolute
+      Other   Temperatures are relative
 
 The return value is an integer that indicates whether values returned by
 temperature trip point and current operating temperature interfaces
@@ -884,20 +887,21 @@ Each ThermalRelationship sub-Package contains the elements described below:
 .. Code-block::
 
     Package {
-      SourceDevice,                               // Object Reference to a Device Object
-      TargetDevice,                               // Object Reference to a Device Object
-      Influence,                                  // Integer
-      SamplingPeriod,                             // Integer
-      Reserved1,                                  // Integer
-      Reserved2,                                  // Integer
-      Reserved3,                                  // Integer
-      Reserved4                                   // Integer
+      SourceDevice,                   // Object Reference to a Device Object
+      TargetDevice,                   // Object Reference to a Device Object
+      Influence,                      // Integer
+      SamplingPeriod,                 // Integer
+      Reserved1,                      // Integer
+      Reserved2,                      // Integer
+      Reserved3,                      // Integer
+      Reserved4                       // Integer
     },
 
 
-.. list-table:: **Thermal Relationship Package Values**
-   :name: thermal-relationship-package-values-
-   :widths: auto
+.. list-table:: **Thermal Relationship Package Values 2**
+   :name: thermal-relationship-package-values-2
+   :class: longtable
+   :widths: 20 20 60
 
    *
      - **Element**
@@ -1068,24 +1072,17 @@ asynchronous notifications).
 
 **Return Value:**
 
-    An Integer containing the recommended polling frequency in tenths of
-    seconds
+    An Integer containing the recommended polling frequency in tenths of seconds
 
 The return value contains the recommended polling frequency, in tenths
 of seconds. A value of zero indicates that polling is not necessary.
+
+The \_TZP value is specified as tenths of seconds with a 1 second granularity. 
+For example, a _TZP value of 300 equals 30 seconds, while a value of 3000 equals 5 minutes. 
+This is only a recommended value, and OSPM will consider other factors when determining the actual polling frequency to use.
 
 The use of polling is allowed but strongly discouraged by this
 specification. OEMs should design systems that asynchronously notify
 OSPM whenever a meaningful change in the zone's temperature
 occurs--relieving the OS of the overhead associated with polling
 (see :ref:`detecting-temperature-changes` for more details).  
-
-This value is specified as tenths of seconds with a 1 second
-granularity. A minimum value of 30 seconds (_TZP evaluates to 300) and a
-maximum value of 300 seconds (in other words, 5 minutes) (_TZP evaluates
-to 3000) may be specified. As this is a recommended value, OSPM will
-consider other factors when determining the actual polling frequency to
-use.
-
-
-.. <end of file>

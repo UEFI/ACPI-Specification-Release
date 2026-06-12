@@ -12,9 +12,8 @@ section describes at a high level what should be done for these
 different options. The figure below illustrates the flow
 of the boot-up software.
 
-.. _platform-firmware-initialization:
-
 .. figure:: Waking_and_Sleeping-3.png
+   :name: platform-firmware-initialization
 
    **Platform Firmware Initialization**
 
@@ -181,9 +180,8 @@ UEFI-enabled systems to obtain a system memory map, :ref:`system-address-map-int
 the following memory map represents a typical IA-PC-based legacy
 platform's physical memory map.
 
-.. _example-physical-memory-map:
-
 .. figure:: Waking_and_Sleeping-4.png
+   :name: example-physical-memory-map
 
    **Example Physical Memory Map**
 
@@ -216,9 +214,8 @@ range is additionally marked as ACPI reclaim memory. A legacy OS that
 does not support the E820 extensions will ignore the extended memory
 range calls and correctly mark that memory as system memory.
 
-.. _memory-as-configured-after-boot:
-
 .. figure:: Waking_and_Sleeping-5.png
+   :name: memory-as-configured-after-boot
 
    **Memory as Configured after Boot**
 
@@ -265,9 +262,8 @@ the SCI_EN bit and if it is not set, will write the ACPI_ENABLE value to
 the SMI_CMD register to switch into the system into ACPI mode and will
 then reload the memory image from the NVS file.
 
-.. _os-initialization:
-
 .. figure:: Waking_and_Sleeping-6.png
+   :name: os-initialization
 
    **OS Initialization**
 

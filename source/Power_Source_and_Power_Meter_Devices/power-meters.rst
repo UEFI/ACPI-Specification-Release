@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _power-meters:
 
 Power Meters
@@ -62,26 +64,26 @@ A Package with the following format:
 .. Code-block::
 
     Package {
-        Supported Capabilities                              // Integer (DWORD)
-        Measurement Unit                                    // Integer (DWORD)
-        Measurement Type                                    // Integer (DWORD)
-        Measurement Accuracy                                // Integer (DWORD)
-        Measurement Sampling Time                           // Integer (DWORD)
-        Minimum Averaging Interval                          // Integer (DWORD)
-        Maximum Averaging Interval                          // Integer (DWORD)
-        Hysteresis Margin                                   // Integer (DWORD)
-        Hardware Limit Is Configurable                      // Boolean (DWORD)
-        Min Configurable Hardware Limit                     // Integer (DWORD)
-        Max Configurable Hardware Limit                     // Integer (DWORD)
-        Model Number                                        // String
-        Serial Number                                       // String
-        OEM Information                                     // String
+        Supported Capabilities                // Integer (DWORD)
+        Measurement Unit                      // Integer (DWORD)
+        Measurement Type                      // Integer (DWORD)
+        Measurement Accuracy                  // Integer (DWORD)
+        Measurement Sampling Time             // Integer (DWORD)
+        Minimum Averaging Interval            // Integer (DWORD)
+        Maximum Averaging Interval            // Integer (DWORD)
+        Hysteresis Margin                     // Integer (DWORD)
+        Hardware Limit Is Configurable        // Boolean (DWORD)
+        Min Configurable Hardware Limit       // Integer (DWORD)
+        Max Configurable Hardware Limit       // Integer (DWORD)
+        Model Number                          // String
+        Serial Number                         // String
+        OEM Information                       // String
     }
-
 
 .. list-table:: **PMC Method Result Codes**
    :name: pmc-method-result-codes
-   :widths: auto
+   :class: longtable
+   :widths: 20 20 60
 
    *
      - **Element**
@@ -90,7 +92,14 @@ A Package with the following format:
    *
      - Supported Capabilities
      - Integer  (DWORD)
-     - A bitmask that represents the capability flags:  Bit [0] - indicates the power meter supports measurement.  Bit [1] - indicates the power meter supports trip points.  Bit [2] - indicates the power meter supports hardware enforced limit.  Bit [3 ]- indicates that the power meter supports notifications when the hardware limit is enforced.  Bit [7:4] - reserved.  Bit [8] - indicates the power meter only reports data when discharging. This applies to power meters that are battery-type devices.  Bit [9:31] Reserved
+     - | A bitmask that represents the capability flags:
+       | Bit [0] - indicates the power meter supports measurement.
+       | Bit [1] - indicates the power meter supports trip points.
+       | Bit [2] - indicates the power meter supports hardware enforced limit.
+       | Bit [3 ]- indicates that the power meter supports notifications when the hardware limit is enforced.
+       | Bit [7:4] - reserved.
+       | Bit [8] - indicates the power meter only reports data when discharging. This applies to power meters that are battery-type devices.
+       | Bit [9:31] Reserved
    *
      - Measurement Unit
      - Integer (DWORD)
@@ -98,7 +107,9 @@ A Package with the following format:
    *
      - Measurement Type
      - Integer (DWORD)
-     - The type of measurement the power meter is measuring. A power meter may measure either input or output power, not both.  0x00000000 - indicates the power meter is measuring input power.  0x00000001 - indicates the power meter is measuring output power.
+     - | The type of measurement the power meter is measuring. A power meter may measure either input or output power, not both.  
+       | 0x00000000 - indicates the power meter is measuring input power.  
+       | 0x00000001 - indicates the power meter is measuring output power.
    *
      - Measurement Accuracy
      - Integer (DWORD)
@@ -168,13 +179,13 @@ result code is returned.
 
 **Return Value:**
 
-    An Integer containing the status of the operation::
+  An Integer containing the status of the operation:
 
-        0x00000000 - Success
-        0x00000001 - Failure to set trip points because latest measurement is out of range
-        0x00000002 - Failure to set trip points due to hardware timeout
-        0x00000003 - Failure to set trip points due to unknown hardware error
-        0x00000004 - 0xFFFFFFFF - Reserved
+    0x00000000 - Success
+    0x00000001 - Failure to set trip points because latest measurement is out of range
+    0x00000002 - Failure to set trip points due to hardware timeout
+    0x00000003 - Failure to set trip points due to unknown hardware error
+    0x00000004 - 0xFFFFFFFF - Reserved
 
 
 .. _pmm-power-meter-measurement:
@@ -187,8 +198,7 @@ device. The value returned represents real power (i.e. power factor is
 included in the value). In most cases this is a rolling average value
 that is computed by the firmware over an averaging interval. On systems
 where this interval can be configured, the \_PAI object should be
-present under the power meter device (see :ref:`pai-power-averaging-interval`).
-[*See Section*: PAI Power Averaging Interval.]
+present under the power meter device (see :numref:`pai-power-averaging-interval`).
 
 **Arguments**
 
@@ -227,7 +237,7 @@ to read the new averaging interval.
 
 **Return Value:**
 
-    An Integer containing the status of the operation::
+    An Integer containing the status of the operation:
 
         0x00000000 - Success
         0x00000001 - Failure to set power averaging interval because it is out of range
@@ -336,9 +346,8 @@ present and have a \_PMD that contains \\_SB as its sole entry.
   A variable-length Package consisting of references to devices being measured by the power meter::
 
     Package {
-        Power Meter[0]                          // NamePath
-        Power Meter[1]                          // NamePath
+        Power Meter[0]            // NamePath
+        Power Meter[1]            // NamePath
         ...
-        Power Meter[n]                          // NamePath
+        Power Meter[n]            // NamePath
     }
-

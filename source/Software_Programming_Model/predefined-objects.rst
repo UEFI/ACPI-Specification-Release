@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _predefined-objects:
 
 Predefined Objects
@@ -11,6 +13,7 @@ A list of predefined object names are shown in the following table.
 
 .. Table:: Predefined Object Names
    :name: predefined-object-names
+   :widths: 15 60
 
    ====== ======================================================
    Name   Description
@@ -308,6 +311,8 @@ one element or 2 elements, as described below::
 
 .. Table:: DeviceLockInfo Package Values
    :name: devicelockinfo-package-values
+
+
 
    =============== ===================================== ======================================================================================================================
    Element         Object Type                           Description

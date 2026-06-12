@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _gpe-block-device:
 
 GPE Block Device
@@ -80,12 +82,10 @@ blocks.
 Matching Control Methods for Events in a GPE Block Device
 ###########################################################
 
-When a GPE Device raises an interrupt, OSPM executes a corresponding
-control method (see *Queuing the Matching Control Method for Execution*). 
-These control methods (of the form \_Lxx, \_Exx, and \_Wxx) for GPE Devices 
-are not within thevb\\_GPE namespace. They are children of the GPE Block device.
-
-.. todo: the reference above is Section 5.6.4.1.1
+When a GPE Device raises an interrupt, OSPM executes a corresponding control method 
+(see :ref:`Queuing the matching control method for execution <queuing-the-matching-control-method-for-execution>`). 
+These control methods for GPE Devices (of the form \_Lxx, \_Exx, and \_Wxx) 
+are not within the \_GPE namespace. They are children of the GPE Block device.
 
 For example:
 

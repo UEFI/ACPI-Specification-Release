@@ -1,7 +1,7 @@
-.. _device-class-specifications:
+.. _appendix-a:
 
 Appendix A: Device Class Specifications
-========================================
+=========================================
 
 This section defines the behavior of devices as that behavior relates to
 power management and, specifically, to the four device power states
@@ -13,8 +13,8 @@ utilized by any ACPI-compatible operating system.
 .. toctree::
    :titlesonly:
 
-   overview
-   device-power-states
+   apx-a-overview
+   apx-a-device-power-states
    default-device-class
    audio-device-class
    com-port-device-class

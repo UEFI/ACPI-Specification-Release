@@ -40,7 +40,6 @@ Notice that the protocols values are similar to those defined for the
 EC-based SMBus in :ref:`protocol-register-smb_prtcl` except that protocol pairs (for example,
 Read Byte, Write Byte) have been joined.
 
-
 .. list-table:: **SMBus Protocol Types**
    :name: smbus-protocol-types
    :widths: auto
@@ -94,7 +93,7 @@ Read/Write Byte protocol.
 
 
 .. figure:: ACPI_Sys_Mgmt_Bus_Interface_Specification-2.png
-   :name: bit-encoding-example:
+   :name: bit-encoding-example
    :scale: 65 %
 
    **Bit Encoding Example**
@@ -119,9 +118,8 @@ SMBus Status Codes
 The use of status codes helps AML determine whether an SMBus transaction
 was successful. In general, a status code of zero indicates success,
 while a non-zero value indicates failure. The SMBus interface uses the
-same status codes defined for the EC-SMBus (see :ref:`status-register-smb_sts` ).
+same status codes defined for the EC-SMBus (see :ref:`status-register-smb_sts`).
 
-.. TODO: reference above is Section 12.9.1.1
 
 .. _smbus-command-values:
 

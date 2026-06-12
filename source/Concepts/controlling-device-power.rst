@@ -1,5 +1,3 @@
-.. NOTE: This draft UEFI specification content and all related discussions are confidential, and any unauthorized use or disclosure of such information is strictly prohibited. For the current published UEFI specifications, see https://uefi.org/specifications. 
-
 .. _controlling-device-power:
 
 Controlling Device Power
@@ -21,7 +19,8 @@ the machine.
    have additional power management or configuration options not covered
    by their own bus specification.
 
-For more detailed information see :ref:`power-and-performance-management`
+For more detailed information see :numref:`power-and-performance-management`
+
 
 .. _getting-device-power-capabilities:
 
@@ -48,7 +47,8 @@ contains the following information:
 
 In addition to describing the devices handled by ACPI, the table lists
 the power planes and clock sources themselves and the control methods
-for turning them on and off. For detailed information, see :ref:`power-and-performance-management`
+for turning them on and off. For detailed information, see :numref:`power-and-performance-management`.
+
 
 .. _setting-device-power-states:
 
@@ -218,7 +218,7 @@ can be implemented in hardware as shown in Figure 3-2. This is just an
 example for illustrating features of ACPI. This example is not intended
 to describe how OEMs should build hardware.
 
-.. figure:: Images/ACPI_Concepts-3.png
+.. figure:: Images/Example_modem_and_com_port_hardware.png
    :name: example-modem-and-com-port-hardware
    
    Example Modem and COM Port Hardware

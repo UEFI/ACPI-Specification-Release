@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _floppy-controller-device-objects:
 
 Floppy Controller Device Objects
@@ -32,13 +34,13 @@ A Buffer containing a floppy drive information block, as decribed below::
     Floppy 1 // Boolean DWORD
     Floppy 2 // Boolean DWORD
     Floppy 3 // Boolean DWORD
-    Tape // DWORD - See table below
+    Tape // DWORD - See :numref:`tape-presence` below
   }
 
 
 .. list-table:: **Tape Presence**
    :name: tape-presence
-   :widths: auto
+   :widths: 10 40
 
    *
      - **Value**
@@ -96,7 +98,7 @@ A Package containing the floppy disk information as a list of Integers::
 
 .. list-table:: **ACPI Floppy Drive Information**
    :name: acpi-floppy-drive-information
-   :widths: auto
+   :widths: 30 20 20
 
    *
      - **Package Element**

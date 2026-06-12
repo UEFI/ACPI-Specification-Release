@@ -109,5 +109,3 @@ hardware is capable of generating asynchronous notifications).
 **Return:**
 
    An Integer containing the recommended polling frequency in tenths of seconds. A value of zero indicates that polling is not required.
-
-.. <end of file>

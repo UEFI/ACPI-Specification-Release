@@ -1,7 +1,7 @@
 .. _doorbell-protocol:
 
 Doorbell Protocol
----------------------------
+------------------
 
 Other than on slave subspaces, the doorbell is used by OSPM to notify
 the platform that the shared memory region contains a valid command that
@@ -15,6 +15,7 @@ of the PCC subspace structure.
 
 .. figure:: Platform_Comm_Channel-2.png
    :name: communication-flow-of-the-doorbell-protocol
+   :scale: 75 %
 
    **Communication flow of the doorbell protocol**
 
@@ -74,11 +75,11 @@ The figure :ref:`communication-flow-of-the-doorbell-protocol` above illustrates 
 5.  For robustness the platform might optionally check that command complete bit is clear
 #. Processes the command 
 #. Sets the command complete bit
-#. Triggers the platform interrupt indicated by the GSIV of the subspace's PCCT entry, 
-   (See Table :ref:`pcc-subspace-structure-type-3-and-type-4-master-and-slave-respectively`)
+#. Triggers the platform interrupt indicated by the GSIV of the subspace's PCCT entry 
+   (see :numref:`pcc-subspace-structure-type-3-and-type-4-master-and-slave-respectively`). 
    This will only occur if an interrupt has been requested in step 2, and interrupts are 
    supported by the platform. A platform can indicate support for interrupts through 
-   the Platform interrupt flag (See Table :ref:`platform-communications-channel-global-flags-table`)
+   the Platform interrupt flag (See :numref:`platform-communications-channel-global-flags-table`)
 
 OSPM can detect command completion either by polling on the command
 complete bit or via a platform interrupts. When the OSPM detects that
@@ -86,18 +87,12 @@ the command has completed it proceeds with the following steps:
 
 9. If necessary clears platform interrupt. This step applies if:
 
-   -  Platform interrupts are supported by the platform on command completion 
-      (See Table :ref:`platform-communications-channel-global-flags-table`)
-   -  The interrupt was requested by the OSPM through the Notify on completion 
-      flag (See Table :ref:`generic-communications-channel-shared-memory-region-table` 
-      and Table :ref:`master-slave-communications-channel-flags`).
-   -  The interrupt is described as being a level triggered through the
-      Platform Interrupt flags, and Platform Interrupt Ack register
-      address, and associated masks are provided by the subspace PCCT entry
-      (see table entries for types 2 and 3).
+   -  Platform interrupts are supported by the platform on command completion (see :numref:`platform-communications-channel-global-flags-table`).
+   -  The interrupt was requested by the OSPM through the Notify on completion flag (see :numref:`generic-communications-channel-shared-memory-region-table` and :ref:`master-slave-communications-channel-flags`).
+   -  The interrupt is described as being a level triggered through the Platform Interrupt flags, and Platform Interrupt Ack register address, and associated masks are provided by the subspace PCCT entry (see table entries for types 2 and 3).
 
-10. If detecting command completion via interrupt, optionally checks command is complete
-11. Processes the command response
+10. If detecting command completion via interrupt, optionally checks command is complete.
+11. Processes the command response.
 
 To ensure correct operation, it is necessary to ensure that all memory
 updates performed by the OSPM in step 2 are observable by the platform

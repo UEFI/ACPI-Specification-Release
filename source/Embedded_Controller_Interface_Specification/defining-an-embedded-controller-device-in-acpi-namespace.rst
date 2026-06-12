@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _defining-an-embedded-controller-device-in-acpi-namespace:
 
 Defining an Embedded Controller Device in ACPI Namespace
@@ -8,7 +10,8 @@ The embedded controller's device object requires the following elements:
 
 .. list-table:: **Embedded Controller Device Object Control Methods**
    :name: embedded-controller-device-object-control-methods
-   :widths: auto
+   :class: longtable
+   :widths: 15 85
 
    *
      - **Object**
@@ -55,4 +58,3 @@ below:
                                             // Field definitions go here
                 }
             }
-

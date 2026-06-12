@@ -56,6 +56,7 @@ platform to OSPM communications.
 
 .. figure:: Platform_Comm_Channel-3.png
    :name: communication-flow-for-notifications-on-slave-subspaces
+   :scale: 75 %
 
    **Communication flow for notifications on slave subspaces**
 
@@ -82,7 +83,7 @@ the platform and the OSPM are reversed. The steps are as follows:
    (See :ref:`master-slave-communications-channel-shared-memory-region`)
    The platform can request the OSPM rings the doorbell once it has 
    completed processing the notification command by setting the 
-   Generate Signal bit in the flags (See Table :ref:`master-slave-communications-channel-flags`).   
+   Generate Signal bit in the flags (see :numref:`master-slave-communications-channel-flags`).
 #. The platform then clears the command complete bit. This transfers
    ownership of the shared memory to the OSPM.
 #. The platform raises the platform interrupt indicated by the GSIV of
@@ -94,7 +95,7 @@ When the OSPM receives the interrupt it executes the following steps:
    described as being a level triggered through the Platform Interrupt
    flags, and Platform Interrupt Ack register address, and associated
    masks are provided by the subspace PCCT entry 
-   (See Table :ref:`pcc-subspace-structure-type-3-and-type-4-master-and-slave-respectively`)
+   (see :numref:`pcc-subspace-structure-type-3-and-type-4-master-and-slave-respectively`).
 #. Optionally checks the command complete bit is clear.
 #. Processes the notification command.
 #. Sets the command complete bit using the command complete update

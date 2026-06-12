@@ -1,3 +1,7 @@
+.. sectnum:: 
+   :prefix: B-
+   :start: 5
+
 .. _notifications-for-display-devices:
 
 Notifications for Display Devices
@@ -15,7 +19,7 @@ These notifications are valid for Display Devices
 **Table B-4: Notifications for Display Devices**
 
 .. list-table::
-   :widths: auto
+   :widths: 15 85
    
    *
      - **Value**

@@ -1,34 +1,22 @@
-.. _cover-page:
+.. Sphinx index file
 
-.. image:: uefi_logo.png
-   :align: center
+========================
+ACPI Spec 6.3 Errata A
+========================
 
-===============================================================
-Advanced Configuration and Power Interface (ACPI) Specification
-===============================================================
+.. include:: List_of_Tables.rst
 
-**Version 6.4 DRAFT -- DO NOT DISTRIBUTE OR USE AS A REFERENCE AT THIS TIME**
+.. include:: List_of_Figures.rst
 
-See https://uefi.org/specifications for the current published version of this specification.
-
-**June 2020**
+.. include:: Revision_History.rst
 
 .. include:: Acknowledgments.rst
 
 .. toctree::
-   :name: frontmatter
-   :titlesonly:
-
-   List_of_Tables
-   List_of_Figures
-   Revision_History
-   Overview/Overview
-   
-.. toctree::
    :name: maincontent
    :maxdepth: 4
-   :numbered:
-   
+
+   Overview.rst
    Introduction/Introduction
    Definition_of_Terms/Definition_of_Terms
    Concepts/ACPI_Concepts
@@ -50,12 +38,11 @@ See https://uefi.org/specifications for the current published version of this sp
    ASL_Reference/ACPI_Source_Language_Reference
    AML_Specification/ACPI_Machine_Language_Specification
    Data_Tables/ACPI_Data_Tables
-   
+
 .. toctree::
    :name: appendices
    :maxdepth: 3
    
    Apx_A_Device_Class_Specifications/Apx_A_Device_Class_Specifications
    Apx_B_Video_Extensions/Apx_B_Video_Extensions
-   Apx_C_Deprecated_Content/Apx_C_Deprecated_Content
-   
+   Apx_C_Deprecated_Content/Apx_C_Deprecated_Content.rst

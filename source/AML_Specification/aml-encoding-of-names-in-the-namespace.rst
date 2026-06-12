@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _aml-encoding-of-names-in-the-namespace:
 
 AML Encoding of Names in the Namespace

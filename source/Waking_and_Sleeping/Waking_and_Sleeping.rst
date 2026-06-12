@@ -1,3 +1,4 @@
+.. highlight:: none
 
 .. _waking-and-sleeping:
 

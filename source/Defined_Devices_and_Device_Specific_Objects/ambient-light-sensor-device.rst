@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _ambient-light-sensor-device:
 
 Ambient Light Sensor Device
@@ -14,7 +16,8 @@ The Plug and Play ID of an ACPI control method ambient light sensor
 device is ACPI0008.
 
 .. list-table:: **Control Method Ambient Light Sensor Device**
-   :widths: auto
+   :name: control-method-ambient-light-sensor-device
+   :widths: 15 85
 
    *
      - **Object**
@@ -223,6 +226,7 @@ adjustment.
 
 .. figure:: Images/ACPIdefined_Devices_and_DeviceSpecificObjects-2.png
    :name: a-five-point-als-response-curve
+   :scale: 70 %
    
    **A five-point ALS Response Curve**
 
@@ -236,11 +240,11 @@ specified as follows:
 .. Code-block::
 
    Name(_ALR, Package() {
-      Package{70, 0}, // Min ( -30% adjust at 0 lux)
-      Package{73, 10}, // ( -27% adjust at 10 lux)
-      Package{85, 80}, // ( -15% adjust at 80 lux)
-      Package{100,300}, // Baseline ( 0% adjust at 300 lux)
-      Package{150,1000} // Max ( +50% adjust at 1000 lux)
+      Package{70, 0},    // Min      ( -30% adjust at 0 lux)
+      Package{73, 10},   //          ( -27% adjust at 10 lux)
+      Package{85, 80},   //          ( -15% adjust at 80 lux)
+      Package{100,300},  // Baseline ( 0% adjust at 300 lux)
+      Package{150,1000}  // Max      ( +50% adjust at 1000 lux)
    })
 
 
@@ -278,6 +282,7 @@ to achieve a response similar to (but simpler than) that described in the five-p
 
 .. figure:: Images/ACPIdefined_Devices_and_DeviceSpecificObjects-3.png
    :name: a-two-point-als-response-curve
+   :scale: 70 %
 
    **A two-point ALS Response Curve**
 
@@ -291,8 +296,8 @@ curve would be modeled as:
 .. Code-block::
 
    Name(_ALR, Package() {
-      Package{70, 30}, // Min ( -30% adjust at 30 lux)
-      Package{150,1000} // Max ( +50% adjust at 1000 lux)
+      Package{70, 30},   // Min  ( -30% adjust at 30 lux)
+      Package{150,1000}  // Max  ( +50% adjust at 1000 lux)
    })
 
 This model can be used to convey a wide range of ambient light to
@@ -303,6 +308,7 @@ environments with a backlight - could be modeled as illustrated in the following
 
 .. figure:: Images/ACPIdefined_Devices_and_DeviceSpecificObjects-4.png
    :name: example-response-curve-for-a-transflective-display
+   :scale: 70 %
 
    **Example Response Curve for a Transflective Display**
 
@@ -318,8 +324,8 @@ modeled in \_ALR as follows:
 
    Name(_ALR, Package() {
       Package{180, 0} ( +80% adjust at 0 lux)
-      Package{200, 30}, // Max (+100% adjust at 30 lux)
-      Package{0, 1000}, // Min ( 0% adjust at 1,000 lux)
+      Package{200, 30},  // Max  (+100% adjust at 30 lux)
+      Package{0, 1000},  // Min  ( 0% adjust at 1,000 lux)
    })
 
 Note the ordering of package elements: monotonically increasing from the
@@ -342,9 +348,7 @@ reflected light) under typical ambient conditions.
 
 The OS derives the user's display brightness preference (this reference
 value) either from the Brightness Control Levels (_BCL) object or
-another OS-specific mechanism. (See *Relationship to Backlight Control Methods* for more information.)
-
-.. todo: add link above for Section 9.3.8 (or current number)
+another OS-specific mechanism (see :numref:`relationship-to-backlight-control-methods`). 
 
 
 .. _alp-ambient-light-polling:

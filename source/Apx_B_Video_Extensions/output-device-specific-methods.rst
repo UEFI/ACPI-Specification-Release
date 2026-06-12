@@ -1,3 +1,7 @@
+.. sectnum:: 
+   :prefix: B-
+   :start: 6
+
 .. _output-device-specific-methods:
 
 Output Device-specific Methods
@@ -69,11 +73,11 @@ off the lighting by calling \_BCM(0).
 **Example**::
 
    Method (_BCL, 0) {
-                                             // List of supported brightness levels
+                                // List of supported brightness levels
       Return (Package(7){
-         80,                                 // level when machine has full power
-         50,                                 // level when machine is on batteries
-                                             // other supported levels:
+         80,                    // level when machine has full power
+         50,                    // level when machine is on batteries
+                                // other supported levels:
          20, 40, 60, 80, 100}
    }
 
@@ -181,12 +185,15 @@ This method is required if hotkey display switching is supported.
 
 **Return Value:**
 
-   An **Integer** containing the device status (32 bits) (see table below). 
+   An **Integer** containing the device status (32 bits) (see Table B-5 below). 
 
-**Table B-5: Device Status**
+.. _output-device-status:
 
-.. list-table::
-   :widths: auto
+**Table B-5: Output Device Status**
+
+.. list-table:: 
+   :class: longtable
+   :widths: 20 80
 
    *
      - **Bits**
@@ -239,12 +246,16 @@ supported.
 
 **Return Value:**
 
-   An **Integer** containing the device state (32 bits) (see table below)
+   An **Integer** containing the device state (32 bits) (see Table B-6 below)
+
+
+.. _device-state-for-dgs:
 
 **Table B-6: Device State for \_DGS**
 
-.. list-table:: 
-   :widths: auto
+.. list-table::
+   :class: longtable
+   :widths: 20 80
 
    *
      - **Bits**
@@ -274,16 +285,20 @@ supported.
 
 **Arguments:(1)**
 
-   Arg0 - An Integer containing the new device state (32 bits) (see table below)
+   Arg0 - An Integer containing the new device state (32 bits) (see Table B-7 below)
 
 **Return Value:**
 
    None
 
+
+.. _device-state-for-dss:
+
 **Table B-7: Device State for \_DSS**
 
 .. list-table::
-   :widths: auto
+   :class: longtable
+   :widths: 20 80
    
    *
      - **Bits**
@@ -321,6 +336,3 @@ OS may call in such an order to force platform runtime firmware to make
 
    CRT._DSS(40000000L);
    LCD._DSS(C0000001L);
-
-
-.. <end of file>

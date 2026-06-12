@@ -20,7 +20,8 @@ ACPI defines the following address range types.
 
 .. list-table:: **Address Range Types**
    :name: address-range-types
-   :widths: 15 15 10 60
+   :class: longtable
+   :widths: 20 25 15 40
 
    *
      - **Value**
@@ -29,17 +30,17 @@ ACPI defines the following address range types.
      - **Description**
    *
      - 1
-     - AddressRangeMem ory
+     - AddressRangeMemory
      - Yes
      - This range is available RAM usable by the operating system.
    *
      - 2
-     - AddressRangeRes erved
+     - AddressRangeReserved
      - No
      - This range of addresses is in use or reserved by the system and is not to be included in the allocatable memory pool of the operating system's memory manager.
    *
      - 3
-     - AddressRangeACP I
+     - AddressRangeACPI
      - Yes
      - ACPI Reclaim Memory. This range is available RAM usable by the OS after it reads the ACPI tables.
    *
@@ -49,17 +50,17 @@ ACPI defines the following address range types.
      - ACPI NVS Memory. This range of addresses is in use or reserved by the system and must not be used by the operating system. This range is required to be saved and restored across an NVS sleep.
    *
      - 5
-     - AddressRangeUnu sable
+     - AddressRangeUnusable
      - No
      - This range of addresses contains memory in which errors have been detected. This range must not be used by OSPM.
    *
      - 6
-     - AddressRangeDis abled
+     - AddressRangeDisabled
      - No
      - This range of addresses contains memory that is not enabled. This range must not be used by OSPM.
    *
      - 7
-     - AddressRangePer sistentMemory
+     - AddressRangePersistent-Memory
      - No
      - OSPM must comprehend this memory as having non-volatile attributes and handle distinct from conventional volatile memory. The memory region supports byte-addressable non-volatility.  NOTE: Extended Attributes for the memory reported using AddressRangePersistentMemory should set Bit [0] to 1 (see :ref:`extended-attributes-for-address-range-descriptor-structure`). 
    *

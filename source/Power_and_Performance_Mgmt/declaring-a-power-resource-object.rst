@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _declaring-a-power-resource-object:
 
 Declaring a Power Resource Object
@@ -7,17 +9,15 @@ An ASL **PowerResource** statement is used to declare a **PowerResource**
 object. A Power Resource object refers to a software-controllable power
 plane, clock plane, or other resource upon which an integrated ACPI
 power-managed device might rely. Power resource objects can appear
-wherever is convenient in the namespace.  
+wherever is convenient in the namespace.
 
 The syntax of a **PowerResource** statement is::
 
  **PowerResource** (*resourcename, systemlevel, resourceorder*) {TermList}
 
-...where the *systemlevel* parameter is a number and the *resourceorder*
+where the *systemlevel* parameter is a number and the *resourceorder*
 parameter is a numeric constant (a WORD). For a formal definition of the
-*PowerResource* statement syntax, see :ref:`asl-reference`.
-
-.. TODO: check link above
+*PowerResource* statement syntax, see :numref:`declaring-a-power-resource-object`.
 
 *Systemlevel* is the deepest system sleep level OSPM must maintain to keep
 this power resource on (0 equates to S0, 1 equates to S1, and so on).
@@ -53,19 +53,19 @@ The following ASL code block example demonstrates the use of a **PowerResource**
 
     PowerResource(PIDE, 0, 0) {
         Method(_STA) {
-            Return (Xor (GIO.IDEI, One, Zero))              // inverse of isolation
+            Return (Xor (GIO.IDEI, One, Zero))  // inverse of isolation
         }
         Method(_ON) {
-            Store (One, GIO.IDEP)                           // assert power
-            Sleep (10)                                      // wait 10ms
-            Store (One, GIO.IDER)                           // de-assert reset#
-            Stall (10)                                      // wait 10us
-            Store (Zero, GIO.IDEI)                          // de-assert isolation
+            Store (One, GIO.IDEP)               // assert power
+            Sleep (10)                          // wait 10ms
+            Store (One, GIO.IDER)               // de-assert reset#
+            Stall (10)                          // wait 10us
+            Store (Zero, GIO.IDEI)              // de-assert isolation
         }
         Method(_OFF) {
-            Store (One, GIO.IDEI)                           // assert isolation
-            Store (Zero, GIO.IDER)                          // assert reset#
-            Store (Zero, GIO.IDEP)                          // de-assert power
+            Store (One, GIO.IDEI)               // assert isolation
+            Store (Zero, GIO.IDER)              // assert reset#
+            Store (Zero, GIO.IDEP)              // de-assert power
         }
     } 
 
@@ -87,8 +87,8 @@ through a shared Power Resource (see :ref:`rst-device-reset`).
 
 .. list-table:: Power Resource Methods
    :name: power-resource-methods
-   :widths: 10 90
-			   
+   :widths: 15 85
+
    - 
       - **Object**
       - **Description**
@@ -104,7 +104,7 @@ through a shared Power Resource (see :ref:`rst-device-reset`).
    - 
       - \_STA
       - Object that evaluates to the current on or off state of the Power Resource. 0-OFF, 1-ON
-		 
+
 
 .. _off:
 
@@ -154,10 +154,10 @@ None
 None
 
 
-.. _sta-status:
+.. _sta-power-resource-status:
 
-\_STA (Status)
-###############
+\_STA (Power Resource Status)
+##############################
 
 Returns the current ON or OFF status for the power resource.
 
@@ -169,8 +169,8 @@ None
 
 An Integer containing the current power status of the device:
 
-* 0 - The power resource is currently off
-* 1 - The power resource is currently on
+  * 0 - The power resource is currently off
+  * 1 - The power resource is currently on
 
 
 .. _passive-power-resources:

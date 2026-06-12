@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _si-system-indicators:
 
 \\_SI System Indicators
@@ -10,6 +12,7 @@ indicators. (Notice that there are also per-device indicators specified
 for battery devices).
 
 .. list-table:: **System Indicator Control Methods**
+   :name: system-indicator-control-methods
    :widths: auto
 
    *
@@ -79,10 +82,8 @@ the user's preference for various battery level thresholds. This method
 allows platform battery indicators to be synchronized with OSPM provided
 battery notification levels. Note that if \_BLT is implemented on a
 multi-battery system, it is required that the power unit for all
-batteries must be the same. (See *Control Method Batteries*)
+batteries must be the same (see :numref:`control-method-batteries` 
 for more details on battery levels.
-
-.. todo: Fix link above previously Section 10.2
 
 **Arguments:(3)**
 

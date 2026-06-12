@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _asl-operator-reference:
 
 ASL Operator Reference
@@ -197,7 +199,8 @@ BankField (Declare Bank/Data Field)
 
 **Syntax**::
 
-  BankField (RegionName, BankName, BankValue, AccessType, LockRule, UpdateRule) {FieldUnitList}
+  BankField (RegionName, BankName, BankValue, AccessType, LockRule, 
+  UpdateRule) {FieldUnitList}
 
 **Arguments**
 
@@ -429,7 +432,7 @@ stored into Result.
 
 .. list-table:: **Concatenate Data Types**
    :name: concatenate-data-types
-   :widths: auto
+   :widths: 20 60 20
 
    *
      - **Source1 Data Type**
@@ -457,7 +460,7 @@ implicitly converted to an Integer will generate a fatal error.
 
 .. list-table:: **Concatenate Object Types**
    :name: concatenate-object-types
-   :widths: auto
+   :widths: 20 20 60
 
    *
      - **Data Object Type**
@@ -620,7 +623,7 @@ Connection (Declare Field Connection Attributes)
 
 *ConnectionResourceObj* is a GPIO or Serial Bus Connection Descriptor depending on the Operation Region type, or a named object containing the Descriptor.
 
-See :ref:`GenericSerialBus-Connection-Descriptors` and :ref:`Field-Declare-Field-Objects` for more information.
+See :numref:`GenericSerialBus-Connection-Descriptors` and :ref:`Field-Declare-Field-Objects` for more information.
 
 **Examples**::
 
@@ -879,7 +882,8 @@ the ASL term types that can be written to the Debug object to the format
 of the information on the kernel debugger display.
 
 .. table:: **Debug Object Display Formats**
-   :widths: auto
+   :name: debug-object-display-formats
+   :widths: 25 75
 
    +-----------------------------------+-----------------------------------+
    | **ASL Term Type**                 | **Display Format**                |
@@ -977,10 +981,7 @@ DefinitionBlock will be loaded and compiled by the OS as a single unit.
 System software loads a definition block by referencing the objects in
 the TermList package in order. The object list is encoded as TermList,
 so that rather than describing a static object list, it is possible to
-describe a dynamic object list according to the system settings. See *Definition
-Block Loading*.
-
-.. TODO: Reference Definition Block Loading is Section 5.4.2
+describe a dynamic object list according to the system settings. See :numref:`definition-block-loading`.
 
 Note: For compatibility with ACPI versions before ACPI 2.0, the bit
 width of Integer objects is dependent on the ComplianceRevision of the
@@ -1062,7 +1063,7 @@ ISA Device Package placement in the namespace correct.
 
 The device object list is encoded as *TermList* , so that rather than
 describing a static device object list, it is possible to describe a
-dynamic device object list according to the system settings. See :ref:`definition-block-loading`.
+dynamic device object list according to the system settings. see :numref:`definition-block-loading`.
 
 **Example**
 
@@ -1139,7 +1140,8 @@ DMA (DMA Resource Descriptor Macro)
 
 **Syntax**::
 
-  DMA ( DmaType , IsBusMaster , DmaTransferSize, DescriptorName ) { DmaChannelList } => Buffer
+  DMA ( DmaType , IsBusMaster , DmaTransferSize, DescriptorName ) 
+  { DmaChannelList } => Buffer
 
 **Arguments**
 
@@ -1175,9 +1177,9 @@ no duplicates in the list.
 
 **Description**
 
-The DMA macro evaluates to a buffer which contains a DMA resource
-descriptor. The format of the DMA resource descriptor can be found in
-:ref:`DMA-Descriptor`. The macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
+The DMA macro evaluates to a buffer that contains a DMA resource descriptor. 
+The format of this resource descriptor can be found in :ref:`DMA-Descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _dwordio-dword-io-resource-descriptor-macro:
@@ -1280,7 +1282,7 @@ the bus is Memory. If TypeStatic is specified, then the primary side of
 the bus is I/O. If nothing is specified, then TypeStatic is assumed. The
 1-bit field DescriptorName._TTP is automatically created to refer to
 this portion of the resource descriptor, where '1' is TypeTranslation
-and '0' is TypeStatic. See :ref:`memory-resource-flag-resource-type-0-definitions` for more information.
+and '0' is TypeStatic. see :numref:`memory-resource-flag-resource-type-0-definitions` for more information.
 
 *TranslationDensity* is an optional argument that specifies whether or not
 the translation from the primary to secondary bus is sparse
@@ -1289,14 +1291,13 @@ TranslationType is TypeTranslation. If nothing is specified, then
 DenseTranslation is assumed. The 1-bit field DescriptorName._TRS is
 automatically created to refer to this portion of the resource
 descriptor, where '1' is *SparseTranslation and* '0' is *DenseTranslation*.
-See :ref:`io-resource-flag-resource-type-1-definitions` for more information.
+see :numref:`io-resource-flag-resource-type-1-definitions` for more information.
 
 **Description**
 
-The DWordIO macro evaluates to a buffer that contains a 32-bit I/O 
-range resource descriptor. The format of the 32-bit I/O range resource 
-descriptor can be found in :ref:`dword-address-space-descriptor-definition`. 
-The macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
+The DWordIO macro evaluates to a buffer that contains a 32-bit I/O range resource descriptor. 
+The format of the 32-bit I/O range resource descriptor can be found in :numref:`dword-address-space-descriptor-definition`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _dwordmemory-dword-memory-resource-descriptor-macro:
@@ -1306,8 +1307,10 @@ DWordMemory (DWord Memory Resource Descriptor Macro)
 
 **Syntax**::
 
-  DWordMemory (ResourceUsage, Decode, IsMinFixed, IsMaxFixed, Cacheable, ReadAndWrite, AddressGranularity, AddressMinimum, 
-  AddressMaximum, AddressTranslation, RangeLength, ResourceSourceIndex, ResourceSource, DescriptorName, MemoryRangeType, TranslationType)
+  DWordMemory (ResourceUsage, Decode, IsMinFixed, IsMaxFixed, Cacheable, 
+  ReadAndWrite, AddressGranularity, AddressMinimum, AddressMaximum, 
+  AddressTranslation, RangeLength, ResourceSourceIndex, ResourceSource, 
+  DescriptorName, MemoryRangeType, TranslationType)
 
 **Arguments**
 
@@ -1415,14 +1418,13 @@ the bus is I/O. If TypeStatic is specified, then the primary side of the
 bus is Memory. If nothing is specified, then TypeStatic is assumed. The
 1-bit field DescriptorName._TTP is automatically created to refer to
 this portion of the resource descriptor, where '1' is TypeTranslation
-and-'0'-is-TypeStatic. See :ref:`io-resource-flag-resource-type-1-definitions` for more information.
+and-'0'-is-TypeStatic. see :numref:`io-resource-flag-resource-type-1-definitions` for more information.
 
 **Description**
 
-The DWordMemory macro evaluates to a buffer which contains a 32-bit memory 
-resource descriptor. The format of the 32-bit memory resource descriptor 
-can be found in :ref:`dword-address-space-descriptor-definition`. The macro is 
-designed to be used inside of :ref:`asl-resource-templates`.
+The DWordMemory macro evaluates to a buffer which contains a 32-bit memory resource descriptor. 
+The format of the 32-bit memory resource descriptor can be found in :ref:`dword-address-space-descriptor-definition`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _dwordspace-dword-space-resource-descriptor-macro:
@@ -1432,8 +1434,10 @@ DWordSpace (DWord Space Resource Descriptor Macro)
 
 **Syntax**::
 
-  DWordSpace (ResourceType, ResourceUsage, Decode, IsMinFixed, IsMaxFixed, TypeSpecificFlags, AddressGranularity, AddressMinimum, 
-  AddressMaximum, AddressTranslation, RangeLength, ResourceSourceIndex, ResourceSource, DescriptorName)
+  DWordSpace (ResourceType, ResourceUsage, Decode, IsMinFixed, IsMaxFixed, 
+  TypeSpecificFlags, AddressGranularity, AddressMinimum, AddressMaximum, 
+  AddressTranslation, RangeLength, ResourceSourceIndex, ResourceSource, 
+  DescriptorName)
 
 **Arguments**
 
@@ -1517,12 +1521,9 @@ Buffer Field operators.
 
 **Description**
 
-The DWordSpace macro evaluates to a buffer which contains a 32-bit
-Address Space resource descriptor. The format of the 32-bit Address
-Space resource descriptor can be found in *DWord Address Space
-Descriptor*. The Macro is designed to be used inside of a *ResourceTemplate*.
-
-.. TODO: add links to DWord Address Space Descriptor (page 435) and ResourceTemplate (page 1033)
+The DWordSpace macro evaluates to a buffer which contains a 32-bit Address Space resource descriptor. 
+The format of this resource descriptor can be found in :ref:`DWORD Address Space Descriptor <dword-address-space-descriptor>`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _eisaid-eisa-id-string-to-integer-conversion-macro:
@@ -1660,11 +1661,10 @@ EndDependentFn (End Dependent Function Resource Descriptor Macro)
 
 **Description**
 
-The EndDependentFn macro generates an end-of-dependent-function resource descriptor 
-buffer inside of an *ResourceTemplate*. It must be matched with a 
-*StartDependentFn* or *StartDependentFnNoPri* macro.
-
-.. TODO: add links to two items at end of paragraph above. 
+The EndDependentFn macro generates an end-of-dependent-function resource descriptor buffer 
+inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`. 
+This descriptor must be matched with a :ref:`startdependentfn-start-dependent-function-resource-descriptor-macro` or 
+a :ref:`startdependentfnnopri-start-dependent-function-resource-descriptor-macro`.
 
 
 .. _event-declare-event-synchronization-object:
@@ -1762,10 +1762,7 @@ number of bytes decoded in the I/O range. The 64-bit field
 DescriptorName._LEN is automatically created to refer to this portion of
 the resource descriptor.
 
-*TypeSpecificAttributes* is an optional argument that specifies attributes
-specific to this resource type. See *Type Specific Attributes*.
-
-.. TODO: add link to section 6.4.3.5.4.1
+:ref:`Type Specific Attributes <type-specific-attributes>` is an optional argument that specifies attributes specific to this resource type. 
 
 *DescriptorName* is an optional argument that specifies a name for an
 integer constant that will be created in the current scope that contains
@@ -1774,13 +1771,9 @@ template buffer. The predefined descriptor field names may be appended
 to this name to access individual fields within the descriptor via the
 Buffer Field operatorsDescription
 
-The *ExtendedIO* macro evaluates to a buffer which contains a 64-bit I/O 
-resource descriptor, which describes a range of I/O addresses. The 
-format of the 64-bit I/O resource descriptor can be found 
-in *Extended Address Space Descriptor*. The macro is designed to be used 
-inside of a *ResourceTemplate*.
-
-.. TODO: add links to items at end of paragraph above
+The ExtendedIO macro evaluates to a buffer that contains a 64-bit I/O resource descriptor, which describes a range of I/O addresses. 
+The format of this resource descriptor can be found in :numref:`extended-address-space-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 *TranslationType* is an optional argument that specifies whether the
 resource type on the secondary side of the bus is different
@@ -1789,10 +1782,8 @@ resource type on the secondary side of the bus is different
 the bus is Memory. If TypeStatic is specified, then the primary side of
 the bus is I/O. If nothing is specified, then TypeStatic is assumed. The
 1-bit field DescriptorName. \_TTP is automatically created to refer to
-this portion of the resource descriptor, where '1' is TypeTranslation
-and-'0'-is-TypeStatic. See *_TTP* for more information.
-
-.. TODO: Reference for _TTP is in the table on page 443
+this portion of the resource descriptor, where '1' is TypeTranslation and -'0'-is-TypeStatic.
+See :numref:`predefined-acpi-names-for-objects-methods-and-resources` for more information.
 
 *TranslationDensity* is an optional argument that specifies whether or not
 the translation from the primary to secondary bus is sparse
@@ -1801,9 +1792,7 @@ TranslationType is TypeTranslation. If nothing is specified, then
 DenseTranslation is assumed. The 1-bit field DescriptorName._TRS is
 automatically created to refer to this portion of the resource
 descriptor, where '1' is SparseTranslation and '0' is DenseTranslation.
-See *_TRS* for more information.
-
-.. TODO: Reference for _TRS is in the table on page 444
+See :numref:`predefined-acpi-names-for-objects-methods-and-resources` for more information.
 
 
 .. _extendedmemory-extended-memory-resource-descriptor-macro:
@@ -1888,10 +1877,7 @@ number of bytes decoded in the Memory range. The 64-bit field
 DescriptorName. \_LEN is automatically created to refer to this portion
 of the resource descriptor.
 
-*TypeSpecificAttributes* is an optional argument that specifies attributes
-specific to this resource type. See *Type Specific Attributes*.
-
-.. TODO:  reference above is Section 6.4.3.5.4.1
+:ref:`Type Specific Attributes <type-specific-attributes>` is an optional argument that specifies attributes specific to this resource type. 
 
 *DescriptorName* is an optional argument that specifies a name for an
 integer constant that will be created in the current scope that contains
@@ -1918,19 +1904,13 @@ the bus is I/O. If TypeStatic is specified, then the primary side of the
 bus is Memory. If nothing is specified, then TypeStatic is assumed. The
 1-bit field DescriptorName. \_TTP is automatically created to refer to
 this portion of the resource descriptor, where '1' is TypeTranslation
-and-'0'-is-TypeStatic. See *_TTP* for more information. 
-
-.. TODO: TTP is in the table on page 443
+and-'0'-is-TypeStatic. See :numref:`predefined-acpi-names-for-objects-methods-and-resources` for more information.
 
 **Description**
 
-The ExtendedMemory macro evaluates to a buffer which contains a 64-bit
-memory resource descriptor, which describes a range of memory addresses.
-The format of the 64-bit memory resource descriptor can be found in
-*Extended Address Space Descriptor*. The macro is designed to be used 
-inside of a *ResourceTemplate*.
-
-.. TODO: Extended Address Space Descriptor is page 439; ResourceTemplate is page 1033.
+The ExtendedMemory macro evaluates to a buffer that contains a 64-bit memory resource descriptor, which describes a range of memory addresses.
+The format of this resource descriptor can be found in :numref:`extended-address-space-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _extendedspace-extended-address-space-resource-descriptor-macro:
@@ -2007,11 +1987,7 @@ number of bytes decoded in the Memory range. The 64-bit field
 DescriptorName. \_LEN is automatically created to refer to this portion
 of the resource descriptor.
 
-*TypeSpecificAttributes* is an optional argument that specifies attributes
-specific to this resource type. 
-See *Type Specific Attributes*.
-
-.. TODO: Reference above is Section 6.4.3.5.4.1
+:ref:`Type Specific Attributes <type-specific-attributes>` is an optional argument that specifies attributes specific to this resource type. 
 
 *DescriptorName* is an optional argument that specifies a name for an
 integer constant that will be created in the current scope that contains
@@ -2022,14 +1998,9 @@ Buffer Field operators.
 
 **Description**
 
-The ExtendedSpace macro evaluates to a buffer which contains a 64-bit
-Address Space resource descriptor, which describes a range of addresses.
-The format of the 64-bit AddressSpace descriptor can be found in 
-*Extended Address Space Descriptor*. The macro is designed to be used 
-inside of a *ResourceTemplate*.
-
-.. TODO: Reference for Extended Address Space Descriptor is page 439; 
-   ResourceTemplate is page 1033
+The ExtendedSpace macro evaluates to a buffer that contains a 64-bit Address Space resource descriptor, which describes a range of addresses.
+The format of the 64-bit AddressSpace descriptor can be found in :numref:`extended-address-space-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _external-declare-external-objects:
@@ -2125,8 +2096,7 @@ Field (Declare Field Objects)
 
 **Arguments**
 
-*RegionName* is evaluated as a Namestring that refers to the host
-operation region.
+*RegionName* is evaluated as a Namestring that refers to the host operation region.
 
 *AccessType* is optional and defines the default access width of the field
 definition and is any one of the following: AnyAcc, ByteAcc, WordAcc,
@@ -2160,7 +2130,8 @@ definitions, separated by commas. Each entry in the field unit list is
 one of the following:
 
 .. list-table:: **Field Unit List Entries**
-   :widths: auto
+   :name: field-unit-list-entries
+   :widths: 60
 
    *
      - **FieldUnitName (BitLength)**
@@ -2202,7 +2173,7 @@ as a Buffer. The size of an Integer is indicated by the DSDT header's
 Revision field. A revision less than 2 indicates that the size of an
 Integer is 32 bits. A value greater than or equal to 2 signifies that
 the size of an Integer is 64 bits. For more information about data types
-and FieldUnit type conversion rules, see :ref:`data-type-conversion-rules` .
+and FieldUnit type conversion rules, see :numref:`data-type-conversion-rules` .
 
 Accessing the contents of a field data object provides access to the
 corresponding field within the parent object. If the parent object
@@ -2217,7 +2188,8 @@ region.
 
 .. list-table:: **OperationRegion Address Spaces and Access Types**
    :name: operationregion-address-spaces-and-access-types
-   :widths: auto
+   :class: longtable
+   :widths: 20 30 50
 
    *
      - **Address Space**
@@ -2278,20 +2250,13 @@ GenericSerialBus, SMBus and IPMI regions are inherently non-linear, where
 each offset within the respective address space represents a variable 
 sized (0 to 32 bytes) field. Given this uniqueness, these operation regions 
 include restrictions on their field definitions and require the use of a 
-region-specific data buffer when initiating transactions. For more information 
-on the SMBus data buffer format see 
-*ACPI System Management Bus Interface Specification*. 
-For more information on the IPMI data buffer format, see 
-*Declaring IPMI Operation Regions*. 
-For more information on the Generic Serial Bus data buffer format, see 
-*Declaring Generic Serial Bus Operation Regions*.
-
-.. TODO: add reference links above
+region-specific data buffer when initiating transactions. 
+For more information on the SMBus data buffer format see :numref:`declaring-and-using-an-smbus-data-buffer`. 
+For more information on the IPMI data buffer format, see :numref:`declaring-ipmi-operation-regions`. 
+For more information on the GenericSerialBus data buffer format, see :numref:`declaring-genericserialbus-operation-regions`.
 
 For restrictions on the use of Fields with GeneralPurposeIO OpRegions, see 
-*Declaring General PurposeIO Operation Regions*.
-
-.. TODO: add reference link above
+:numref:`declaring-generalpurposeio-operation-regions`.
 
 **Example**::
 
@@ -2387,9 +2352,8 @@ Buffer Field operators.
 
 **Description**
 
-The FixedDMA macro evaluates to a buffer that contains a *Fixed DMA Descriptor*.
-
-.. TODO: this reference is for Section 6.4.3
+The FixedDMA macro evaluates to a buffer that contains a :ref:`fixed-dma-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _fixedio-fixed-io-resource-descriptor-macro:
@@ -2417,13 +2381,9 @@ resource descriptor.
 
 **Description**
 
-The FixedIO macro evaluates to a buffer which contains a fixed 
-I/O resource descriptor. The format of the fixed I/O resource descriptor can be found in 
-*Fixed Location I/O Port Descriptor*. The macro is designed to be used inside of a 
-*ResourceTemplate*.
-
-.. TODO: Fixed Location I/O Port Descriptor is page 423;
-   ResourceTemplate is page 1033
+The FixedIO macro evaluates to a buffer that contains a fixed I/O resource descriptor. 
+The format of this resource descriptor can be found in :numref:`fixed-location-io-port-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _for-conditional-loop:
@@ -2573,7 +2533,7 @@ collectively represent a control method. A control method is a procedure
 that can be invoked to perform computation. Function opens a name scope.
 
 System software executes a control method by executing the terms in the
-package in order. For more information on method execution, see :ref:`control-method-execution`.
+package in order. For more information on method execution, see :numref:`control-method-execution`.
 
 The current namespace location used during name creation is adjusted to
 be the current location on the namespace tree. Any names created within
@@ -2679,13 +2639,9 @@ refer to this portion of the resource descriptor.
 
 **Description**
 
-The *GpioInt* macro evaluates to a buffer that contains a GPIO Interrupt
-Connection resource descriptor. The format of the GPIO Interrupt
-Connection resource descriptor can be found in 
-*GPIO Connection Descriptor*. The macro is designed to be used inside of a 
-*Resource Template*.
-
-.. TODO: add reference links above.
+The *GpioInt* macro evaluates to a buffer that contains a GPIO Interrupt Connection resource descriptor. 
+The format of this resource descriptor can be found in :numref:`gpio-connection-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _gpioio-gpio-connection-io-resource-descriptor-macro:
@@ -2759,13 +2715,9 @@ created to refer to this portion of the resource descriptor.
 
 **Description**
 
-The GpioIo macro evaluates to a buffer that contains a GPIO IO
-Connection resource descriptor. The format of the GPIO IO Connection
-resource descriptor can be found in 
-*GPIO Connection Descriptor*. The macro is designed to be used inside of a 
-*ResourceTemplate*.
-
-.. TODO: add reference links above
+The GpioIo macro evaluates to a buffer that contains a GPIO IO Connection resource descriptor. 
+The format of this resource descriptor can be found in :ref:`gpio-connection-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`
 
 
 .. _i2cserialbusv2-i2c-serial-bus-connection-resource-descriptor-version-2-macro:
@@ -2829,11 +2781,8 @@ descriptor.
 
 **Description**
 
-The I2CSerialBusV2 macro evaluates to a buffer that contains an I2C
-Serial Bus resource descriptor (Version 2). The macro is designed to be
-used inside of a ResourceTemplate (see :ref:`asl-resource-templates` ).
-
-.. TODO: reference above
+The I2CSerialBusV2 macro evaluates to a buffer that contains an :ref:`i2c-serial-bus-connection-resource-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _if-conditional-execution:
@@ -3158,19 +3107,17 @@ interrupt (ResourceConsumer) or produces it for use by a child device
 assumed.
 
 *EdgeLevel* describes whether the interrupt is edge triggered (Edge) or
-level triggered (Level). The field DescriptorName. \_HE is automatically
+level triggered (Level). The field *DescriptorName*.\_HE is automatically
 created to refer to this portion of the resource descriptor, where '1'
 is Edge and '0' is Level.
 
-*ActiveLevel* describes whether the interrupt is active-high (ActiveHigh)
-or active-low (ActiveLow). The field DescriptorName. \_LL is
-automatically created to refer to this portion of the resource
-descriptor, where '1' is ActiveHigh and '0' is ActiveLow.
+*ActiveLevel* describes whether the interrupt is active-high (ActiveHigh) or active-low (ActiveLow). 
+The field *DescriptorName*.\_LL is automatically created to refer to this portion of the resource descriptor, where '1' is ActiveLow and '0' is ActiveHigh.
 
 *Shared* describes whether the interrupt can be shared with other devices
 (Shared) or not (Exclusive), and whether it is capable of waking the
 system from a low-power idle or system sleep state (SharedAndWake or
-ExclusiveAndWake). The field DescriptorName. \_SHR is automatically
+ExclusiveAndWake). The field *DescriptorName*.\_SHR is automatically
 created to refer to this portion of the resource descriptor, where '1'
 is Shared and '0' is Exclusive. If nothing is specified, then Exclusive
 is assumed.
@@ -3196,11 +3143,45 @@ refer to this portion of the resource descriptor.
 
 **Description**
 
-The Interrupt macro evaluates to a buffer that contains an interrupt
-resource descriptor. The format of the interrupt resource descriptor can
-be found in :ref:`extended-interrupt-descriptor` ).
+The Interrupt macro evaluates to a buffer that contains an interrupt resource descriptor. 
+The format of this descriptor can be found in :numref:`extended-interrupt-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
-.. TODO: reference above
+The interrupt macro uses the *ResourceUsage* field to distinguish two types of devices, a *ResourceProducer* and a *ResourceConsumer*.
+
+A **ResourceProducer** represents a device that can forward interrupts from one or more devices to processors under the OSPM. Usage of ResourceProducer within interrupt macros is undefined and will be ignored by the OSPM.  Declaring interrupt macros as ResourceProducer is not recommended.
+
+A **ResourceConsumer** is a device that consumes the interrupts declared in the InterruptList. Most devices fall under this category and use this method to declare the interrupts that can be generated by that device. The interrupt descriptors declared as ResourceConsumer, are generated by either the main interrupt controller described in the MADT or by a device that acts as an “interrupt producer”. The *ResourceSource* field is used to make this distinction. If this is omitted, the interrupt numbers in the InterruptList identify global system interrupts, GSIVs, and these interrupts target the main interrupt controller described in the MADT (see :numref:`Multiple-APIC-Description-Table-MADT`). The ResourceSource field may also provide the name of a device that is an “interrupt producer”. In this case the interrupt numbers in the InterruptList refer to the private interrupt number space of the indicated an interrupt set of the “interrupt producer” device.
+
+The **ResourceSourceIndex** parameter is reserved.  If a platform specifies “Interrupt ResourceSource support” in the Platform-Wide \_OSC (bit 13 in :numref:`platform-wide-osc-capabilities-dword-2`), the ResourceSourceIndex parameter must be zero.
+
+The following example illustrates how to specify consumption of a “secondary interrupt”.  In this example, the device SDC0 consumes a secondary interrupt from MUX0, which multiplexes a group of secondary interrupts lines and generates a single summary interrupt (also referred to as an “interrupt producer”).  The device driver for MUX0 is expected to generate a specific software based secondary interrupt based on implementation defined details of that device::
+
+  Scope(\_SB) {
+
+    Device(MUX0){
+      Name(_HID, EISAID("ACME0F0F")) // vendor specific interrupt combiner
+      Name(_UID, 0)
+      Name(_CRS, ResourceTemplate () {
+        //Register Interface
+        MEMORY32FIXED(ReadWrite, 0x30000000, 0x200, )
+        //Summary Interrupt line (GSIV 51)
+        Interrupt(ResourceConsumer, Level, ActiveHigh, Exclusive) {51}
+      })
+    }
+
+    Device(SDC0){
+      Name(_HID, EISAID("PNP0D40")) // SDA Standard Compliant SD Host Controller
+      Name(_UID, 0)
+      Name(_CRS, ResourceTemplate() {
+        //Register Interface
+        MEMORY32FIXED(ReadWrite, 0xFF000000, 0x200, )
+        // Secondary Interrupt 10 from interrupt combiner MUX0
+        Interrupt(ResourceConsumer, Edge, ActiveHigh, Exclusive, 0, “\\_SB.MUX0”){10}
+        }
+      )
+    }
+  }
 
 
 .. _io-io-resource-descriptor-macro:
@@ -3249,13 +3230,9 @@ Buffer Field operators.
 
 **Description**
 
-The IO macro evaluates to a buffer which contains an IO resource descriptor. 
-The format of the IO descriptor can be found in 
-*I/O Port Descriptor*. 
-The macro is designed to be used inside of a 
-*ResourceTemplate*.
-
-.. TODO: reference above "I/O Port Descriptor" (page 419); ResourceTemplate (page 1033)
+The IO macro evaluates to a buffer that contains an IO resource descriptor. 
+The format of the IO descriptor can be found in :numref:`io-port-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _irq-interrupt-resource-descriptor-macro:
@@ -3269,21 +3246,16 @@ IRQ (Interrupt Resource Descriptor Macro)
 
 **Arguments**
 
-*EdgeLevel* describes whether the interrupt is edge triggered (Edge) or
-level triggered (Level). The field DescriptorName. \_HE is automatically
-created to refer to this portion of the resource descriptor, where '1'
-is Edge and ActiveHigh and '0' is Level and ActiveLow.
+*EdgeLevel* describes whether the interrupt is edge triggered (Edge) or level triggered (Level). 
+The field *DescriptorName*.\_HE is automatically created to refer to this portion of the resource descriptor, where '1' is Edge and '0' is Level.
 
-*ActiveLevel* describes whether the interrupt is active-high (ActiveHigh)
-or active-low (ActiveLow). The field DescriptorName. \_LL is
-automatically created to refer to this portion of the resource
-descriptor, where '1' is Edge and ActiveHigh and '0' is Level and
-ActiveLow.
+*ActiveLevel* describes whether the interrupt is active-high (ActiveHigh) or active-low (ActiveLow). 
+The field *DescriptorName*.\_LL is automatically created to refer to this portion of the resource descriptor, where '1' is ActiveLow and '0' is ActiveHigh.
 
 *Shared* describes whether the interrupt can be shared with other devices
 (Shared) or not (Exclusive), and whether it is capable of waking the
 system from a low-power idle or system sleep state (SharedAndWake or
-ExclusiveAndWake). The field DescriptorName. \_SHR is automatically
+ExclusiveAndWake). The field *DescriptorName*.\_SHR is automatically
 created to refer to this portion of the resource descriptor, where '1'
 is Shared and '0' is Exclusive. If nothing is specified, then Exclusive
 is assumed.
@@ -3301,13 +3273,9 @@ in the list.
 
 **Description**
 
-The IO macro evaluates to a buffer which contains an IO resource descriptor. 
-The format of the IO descriptor can be found in 
-*I/O Port Descriptor*. 
-The macro is designed to be used inside of a 
-*ResourceTemplate*.
-
-.. TODO: reference above "I/O Port Descriptor" (page 419), ResourceTemplate (page 1033)
+The IO macro evaluates to a buffer that contains an IO resource descriptor. 
+The format of the IO descriptor can be found in :numref:`io-port-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _irqnoflags-interrupt-resource-descriptor-macro:
@@ -3330,15 +3298,9 @@ template buffer.
 through 15, at least one value is required. There may be no duplicates
 in the list Description
 
-The IRQNoFlags macro evaluates to a buffer which contains an active-high, 
-edge-triggered IRQ resource descriptor. The format of the IRQ descriptor 
-can be found in 
-*IRQ Descriptor*. 
-The macro produces the two-byte form of the descriptor. The macro is designed 
-to be used inside of a 
-*ResourceTemplate*.
-
-.. TODO: reference above IRQ Descriptor (page 419); ResourceTemplate (page 1033)
+The IRQNoFlags macro evaluates to a buffer that contains an active-high, edge-triggered IRQ resource descriptor. 
+The format of the IRQ descriptor can be found in :numref:`irq-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _land-logical-and:
@@ -3732,7 +3694,7 @@ Op1 and Op2 have the values and meanings listed in the following table.
 
 .. list-table:: **Match Term Operator Meanings**
    :name: match-term-operator-meanings
-   :widths: auto
+   :widths: 70 15 15
 
    *
      - **Operator**
@@ -3835,11 +3797,9 @@ Buffer Field operators.
 
 **Description**
 
-The Memory24 macro evaluates to a buffer which contains an 24-bit memory 
-descriptor. The format of the 24-bit memory descriptor can be found in 
-*24-Bit Memory Range Descriptor*. The macro is designed to be used inside of a *ResourceTemplate*.
-
-.. TODO: add reference links above. 
+The Memory24 macro evaluates to a buffer that contains an 24-bit memory descriptor. 
+The format of this descriptor can be found in :numref:`24-bit-memory-range-descriptor-definition`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 .. Note:: The use of Memory24 is deprecated and should not be used in new designs*.
 
@@ -3894,12 +3854,10 @@ Buffer Field operators.
 
 **Description**
 
-The Memory32 macro evaluates to a buffer which contains a 32-bit memory 
-descriptor, which describes a memory range with a minimum, a maximum and 
-an alignment. The format of the 32-bit memory descriptor can be found in 
-*32-Bit Memory Range Descriptor*. The macro is designed to be used inside of a *ResourceTemplate*.
-
-.. TODO: add reference links above. 
+The Memory32 macro evaluates to a buffer that contains a 32-bit memory descriptor, 
+which describes a memory range with a minimum, a maximum and an alignment. 
+The format of this descriptor can be found in :numref:`32-bit-memory-range-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _memory32fixed-memory-resource-descriptor-macro:
@@ -3938,14 +3896,9 @@ Buffer Field operators.
 
 **Description**
 
-The Memory32Fixed macro evaluates to a buffer which contains a 32-bit 
-memory descriptor, which describes a fixed range of memory addresses. 
-The format of the fixed 32-bit memory descriptor can be found in 
-*32-Bit Fixed Memory Range Descriptor*. The macro is designed 
-to be used inside of a 
-*ResourceTemplate*.
-
-.. TODO: add reference links
+The Memory32Fixed macro evaluates to a buffer that contains a 32-bit memory descriptor, which describes a fixed range of memory addresses. 
+The format of this memory descriptor can be found in :numref:`32-bit-fixed-memory-range-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _method-declare-control-method:
@@ -4002,7 +3955,7 @@ control method, which is a procedure that can be invoked to perform
 computation. Method opens a name scope.
 
 System software executes a control method by referencing the objects in
-the package in order. For more information on method execution, see :ref:`control-method-execution`
+the package in order. For more information on method execution, see :numref:`control-method-execution`
 
 The current namespace location used during name creation is adjusted to
 be the current location on the namespace tree. Any names created within
@@ -4313,7 +4266,7 @@ notification values for a thermal zone object are different from the
 notification values used for a device object. Undefined notification
 values are treated as reserved and are ignored by the OS.
 
-For lists of defined Notification values, see :ref:`device-object-notifications`
+For lists of defined Notification values, see :numref:`device-object-notifications`
 
 
 .. _offset-change-current-field-unit-offset:
@@ -4366,7 +4319,7 @@ is returned.
 
 .. list-table:: **TValues Returned By the ObjectType Operator**
    :name: tvalues-returned-by-the-objecttype-operator
-   :widths: auto
+   :widths: 10 40
 
    *
      - **Value**
@@ -4520,7 +4473,7 @@ treated as a Buffer. The size of an Integer is indicated by the DSDT
 header's Revision field. A revision less than 2 indicates that the size
 of an Integer is 32 bits. A value greater than or equal to 2 signifies
 that the size of an Integer is 64 bits. For more information about data
-types and FieldUnit type conversion rules, see :ref:`data-type-conversion-rules` .
+types and FieldUnit type conversion rules, see :numref:`data-type-conversion-rules` .
 
 An Operation Region object implicitly supports Mutex synchronization.
 Updates to the object, or a Field data object for the region, will
@@ -4533,10 +4486,7 @@ to an Operation Region needs to be done only in cases where a control
 method blocks or yields execution and where the type of register usage
 requires such synchronization.
 
-The predefined Operation Region types specified in ACPI are shown in the
-Table *Operation Region Address Space Identifiers*.
-
-.. TODO: reference above is Table 5-160 page 275
+The predefined Operation Region types specified in ACPI are shown in :numref:`operation-region-address-space-identifiers`
 
 **Example**
 
@@ -4743,7 +4693,8 @@ Pin Configuration
 
 .. list-table:: **Pin Configuration Types and Values**
    :name: pin-configuration-types-and-values
-   :widths: auto
+   :class: longtable
+   :widths: 25 25 50
 
    *
      - **Pin Configuration Type**
@@ -4816,14 +4767,10 @@ Pin Configuration
 
 **Description**
 
-The PinConfig macro evaluates to a buffer that contains a Pin
-Configuration resource descriptor. The format of the Pin Configuration
-resource descriptor can be found in :ref:`pin-configuration-descriptor` . The macro is designed
-to be used inside of an ASL Resource Template (:ref:`asl-resource-templates` ).
+The PinConfig macro evaluates to a buffer that contains a Pin Configuration resource descriptor, as described in :numref:`pin-configuration-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
-.. TODO: reference above
-
-*Note: There is some overlap between the properties set by
+*Note*: There is some overlap between the properties set by
 GpioIo/GpioInt/ PinFunction and PinConfig descriptors. For example, both
 are setting properties such as pull-ups. If the same property is
 specified by multiple descriptors for the same pins, the order in which
@@ -4960,9 +4907,8 @@ Pin Function
 
 **Description**
 
-The PinFunction macro evaluates to a buffer that contains a Pin Function
-resource descriptor, as described in this section. The macro is designed
-to be used inside of a Resource Template (:ref:`asl-resource-templates` ).
+The PinFunction macro evaluates to a buffer that contains a Pin Function resource descriptor, as described in this section. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 *Note: PinFunction macro allows for maximum flexibility to define the
 desired function of each pin individually. It is the responsibility of
@@ -5112,13 +5058,11 @@ Pin Group
 
 **Description**
 
-The PinGroup macro evaluates to a buffer that contains a Pin Group
-resource descriptor. The format of the Pin Group resource descriptor can
-be found in "Pin Group Descriptor" (:ref:`pin-group-descriptor` ). The macro is designed
-to be used inside of a Resource Template (:ref:`asl-resource-templates` ).
+The PinGroup macro evaluates to a buffer that contains a Pin Group Configuration resource descriptor. 
+The format of the Pin Group Configuration resource descriptor can be found in :numref:`pin-group-configuration-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
-PinGroup resource descriptors must be declared within the scope of the
-pin controller device to which the pins belong.
+PinGroup resource descriptors must be declared within the scope of the pin controller device to which the pins belong.
 
 
 .. _pin-group-configuration:
@@ -5129,7 +5073,6 @@ Pin Group Configuration
 **Syntax**::
 
   Macro:
-
   PinGroupConfig (Shared/Exclusive, PinConfigType, PinConfigValue, ResourceSource, 
   ResourceSourceIndex, ResourceSourceLabel, ResourceUsage, DesriptorName, VendorData)
 
@@ -5169,10 +5112,10 @@ Arguments:
    The bit field name _VEN is automatically created to refer to this portion of 
    the resource descriptor.
 
-
 .. list-table:: **Pin Group Configuration Types and Values**
    :name: pin-group-configuration-types-and-values
-   :widths: auto
+   :class: longtable
+   :widths: 25 25 50
 
    *
      - **Pin Configuration Type**
@@ -5245,11 +5188,9 @@ Arguments:
 
 **Description**
 
-The PinGroupConfig macro evaluates to a buffer that contains a Pin Group
-Configuration resource descriptor. The format of the Pin Group
-Configuration resource descriptor can be found in "Pin Group
-Configuration Descriptor" (:ref:`pin-group-configuration-descriptor` ). The macro is designed
-to be used inside of a Resource Template (:ref:`asl-resource-templates` ).
+The PinGroupConfig macro evaluates to a buffer that contains a Pin Group Configuration resource descriptor. 
+The format of the Pin Group Configuration resource descriptor can be found in :numref:`pin-group-configuration-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 **Example**::
 
@@ -5408,10 +5349,9 @@ Pin Group Function
 
 **Description**
 
-The PinGroupFunction macro evaluates to a buffer that contains a Pin
-Function resource descriptor. The format of the Pin Function resource
-descriptor can be found in :ref:`pin-function-descriptor` . The macro is designed
-to be used inside of an ASL Resource Template (:ref:`asl-resource-templates` ).
+The PinGroupFunction macro evaluates to a buffer that contains a Pin Function resource descriptor. 
+The format of the Pin Function resource descriptor can be found in :ref:`pin-function-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _powerresource-declare-power-resource:
@@ -5430,7 +5370,7 @@ scope.
 
 **Description**
 
-For a definition of the PowerResource term, see :ref:`declaring-a-power-resource-object`
+For a definition of the PowerResource term, see :numref:`declaring-a-power-resource-object`
 
 The power management object list is encoded as TermList, so that rather
 than describing a static power management object list, it is possible to
@@ -5490,9 +5430,9 @@ This *Printf* macro expression evaluates to the following ASL operation::
 Processor (Declare Processor)
 ##############################
 
-This Operator is deprecated.
+**This Operator is deprecated.**
 
-Declare Processors using the Device operator. See :ref:`device-declare-device-package` ,
+Declare Processors using the Device operator. see :numref:`device-declare-device-package` ,
 "Device (Declare Device Package)".
 
 Note that this Operator may be required for compatibility with some
@@ -5542,12 +5482,12 @@ ASL Objects. Processor-specific objects that may be included in the
 TermList include \_PTC, \_CST, \_PCT, \_PSS, \_PPC, \_PSD, \_TSD, \_CSD,
 \_PDC, \_TPC, \_TSS, and \_OSC. These processor-specific objects can
 only be specified when the processor object is declared within the \\_SB
-scope. For a full definition of these objects, see :ref:`processor-configuration-and-control`
+scope. For a full definition of these objects, see :numref:`processor-configuration-and-control`
 
 The optional processor object list is encoded as TermList, so that
 rather than describing a static processor object list, it is possible to
 describe a dynamic processor object list according to the system
-settings. See :ref:`definition-block-loading`.
+settings. see :numref:`definition-block-loading`.
 
 
 .. _qwordio-qword-io-resource-descriptor-macro:
@@ -5660,13 +5600,9 @@ where '1' is SparseTranslation and '0' is DenseTranslation.
 
 **Description**
 
-The QWordIO macro evaluates to a buffer which contains a 64-bit I/O 
-resource descriptor, which describes a range of I/O addresses. 
-The format of the 64-bit I/O resource descriptor can be found in 
-*QWord Address Space Descriptor*. The macro is designed to be used inside of a 
-*ResourceTemplate*.
-
-.. TODO: references above QWord Address Space Descriptor (page 431); ResourceTemplate (page 1033)
+The QWordIO macro evaluates to a buffer that contains a 64-bit I/O resource descriptor, which describes a range of I/O addresses. 
+The format of the 64-bit I/O resource descriptor can be found in :numref:`qword-address-space-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _qwordmemory-qword-memory-resource-descriptor-macro:
@@ -5787,11 +5723,9 @@ See *_TTP* for more information.
 
 **Description**
 
-The QWordMemory macro evaluates to a buffer which contains a 64-bit 
-memory resource descriptor, which describes a range of memory addresses. 
-The format of the 64-bit memory resource descriptor can be found in 
-*QWord Address Space Descriptor*. The macro is designed 
-to be used inside of a *ResourceTemplate*.
+The QWordMemory macro evaluates to a buffer that contains a 64-bit memory resource descriptor, which describes a range of memory addresses. 
+The format of the 64-bit memory resource descriptor can be found in :numref:`QWORD-Address-Space-Descriptor-Definition`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _qwordspace-qword-space-resource-descriptor-macro:
@@ -5886,14 +5820,12 @@ Buffer Field operators.
 
 **Description**
 
-The QWordSpace macro evaluates to a buffer which contains a 64-bit 
-Address Space resource descriptor, which describes a range of addresses. 
-The format of the 64-bit AddressSpace descriptor can be found in 
-*QWord Address Space Descriptor*. The macro is designed to be used inside of a 
-*ResourceTemplate*.
+The QWordSpace macro evaluates to a buffer which contains a 64-bit Address Space resource descriptor, which describes a range of addresses. 
+The format of the 64-bit AddressSpace descriptor can be found in :numref:`QWORD-Address-Space-Descriptor-Definition`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
-.. _rawdatabuffer:
+.. _RawDataBuffer:
 
 RawDataBuffer
 ##############
@@ -6022,10 +5954,9 @@ Buffer Field operators.
 
 **Description**
 
-The Register macro evaluates to a buffer that contains a generic register 
-resource descriptor. The format can be found in the 
-*Generic Register Resource Descriptor*. The macro is designed to be used inside of the 
-*ResourceTemplate* .
+The Register macro evaluates to a buffer that contains a generic register resource descriptor. 
+For the format of the buffer see :numref:`register-generic-register-resource-descriptor-macro`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _release-release-a-mutex-synchronization-object:
@@ -6080,7 +6011,7 @@ ResourceTemplate (Resource To Buffer Conversion Macro)
 
 **Description**
 
-For a full definition of the ResourceTemplateTerm macro, see :ref:`asl-resource-templates`.
+For a full definition of the ResourceTemplateTerm macro, see :numref:`asl-resource-templates`.
 
 
 .. _return-return-from-method-execution:
@@ -6379,9 +6310,8 @@ descriptor.
 
 **Description**
 
-The *SPISerialBusV2* macro evaluates to a buffer that contains a SPI
-Serial Bus resource descriptor (Version 2). The macro is designed to be
-used inside of a ResourceTemplate (see :ref:`asl-resource-templates`).
+The *SPISerialBusV2* macro evaluates to a buffer that contains an :ref:`spi-serial-bus-connection-resource-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _stall-stall-for-a-short-time:
@@ -6429,15 +6359,14 @@ together for this configuration.
 
 **Description**
 
-The StartDependentFn macro evaluates to a buffer which contains a start 
+The StartDependentFn macro evaluates to a buffer that contains a start 
 dependent function resource descriptor, which describes a group of resources 
 which must be selected together. Each subsequent StartDependentFn or 
 StartDependentFnNoPri resource descriptor introduces a new choice of resources 
 for configuring the device, with the last choice terminated with an EndDependentFn 
 resource descriptor. The format of the start dependent function resource descriptor 
-can be found in *Start Dependent Functions Descriptor*. This macro generates the 
-two-byte form of the resource descriptor. The macro is designed to be used inside of a 
-*ResourceTemplate*.
+can be found in :numref:`start-dependent-functions-descriptor`. This macro generates the 
+two-byte form of the resource descriptor, and is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _startdependentfnnopri-start-dependent-function-resource-descriptor-macro:
@@ -6451,16 +6380,14 @@ StartDependentFnNoPri (Start Dependent Function Resource Descriptor Macro)
 
 **Description**
 
-The StartDependentFnNoPri macro evaluates to a buffer which contains a start 
+The StartDependentFnNoPri macro evaluates to a buffer that contains a start 
 dependent function resource descriptor, which describes a group of resources 
 which must be selected together. Each subsequent StartDependentFn or 
 StartDependentFnNoPri resource descriptor introduces a new choice of resources 
 for configuring the device, with the last choice terminated with an EndDependentFn 
 resource descriptor. The format of the start dependent function resource descriptor 
-can be found in 
-*Start Dependent Functions Descriptor*. This macro generates the one-byte form of 
-the resource descriptor. The macro is designed to be used inside of a 
-*ResourceTemplate*.
+can be found in :numref:`start-dependent-functions-descriptor`. This macro generates the one-byte form of 
+the resource descriptor, and is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 This is similar to *StartDependentFn* with both CompatibilityPriority 
 and PerformancePriority set to 1, but is one byte shorter.
@@ -6479,7 +6406,7 @@ Store (Store an Object)
 
 This operation evaluates Source, converts it to the data type of
 Destination, and writes the result into Destination. For information on
-automatic data-type conversion, see :ref:`asl-data-types`
+automatic data-type conversion, see :numref:`asl-data-types`
 
 **Description**
 
@@ -6683,7 +6610,7 @@ A thermal zone may be declared in the namespace anywhere within the
 ACPI-compatible namespace may define Thermal Zone objects in either the
 \\_SB or \\_TZ scope but not both.
 
-For example ASL code that uses a ThermalZone statement, see :ref:`thermal-management`
+For example ASL code that uses a ThermalZone statement, see :numref:`thermal-management`
 
 The thermal object list is encoded as TermList, so that rather than
 describing a static thermal object list, it is possible to describe a
@@ -6871,7 +6798,8 @@ assignable types. Refer to the \_PLD section for a description of the
 
 .. list-table:: **PLD Keywords and Assignment Types**
    :name: pld-keywords-and-assignment-types
-   :widths: auto
+   :class: longtable
+   :widths: 30 30
 
    *
      - **PLDKeyword**
@@ -6964,7 +6892,8 @@ table below.
 
 .. list-table:: **PLD Keywords and assignable String Values**
    :name: pld-keywords-and-assignable-string-values
-   :widths: auto   
+   :class: longtable
+   :widths: 25 75
    
    *
      - **PLDKeyword**
@@ -7076,7 +7005,8 @@ where aa - pp are one byte hexadecimal numbers, made up of hexadecimal digits. T
 
 .. list-table:: **UUID Buffer Format**
    :name: uuid-buffer-format
-   :widths: auto
+   :class: longtable
+   :widths: 15 25
 
    *
      - **String**
@@ -7135,7 +7065,7 @@ where aa - pp are one byte hexadecimal numbers, made up of hexadecimal digits. T
 
 .. _uartserialbusv2-uart-serial-bus-connection-resource-descriptor-version-2-macro:
 
-UARTSerialBusV2 (UART Serial Bus Connection Resource Descriptor (Version 2) Macro)
+UARTSerialBusV2 (UART Serial Bus Connection Resource Descriptor Version 2 Macro)
 ###################################################################################
 
 **Syntax**::
@@ -7169,8 +7099,10 @@ representing the presence ('1') or absence ('0') of a particular line.
 The bit field \_LIN is automatically created to refer to this portion of
 the resource descriptor.
 
-.. list-table::
-   :widths: auto
+.. list-table:: **UART Serial Bus Connection Resource Descriptor - Version 2 Macro**
+   :name: UARTSerialBusV2-table
+   :class: longtable
+   :widths: 20 40
 
    *
      - **Bit Mask**
@@ -7262,9 +7194,8 @@ descriptor.
 
 **Description**
 
-The UARTSerialBusV2 macro evaluates to a buffer that contains a UART
-Serial Bus resource descriptor (Version 2). The macro is designed to be
-used inside of a ResourceTemplate (see:ref:`asl-resource-templates`  ).
+The UARTSerialBusV2 macro evaluates to a buffer that contains a :ref:`UARTSerialBusV2-table`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _unicode-string-to-unicode-conversion-macro:
@@ -7307,40 +7238,11 @@ VendorByteList.
 
 **Description**
 
-The VendorLong macro evaluates to a buffer which contains a vendor-defined 
-resource descriptor. The format of the long form of the vendor-defined 
-resource descriptor can be found in 
-*Vendor-Defined Descriptor*. 
-The macro is designed to be used inside of a 
-*ResourceTemplate*.
-
-.. TODO: reference above Vendor-Defined Descriptor (page 424); 
-   ResourceTemplate (page 1033)
+The VendorLong macro evaluates to a buffer that contains a vendor-defined resource descriptor. 
+The long form of the vendor-defined resource descriptor can be found in :numref:`vendor-defined-descriptor-type1`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 This is similar to *VendorShort*, except that the number of allowed bytes in VendorByteList is 65,533 (instead of 7).
-
-
-.. _deprecated-unload-unload-definition-block:
-
-{deprecated} Unload (Unload Definition Block)
-###############################################
-
-**Syntax**::
-
-  Unload (Handle)
-
-**Arguments**
-
-Handle is evaluated as a DDBHandle data type.
-
-**Description**
-
-Performs a run-time unload of a Definition Block that was loaded using a
-Load term or LoadTable term. Loading or unloading a Definition Block is
-a synchronous operation, and no control method execution occurs during
-the function. On completion of the Unload operation, the Definition
-Block has been unloaded (all the namespace objects created as a result
-of the corresponding Load operation will be removed from the namespace).
 
 
 .. _vendorshort-short-vendor-resource-descriptor:
@@ -7361,11 +7263,9 @@ template buffer.
 
 **Description**
 
-The VendorShort macro evaluates to a buffer which contains a vendor-defined 
-resource descriptor. The format of the short form of the vendor-defined 
-resource descriptor can be found in 
-*Vendor-Defined Descriptor*). The macro is designed to be used inside of a 
-*ResourceTemplate*.
+The VendorShort macro evaluates to a buffer that contains a vendor-defined resource descriptor. \
+The short form of the vendor-defined resource descriptor can be found in :numref:`vendor-defined-descriptor-type0`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 This is similar to *VendorLong*, except that the number of allowed bytes in VendorByteList is 7 (instead of 65,533).
 
@@ -7506,10 +7406,10 @@ Buffer Field operators.
 
 **Description**
 
-The WordBusNumber macro evaluates to a buffer which contains a 16-bit 
+The WordBusNumber macro evaluates to a buffer that contains a 16-bit 
 bus-number resource descriptor. The format of the 16-bit bus number 
-resource descriptor can be found in *Word Address Space Descriptor*. 
-The macro is designed to be used inside of a *ResourceTemplate*.
+resource descriptor can be found in :numref:`word-address-space-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _wordio-word-io-resource-descriptor-macro:
@@ -7622,12 +7522,10 @@ where '1' is SparseTranslation and '0' is DenseTranslation.
 
 **Description**
 
-The WordIO macro evaluates to a buffer which contains a 16-bit I/O 
+The WordIO macro evaluates to a buffer that contains a 16-bit I/O 
 range resource descriptor. The format of the 16-bit I/O range resource 
-descriptor can be found in 
-*Word Address Space Descriptor*. 
-The macro is designed to be used inside of a 
-*ResourceTemplate*.
+descriptor can be found in :numref:`word-address-space-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _wordspace-word-space-resource-descriptor-macro:
@@ -7721,12 +7619,10 @@ Buffer Field operators.
 
 **Description**
 
-The WordSpace macro evaluates to a buffer which contains a 16-bit 
+The WordSpace macro evaluates to a buffer that contains a 16-bit 
 Address Space resource descriptor. The format of the 16-bit Address 
-Space resource descriptor can be found in 
-*Word Address Space Descriptor*. 
-The macro is designed to be used inside of a 
-*ResourceTemplate*.
+Space resource descriptor can be found in :numref:`word-address-space-descriptor`. 
+This macro is designed to be used inside of a :ref:`resourcetemplate-resource-to-buffer-conversion-macro`.
 
 
 .. _xor-integer-bitwise-xor:

@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _hardware-reduced-acpi:
 
 Hardware-Reduced ACPI

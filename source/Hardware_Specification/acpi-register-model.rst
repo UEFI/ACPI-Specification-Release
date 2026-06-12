@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _acpi-register-model:
 
 ACPI Register Model
@@ -34,7 +36,7 @@ bits. The status and enable bits have an exact implementation definition
 that needs to be followed (unless otherwise noted), which is illustrated
 by the following diagram:
 
-.. figure:: Images/ACPI_Hardware_Specification-9.png
+.. figure:: Images/Block_diagram_of_a_status_cell_enable.PNG
    :name: block-diagram-of-a-statusenable-cell
 
    **Block Diagram of a Status/Enable Cell**
@@ -72,7 +74,7 @@ block followed by the SLP_TYPb value within the field to the "B"
 register block. All other bit locations will be written with the same
 value. Also, OSPM does not read the SLP_TYPx value but throws it away.
 
-.. figure:: Images/ACPI_Hardware_Specification-10.png
+.. figure:: Images/Example_fixed_hardware_feature_register_grouping.png
    :name: example-fixed-hardware-feature-register-grouping
 
    **Example Fixed Hardware Feature Register Grouping**
@@ -98,8 +100,9 @@ block gets a separate pointer from the FADT. These addresses are set by
 the OEM as static resources, so they are never changed--OSPM cannot
 re-map ACPI resources. The following register blocks are defined:
 
-.. figure:: Images/ACPI_Hardware_Specification-11.png
+.. figure:: Images/Register_blocks_vs_register_groupings.png
    :name: register-blocks-versus-register-groupings
+   :scale: 75 %
 
    **Register Blocks versus Register Groupings**
 
@@ -149,13 +152,13 @@ into two registers: GPEx_STS and GPEx_EN. The status and enable
 registers in the general-purpose event registers follow the event model
 for the fixed hardware event registers.
 
+
 .. _acpi-register-summary:
 
 ACPI Register Summary
 ######################
 
 The following tables summarize the ACPI registers:
-
 
 .. list-table:: **PM1 Event Registers**
    :name: pm1-event-registers
@@ -176,8 +179,6 @@ The following tables summarize the ACPI registers:
    * - PM1b_EN
      - PM1_EVT_LEN/2
      - <PM1b_EVT_BLK>+PM1_EVT_LEN/2
-
-| 
 
 .. list-table:: **PM1 Control Registers**
    :name: pm1-control-registers
@@ -206,8 +207,6 @@ The following tables summarize the ACPI registers:
      - PM2_CNT_LEN
      - <PM2_CNT_BLK>
 
-| 
-
 .. list-table:: **PM Timer Register**
    :name: pm-timer-register
    :widths: 10 10 20
@@ -218,8 +217,6 @@ The following tables summarize the ACPI registers:
    * - PM_TMR
      - PM_TMR_LEN
      - <PM_TMR_BLK>
-
-| 
 
 .. list-table:: **Processor Control Registers**
    :name: processor-control-registers
@@ -237,8 +234,6 @@ The following tables summarize the ACPI registers:
    * - P_LVL3
      - 1
      - <P_BLK>+5h
-
-| 
 
 .. list-table:: **General-Purpose Event Registers**
    :name: general-purpose-event-registers
@@ -259,8 +254,6 @@ The following tables summarize the ACPI registers:
    * - GPE1_EN
      - GPE1_LEN/2
      - <GPE1_BLK>+GPE1_LEN/2
-
-| 
 
 .. _pm1-event-registers-1:
 
@@ -419,7 +412,7 @@ value can be accessed through the PM_TMR_BLK register block. A block
 diagram of the power management timer is illustrated in the following
 figure:
 
-.. figure:: Images/ACPI_Hardware_Specification-12.png
+.. figure:: Images/Power_management_timer.png
    :name: power-management-timer-figure
 
    **Power Management Timer**
@@ -531,8 +524,9 @@ seconds or longer will generate a power button override event.
 Fixed Power Button
 ^^^^^^^^^^^^^^^^^^^
 
-.. figure:: Images/ACPI_Hardware_Specification-13.png
+.. figure:: Images/Fixed_power_button_logic.png
    :name: fixed-power-button-logic
+   :scale: 90%
 
    **Fixed Power Button Logic**
 
@@ -618,20 +612,20 @@ This example ASL code performs the following:
         OperationRegion(\PHO, SystemIO, 0x200, 0x1)
         Field(\PHO, ByteAcc, NoLock, WriteAsZeros)
         {
-            PBP, 1, // sleep/off request
-            PBW, 1  // wakeup request
+            PBP, 1,                      // sleep/off request
+            PBW, 1                       // wakeup request
         }
     }
 
-    Scope(\_GPE) // Root level event handlers
+    Scope(\_GPE)                         // Root level event handlers
     {
         Method(_L00)
         {
             // uses bit 0 of GP0_STS register
             If (PBP)
             {
-                PBP = One // clear power button status
-                Notify(\_SB.PWRB, 0x80) // Notify OS of event
+                PBP = One                // clear power button status
+                Notify(\_SB.PWRB, 0x80)  // Notify OS of event
             }
 
             If (\PBW)
@@ -690,7 +684,7 @@ object:
 Fixed Hardware Sleep Button
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. figure:: Images/ACPI_Hardware_Specification-14.png
+.. figure:: Images/Fixed_hardware_sleep_button_logic.png
    :name: fixed-hardware-sleep-button-logic
 
    **Fixed Hardware Sleep Button Logic**
@@ -776,19 +770,19 @@ The AML code below does the following:
         OperationRegion (\Boo, SystemIO, 0x201, 0x1)
         Field (\Boo, ByteAcc, NoLock, WriteAsZeros)
         {
-            SBP, 1, // sleep request
-            SBW, 1  // wakeup request
+            SBP, 1,                      // sleep request
+            SBW, 1                       // wakeup request
         }
     }
 
-    Scope (\_GPE) // Root level event handlers
+    Scope (\_GPE)                        // Root level event handlers
     {
-        Method (_L01) // uses bit 1 of GP0_STS register
+        Method (_L01)                    // uses bit 1 of GP0_STS register
         {
             If (\SBP)
             {
-                \SBP = One // clear sleep button status
-                Notify(\_SB.SLPB, 0x80) // Notify OS of event
+                \SBP = One               // clear sleep button status
+                Notify(\_SB.SLPB, 0x80)  // Notify OS of event
             }
             If (\SBW)
             {
@@ -810,7 +804,7 @@ state (S5) and will wake the system back to the working state upon a
 wake event. Notice that the S4BIOS state is entered in a different
 manner (for more information, see :ref:`the-s4bios-transition` ).
 
-.. figure:: Images/ACPI_Hardware_Specification-15.png
+.. figure:: Images/Sleeping_wake_logic.png
    :name: sleepingwake-logic
 
    **Sleeping/Wake Logic**
@@ -878,16 +872,16 @@ work in the following sleeping states: S1-S3. S4 wake is optional and
 supported through the RTC_S4 flag within the FADT (if set, then the
 platform supports RTC wake in the S4 state) :sup:`1`.
 
+   (1): Notice that the G2/S5 "soft off" and the G3 "mechanical off" states
+   are not sleeping states. The OS will disable the RTC_EN bit prior to
+   entering the G2/S5 or G3 states regardless.
+
 When the RTC generates a wake event the RTC_STS bit will be set. If the
 RTC_EN bit is set, an RTC hardware power management event will be
 generated (which will wake the system from a sleeping state, provided
 the battery low signal is not asserted).
 
-1. Notice that the G2/S5 "soft off" and the G3 "mechanical off" states
-are not sleeping states. The OS will disable the RTC_EN bit prior to
-entering the G2/S5 or G3 states regardless.
-
-.. figure:: Images/ACPI_Hardware_Specification-16.png
+.. figure:: Images/RTC_alarm.png
    :name: rtc-alarm
 
    **RTC Alarm**
@@ -911,16 +905,13 @@ supports a 99 year date and 24-hour alarm). Optional extensions are
 provided for the following features:
 
 **Day Alarm**
-   | The DAY_ALRM field points to an optional CMOS RAM location that selects
-   | the day within the month to generate an RTC alarm.
+  The DAY_ALRM field points to an optional CMOS RAM location that selects the day within the month to generate an RTC alarm.
 
 **Month Alarm**
-   | The MON_ALRM field points to an optional CMOS RAM location that selects
-   | the month within the year to generate an RTC alarm.
+  The MON_ALRM field points to an optional CMOS RAM location that selects the month within the year to generate an RTC alarm.
 
 **Centenary Value**
-   | The CENT field points to an optional CMOS RAM location that represents
-   | the centenary value of the date (thousands and hundreds of years).
+  The CENT field points to an optional CMOS RAM location that represents the centenary value of the date (thousands and hundreds of years).
 
 The RTC_STS bit may be set through the RTC interrupt (IRQ8 in IA-PC
 architecture systems). OSPM will insure that the periodic and update
@@ -934,7 +925,8 @@ information.
 
 .. list-table:: **Alarm Field Decodings within the FADT**
    :name: alarm-field-decodings-within-the-fadt
-   :widths: 10 45 45
+   :class: longtable
+   :widths: 15 45 40
 
    * - **Field**
      - **Value**
@@ -1012,7 +1004,7 @@ the ACPI model of power management by setting the SCI_EN bit (this bit
 can also be used to switch over the event mechanism as illustrated
 below):
 
-.. figure:: Images/ACPI_Hardware_Specification-17.png
+.. figure:: Images/Power_mgmt_events_to_smi_sci_control_logic.png
    :name: power-management-events-to-smisci-control-logic
 
    **Power Management Events to SMI/SCI Control Logic**
@@ -1130,76 +1122,36 @@ hardware feature, then software treats these bits as ignored.
 
 .. list-table:: **PM1 Status Registers Fixed Hardware Feature Status Bits**
    :name: pm1-status-registers-fixed-hardware-feature-status-bits
-   :widths: auto
+   :class: longtable
+   :widths: 10 25 65
 
    * - **Bit**
      - **Name**
      - **Description**
    * - 0
      - TMR_STS
-     - | This is the timer carry status bit. This bit gets set any time the most significant bit
-       | of a 24/32-bit counter changes from clear to set or set to clear. While TMR_EN and
-       | TMR_STS are set, an interrupt event is raised.
+     - This is the timer carry status bit. This bit gets set any time the most significant bit of a 24/32-bit counter changes from clear to set or set to clear. While TMR_EN and TMR_STS are set, an interrupt event is raised.
    * - 1-3
      - *Reserved*
      - Reserved
    * - 4
      - BM_STS
-     - | This is the bus master status bit. This bit is set any time a system bus master
-       | requests the system bus, and can only be cleared by writing a "1" to this bit
-       | position. Notice that this bit reflects bus master activity, not CPU activity (this bit
-       | monitors any bus master that can cause an incoherent cache for a processor in the
-       | C3 state when the bus master performs a memory transaction).
+     - This is the bus master status bit. This bit is set any time a system bus master requests the system bus, and can only be cleared by writing a "1" to this bit position. Notice that this bit reflects bus master activity, not CPU activity (this bit monitors any bus master that can cause an incoherent cache for a processor in the C3 state when the bus master performs a memory transaction).
    * - 5
      - GBL_STS
-     - | This bit is set when an SCI is generated due to the platform runtime firmware
-       | wanting the attention of the SCI handler. Platform runtime firmware will have a
-       | control bit (somewhere within its address space) that will raise an SCI and set this
-       | bit. This bit is set in response to the platform runtime firmware releasing control of
-       | the Global Lock and having seen the pending bit set.
+     - This bit is set when an SCI is generated due to the platform runtime firmware wanting the attention of the SCI handler. Platform runtime firmware will have a control bit (somewhere within its address space) that will raise an SCI and set this bit. This bit is set in response to the platform runtime firmware releasing control of the Global Lock and having seen the pending bit set.
    * - 6-7
      - *Reserved*
      - Reserved. These bits always return a value of zero.
    * - 8
      - PWRBTN_STS
-     - | This optional bit is set when the Power Button is pressed. In the system working
-       | state, while PWRBTN_EN and PWRBTN_STS are both set, an interrupt event is
-       | raised. In the sleep or soft-off state, a wake event is generated when the power
-       | button is pressed (regardless of the PWRBTN_EN bit setting). This bit is only set by
-       | hardware and can only be reset by software writing a "1" to this bit position.
-       | ACPI defines an optional mechanism for unconditional transitioning a system that
-       | has stopped working from the G0 working state into the G2 soft-off state called
-       | the power button override. If the Power Button is held active for more than four
-       | seconds, this bit is cleared by hardware and the system transitions into the G2/S5
-       | Soft Off state (unconditionally).
-       | Support for the power button is indicated by the PWR_BUTTON flag in the FADT
-       | being reset (zero). If the PWR_BUTTON flag is set or a power button device object
-       | is present in the ACPI Namespace, then this bit field is ignored by OSPM.
-       | If the power button was the cause of the wake (from an S1-S4 state), then this bit
-       | is set prior to returning control to OSPM.
+     - This optional bit is set when the Power Button is pressed. In the system working state, while PWRBTN_EN and PWRBTN_STS are both set, an interrupt event is raised. In the sleep or soft-off state, a wake event is generated when the power button is pressed (regardless of the PWRBTN_EN bit setting). This bit is only set by hardware and can only be reset by software writing a "1" to this bit position. ACPI defines an optional mechanism for unconditional transitioning a system that has stopped working from the G0 working state into the G2 soft-off state called the power button override. If the Power Button is held active for more than four seconds, this bit is cleared by hardware and the system transitions into the G2/S5 Soft Off state (unconditionally). Support for the power button is indicated by the PWR_BUTTON flag in the FADT being reset (zero). If the PWR_BUTTON flag is set or a power button device object is present in the ACPI Namespace, then this bit field is ignored by OSPM. If the power button was the cause of the wake (from an S1-S4 state), then this bit is set prior to returning control to OSPM.
    * - 9
      - SLPBTN_STS
-     - | This optional bit is set when the sleep button is pressed. In the system working
-       | state, while SLPBTN_EN and SLPBTN_STS are both set, an interrupt event is raised.
-       | In the sleep or soft-off states a wake event is generated when the sleeping button
-       | is pressed and the SLPBTN_EN bit is set. This bit is only set by hardware and can
-       | only be reset by software writing a "1" to this bit position.
-       | Support for the sleep button is indicated by the SLP_BUTTON flag in the FADT
-       | being reset (zero). If the SLP_BUTTON flag is set or a sleep button device object is
-       | present in the ACPI Namespace, then this bit field is ignored by OSPM.
-       | If the sleep button was the cause of the wake (from an S1-S4 state), then this bit is
-       | set prior to returning control to OSPM.
+     - This optional bit is set when the sleep button is pressed. In the system working state, while SLPBTN_EN and SLPBTN_STS are both set, an interrupt event is raised. In the sleep or soft-off states a wake event is generated when the sleeping button is pressed and the SLPBTN_EN bit is set. This bit is only set by hardware and can only be reset by software writing a "1" to this bit position. Support for the sleep button is indicated by the SLP_BUTTON flag in the FADT being reset (zero). If the SLP_BUTTON flag is set or a sleep button device object is present in the ACPI Namespace, then this bit field is ignored by OSPM. If the sleep button was the cause of the wake (from an S1-S4 state), then this bit is set prior to returning control to OSPM.
    * - 10
      - RTC_STS
-     - | This optional bit is set when the RTC generates an alarm (asserts the RTC IRQ
-       | signal). Additionally, if the RTC_EN bit is set then the setting of the RTC_STS bit will
-       | generate a power management event (an SCI, SMI, or resume event). This bit is
-       | only set by hardware and can only be reset by software writing a "1" to this bit
-       | position.
-       | If the RTC was the cause of the wake (from an S1-S3 state), then this bit is set prior
-       | to returning control to OSPM. If the RTC_S4 flag within the FADT is set, and the
-       | RTC was the cause of the wake from the S4 state), then this bit is set prior to
-       | returning control to OSPM.
+     - This optional bit is set when the RTC generates an alarm (asserts the RTC IRQ  signal). Additionally, if the RTC_EN bit is set then the setting of the RTC_STS bit will generate a power management event (an SCI, SMI, or resume event). This bit is only set by hardware and can only be reset by software writing a '1' to this bit position.  If the RTC was the cause of the wake (from an S1-S3 state), then this bit is set prior to returning control to OSPM. If the RTC_S4 flag within the FADT is set, and the RTC was the cause of the wake from the S4 state), then this bit is set prior to returning control to OSPM.
    * - 11
      - Ignore
      - This bit field is ignored by software.
@@ -1208,28 +1160,10 @@ hardware feature, then software treats these bits as ignored.
      - Reserved. These bits always return a value of zero.
    * - 14
      - PCIEXP_WAKE_STS
-     - | This bit is optional for chipsets that implement PCI Express.
-       | This bit is set by hardware to indicate that the system woke due to a PCI Express
-       | wakeup event. A PCI Express wakeup event is defined as the PCI Express WAKE#
-       | pin being active , one or more of the PCI Express ports being in the beacon state,
-       | or receipt of a PCI Express PME message at a root port. This bit should only be set
-       | when one of these events causes the system to transition from a non-S0 system
-       | power state to the S0 system power state. This bit is set independent of the state
-       | of the PCIEXP_WAKE_DIS bit.
-       | Software writes a 1 to clear this bit. If the WAKE# pin is still active during the write,
-       | one or more PCI Express ports is in the beacon state or the PME message received
-       | indication has not been cleared in the root port, then the bit will remain active (i.e.
-       | all inputs to this bit are level-sensitive).
-       |
-       | Note: This bit does not itself cause a wake event or prevent entry to a sleeping
-       | state. Thus if the bit is 1 and the system is put into a sleeping state, the system will
-       | not automatically wake.
+     - This bit is optional for chipsets that implement PCI Express. This bit is set by hardware to indicate that the system woke due to a PCI Expressv wakeup event. A PCI Express wakeup event is defined as the PCI Express WAKE# pin being active , one or more of the PCI Express ports being in the beacon state, or receipt of a PCI Express PME message at a root port. This bit should only be set when one of these events causes the system to transition from a non-S0 system power state to the S0 system power state. This bit is set independent of the state of the PCIEXP_WAKE_DIS bit. Software writes a 1 to clear this bit. If the WAKE# pin is still active during the write, one or more PCI Express ports is in the beacon state or the PME message received indication has not been cleared in the root port, then the bit will remain active (i.e. all inputs to this bit are level-sensitive).  Note: This bit does not itself cause a wake event or prevent entry to a sleeping state. Thus if the bit is 1 and the system is put into a sleeping state, the system will not automatically wake.
    * - 15
      - WAK_STS
-     - | This bit is set when the system is in the sleeping state and an enabled wake event
-       | occurs. Upon setting this bit system will transition to the working state. This bit is
-       | set by hardware and can only be cleared by software writing a "1" to this bit
-       | position.
+     - This bit is set when the system is in the sleeping state and an enabled wake event occurs. Upon setting this bit system will transition to the working state. This bit is set by hardware and can only be cleared by software writing a "1" to this bit position.
 
 
 .. _pm1enable-registers:
@@ -1266,69 +1200,39 @@ hardware feature, then software treats the enable bits as write as zero.
 
 .. list-table:: **PM1 Enable Registers Fixed Hardware Feature Enable Bits**
    :name: pm1-enable-registers-fixed-hardware-feature-enable-bits
-   :widths: 10 10 30
+   :class: longtable
+   :widths: 10 24 66
 
    * - **Bit**
      - **Name**
      - **Description**
    * - 0
      - TMR_EN
-     - | This is the timer carry interrupt enable bit. When this bit is set then an SCI
-       | event is generated anytime the TMR_STS bit is set. When this bit is reset
-       | then no interrupt is generated when the TMR_STS bit is set.
+     - This is the timer carry interrupt enable bit. When this bit is set then an SCI event is generated anytime the TMR_STS bit is set. When this bit is reset then no interrupt is generated when the TMR_STS bit is set.
    * - 1-4
      - *Reserved*
      - Reserved. These bits always return a value of zero.
    * - 5
      - GBL_EN
-     - | The global enable bit. When both the GBL_EN bit and the GBL_STS bit are
-       | set, an SCI is raised.
+     - The global enable bit. When both the GBL_EN bit and the GBL_STS bit are set, an SCI is raised.
    * - 6-7
      - *Reserved*
      - Reserved
    * - 8
      - PWRBTN_EN
-     - | This optional bit is used to enable the setting of the PWRBTN_STS bit to
-       | generate a power management event (SCI or wake). The PWRBTN_STS bit is
-       | set anytime the power button is asserted. The enable bit does not have to
-       | be set to enable the setting of the PWRBTN_STS bit by the assertion of the
-       | power button (see description of the power button hardware).
-       | Support for the power button is indicated by the PWR_BUTTON flag in the
-       | FADT being reset (zero). If the PWR_BUTTON flag is set or a power button
-       | device object is present in the ACPI Namespace, then this bit field is ignored
-       | by OSPM.
+     - This optional bit is used to enable the setting of the PWRBTN_STS bit to generate a power management event (SCI or wake). The PWRBTN_STS bit is set anytime the power button is asserted. The enable bit does not have to be set to enable the setting of the PWRBTN_STS bit by the assertion of the power button (see description of the power button hardware). Support for the power button is indicated by the PWR_BUTTON flag in the FADT being reset (zero). If the PWR_BUTTON flag is set or a power button device object is present in the ACPI Namespace, then this bit field is ignored  by OSPM.
    * - 9
      - SLPBTN_EN
-     - | This optional bit is used to enable the setting of the SLPBTN_STS bit to
-       | generate a power management event (SCI or wake). The SLPBTN_STS bit is
-       | set anytime the sleep button is asserted. The enable bit does not have to be
-       | set to enable the setting of the SLPBTN_STS bit by the active assertion of the
-       | sleep button (see description of the sleep button hardware).
-       | Support for the sleep button is indicated by the SLP_BUTTON flag in the
-       | FADT being reset (zero). If the SLP_BUTTON flag is set or a sleep button
-       | device object is present in the ACPI Namespace, then this bit field is ignored
-       | by OSPM.
+     - This optional bit is used to enable the setting of the SLPBTN_STS bit to generate a power management event (SCI or wake). The SLPBTN_STS bit is set anytime the sleep button is asserted. The enable bit does not have to be set to enable the setting of the SLPBTN_STS bit by the active assertion of the sleep button (see description of the sleep button hardware). Support for the sleep button is indicated by the SLP_BUTTON flag in the FADT being reset (zero). If the SLP_BUTTON flag is set or a sleep button device object is present in the ACPI Namespace, then this bit field is ignored by OSPM.
    * - 10
      - RTC_EN
-     - | This optional bit is used to enable the setting of the RTC_STS bit to generate
-       | a wake event. The RTC_STS bit is set any time the RTC generates an alarm.
+     - This optional bit is used to enable the setting of the RTC_STS bit to generate a wake event. The RTC_STS bit is set any time the RTC generates an alarm.
    * - 11-13
      - *Reserved*
      - Reserved. These bits always return a value of zero.
    * - 14
      - PCIEXP_WAKE_DIS
-     - | This bit is optional for chipsets that implement PCI Express.
-       |
-       | This bit disables the inputs to the PCIEXP_WAKE_STS bit in the PM1 Status
-       | register from waking the system. Modification of this bit has no impact on
-       | the value of the PCIEXP_WAKE_STS bit. PCIEXP_WAKE_DIS bit. Software
-       | writes a 1 to clear this bit. If the WAKE# pin is still active during the write,
-       | one or more PCI Express ports is in the beacon state or the PME message
-       | received indication has not been cleared in the root port, then the bit will
-       | remain active (i.e. all inputs to this bit are level-sensitive). Note: This bit
-       | does not itself cause a wake event or prevent entry to a sleeping state. Thus
-       | if the bit is 1 and the system is put into a sleeping state, the system will not
-       | automatically wake.
+     - This bit is optional for chipsets that implement PCI Express.  This bit disables the inputs to the PCIEXP_WAKE_STS bit in the PM1 Status register from waking the system. Modification of this bit has no impact on the value of the PCIEXP_WAKE_STS bit. PCIEXP_WAKE_DIS bit. Software writes a 1 to clear this bit. If the WAKE# pin is still active during the write, one or more PCI Express ports is in the beacon state or the PME message received indication has not been cleared in the root port, then the bit will remain active (i.e. all inputs to this bit are level-sensitive). Note: This bit does not itself cause a wake event or prevent entry to a sleeping state. Thus if the bit is 1 and the system is put into a sleeping state, the system will not automatically wake.
    * - 15
      - *Reserved*
      - Reserved. These bits always return a value of zero.
@@ -1377,6 +1281,7 @@ hardware feature, then software treats these bits as ignored.
 
 .. list-table:: **PM1 Control Registers Fixed Hardware Feature Control Bits**
    :name: pm1-control-registers-fixed-hardware-feature-control-bits
+   :class: longtable
    :widths: 10 10 30
 
    * - **Bit**
@@ -1384,25 +1289,13 @@ hardware feature, then software treats these bits as ignored.
      - **Description**
    * - 0
      - SCI_EN
-     - | Selects the power management event to be either an SCI or SMI interrupt for the
-       | following events. When this bit is set, then power management events will
-       | generate an SCI interrupt. When this bit is reset power management events will
-       | generate an SMI interrupt. It is the responsibility of the hardware to set or reset
-       | this bit. OSPM always preserves this bit position.
+     - Selects the power management event to be either an SCI or SMI interrupt for the following events. When this bit is set, then power management events will generate an SCI interrupt. When this bit is reset power management events will generate an SMI interrupt. It is the responsibility of the hardware to set or reset this bit. OSPM always preserves this bit position.
    * - 1
      - BM_RLD
-     - | When set, this bit allows the generation of a bus master request to cause any
-       | processor in the C3 state to transition to the C0 state. When this bit is reset, the
-       | generation of a bus master request does not affect any processor in the C3 state.
+     - When set, this bit allows the generation of a bus master request to cause any processor in the C3 state to transition to the C0 state. When this bit is reset, the generation of a bus master request does not affect any processor in the C3 state.
    * - 2
      - GBL_RLS
-     - | This write-only bit is used by the ACPI software to raise an event to the platform
-       | runtime firmware, that is, generates an SMI to pass execution control to the
-       | platform runtime firmware for IA-PC platforms. Platform runtime firmware
-       | software has a corresponding enable and status bit to control its ability to
-       | receive ACPI events (for example, BIOS_EN and BIOS_STS). The GBL_RLS bit is set
-       | by OSPM to indicate a release of the Global Lock and the setting of the pending
-       | bit in the FACS memory structure.
+     - This write-only bit is used by the ACPI software to raise an event to the platform runtime firmware, that is, generates an SMI to pass execution control to the platform runtime firmware for IA-PC platforms. Platform runtime firmware software has a corresponding enable and status bit to control its ability to receive ACPI events (for example, BIOS_EN and BIOS_STS). The GBL_RLS bit is set by OSPM to indicate a release of the Global Lock and the setting of the pending bit in the FACS memory structure.
    * - 8:3
      - *Reserved*
      - Reserved. These bits are reserved by OSPM.
@@ -1411,17 +1304,10 @@ hardware feature, then software treats these bits as ignored.
      - Software ignores this bit field.
    * - 12:10
      - SLP_TYPx
-     - | Defines the type of sleeping or soft-off state the system enters when the SLP_EN
-       | bit is set to one. This 3-bit field defines the type of hardware sleep state the
-       | system enters when the SLP_EN bit is set. The \_Sx object contains 3-bit binary
-       | values associated with the respective sleeping state (as described by the object).
-       | OSPM takes the two values from the \_Sx object and programs each value into
-       | the respective SLP_TYPx field.
+     - Defines the type of sleeping or soft-off state the system enters when the SLP_EN bit is set to one. This 3-bit field defines the type of hardware sleep state the system enters when the SLP_EN bit is set. The \_Sx object contains 3-bit binary values associated with the respective sleeping state (as described by the object). OSPM takes the two values from the \_Sx object and programs each value into the respective SLP_TYPx field.
    * - 13
      - SLP_EN
-     - | This is a write-only bit and reads to it always return a zero. Setting this bit causes
-       | the system to sequence into the sleeping state associated with the SLP_TYPx
-       | fields programmed with the values from the \_Sx object.
+     - This is a write-only bit and reads to it always return a zero. Setting this bit causes the system to sequence into the sleeping state associated with the SLP_TYPx fields programmed with the values from the \_Sx object.
    * - 15:14
      - *Reserved*
      - Reserved. This field always returns zero.
@@ -1460,20 +1346,10 @@ hardware feature, then software treats these bits as ignored.
      - **Description**
    * - TMR_VAL
      - 23:0
-     - | This read-only field returns the running count of the power management timer.
-       | This is a 24-bit counter that runs off a 3.579545-MHz clock and counts while in
-       | the S0 working system state. The starting value of the timer is undefined, thus
-       | allowing the timer to be reset (or not) by any transition to the S0 state from any
-       | other state. The timer is reset (to any initial value), and then continues counting
-       | until the system's 14.31818 MHz clock is stopped upon entering its Sx state. If
-       | the clock is restarted without a reset, then the counter will continue counting
-       | from where it stopped.
+     - This read-only field returns the running count of the power management timer. This is a 24-bit counter that runs off a 3.579545-MHz clock and counts while in the S0 working system state. The starting value of the timer is undefined, thus allowing the timer to be reset (or not) by any transition to the S0 state from any other state. The timer is reset (to any initial value), and then continues counting until the system's 14.31818 MHz clock is stopped upon entering its Sx state. If the clock is restarted without a reset, then the counter will continue counting from where it stopped.
    * - E_TMR_VAL
      - 31:24
-     - | This read-only field returns the upper eight bits of a 32-bit power management
-       | timer. If the hardware supports a 32-bit timer, then this field will return the
-       | upper eight bits; if the hardware supports a 24-bit timer then this field returns
-       | all zeros.
+     - This read-only field returns the upper eight bits of a 32-bit power management timer. If the hardware supports a 32-bit timer, then this field will return the upper eight bits; if the hardware supports a 24-bit timer then this field returns all zeros.
 
 
 .. _pm2-control-pm2_cnt:
@@ -1509,11 +1385,7 @@ hardware feature, then software treats these bits as ignored.
      - **Description**
    * - 0
      - ARB_DIS
-     - | This bit is used to enable and disable the system arbiter. When this bit is CLEAR
-       | the system arbiter is enabled and the arbiter can grant the bus to other bus
-       | masters. When this bit is SET the system arbiter is disabled and the default CPU
-       | has ownership of the system.
-       | OSPM clears this bit when using the C0, C1 and C2 power states.
+     - This bit is used to enable and disable the system arbiter. When this bit is CLEAR the system arbiter is enabled and the arbiter can grant the bus to other bus masters. When this bit is SET the system arbiter is disabled and the default CPU has ownership of the system. OSPM clears this bit when using the C0, C1 and C2 power states.
    * - >0
      - *Reserved*
      - *Reserved*
@@ -1567,8 +1439,7 @@ value).
      - Possible locations for the clock throttling value.
    * - 4
      - THT_EN
-     - | This bit enables clock throttling of the clock as set in the CLK_VAL field. THT_EN bit
-       | must be reset LOW when changing the CLK_VAL field (changing the duty setting).
+     - This bit enables clock throttling of the clock as set in the CLK_VAL field. THT_EN bit must be reset LOW when changing the CLK_VAL field (changing the duty setting).
    * - 31:5
      - CLK_VAL
      - Possible locations for the clock throttling value.
@@ -1602,8 +1473,7 @@ This register is accessed as a byte.
      - **Description**
    * - 7:0
      - P_LVL2
-     - | Reads to this register return all zeros; writes to this register have no effect. Reads
-       | to this register also generate an "enter a C2 power state" to the clock control logic.
+     - Reads to this register return all zeros; writes to this register have no effect. Reads to this register also generate an "enter a C2 power state" to the clock control logic.
 
 
 .. _processor-lvl3-register-p_lvl3-8:
@@ -1704,7 +1574,7 @@ Register_Bit_Offset must be 0.
 
 .. list-table:: **Sleep Control Register**
    :name: sleep-control-register
-   :widths: auto
+   :widths: 15 10 10 75
 
    * - **Field Name**
      - **Bit Length**
@@ -1721,20 +1591,11 @@ Register_Bit_Offset must be 0.
    * - SLP_TYPx
      - 3
      - 2
-     - | Defines the type of sleeping state the system enters when the
-       | SLP_EN bit is set to one. This 3-bit field defines the type of
-       | hardware sleep state the system enters when the SLP_EN bit is set.
-       | The \_Sx object contains 3-bit binary values associated with the
-       | respective sleeping state (as described by the object). OSPM takes
-       | the HW-reduced Sleep Type value from the _SX object and
-       | programs it into the SLP_TYPx field.
+     - Defines the type of sleeping state the system enters when the SLP_EN bit is set to one. This 3-bit field defines the type of hardware sleep state the system enters when the SLP_EN bit is set. The \_Sx object contains 3-bit binary values associated with the respective sleeping state (as described by the object). OSPM takes the HW-reduced Sleep Type value from the _SX object and programs it into the SLP_TYPx field.
    * - SLP_EN
      - 1
      - 5
-     - | This is a write-only bit and reads to it always return a zero. Setting
-       | this bit causes the system to sequence into the sleeping state
-       | associated with the SLP_TYPx fields programmed with the values
-       | from the \_Sx object.
+     - This is a write-only bit and reads to it always return a zero. Setting this bit causes the system to sequence into the sleeping state associated with the SLP_TYPx fields programmed with the values from the \_Sx object.
    * - *Reserved*
      - 2
      - 6
@@ -1765,10 +1626,7 @@ Register_Bit_Offset must be 0.
    * - WAK_STS
      - 1
      - 7
-     - | This bit is set when the system is in the sleeping state and an
-       | enabled wake event occurs. Upon setting this bit system will
-       | transition to the working state. This bit is set by hardware and can
-       | only be cleared by software writing a "1" to this bit position.
+     - This bit is set when the system is in the sleeping state and an enabled wake event occurs. Upon setting this bit system will transition to the working state. This bit is set by hardware and can only be cleared by software writing a "1" to this bit position.
 
 
 .. _generic-hardware-registers:
@@ -1815,11 +1673,11 @@ embedded controller.
    interrupt in the embedded controller (represented by the EXTSMI#
    signal).
 
-.. _example-of-general-purpose-vs.-generic-hardware-events:
+.. figure:: Images/General_purpose_vs_generic_hardware_events.PNG
+   :name: example-of-general-purpose-vs.-generic-hardware-events
+   :scale: 80 %
 
-.. figure:: Images/ACPI_Hardware_Specification-18.png
-
-   Example of General-Purpose vs. Generic Hardware Events
+   **Example of General-Purpose vs. Generic Hardware Events**
 
 At the top level, the generic events in the GPEx_STS register are the:
 
@@ -1889,16 +1747,7 @@ use by OEMs that use a proprietary "control method" battery interface.
 General-Purpose Event Register Blocks
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-ACPI supports up to two general-purpose register blocks as described in
-the FADT (see :ref:`acpi-software-programming-model` ) and an arbitrary number of additional GPE blocks
-described as devices within the ACPI namespace. Each register block
-contains two registers: an enable and a status register. Each register
-block is 32-bit aligned. Each register in the block is accessed as a
-byte. It is up to the specific design to determine if these bits retain
-their context across sleeping or soft-off states. If they lose their
-context across a sleeping or soft-off state, then platform boot firmware
-resets the respective enable bit prior to passing control to the OS upon
-waking.
+ACPI supports up to two general-purpose register blocks as described in the FADT (see :ref:`acpi-software-programming-model` ), and an arbitrary number of additional GPE blocks described as devices within the ACPI namespace. Each register block contains two registers: an enable and a status register. Each register block is 32-bit aligned. Each register in the block is accessed as a byte. It is up to the specific design to determine if these bits retain their context across sleeping or soft-off states. If they lose their context across a sleeping or soft-off state, then platform boot firmware resets the respective enable bit prior to passing control to the OS upon waking.
 
 
 .. _general-purpose-event-0-register-block:
@@ -2065,7 +1914,7 @@ clear the status, and then notify OSPM of the event.
 
 Example hardware and ASL code is shown below for such a design.
 
-.. figure:: Images/ACPI_Hardware_Specification-19.png
+.. figure:: Images/Generic_address_space_lid_switch_logic.PNG
    :name: example-generic-address-space-lid-switch-logic
 
    **Example Generic Address Space Lid Switch Logic**
@@ -2194,6 +2043,3 @@ platforms. A fan is defined as a device with the Plug and Play ID of
 the fan.
 
 For more information, see :ref:`acpi-defined-devices-and-device-specific-objects`.
-
-
-.. <end of file>

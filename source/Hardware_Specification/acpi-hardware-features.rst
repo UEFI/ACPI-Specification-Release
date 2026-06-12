@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _acpi-hardware-features:
 
 ACPI Hardware Features

@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _smart-battery-subsystems:
 
 Smart Battery Subsystems
@@ -214,7 +216,7 @@ interface. These are summarized below:
 
 .. list-table:: **Smart Battery Objects**
    :name: smart-battery-objects-table
-   :widths: auto
+   :widths: 15 85
 
    *
      - **Object**
@@ -225,7 +227,7 @@ interface. These are summarized below:
    *
      - \_SBS
      - This is the Smart Battery named object that contains a DWORD. This named object returns the configuration of the Smart Battery.
-	 
+
 
 .. _sbs-smart-battery-subsystem:
 
@@ -240,13 +242,13 @@ Battery Selector is present. If 0, then the Smart Battery driver assumes
 a single Smart Battery and neither a Smart Battery System Manager nor
 Smart Battery Selector is present.
 
-The DWORD returned by \_SBS is encoded as follows::
+The DWORD returned by \_SBS is encoded as follows:
 
-  0 - Maximum of one Smart Battery and no Smart Battery System Manager or Smart Battery Selector.
-  1 - Maximum of one Smart Battery and a Smart Battery System Manager or Smart Battery Selector.
-  2 - Maximum of two Smart Batteries and a Smart Battery System Manager or Smart Battery Selector.
-  3 - Maximum of three Smart Batteries and a Smart Battery System Manager or Smart Battery Selector.
-  4 - Maximum of four Smart Batteries and a Smart Battery System Manager or Smart Battery Selector.
+* 0 - Maximum of one Smart Battery and no Smart Battery System Manager or Smart Battery Selector.
+* 1 - Maximum of one Smart Battery and a Smart Battery System Manager or Smart Battery Selector.
+* 2 - Maximum of two Smart Batteries and a Smart Battery System Manager or Smart Battery Selector.
+* 3 - Maximum of three Smart Batteries and a Smart Battery System Manager or Smart Battery Selector.
+* 4 - Maximum of four Smart Batteries and a Smart Battery System Manager or Smart Battery Selector.
 
 **Arguments:**
 
@@ -254,13 +256,13 @@ None
 
 **Return Value:**
 
-An Integer containing the Smart Battery subsystem configuration::
+An Integer containing the Smart Battery subsystem configuration:
 
-  0 - Maximum 1 Smart Battery, system manager/selector not present
-  1 - Maximum 1 Smart Battery, system manager/selector present
-  2 - Maximum 2 Smart Batteries, system manager/selector present
-  3 - Maximum 3 Smart Batteries, system manager/selector present
-  4 - Maximum 4 Smart Batteries, system manager/selector present
+* 0 - Maximum 1 Smart Battery, system manager/selector not present
+* 1 - Maximum 1 Smart Battery, system manager/selector present
+* 2 - Maximum 2 Smart Batteries, system manager/selector present
+* 3 - Maximum 3 Smart Batteries, system manager/selector present
+* 4 - Maximum 4 Smart Batteries, system manager/selector present
 
 The maximum number of batteries is for the entire system. Therefore, if
 the platform is capable of supporting four batteries, but only two are
@@ -298,6 +300,7 @@ implementation is illustrated below:
 
 .. figure:: Power_Source_and_Power_Meter_Devices-3.png
    :name: single-smart-battery-subsystem
+   :scale: 75 %
 
    **Single Smart Battery Subsystem**
 
@@ -313,26 +316,27 @@ events on query value 0x30.
 In this example the Smart Battery subsystem only supports a single Smart
 Battery. The ASL code for describing this interface is shown below:
 
-.. Code-block::
+.. Code-block-asl:: 
 
    Device (EC0) {
       Name (_HID, EISAID("PNP0C09"))
       Name (_CRS,
-         ResourceTemplate () {                              // port 0x62 and 0x66
+         ResourceTemplate () {                // port 0x62 and 0x66
             IO (Decode16, 0x62, 0x62, 0, 1),
             IO (Decode16, 0x66, 0x66, 0, 1)
          }
       )
       Name (_GPE, 0)
       Device (SMB0) {
-         Name (_HID, "ACPI0001")                            // Smart Battery Host Controller
-         Name (_EC, 0x8030)                                 // EC offset (0x80), Query (0x30)
-         Device (SBS0){                                     // Smart Battery Subsystem
-            Name (_HID, "ACPI0002")                         // Smart Battery Subsystem ID
-            Name(_SBS, 0x1)                                 // Indicates support for one battery
-         }                                                  // end of SBS0
-      }                                                     // end of SMB0
-   }                                                        // end of EC
+         Name (_HID, "ACPI0001")              // Smart Battery Host Controller
+         Name (_EC, 0x8030)                   // EC offset (0x80), Query (0x30)
+         Device (SBS0){                       // Smart Battery Subsystem
+            Name (_HID, "ACPI0002")           // Smart Battery Subsystem ID
+            Name(_SBS, 0x1)                   // Indicates support for one battery
+         }                                    // end of SBS0
+      }                                       // end of SMB0
+   }                                          // end of EC
+
 
 .. _multiple-smart-battery-subsystem-example:
 
@@ -371,20 +375,17 @@ describing this interface is shown below:
 
    Name (_HID, EISAID("PNP0C09"))
       Name (_CRS,
-         ResourceTemplate () {                           // port 0x100 and 0x101
+         ResourceTemplate () {             // port 0x100 and 0x101
             IO(Decode16, 0x100, 0x100, 0, 2)
          }
       )
       Name (_GPE, 1)
       Device (SMB1) {
-         Name (_HID, "ACPI0001")                         // Smart Battery Host Controller
-         Name (_EC, 0x9031)                              // EC offset (0x90), Query (0x31)
-         Device (SBS1){                                  // Smart Battery Subsystem
-            Name (_HID, "ACPI0002")                      // Smart Battery Subsystem ID
-            Name (_SBS, 0x3)                             // Indicates support for three batteries
-         } // end of SBS1
-      } // end of SMB1
-   } // end of EC
-
-
-.. <end of file>
+         Name (_HID, "ACPI0001")           // Smart Battery Host Controller
+         Name (_EC, 0x9031)                // EC offset (0x90), Query (0x31)
+         Device (SBS1){                    // Smart Battery Subsystem
+            Name (_HID, "ACPI0002")        // Smart Battery Subsystem ID
+            Name (_SBS, 0x3)               // Indicates support for three batteries
+         }                                 // end of SBS1
+      }                                    // end of SMB1
+   }                                       // end of EC

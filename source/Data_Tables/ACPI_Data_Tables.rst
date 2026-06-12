@@ -1,7 +1,9 @@
+.. highlight:: none
+
 .. _acpi-data-tables-and-table-definition-language:
 
 ACPI Data Tables and Table Definition Language
-==============================================
+===============================================
 
 There are two fundamental types of ACPI tables:
 
@@ -23,6 +25,7 @@ or TDL) that can be used to generate any ACPI data table. It simplifies
 the table generation for platform firmware vendors and can automatically
 generate fields such as table lengths, subtable lengths, checksums, flag
 fields, etc.
+
 
 .. _types-of-acpi-data-tables:
 
@@ -54,6 +57,7 @@ An additional goal of TDL is to support the output of a disassembler
 that formats an existing table into TDL. This enables
 disassembler/change/compile operations.
 
+
 .. _acpi-table-definition-language-specification:
 
 ACPI Table Definition Language Specification
@@ -61,8 +65,8 @@ ACPI Table Definition Language Specification
 
 The following section defines the ACPI Table Definition Language (TDL).
 The grammar notation follows the same rules as the ASL source language
-(See :ref:`asl-grammar-notation`) Full definition of the various data
-types follows the grammar specification.
+(See :numref:`asl-grammar-notation`). Full definition of the various data
+types follows the ASL grammar specification.
 
 .. _overview-of-the-table-definition-language-tdl:
 
@@ -71,18 +75,18 @@ Overview of the Table Definition Language (TDL)
 
 Most ACPI tables share the following structure (all except FACS):
 
--  A common, 36 byte header containing the table signature, length,
-   checksum, revision, and other data.
+-  A common, 36 byte header containing the table signature, length, checksum, revision, and other data.
 -  A table body which contains the specific table data.
 
 The Table Definition Language allows the definition of an ACPI table via
 a collection of fields. Each line of TDL source code is a field, and
 corresponds to a single data item in the definition of the table.
 
-For example, the C definition of the common ACPI table header is as
-follows:
+For example, the C definition of the common ACPI table header is as follows:
 
-.. code-block:: c
+.. highlight:: none
+
+.. code-block:: 
 
     typedef struct acpi_table_header
     {
@@ -131,148 +135,210 @@ field names::
    Also, the field names are output by a disassembler that formats
    existing tables into TDL code.
 
+
 .. _tdl-grammar-specification:
 
 TDL Grammar Specification
 #########################
 
-.. code-block::
-
-   //
    // Root Term
-   //
+
+.. _DataTable:
+
    DataTable :=
-   FieldList
-   
-   //
+     FieldList_
+
    // Field Terms
-   //
+
+.. _FieldList:
+
    FieldList :=
-    Field \|
-    <field fieldlist>
+    Field \| <field_ fieldlist_>
+
+.. _Field:
 
    Field :=
-    <fielddefinition optionalfieldcomment> \|
-    CommentField
+    <fielddefinition_ optionalfieldcomment_> \| CommentField_
+
+.. _FieldDefinition:
 
    FieldDefinition :=
-    // Fields for predefined (known) ACPI tables
 
-    <optionalfieldname ':' fieldvalue> \|
- 
- // Generic data types (used for custom or undefined ACPI tables)
+     | // Fields for predefined (known) ACPI tables
+     |
+     |   <OptionalFieldName_ ':' FieldValue_> \|
+     |
+     | // Generic data types (used for custom or undefined ACPI tables)
+     |
+     |   <'uint8' ':' integerexpression_>  // 8-bit unsigned integer
+     |   <'uint16' ':' integerexpression>  // 16-bit unsigned integer
+     |   <'uint24' ':' integerexpression>  // 24-bit unsigned integer
+     |   <'uint32' ':' integerexpression>  // 32-bit unsigned integer
+     |   <'uint40' ':' integerexpression>  // 40-bit unsigned integer
+     |   <'uint48' ':' integerexpression>  // 48-bit unsigned integer
+     |   <'uint56' ':' integerexpression>  // 56-bit unsigned integer
+     |   <'uint64' ':' integerexpression>  // 64-bit unsigned integer
+     |   <'string' ':' :ref:`String <data-tables-string>`>  // Quoted ASCII string
+     |   <'unicode' ':' :ref:`String <data-tables-string>`>  // quoted ascii string -> Unicode string
+     |   <'buffer' ':' byteconstlist_>     // Raw buffer of 8-bit unsigned integers
+     |   <'guid' ':' guid_>                // In GUID format
+     |   <'label' ':' label_>              // ASCII label - unquoted string
 
-    <'uint8' ':' integerexpression>  | // 8-bit unsigned integer
-    <'uint16' ':' integerexpression> | // 16-bit unsigned integer
-    <'uint24' ':' integerexpression> | // 24-bit unsigned integer
-    <'uint32' ':' integerexpression> | // 32-bit unsigned integer
-    <'uint40' ':' integerexpression> | // 40-bit unsigned integer
-    <'uint48' ':' integerexpression> | // 48-bit unsigned integer
-    <'uint56' ':' integerexpression> | // 56-bit unsigned integer
-    <'uint64' ':' integerexpression> | // 64-bit unsigned integer
-    <'string' ':' string>            | // Quoted ASCII string
-    <'unicode' ':' string>           | // quoted ascii string -> Unicode string
-    <'buffer' ':' byteconstlist>     | // Raw buffer of 8-bit unsigned integers
-    <'guid' ':' guid>                | // In GUID format
-    <'label' ':' label>                // ASCII label - unquoted string
+.. _OptionalFieldName:
 
    OptionalFieldName :=
-    Nothing |
-    AsciiCharList                      // Optional field name/description
+    Nothing | AsciiCharList_       // Optional field name/description
+
+.. _FieldValue:
 
    FieldValue :=
-    IntegerExpression | String | Buffer | Flags | Label
+    IntegerExpression_ | :ref:`String <Data-Tables-String>` | Buffer_ | Flags_ | Label_
+
+.. _OptionalFieldComment:
 
    OptionalFieldComment :=
     Nothing |
-    <'[' asciicharlist ']'>
+    <'[' asciicharlist_ ']'>
+
+.. _CommentField:
 
    CommentField :=
-    <'//' asciicharlist newline> |
+    <'//' asciicharlist_ newline_> |
     <'/*' asciicharlist '*/'> |
     <'[' asciicharlist ']'>
 
-   //
+
    // Data Expressions
-   //
+
+.. _IntegerExpression:
+
    IntegerExpression :=
-    Integer |
-    <integerexpression integeroperator integerexpression> |
-    <'(' integerexpression ')'>
+    Integer | <integerexpression_ integeroperator_ integerexpression_> | 
+    <'(' integerexpression_ ')'>
 
-   //
-   // Operators below are shown in precedence order. The precedence rules
-   // are the same as the C language. Parentheses have precedence over
-   // all operators.
-   //
+
+   // Operators below are shown in precedence order. The precedence rules are the same as the C language. Parentheses have precedence over all operators.
+
+.. _IntegerOperator:
+
    IntegerOperator :=
-    '!' | '~' | '*' | '/' | '%' | '+' | '-' | '<<' | '>>' |
-    '<' | '>' | '<=' | '>=' | '==' | '!=' | '&' | '^' | '|' |
-    '&&' |'||' |
+      | '!' | '~' | '*' | '\/' | '%' | '+' | '-' | '<<' | '>>' | '<' | '>' | '<=' | '>=' | '==' | '\!=' | '&' | '^' | '\|' | '&&' | '\|\|' 
 
-   //
+
    // Data Types
-   //
+
+.. _Data-Tables-String:
+
    String :=
     <'"' asciicharlist '"'>
-   Buffer :=
-    ByteConstList
-   Guid :=
-    <dwordconst '-' wordconst '-' wordconst '-' wordconst '-' const48>
-   Label :=
-    AsciiCharList
 
-   //
+.. _Buffer:
+
+   Buffer :=
+     ByteConstList_
+
+.. _GUID:
+
+   Guid :=
+    <dwordconst_ '-' wordconst_ '-' wordconst_ '-' wordconst_ '-' const48_>
+
+.. _Label:
+
+   Label :=
+     AsciiCharList_
+
+
    // Data Terms
-   //
-   Integer :=
-    ByteConst | WordConst | Const24 | DWordConst | Const40 | Const48 | Const56 |
-    QWordConst | LabelReference
+
+.. _Integer2:
+
+   Integer :=   // duplicate definition - see previous chapter
+     ByteConst_ | WordConst_ | Const24_ | DWordConst_ | Const40_ | Const48_ | Const56_ |
+     QWordConst_ | LabelReference_
+
+.. _LabelReference:
 
    LabelReference :=
-    <'$' label>
+    <'$' label_>
+
+.. _Flags-Label:
 
    Flags :=
     OneBit | TwoBits
 
+.. _ByteConstList:
+
    ByteConstList :=
-    ByteConst |
-    <byte const ' ' byteconstlist>
+    ByteConst_ | <byteconst_ ' ' byteconstlist_>
+
+.. _AsciiCharList:
 
    AsciiCharList :=
-    Nothing |
-    PrintableAsciiChar |
-    <printableasciichar asciicharlist>
+    Nothing | PrintableAsciiChar_ | <printableasciichar_ asciicharlist_>
 
-   //
+
    // Terminals
-   //
+
+.. _ByteConst:
+
    ByteConst :=
     0x00-0xFF
+
+.. _WordConst:
+
    WordConst :=
     0x0000 - 0xFFFF
+
+.. _Const24:
+
    Const24 :=
     0x000000 - 0xFFFFFF
+
+.. _DWordConst:
+
    DWordConst :=
     0x00000000 - 0xFFFFFFFF
+
+.. _Const40:
+
    Const40 :=
     0x0000000000 - 0xFFFFFFFFFF
+
+.. _Const48:
+
    Const48 :=
     0x000000000000 - 0xFFFFFFFFFFFF
+
+.. _Const56:
+
    Const56 :=
     0x00000000000000 - 0xFFFFFFFFFFFFFF
+
+.. _QWordCOnst:
+
    QWordConst :-
     0x0000000000000000 - 0xFFFFFFFFFFFFFFFF
 
+.. _OneBit:
+
    OneBit :=
     0 - 1
+
+.. _TwoBits:
+
    TwoBits :=
     0 - 3
 
+.. _PrintableAsciiChar:
+
    PrintableAsciiChar :=
     0x20 - 0x7E
+
+.. _NewLine:
+
    NewLine :=
     '\n'
+
 
 .. _data-types:
 
@@ -304,6 +370,7 @@ Length of non-power-of-two examples::
 
  [003]     Reserved : 000000 // 24 bits
  [007] Capabilities : 00000000000000 // 56 bits
+
 
 .. _integer-expressions:
 
@@ -341,7 +408,8 @@ Supported operators (Standard C meanings, in precedence order)::
  [001]   Revision : 04 \* (4 + 7) // Byte (8-bit)
  [002] C2 Latency : 0032 + 8 // Word (16-bit)
 
-.. _flags:
+
+.. _Flags:
 
 Flags
 $$$$$
@@ -360,6 +428,7 @@ by the compiler.
 In this example, only the Polarity and Trigger Mode fields need to be
 specified to the compiler (as either zero or one). The compiler then
 creates the final 16-bit Flags field for the ACPI table.
+
 
 .. _data-types-strings:
 
@@ -382,8 +451,9 @@ character '\' refers to the root of the ACPI namespace.
 
 **Examples**::
 
-  [008]         Oem Table ID : "TEMPLATE" // Fixed length
-  [006] Processor UID String : "\CPU0 "// Variable length
+  [008]         Oem Table ID : "TEMPLATE"   // Fixed length
+  [006] Processor UID String : "\CPU0 "     // Variable length
+
 
 .. _buffers:
 
@@ -395,7 +465,7 @@ than a QWord, or the data does not fit exactly into one of the standard
 integer widths. Examples include UUIDs and byte data defined by the SLIT
 table.
 
-**Examples**::
+**Examples**:
 
   // SLIT entry
 
@@ -409,6 +479,7 @@ table.
 Each hexadecimal byte should be entered separately, separated by a
 space. The continuation character (backslash) may be used to continue
 the buffer data to more than one line.
+
 
 .. _fields-set-automatically-by-the-compiler:
 
@@ -449,6 +520,7 @@ Compiler IDs:
   current revision for iASL into the common ACPI table header for each
   table during compilation.
 
+
 .. _special-fields:
 
 Special Fields
@@ -473,13 +545,13 @@ MADT - signature is "APIC".
 
 RSDP - signature is "RSD PTR " (with trailing space)
 
+
 .. _tdl-generic-data-types:
 
 TDL Generic Data Types
 ################################
 
-The following data types are used to construct ACPI tables that are not
-predefined (known) by the TDL compiler::
+The following data types are used to construct ACPI tables that are not predefined (known) by the TDL compiler:
 
   UINT8   Generates an 8-bit unsigned integer
   UINT16  Generates a 16-bit unsigned integer
@@ -493,9 +565,8 @@ predefined (known) by the TDL compiler::
   Unicode Generates a null terminated Unicode (UTF-16) string
   Buffer  Generates a buffer of 8-bit unsigned integers
   GUID    Generates an encoded GUID in a 16-byte buffer
-  Label   Generates a Label at the current location (offset) within the table.
-          This label can be referenced within integer expressions by prepending
-          the label with a '$' sign.
+  Label   Generates a Label at the current location (offset) within the table. This label can be referenced within integer expressions by prepending the label with a '$' sign.
+
 
 .. _defining-a-known-acpi-table-in-tdl:
 
@@ -533,6 +604,7 @@ data items into a 36-byte ACPI header::
  : ""
  : 00000000
 
+
 .. _defining-an-unknown-or-new-acpi-table-in-tdl:
 
 Defining an Unknown or New ACPI table in TDL
@@ -559,6 +631,7 @@ definition of these tables using explicit data types.
      Buffer : AA 01 32 4C 77
        GUID : 11223344-5566-7788-99aa-bbccddeeff00
       Label : EndRecord
+
 
 .. _table-definition-language-examples:
 
@@ -609,6 +682,7 @@ TDL compiler::
     0030: 01 08 00 00 62 00 00 00 00 00 00 00 00 00 00 00  ....b...........
     0040: 09 5C 5F 53 42 2E 50 43 49 30 2E 45 43 00        .\_SB.PCI0.EC.
 
+
 .. _ecdt-definition-with-field-comments:
 
 ECDT Definition with Field Comments
@@ -643,6 +717,7 @@ Similar to the disassembler output but simpler::
  UID                     : 00000000
  GPE Number              : 09
  Namepath                : "\_SB.PCI0.EC"
+
 
 .. _minimal-ecdt-definition:
 
@@ -679,6 +754,7 @@ An example of a minimal ECDT definition with no Field Names::
  : 09
  : "\_SB.PCI0.EC"
 
+
 .. _generic-acpi-table-definition:
 
 Generic ACPI Table Definition
@@ -706,5 +782,3 @@ ACPI header, however::
                  UINT32 : 00000000
                   UINT8 : 12
                  String : "Hello World!"
-
-

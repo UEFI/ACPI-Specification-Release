@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _ata-controller-devices:
 
 ATA Controller Devices
@@ -20,7 +22,7 @@ the namespace for the mode in which they are operating.
 
 .. list-table:: **ATA Specific Objects**
    :name: ata-specific-objects
-   :widths: auto
+   :widths: 10 70 20
 
    *
      - **Object**
@@ -162,30 +164,30 @@ The following shows the namespace for these objects:
 
 .. Code-block::
 
-   \_SB                                                  // System bus
-      PCI0                                               // PCI bus
-         IDE1                                            // First IDE channel
-            _ADR                                         // Indicates address of the channel on the PCI bus
-            _GTM                                         // Control method to get current IDE channel settings
-            _STM                                         // Control method to set current IDE channel settings
-            _PR0                                         // Power resources needed for D0 power state
-            DRV1                                         // Drive 0
-               _ADR                                      // Indicates address of master IDE device
-               _GTF                                      // Control method to get task file
-            DRV2                                         // Drive 1
-               _ADR                                      // Indicates address of slave IDE device
-               _GTF                                      // Control method to get task file
-         IDE2                                            // Second IDE channel
-            _ADR                                         // Indicates address of the channel on the PCI bus
-            _GTM                                         // Control method to get current IDE channel settings
-            _STM                                         // Control method to set current IDE channel settings
-            _PR0                                         // Power resources needed for D0 power state
-            DRV1                                         // Drive 0
-               _ADR                                      // Indicates address of master IDE device
-               _GTF                                      // Control method to get task file
-            DRV2                                         // Drive 1
-               _ADR                                      // Indicates address of slave IDE device
-               _GTF                                      // Control method to get task file
+   \_SB               // System bus
+      PCI0            // PCI bus
+         IDE1         // First IDE channel
+            _ADR      // Indicates address of the channel on the PCI bus
+            _GTM      // Control method to get current IDE channel settings
+            _STM      // Control method to set current IDE channel settings
+            _PR0      // Power resources needed for D0 power state
+            DRV1      // Drive 0
+               _ADR   // Indicates address of master IDE device
+               _GTF   // Control method to get task file
+            DRV2      // Drive 1
+               _ADR   // Indicates address of slave IDE device
+               _GTF   // Control method to get task file
+         IDE2         // Second IDE channel
+            _ADR      // Indicates address of the channel on the PCI bus
+            _GTM      // Control method to get current IDE channel settings
+            _STM      // Control method to set current IDE channel settings
+            _PR0      // Power resources needed for D0 power state
+            DRV1      // Drive 0
+               _ADR   // Indicates address of master IDE device
+               _GTF   // Control method to get task file
+            DRV2      // Drive 1
+               _ADR   // Indicates address of slave IDE device
+               _GTF   // Control method to get task file
 
 
 The sequential order of operations is as follows:
@@ -235,17 +237,18 @@ the current settings for the IDE channel.
 .. Code-block::
 
    Buffer (){
-      PIO Speed 0                                     //DWORD
-      DMA Speed 0                                     //DWORD
-      PIO Speed 1                                     //DWORD
-      DMA Speed 1                                     //DWORD
-      Flags                                           //DWORD
+      PIO Speed 0  //DWORD
+      DMA Speed 0  //DWORD
+      PIO Speed 1  //DWORD
+      DMA Speed 1  //DWORD
+      Flags        //DWORD
    }
 
 
 .. list-table:: **GTM Method Result Codes**
    :name: gtm-method-result-codes
-   :widths: 10 10 80
+   :class: longtable
+   :widths: 15 15 70
 
    *
      - **Field**
@@ -373,9 +376,7 @@ children directly under the SATA controller device. This is practical
 because the SATA specification does not allow a port multiplier to be
 attached to a port multiplier. Each port's \_ADR indicates to which root
 port they are connected, as well as the port multiplier location, if
-applicable. (See *ADR Object Address Encodings  for \_ADR format*.]
-
-.. TODO: Reference above is Table 6-190
+applicable (see :numref:`adr-object-address-encodings`)
 
 Since this specification only covers the configuration of motherboard
 devices, it is also the case that the control methods defined in this

@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _system-configuration-objects:
  
 System Configuration Objects

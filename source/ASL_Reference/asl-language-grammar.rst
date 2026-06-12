@@ -102,64 +102,90 @@ The notation used to express ASL grammar is specified in the following table.
      - Dash character ( - )
      - Indicates a range.
      - 1-9 means a single digit in the range 1 to 9 inclusive.
-	 
+
 
 .. _asl-name-and-pathname-terms:
 
 ASL Name and Pathname Terms
 ##############################
 
-.. code-block::
+// Name and path characters supported
 
-  // Name and path characters supported
+.. _LeadNameChar:
 
      LeadNameChar :=
        'A'-'Z' \| 'a'-'z' \| '_'
 
+.. _DigitChar:
+
      DigitChar :=
        '0'-'9'
 
+.. _NameChar:
+
      NameChar :=
-       DigitChar \| LeadNameChar
+       DigitChar_ \| LeadNameChar_
+
+.. _RootChar:
 
      RootChar :=
        '\'
 
+.. _ParentPrefixChar:
+
      ParentPrefixChar :=
        '^'
+
+.. _PathSeparatorChar:
 
      PathSeparatorChar :=
        '.'
 
+.. _CommaChar:
+
      CommaChar :=
        ','
+
+.. _SemicolonDelimiter:
 
      SemicolonDelimiter :=
        Nothing \| ';'
 
-  // Names and paths
+
+// Names and paths
+
+.. _NameSeg:
 
      NameSeg :=
-       <leadnamechar> \|
-       <leadnamechar namechar> \|
-       <leadnamechar namechar namechar> \|
-       <leadnamechar namechar namechar namechar>
+        | <LeadNameChar_> \|
+        | <LeadNameChar_ NameChar_> \|
+        | <LeadNameChar NameChar NameChar> \|
+        | <LeadNameChar NameChar NameChar NameChar>
+
+.. _NameString:
 
      NameString :=
-       <rootchar namepath> \| <parentprefixchar prefixpath namepath> \|
-       NonEmptyNamePath
+       <RootChar_ NamePath_> \| <ParentPrefixChar_ PrefixPath_ NamePath_> \| NonEmptyNamePath_
+
+.. _NamePath:
 
      NamePath :=
-       Nothing \| <nameseg namepathtail>
+       Nothing \| <NameSeg_ NamePathTail_>
+
+.. _NamePathTail:
 
      NamePathTail :=
-       Nothing \| <pathseparatorchar nameseg namepathtail>
+       Nothing \| <PathSeparatorChar_ NameSeg_ NamePathTail_>
+
+.. _NonEmptyNamePath:
 
      NonEmptyNamePath :=
-       NameSeg \| <nameseg namepathtail>
+       NameSeg_ \| <NameSeg_ NamePathTail_>
+
+.. _prefixpath:
 
      PrefixPath :=
-       Nothing \| <parentprefixchar prefixpath>
+       Nothing \| <ParentPrefixChar_ PrefixPath_>
 
  
 .. _asl-root-and-secondary-terms:
@@ -167,111 +193,170 @@ ASL Name and Pathname Terms
 ASL Root and Secondary Terms
 ##############################
 
-.. code-block::
+// Root Terms
 
-  // Root Term
+.. _ASLCode:
 
-     ASLCode :=
-       DefinitionBlockList
+    ASLCode :=
+       DefinitionBlockList_
 
-     DefinitionBlockList :=
-       DefinitionBlockTerm \| <definitionblockterm definitionblocklist>
+.. _DefinitionBlockList:
 
-  // Major Terms
+    DefinitionBlockList :=
+       DefinitionBlockTerm_ \| <DefinitionBlockTerm DefinitionBlockList>
 
-     SuperName :=
-       NameString \| ArgTerm \| LocalTerm \| DebugTerm \| Type6Opcode \| MethodInvocationTerm
 
-     Target :=
-       Nothing \| SuperName
+// Major Terms
 
-     TermArg :=
-       Type2Opcode \| DataObject \| ArgTerm \| LocalTerm \| NameString \| SymbolicExpression
+.. _SuperName:
 
-     MethodInvocationTerm :=
-       NameString( // NameString => Method
+    SuperName :=
+         NameString_ \| ArgTerm_ \| LocalTerm_ \| DebugTerm_ \| ReferenceTypeOpcode_ \| MethodInvocationTerm_
 
-     ArgList
-       ) => Nothing \| DataRefObject
+.. _Target:
 
-  // List Terms
+    Target :=
+       Nothing \| SuperName_
+
+.. _TermArg:
+
+    TermArg :=
+       ExpressionOpcode_ \| DataObject_ \| ArgTerm_ \| LocalTerm_ \| NameString_ \| SymbolicExpression
+
+.. _MethodInvocationTerm:
+
+    MethodInvocationTerm :=
+       | NameString_ ( // NameString => Method
+       |    ArgList_
+       | ) => Nothing \| DataRefObject_
+
+
+// List Terms
+
+.. _ArgList:
 
      ArgList :=
-       Nothing \| <termarg arglisttail>
+       Nothing \| <TermArg_ ArgListTail_>
+
+.. _ArgListTail:
 
      ArgListTail :=
-       Nothing \| <commachar termarg arglisttail>
+       Nothing \| <CommaChar_ TermArg_ ArgListTail>
+
+.. _ByteList:
 
      ByteList :=
-       Nothing \| <byteconstexpr bytelisttail>
+       Nothing \| <ByteConstExpr_ ByteListTail_>
+
+.. _ByteListTail:
 
      ByteListTail :=
-       Nothing \| <commachar byteconstexpr bytelisttail>
+       Nothing \| <CommaChar_ ByteConstExpr_ ByteListTail>
+
+.. _DWordList:
 
      DWordList :=
-       Nothing \| <dwordconstexpr dwordlisttail>
+       Nothing \| <DwordConstExpr_ DwordListTail_>
+
+.. _DWordListTail:
 
      DWordListTail :=
-       Nothing \| <commachar dwordconstexpr dwordlisttail>
+       Nothing \| <CommaChar_ DwordConstExpr_ DwordListTail>
+
+.. _ExtendedAccessAttribTerm:
 
      ExtendedAccessAttribTerm :=
-       ExtendedAccessAttribKeyword (
+       | ExtendedAccessAttribKeyword_ (
+       |   AccessLength //ByteConst_
+       | )
 
-     AccessLength //ByteConst
-       )
+.. _FieldUnitList:
 
      FieldUnitList :=
-       Nothing \| <fieldunit fieldunitlisttail>
+       Nothing \| <FieldUnit_ FieldUnitListTail_>
+
+.. _FieldUnitListTail:
 
      FieldUnitListTail :=
-       Nothing \| <commachar fieldunit fieldunitlisttail>
+       Nothing \| <CommaChar_ FieldUnit_ FieldUnitListTail>
+
+.. _FieldUnit:
 
      FieldUnit :=
-       FieldUnitEntry \| OffsetTerm \| AccessAsTerm \| ConnectionTerm
+       FieldUnitEntry \| OffsetTerm_ \| AccessAsTerm_ \| ConnectionTerm_
+
+.. _FieldUnitEntry:
 
      FieldUnitEntry :=
-       <nothing \| nameseg> CommaChar Integer
+       <Nothing \| NameSeg_> CommaChar_ Integer_
+
+.. _PackageList:
 
      PackageList :=
-       Nothing \| <packageelement packagelisttail>
+       Nothing \| <PackageElement_ PackageListTail_>
+
+.. _PackageListTail:
 
      PackageListTail :=
-       Nothing \| <commachar packageelement packagelisttail>
+       Nothing \| <CommaChar_ PackageElement_ PackageListTail_>
+
+.. _PackageElement:
 
      PackageElement :=
-       DataObject \| NameString
+       DataObject_ \| NameString_
+
+.. _ParameterTypePackage:
 
      ParameterTypePackage :=
-       ObjectTypeKeyword \| {Nothing \| ParameterTypePackageList}
+       ObjectTypeKeyword_ \| {Nothing \| ParameterTypePackageList_}
+
+.. _ParameterTypePackageList:
 
      ParameterTypePackageList :=
-       ObjectTypeKeyword \| <ObjectTypeKeyword CommaChar ParameterTypePackageList>
+       ObjectTypeKeyword_ \| <ObjectTypeKeyword_ CommaChar_ ParameterTypePackageList>
+
+.. _ParameterTypesPackage:
 
      ParameterTypesPackage :=
-       ObjectTypeKeyword \| {Nothing \| ParameterTypesPackageList}
+       ObjectTypeKeyword_ \| {Nothing \| ParameterTypesPackageList_}
+
+.. _ParameterTypesPackageList:
 
      ParameterTypesPackageList :=
        ParameterTypePackage \| <ParameterTypePackage CommaChar ParameterTypesPackageList>
 
+.. _TermList:
+
      TermList :=
-       Nothing \| <term semicolondelimiter termlist>
+       Nothing \| <Term_ SemiColonDelimiter_ TermList>
+
+.. _Term:
 
      Term :=
-       Object \| Type1Opcode \| Type2Opcode \| SymbolicExpression
+       Object_ \| StatementOpcode_ \| ExpressionOpcode_ \| SymbolicExpression
+
+.. _Object:
 
      Object :=
-       CompilerDirective \| NamedObject \| NameSpaceModifier
-   
-  // Conditional Execution List Terms
+       CompilerDirective_ \| NamedObject_ \| NameSpaceModifier_
+
+
+// Conditional Execution List Terms
+
+.. _CaseTermList:
 
      CaseTermList :=
-       Nothing \| CaseTerm \| DefaultTerm DefaultTermList \| CaseTerm CaseTermList
+       Nothing \| CaseTerm_ \| DefaultTerm_ DefaultTermList_ \| CaseTerm_ CaseTermList
+
+.. _DefaultTermList:
 
      DefaultTermList :=
-       Nothing \| CaseTerm \| CaseTerm DefaultTermList
+       Nothing \| CaseTerm_ \| CaseTerm_ DefaultTermList
+
+.. _IfElseTerm:
 
      IfElseTerm :=
-       IfTerm ElseTerm
+       IfTerm_ ElseTerm_
 
 
 .. _asl-data-and-constant-terms:
@@ -279,96 +364,153 @@ ASL Root and Secondary Terms
 ASL Data and Constant Terms
 ###########################
 
-.. code-block::
+// Numeric Value Terms
 
-  // Numeric Value Terms
+.. _LeadDigitChar:
 
      LeadDigitChar :=
        '1'-'9'
 
+.. _HexDigitChar:
+
      HexDigitChar :=
        DigitChar \| 'A'-'F' \| 'a'-'f'
+
+.. _OctalDigitChar:
 
      OctalDigitChar :=
        '0'-'7'
 
+.. _NullChar:
+
      NullChar :=
        0x00
 
-  // Data Terms
 
-     DataObject :=
-       BufferData \| PackageData \| IntegerData \| StringData
+// Data Terms
 
-     DataRefObject :=
-       DataObject \| ObjectReference \| DDBHandle
-
-     ComputationalData :=
-       BufferData \| IntegerData \| StringData
+.. _BufferData:
 
      BufferData :=
-       Type5Opcode \| BufferTerm
+       BufferTypeOpcode_ \| BufferTerm_
+
+.. _ComputationalData:
+
+     ComputationalData :=
+       BufferData_ \| IntegerData_ \| StringData_
+
+.. _DataObject:
+
+     DataObject :=
+       BufferData_ \| PackageData_ \| IntegerData_ \| StringData_
+
+.. _DataRefObject:
+
+     DataRefObject :=
+       DataObject_ \| ObjectReference_ \| DDBHandle_
+
+.. _IntegerData:
 
      IntegerData :=
-       Type3Opcode \| Integer \| ConstTerm
+       IntegerTypeOpcode_ \| Integer \| ConstTerm_
+
+.. _PackageData: 
 
      PackageData :=
-       PackageTerm
+       PackageTerm_
+
+.. _StringData:
 
      StringData :=
-       Type4Opcode \| String
+       StringTypeOpcode_ \| :ref:`String <asl-string>`
 
-  // Integer Terms
+
+// Integer Terms
+
+.. _Integer:
 
      Integer :=
-       DecimalConst \| OctalConst \| HexConst
+       DecimalConst_ \| OctalConst_ \| HexConst_
+
+.. _DecimalConst:
 
      DecimalConst :=
-       LeadDigitChar \| <decimalconst digitchar>
+       LeadDigitChar_ \| <DecimalConst DigitChar_>
+
+.. _OctalConst:
 
      OctalConst :=
-       '0' \| <octalconst octaldigitchar>
+       '0' \| <OctalConst_ OctalDigitChar_>
+
+.. _HexConst:
 
      HexConst :=
-       <0x hexdigitchar> \| <0x hexdigitchar> \| <hexconst hexdigitchar>
+       <0x HexDigitChar_> \| <0X HexDigitChar_> \| <HexConst HexDigitChar_>
+
+.. _ByteConst:
 
      ByteConst :=
        Integer => 0x00-0xFF
 
+.. _WordConst:
+
      WordConst :=
        Integer => 0x0000-0xFFFF
+
+.. _DWordConst:
 
      DWordConst :=
        Integer => 0x00000000-0xFFFFFFFF
 
+.. _QWordConst:
+
      QWordConst :=
        Integer => 0x0000000000000000-0xFFFFFFFFFFFFFFFF
-   
+
+.. _ByteConstExpr:
+
      ByteConstExpr :=
-       <type3opcode \| constexprterm \| integer> => ByteConst
+       <IntegerTypeOpcode_ \| ConstExprTerm_ \| Integer> => ByteConst_
+
+.. _WordConstExpr:
 
      WordConstExpr :=
-       <type3opcode \| constexprterm \| integer> => WordConst
+       <IntegerTypeOpcode_ \| ConstExprTerm_ \| Integer> => WordConst_
+
+.. _DWordConstExpr:
 
      DWordConstExpr :=
-       <type3opcode \| constexprterm \| integer> => DWordConst
+       <IntegerTypeOpcode_ \| ConstExprTerm_ \| Integer> => DWordConst_
+
+.. _QWordConstExpr:
 
      QWordConstExpr :=
-       <type3opcode \| constexprterm \| integer> => QWordConst
+       <IntegerTypeOpcode_ \| ConstExprTerm_ \| Integer> => QWordConst_
+
+.. _ConstTerm:
 
      ConstTerm :=
-       ConstExprTerm \| Revision
+       ConstExprTerm_ \| Revision
+
+.. _ConstExprTerm:
 
      ConstExprTerm :=
        Zero \| One \| Ones
 
-  // String Terms
+
+// String Terms
+
+.. _ASL-String:
 
      String :=
-       '"' Utf8CharList '"'
+       '"' Utf8CharList_ '"'
+
+.. _Utf8CharList:
 
      Utf8CharList :=
-       Nothing \| <escapesequence utf8charlist> \| <utf8char utf8charlist>
+       Nothing \| <EscapeSequence_ Utf8CharList> \| <Utf8Char_ Utf8CharList>
+
+.. _Utf8Char:
 
      Utf8Char :=
        0x01-0x21 \|
@@ -382,48 +524,72 @@ ASL Data and Constant Terms
        0xF0 0x90-0xBF 0x80-0xBF 0x80-0xBF \|
        0xF1-0xF3 0x80-0xBF 0x80-0xBF 0x80-0xBF
 
-  // Escape sequences
+// Escape sequences
+
+.. _EscapeSequence:
 
      EscapeSequence :=
-       SimpleEscapeSequence \| OctalEscapeSequence \| HexEscapeSequence
-	   
+       SimpleEscapeSequence_ \| OctalEscapeSequence_ \| HexEscapeSequence_
+
+.. _HexEscapeSequence:
+
      HexEscapeSequence :=
-       \\x HexDigitChar \|
-       \\x HexDigitChar HexDigitChar
+       \\x HexDigitChar_ \|
+       \\x HexDigitChar_ HexDigitChar_
+
+.. _SimpleEscapeSequence:
 
      SimpleEscapeSequence :=
        \\' \| \\" \| \\a \| \\b \| \\f \| \\n \| \\r \| \\t \| \\v \| \\\\
 
+.. _OctalEscapeSequence:
+
      OctalEscapeSequence :=
-       \\ OctalDigitChar \|
+       \\ OctalDigitChar_ \| 
        \\ OctalDigitChar OctalDigitChar \|
        \\ OctalDigitChar OctalDigitChar OctalDigitChar
 
-  // Miscellaneous Data Type Terms
 
-     DDBHandle :=
-       Integer
+// Miscellaneous Data Type Terms
 
-     ObjectReference :=
-       Integer
+.. _DDBHandle:
+
+   DDBHandle :=
+     Integer
+
+.. _ObjectReference:
+
+   ObjectReference :=
+     Integer
+
+.. _Boolean:
 
      Boolean :=
        True \| False
 
+.. _True:
+
      True :=
        Ones
+
+.. _False:
 
      False :=
        Zero
 
-  // Symbolic Operator terms
+
+// Symbolic Operator terms
+
+.. _Operators:
 
      Operators :=
        '+' \| '-' \| '*' \| '/' \| '%' \| '&' \| '|' \| '^' \| '~' \| '<' \| '>' \| '!' \| '='
 
+.. _CompoundOperators:
+
      CompoundOperators :=
-       "<<" \| ">>" \| "++" \| "-" \| "==" \| "!=" \| "<=" \| ">=" \| "&&" \| "||" \| "+=" \| 
-	   "-=" \| "*=" \| "/=" \| "%=" \| "<<=" \| ">>=" \| "&=" \| "|=" \| "^="
+       "<<" \| ">>" \| "++" \| "-" \| "==" \| "!=" \| "<=" \| ">=" \| "&&" \| "\|\|" \| "+=" \| 
+       "-=" \| "\*=" \| "/=" \| "%=" \| "<<=" \| ">>=" \| "&=" \| "\|=" \| "^="
 
 
 .. _asl-opcode-terms:
@@ -431,94 +597,112 @@ ASL Data and Constant Terms
 ASL Opcode Terms
 ####################
 
-.. code-block:: 
+.. _CompilerDirective:
 
    CompilerDirective :=
-     IncludeTerm \| ExternalTerm
+     IncludeTerm_ \| ExternalTerm_
  
+.. _NamedObject:
+
    NamedObject :=
-     BankFieldTerm \| CreateBitFieldTerm \| CreateByteFieldTerm \| CreateDWordFieldTerm \|
+     BankFieldTerm_ \| CreateBitFieldTerm_ \| CreateByteFieldTerm_ \| CreateDWordFieldTerm_ \|
+     CreateFieldTerm_ \| CreateQWordFieldTerm_ \| CreateWordFieldTerm_ \| DataRegionTerm_ \|
+     DeviceTerm_ \| EventTerm_ \| FieldTerm_ \| FunctionTerm_ \| IndexFieldTerm_ \| MethodTerm_ \|
+     MutexTerm_ \| OpRegionTerm_ \| PowerResTerm_ \| ProcessorTerm_ \| ThermalZoneTerm_
 
-   CreateFieldTerm \| CreateQWordFieldTerm \| CreateWordFieldTerm \| DataRegionTerm \|
+.. _NameSpaceModifier:
 
-   DeviceTerm \| EventTerm \| FieldTerm \| FunctionTerm \| IndexFieldTerm \| MethodTerm \|
+     NameSpaceModifier := 
+       AliasTerm_ \| NameTerm_ \| ScopeTerm_
 
-   MutexTerm \| OpRegionTerm \| PowerResTerm \| ProcessorTerm \|s ThermalZoneTerm
+.. _SymbolicExpressionTerm:
 
-   NameSpaceModifier := | AliasTerm \| NameTerm \| ScopeTerm
-   
    SymbolicExpressionTerm :=
-     ( TermArg ) \|
+     ( TermArg_ ) \|
+     AddSymbolicTerm_ \| AndSymbolicTerm_ \| DecSymbolicTerm_ \| DivideSymbolicTerm_ \| IncSymbolicTerm_ \|
+     LAndSymbolicTerm_ \| LEqualSymbolicTerm_ \| LGreaterEqualSymbolicTerm_ \| LGreaterSymbolicTerm_ \|
+     LLessEqualSymbolicTerm_ \| LLessSymbolicTerm_ \| LNotEqualSymbolicTerm_ \| LNotSymbolicTerm_ \|
+     LOrSymbolicTerm_ \| ModSymbolicTerm_ \| MultiplySymbolicTerm_ \| NotSymbolicTerm_ \|
+     OrSymbolicTerm_ \| ShiftLeftSymbolicTerm_ \| ShiftRightSymbolicTerm_ \| SubtractSymbolicTerm_ \| XorSymbolicTerm_
 
-   AddSymbolicTerm \| AndSymbolicTerm \| DecSymbolicTerm \| DivideSymbolicTerm \| IncSymbolicTerm \|
-
-   LAndSymbolicTerm \| LEqualSymbolicTerm \| LGreaterEqualSymbolicTerm \| LGreaterSymbolicTerm \|
-
-   LLessEqualSymbolicTerm \| LLessSymbolicTerm \| LNotEqualSymbolicTerm \| LNotSymbolicTerm \|
-
-   LOrSymbolicTerm \| ModSymbolicTerm \| MultiplySymbolicTerm \| NotSymbolicTerm \|
-
-   OrSymbolicTerm \| ShiftLeftSymbolicTerm \| ShiftRightSymbolicTerm \| SubtractSymbolicTerm \| XorSymbolicTerm
+.. _SymbolicAssignmentTerm:
 
    SymbolicAssignmentTerm :=
-     StoreSymbolicTerm \| AddCompoundTerm \| AndCompoundTerm \| DivideCompoundTerm \| ModCompoundTerm \| 
-	 MultiplyCompoundTerm \| OrCompoundTerm \| ShiftLeftCompoundTerm \| ShiftRightCompoundTerm \| 
-	 SubtractCompoundTerm \| XorCompoundTerm
+     StoreSymbolicTerm_ \| AddCompoundTerm_ \| AndCompoundTerm_ \| DivideCompoundTerm_ \| ModCompoundTerm_ \| 
+     MultiplyCompoundTerm_ \| OrCompoundTerm_ \| ShiftLeftCompoundTerm_ \| ShiftRightCompoundTerm_ \| 
+     SubtractCompoundTerm_ \| XorCompoundTerm_
 
-   Type1Opcode :=
-     BreakTerm \| BreakPointTerm \| ContinueTerm \| FatalTerm \| ForTerm \| IfElseTerm \| LoadTerm \| NoOpTerm \| 
-	 NotifyTerm \| ReleaseTerm \| ResetTerm \| ReturnTerm \| SignalTerm \| SleepTerm \| StallTerm \| SwitchTerm \| 
-	 UnloadTerm \| WhileTerm
+.. _StatementOpcode:
 
-     A Type 1 opcode term does not return a value and can only be used standalone on a line of ASL code. 
-	 Since these opcodes do not return a value they cannot be used as a term in an expression.
+   StatementOpcode :=
+	 BreakTerm_ \| BreakPointTerm_ \| ContinueTerm_ \| FatalTerm_ \| ForTerm_ \| IfElseTerm_ \| LoadTerm_ \| NoOpTerm_ \| 
+	 NotifyTerm_ \| ReleaseTerm_ \| ResetTerm_ \| ReturnTerm_ \| SignalTerm_ \| SleepTerm_ \| StallTerm_ \| SwitchTerm_ \| 
+	 UnloadTerm_ \| WhileTerm_
 
-   Type2Opcode :=
-     AcquireTerm \| AddTerm \| AndTerm \| ConcatTerm \| ConcatResTerm \| CondRefOfTerm \| CopyObjectTerm \| 
-	 DecTerm \| DerefOfTerm \| DivideTerm \|FindSetLeftBitTerm \|  FindSetRightBitTerm \| FprintfTerm \| 
-	 FromBCDTerm \| IncTerm \| IndexTerm \| LAndTerm \| LEqualTerm \| LGreaterTerm \| LGreaterEqualTerm \| 
-	 LLessTerm \| LLessEqualTerm \| LNotTerm \| LNotEqualTerm \| LoadTableTerm \| LOrTerm \| MatchTerm \| 
-	 MidTerm \|ModTerm \| MultiplyTerm \| NAndTerm \| NOrTerm \| NotTerm \| ObjectTypeTerm \| OrTerm \| 
-	 PrintfTerm \|RefOfTerm \| ShiftLeftTerm \| ShiftRightTerm \| SizeOfTerm \| StoreTerm \| SubtractTerm \| 
-	 TimerTerm \| ToBCDTerm \| ToBufferTerm \| ToDecimalStringTerm \| ToHexStringTerm \| ToIntegerTerm \| 
-	 ToStringTerm \| WaitTerm \| XorTerm \| MethodInvocationTerm \| SymbolicExpressionTerm \| SymbolicAssignmentTerm
+	 A statement opcode term does not return a value and can only be used standalone on a line of ASL code. 
+	 Since these opcodes do not return a value, they cannot be used as a term in an expression.
 
-     A Type 2 opcode returns a value and can be used in an expression.
+.. _ExpressionOpcode:
 
-   Type3Opcode :=
-     AddTerm \| AndTerm \| DecTerm \| DerefOfTerm \| DivideTerm \| EISAIDTerm \| FindSetLeftBitTerm \| 
-	 FindSetRightBitTerm \| FromBCDTerm \| IncTerm \| LAndTerm \| LEqualTerm \| LGreaterTerm \| 
-	 LGreaterEqualTerm \| LLessTerm \| LLessEqualTerm \| LNotTerm \| LNotEqualTerm \| LOrTerm \| MatchTerm \| 
-	 ModTerm \| MultiplyTerm \| NAndTerm \| NOrTerm \|   NotTerm \| OrTerm \| ShiftLeftTerm \| ShiftRightTerm \| 
-	 SubtractTerm \| ToBCDTerm \| ToIntegerTerm \| XorTerm \| SymbolicExpressionTerm
+   ExpressionOpcode :=
+	 AcquireTerm_ \| AddTerm_ \| AndTerm_ \| ConcatTerm_ \| ConcatResTerm_ \| CondRefOfTerm_ \| CopyObjectTerm_ \| 
+	 DecTerm_ \| DerefOfTerm_ \| DivideTerm_ \| FindSetLeftBitTerm_ \|  FindSetRightBitTerm_ \| FprintfTerm_ \| 
+	 FromBCDTerm_ \| IncTerm_ \| IndexTerm_ \| LAndTerm_ \| LEqualTerm_ \| LGreaterTerm_ \| LGreaterEqualTerm_ \| 
+	 LLessTerm_ \| LLessEqualTerm_ \| LNotTerm_ \| LNotEqualTerm_ \| LoadTableTerm_ \| LOrTerm_ \| MatchTerm_ \| 
+	 MidTerm_ \| ModTerm_ \| MultiplyTerm_ \| NAndTerm_ \| NOrTerm_ \| NotTerm_ \| ObjectTypeTerm_ \| OrTerm_ \| 
+	 PrintfTerm_ \| RefOfTerm_ \| ShiftLeftTerm_ \| ShiftRightTerm_ \| SizeOfTerm_ \| StoreTerm_ \| SubtractTerm_ \| 
+	 TimerTerm_ \| ToBCDTerm_ \| ToBufferTerm_ \| ToDecimalStringTerm_ \| ToHexStringTerm_ \| ToIntegerTerm_ \| 
+	 ToStringTerm_ \| WaitTerm_ \| XorTerm_ \| MethodInvocationTerm_ \| SymbolicExpressionTerm_ \| SymbolicAssignmentTerm_
 
-     The Type 3 opcodes are a subset of Type 2 opcodes that return an Integer value and can be used in an expression 
+	 An expression opcode returns a value and can be used in an expression.
+
+.. _IntegerTypeOpcode:
+
+   IntegerTypeOpcode :=
+	 AddTerm_ \| AndTerm_ \| DecTerm_ \| DerefOfTerm_ \| DivideTerm_ \| EISAIDTerm_ \| FindSetLeftBitTerm_ \| 
+	 FindSetRightBitTerm_ \| FromBCDTerm_ \| IncTerm_ \| LAndTerm_ \| LEqualTerm_ \| LGreaterTerm_ \| 
+	 LGreaterEqualTerm_ \| LLessTerm_ \| LLessEqualTerm_ \| LNotTerm_ \| LNotEqualTerm_ \| LOrTerm_ \| MatchTerm_ \| 
+	 ModTerm_ \| MultiplyTerm_ \| NAndTerm_ \| NOrTerm_ \| NotTerm_ \| OrTerm_ \| ShiftLeftTerm_ \| ShiftRightTerm_ \| 
+	 SubtractTerm_ \| ToBCDTerm_ \| ToIntegerTerm_ \| XorTerm_ \| SymbolicExpressionTerm_
+
+	 Integer opcodes are a subset of expression opcodes that return an Integer value and can be used in an expression 
 	 that evaluates to a constant. These opcodes may be evaluated at ASL compile-time. To ensure that these opcodes 
-	 will evaluate to a constant, the following rules apply: The term cannot have a destination (target) operand, 
-	 and must have either a Type3Opcode, Type4Opcode, Type5Opcode, ConstExprTerm, Integer, BufferTerm, Package, 
+	 will evaluate to a constant, the following rules apply: The term cannot have a destination (target) operand, and 
+	 must have either an IntegerTypeOpcode, StringTypeOpcode, BufferTypeOpcode, ConstExprTerm, Integer, BufferTerm, 
+	 Package, or String for all arguments.
+
+.. _StringTypeOpcode:
+
+   StringTypeOpcode :=
+	 ConcatTerm_ \| DerefOfTerm_ \| FprintfTerm_ \| MidTerm_ \| PrintfTerm_ \| ToDecimalStringTerm_ \| ToHexStringTerm_ \| 
+	 ToStringTerm_
+
+	 String type opcodes are a subset of expression opcodes that return a String value and can be used in an expression 
+	 that evaluates to a constant. These opcodes may be evaluated at ASL compile-time. To ensure that these opcodes 
+	 will evaluate to a constant, the following rules apply: The term cannot have a destination (target) operand, and 
+	 must have either an IntegerTypeOpcode, StringTypeOpcode, BufferTypeOpcode, ConstExprTerm, Integer, BufferTerm, 
+	 Package, or String for all arguments.
+
+.. _BufferTypeOpcode:
+
+   BufferTypeOpcode :=
+	 ConcatTerm_ \| ConcatResTerm_ \| DerefOfTerm_ \| MidTerm_ \| ResourceTemplateTerm \| ToBufferTerm_ \| ToPLDTerm_ \| 
+	 ToUUIDTerm_ \| UnicodeTerm_
+
+	 Buffer type opcodes are a subset of expression opcodes that return a Buffer value and can be used in an expression 
+	 that evaluates to a constant. These opcodes may be evaluated at ASL compile-time. To ensure that these opcodes will 
+	 evaluate to a constant, the following rules apply: The term cannot have a destination (target) operand, and must 
+	 have either an IntegerTypeOpcode, StringTypeOpcode, BufferTypeOpcode, ConstExprTerm, Integer, BufferTerm, Package, 
 	 or String for all arguments.
 
-    Type4Opcode :=
-      ConcatTerm \| DerefOfTerm \| FprintfTerm \| MidTerm \| PrintfTerm \| ToDecimalStringTerm \| ToHexStringTerm \| ToStringTerm
+.. _ReferenceTypeOpcode:
 
-      The Type 4 opcodes are a subset of Type 2 opcodes that return a String value and can be used in an expression that 
-	  evaluates to a constant. These opcodes may be evaluated at ASL compile-time. To ensure that these opcodes will 
-	  evaluate to a constant, the following rules apply: The term cannot have a destination (target) operand, and must have 
-	  either a Type3Opcode, Type4Opcode, Type5Opcode, ConstExprTerm, Integer, BufferTerm, Package, or String for all arguments.
+   ReferenceTypeOpcode :=
+	 RefOfTerm_ \| DerefOfTerm_ \| IndexTerm_ \| IndexSymbolicTerm_ \| UserTermObj
 
-   Type5Opcode :=
-     ConcatTerm \| ConcatResTerm \| DerefOfTerm \| MidTerm \| ResourceTemplateTerm \| ToBufferTerm \| ToPLDTerm \| ToUUIDTerm \| UnicodeTerm
-
-     The Type 5 opcodes are a subset of Type 2 opcodes that return a Buffer value and can be used in an expression that evaluates 
-	 to a constant. These opcodes may be evaluated at ASL compile-time. To ensure that these opcodes will evaluate to a constant, 
-	 the following rules apply: The term cannot have a destination (target) operand, and must have either a Type3Opcode, Type4Opcode, 
-	 Type5Opcode, ConstExprTerm, Integer, BufferTerm, Package, or String for all arguments.
-
-   Type6Opcode :=
-     RefOfTerm \| DerefOfTerm \| IndexTerm \| IndexSymbolicTerm \| UserTermObj
-
-     The Type 6 opcodes are a subset of Type 2 opcodes that return a Reference value and can be used in an expression. 
-	 They cannot be evaluated at compile time. Type 6 also includes the UserTerm, which is a control method invocation.
+	 Reference type opcodes are a subset of expression opcodes that return a Reference value and can be used 
+	 in an expression. They cannot be evaluated at compile time. Reference type also includes the UserTerm, 
+	 which is a control method invocation.
 
 
 .. _asl-primary-terminal-terms:
@@ -526,25 +710,31 @@ ASL Opcode Terms
 ASL Primary (Terminal) Terms
 ##############################
 
-.. code-block::
+.. _AccessAsTerm:
 
    AccessAsTerm :=
-     AccessAs (
-       AccessType,       // AccessTypeKeyword
-       AccessAttribute   // Nothing \| ByteConstExpr \| AccessAttribKeyword \| ExtendedAccessAttribTerm
-     )
+     | AccessAs (
+     |   AccessType,       // AccessTypeKeyword_
+     |   AccessAttribute   // Nothing \| ByteConstExpr_ \| AccessAttribKeyword_ \| ExtendedAccessAttribTerm_
+     | )
+
+.. _AcquireTerm:
 
    AcquireTerm :=
-     Acquire (
-       SyncObject,       // SuperName => Mutex
-       TimeoutValue      // WordConstExpr
-     ) => Boolean        // True means the operation timed out and the Mutex was not acquired
+     | Acquire (
+     |   SyncObject,       // SuperName_ => Mutex
+     |   TimeoutValue      // WordConstExpr_
+     | ) => Boolean_        // True means the operation timed out and the Mutex was not acquired
+
+.. _AddCompoundTerm:
 
    AddCompoundTerm :=
-     Addend1-Result      // TermArg => Integer => Target
+     Addend1-Result      // TermArg_ => Integer => Target_
      +=
-     Addend2             // TermArg => Integer
+     Addend2             // TermArg_ => Integer
      => Integer
+
+.. _AddSymbolicTerm:
 
    AddSymbolicTerm :=
      Addend1             // TermArg => Integer
@@ -552,610 +742,809 @@ ASL Primary (Terminal) Terms
      Addend2             // TermArg => Integer
      => Integer
 
+.. _AddTerm:
+
    AddTerm :=
-     Add (
-       Addend1,          // TermArg => Integer
-       Addend2,          // TermArg => Integer
-       Result            // Target
-     ) => Integer
+     | Add (
+     |   Addend1,          // TermArg => Integer
+     |   Addend2,          // TermArg => Integer
+     |   Result            // Target
+     | ) => Integer
+
+.. _AliasTerm:
 
    AliasTerm :=
-     Alias (
-       SourceObject,     // NameString
-       AliasObject       // NameString
-     )
+     | Alias (
+     |   SourceObject,     // NameString
+     |   AliasObject       // NameString
+     | )
+
+.. _AndCompoundTerm:
 
    AndCompoundTerm :=
-     Source1-Result      // TermArg => Integer => Target
-     &=
-     Source2             // TermArg => Integer
-     => Integer
+     | Source1-Result      // TermArg => Integer => Target
+     | &=
+     | Source2             // TermArg => Integer
+     | => Integer
+
+.. _AndSymbolicTerm:
 
    AndSymbolicTerm :=
-     Source1             // TermArg => Integer
-     &
-     Source2             // TermArg => Integer
-     => Integer
+     | Source1             // TermArg => Integer
+     | &
+     | Source2             // TermArg => Integer
+     | => Integer
+
+.. _AndTerm:
 
    AndTerm :=
-     And (
-       Source1,          // TermArg => Integer
-       Source2,          // TermArg => Integer
-       Result            // Target
-     ) => Integer
+     | And (
+     |   Source1,          // TermArg => Integer
+     |   Source2,          // TermArg => Integer
+     |   Result            // Target
+     | ) => Integer
+
+.. _ArgTerm:
 
    ArgTerm :=
      Arg0 \| Arg1 \| Arg2 \| Arg3 \| Arg4 \| Arg5 \| Arg6
 
+.. _BankFieldTerm:
+
    BankFieldTerm :=
-     BankField (
-       RegionName,       // NameString => OperationRegion
-       BankName,         // NameString => FieldUnit
-       BankValue,        // TermArg => Integer
-       AccessType,       // AccessTypeKeyword
-       LockRule,         // LockRuleKeyword
-       UpdateRule        // UpdateRuleKeyword
-     ) {FieldUnitList}
+     | BankField (
+     |   RegionName,       // NameString => OperationRegion
+     |   BankName,         // NameString => FieldUnit
+     |   BankValue,        // TermArg => Integer
+     |   AccessType,       // AccessTypeKeyword
+     |   LockRule,         // LockRuleKeyword
+     |   UpdateRule        // UpdateRuleKeyword
+     | ) {FieldUnitList_}
+
+.. _BreakPointTerm:
 
    BreakPointTerm :=
      BreakPoint
 
+.. _BreakTerm:
+
    BreakTerm :=
      Break
  
+.. _BufferTerm:
+
    BufferTerm :=
-     Buffer (
-       BuffSize            // Nothing \| TermArg => Integer
-     ) {StringData \| ByteList} => Buffer
+     | Buffer (
+     |   BuffSize            // Nothing \| TermArg => Integer
+     | ) {StringData_ \| ByteList_} => Buffer
+
+.. _CaseTerm:
 
    CaseTerm :=
-     Case (
-       Value              // DataObject
-     ) {TermList}
+     | Case (
+     |   Value              // DataObject
+     | ) {TermList_}
+
+.. _ConcatResTerm:
 
    ConcatResTerm :=
-     ConcatenateResTemplate (
-       Source1,           // TermArg => Buffer
-       Source2,           // TermArg => Buffer
-       Result             // Target
-     ) => Buffer
+     | ConcatenateResTemplate (
+     |   Source1,           // TermArg => Buffer
+     |   Source2,           // TermArg => Buffer
+     |   Result             // Target_
+     | ) => Buffer
+
+.. _ConcatTerm:
 
    ConcatTerm :=
-     Concatenate (
-       Source1, // TermArg => SuperName
-       Source2, // TermArg => SuperName
-       Result // Target
-     ) => Buffer \| String
+     | Concatenate (
+     |   Source1, // TermArg => SuperName_
+     |   Source2, // TermArg => SuperName_
+     |   Result // Target_
+     | ) => Buffer \| :ref:`String <asl-string>`
+
+.. _ConnectionTerm:
 
    ConnectionTerm :=
-     Connection (
-       ConnectionResource  // NameString \| ResourceMacroTerm
-     )
+     | Connection (
+     |   ConnectionResource  // NameString_ \| ResourceMacroTerm_
+     | )
+
+.. _CondRefOfTerm:
 
    CondRefOfTerm :=
-     CondRefOf (
-       Source              // NameString \| ArgTerm \| LocalTerm \| DerefOfTerm
-       Destination         // Target
-     ) => Boolean
+     | CondRefOf (
+     |   Source              // NameString_ \| ArgTerm_ \| LocalTerm_ \| DerefOfTerm_
+     |   Destination         // Target_
+     | ) => Boolean
+
+.. _ContinueTerm:
 
    ContinueTerm :=
      Continue
-	 
+
+.. _CopyObjectTerm:
+
    CopyObjectTerm :=
-     CopyObject (
-       Source,             // TermArg => DataRefObject
-       Result,             // NameString \| LocalTerm \| ArgTerm
-     ) => DataRefObject
+     | CopyObject (
+     |   Source,             // TermArg_ => DataRefObject_
+     |   Result,             // NameString_ \| LocalTerm_ \| ArgTerm_
+     | ) => DataRefObject
+
+.. _CreateBitFieldTerm:
 
    CreateBitFieldTerm :=
-     CreateBitField (
-       SourceBuffer,       // TermArg => Buffer
-       BitIndex,           // TermArg => Integer
-       BitFieldName        // NameString
-     )
+     | CreateBitField (
+     |   SourceBuffer,       // TermArg_ => Buffer
+     |   BitIndex,           // TermArg_ => Integer
+     |   BitFieldName        // NameString_
+     | )
+
+.. _CreateByteFieldTerm:
 
    CreateByteFieldTerm :=
-     CreateByteField (
-       SourceBuffer,       // TermArg => Buffer
-       ByteIndex,          // TermArg => Integer
-       ByteFieldName       // NameString
-     )
+     | CreateByteField (
+     |   SourceBuffer,       // TermArg_ => Buffer
+     |   ByteIndex,          // TermArg_ => Integer
+     |   ByteFieldName       // NameString_
+     | )
+
+.. _CreateDWordFieldTerm:
 
    CreateDWordFieldTerm :=
-     CreateDWordField (
-       SourceBuffer,       // TermArg => Buffer
-       ByteIndex,          // TermArg => Integer
-       DWordFieldName      // NameString
-     )
+     | CreateDWordField (
+     |   SourceBuffer,       // TermArg_ => Buffer
+     |   ByteIndex,          // TermArg_ => Integer
+     |   DWordFieldName      // NameString_
+     | )
+
+.. _CreateFieldTerm:
 
    CreateFieldTerm :=
-     CreateField (
-       SourceBuffer,       // TermArg => Buffer
-       BitIndex,           // TermArg => Integer
-       NumBits,            // TermArg => Integer
-       FieldName           // NameString
-     )
+     | CreateField (
+     |   SourceBuffer,       // TermArg_ => Buffer
+     |   BitIndex,           // TermArg => Integer
+     |   NumBits,            // TermArg => Integer
+     |   FieldName           // NameString_
+     | )
+
+.. _CreateQWordFieldTerm:
 
    CreateQWordFieldTerm :=
-     CreateQWordField (
-       SourceBuffer,       // TermArg => Buffer
-       ByteIndex,          // TermArg => Integer
-       QWordFieldName      // NameString
-     )
+     | CreateQWordField (
+     |   SourceBuffer,       // TermArg_ => Buffer
+     |   ByteIndex,          // TermArg => Integer
+     |   QWordFieldName      // NameString_
+     | )
+
+.. _CreateWordFieldTerm:
 
    CreateWordFieldTerm :=
-     CreateWordField (
-       SourceBuffer,       // TermArg => Buffer
-       ByteIndex,          // TermArg => Integer
-       WordFieldName       // NameString
-     )
+     | CreateWordField (
+     |   SourceBuffer,       // TermArg_ => Buffer
+     |   ByteIndex,          // TermArg => Integer
+     |   WordFieldName       // NameString_
+     | )
+
+.. _DataRegionTerm:
 
    DataRegionTerm :=
-     DataTableRegion (
-       RegionName,         // NameString
-       SignatureString,    // TermArg => String
-       OemIDString,        // TermArg => String
-       OemTableIDString    // TermArg => String
-     )
+     | DataTableRegion (
+     |   RegionName,         // NameString_
+     |   SignatureString,    // TermArg_ => :ref:`String <asl-string>`
+     |   OemIDString,        // TermArg => String
+     |   OemTableIDString    // TermArg => String
+     | )
+
+.. _DebugTerm:
 
    DebugTerm :=
      Debug
 
+.. _DecSymbolicTerm:
+
    DecSymbolicTerm :=
-     Minuend               // SuperName => Integer
-     --
-     => Integer
+     | Minuend               // SuperName_ => Integer
+     | --
+     | => Integer
+
+.. _DecTerm:
 
    DecTerm :=
-     Decrement (
-       Minuend // SuperName
-     ) => Integer
+     | Decrement (
+     |   Minuend             // SuperName_
+     | ) => Integer
+
+.. _DefaultTerm: 
 
    DefaultTerm :=
-     Default {TermList}
+     Default {TermList_}
+
+.. _DefinitionBlockTerm:
 
    DefinitionBlockTerm :=
-     DefinitionBlock (
-       AMLFileName,        // String
-       TableSignature,     // String
-       ComplianceRevision, // ByteConst
-       OEMID,              // String
-       TableID,            // String
-       OEMRevision         // DWordConst
-     ) {TermList}
+   |  DefinitionBlock (
+   |    AMLFileName,        // :ref:`String <asl-string>`
+   |    TableSignature,     // String
+   |    ComplianceRevision, // ByteConst_
+   |    OEMID,              // String
+   |    TableID,            // String
+   |    OEMRevision         // DWordConst_
+   |  ) {TermList}
+
+.. _DerefOfTerm:
 
    DerefOfTerm :=
-     DerefOf (
-       Source              // NameString \| ArgTerm \| LocalTerm \| RefOfTerm \| CondRefOfTerm
-                           // IndexTerm \| MethodInvocationTerm
-     ) => DataRefObject
+   |  DerefOf (
+   |    Source              // NameString_ \| ArgTerm_ \| LocalTerm_ \| RefOfTerm_ \| CondRefOfTerm_
+   |                        // IndexTerm_ \| MethodInvocationTerm_
+   |  ) => DataRefObject
+
+.. _DeviceTerm:
 
    DeviceTerm :=
-     Device (
-       DeviceName          // NameString
-     ) {TermList}
+   |  Device (
+   |    DeviceName          // NameString_
+   |  ) {TermList}
+
+.. _DivideCompoundTerm:
 
    DivideCompoundTerm :=
-     Dividend-Result       // TermArg => Integer => Target
-     /=
-     Divisor               // TermArg => Integer
-     => Integer
+   |  Dividend-Result       // TermArg_ => Integer => Target_
+   |  /=
+   |  Divisor               // TermArg => Integer
+   |  => Integer
+
+.. _DivideSymbolicTerm:
 
    DivideSymbolicTerm :=
-     Dividend              // TermArg => Integer
-     /
-     Divisor               // TermArg => Integer
-     => Integer
+     | Dividend              // TermArg_ => Integer
+     | /
+     | Divisor               // TermArg => Integer
+     | => Integer
+
+.. _DivideTerm:
 
    DivideTerm :=
-     Divide (
-       Dividend,           // TermArg => Integer
-       Divisor,            // TermArg => Integer
-       Remainder,          // Target
-       Result              // Target
-     ) => Integer          // Returns Result
+     | Divide (
+     |   Dividend,           // TermArg_ => Integer
+     |   Divisor,            // TermArg => Integer
+     |   Remainder,          // Target
+     |   Result              // Target
+     | ) => Integer          // Returns Result
+
+.. _EISAIDTerm:
 
    EISAIDTerm :=
-     EISAID (
-       EisaIdString        // StringData
-     ) => DWordConst
+     | EISAID (
+     |   EisaIdString        // StringData_
+     | ) => DWordConst
+
+.. _ElseIfTerm:
 
    ElseIfTerm :=
-     ElseIf (
-       Predicate           // TermArg => Integer
-     ) {TermList} ElseTerm
+     | ElseIf (
+     |   Predicate           // TermArg_ => Integer
+     | ) {TermList} ElseTerm
+
+.. _ElseTerm:
 
    ElseTerm :=
-     Else {TermList} \| ElseIfTerm \| Nothing
+     Else {TermList_} \| ElseIfTerm_ \| Nothing
+
+.. _EventTerm:
 
    EventTerm :=
-     Event (
-       EventName           // NameString
-     )
+     | Event (
+     |   EventName           // NameString_
+     | )
+
+.. _ExternalTerm:
 
    ExternalTerm :=
-     External (
-       ObjName,            // NameString
-       ObjType,            // Nothing \| ObjectTypeKeyword
-       ResultType,         // Nothing \| ParameterTypePackage
-       ParameterTypes      // Nothing \| ParameterTypesPackage
-     )
+     | External (
+     |   ObjName,            // NameString_
+     |   ObjType,            // Nothing \| ObjectTypeKeyword_
+     |   ResultType,         // Nothing \| ParameterTypePackage_
+     |   ParameterTypes      // Nothing \| ParameterTypesPackage_
+     | )
+
+.. _FatalTerm:
 
    FatalTerm :=
-     Fatal (
-       Type,               // ByteConstExpr
-       Code,               // DWordConstExpr
-       Arg                 // TermArg => Integer
-     )
+     | Fatal (
+     |   Type,               // ByteConstExpr_
+     |   Code,               // DWordConstExpr_
+     |   Arg                 // TermArg_ => Integer
+     | )
+
+.. _FieldTerm:
 
    FieldTerm :=
-     Field (
-       RegionName,         // NameString => OperationRegion
-       AccessType,         // AccessTypeKeyword
-       LockRule,           // LockRuleKeyword
-       UpdateRule          // UpdateRuleKeyword
-     ) {FieldUnitList}
+     | Field (
+     |   RegionName,         // NameString_ => OperationRegion
+     |   AccessType,         // AccessTypeKeyword_
+     |   LockRule,           // LockRuleKeyword_
+     |   UpdateRule          // UpdateRuleKeyword_
+     | ) {FieldUnitList}
+
+.. _FindSetLeftBitTerm:
 
    FindSetLeftBitTerm :=
-     FindSetLeftBit (
-       Source,             // TermArg => Integer
-       Result              // Target
-     ) => Integer
+     | FindSetLeftBit (
+     |   Source,             // TermArg_ => Integer
+     |   Result              // Target_
+     | ) => Integer
+
+.. _FindSetRightBitTerm:
 
    FindSetRightBitTerm :=
-     FindSetRightBit (
-       Source,             // TermArg => Integer
-       Result              // Target
-     ) => Integer
+     | FindSetRightBit (
+     |   Source,             // TermArg_ => Integer
+     |   Result              // Target_
+     | ) => Integer
+
+.. _ForTerm:
 
    ForTerm :=
-     For (
-       Initialize,         // Nothing \| TermArg => ComputationalData
-       Predicate,          // Nothing \| TermArg => ComputationalData
-       Update              // Nothing \| TermArg => ComputationalData
-     ) {TermList}
+     | For (
+     |   Initialize,         // Nothing \| TermArg_ => ComputationalData_
+     |   Predicate,          // Nothing \| TermArg => ComputationalData
+     |   Update              // Nothing \| TermArg => ComputationalData
+     | ) {TermList}
+
+.. _FprintfTerm:
 
    FprintfTerm :=
-     Fprintf (
-       TermArg,
-       String ,
-       PrintfArgList
-     ) => String
+     | Fprintf (
+     |   TermArg_,
+     |   :ref:`String <asl-string>`,
+     |   PrintfArgList_
+     | ) => String
+
+.. _FromBCDTerm:
 
    FromBCDTerm :=
-     FromBCD (
-       BCDValue,           // TermArg => Integer
-       Result              // Target
-     ) => Integer
+     | FromBCD (
+     |   BCDValue,           // TermArg_ => Integer
+     |   Result              // Target_
+     | ) => Integer
+
+.. _FunctionTerm:
 
    FunctionTerm :=
-     Function (
-       FunctionName,       // NameString
-       ReturnType,         // Nothing \| ParameterTypePackage
-       ParameterTypes      // Nothing \| ParameterTypesPackage
-     ) {TermList}
+     | Function (
+     |   FunctionName,       // NameString_
+     |   ReturnType,         // Nothing \| ParameterTypePackage_
+     |   ParameterTypes      // Nothing \| ParameterTypesPackage_
+     | ) {TermList_}
+
+.. _IfTerm:
 
    IfTerm :=
-     If (
-       Predicate           // TermArg => Integer
-     ) {TermList}
+     | If (
+     |   Predicate           // TermArg_ => Integer
+     | ) {TermList_}
+
+.. _IncludeTerm:
 
    IncludeTerm :=
-     Include (
-       FilePathName        // StringData
-     )
+     | Include (
+     |   FilePathName        // StringData_
+     | )
+
+.. _IncSymbolicTerm:
 
    IncSymbolicTerm :=
-     Addend                // SuperName => Integer
-     ++
-     => Integer
+     | Addend                // SuperName_ => Integer
+     | ++
+     | => Integer
+
+.. _IncTerm:
 
    IncTerm :=
-     Increment (
-       Addend // SuperName
-     ) => Integer
+     | Increment (
+     |   Addend // SuperName_
+     | ) => Integer
+
+.. _IndexFieldTerm:
 
    IndexFieldTerm :=
-     IndexField (
-       IndexName,          // NameString => FieldUnit
-       DataName,           // NameString => FieldUnit
-       AccessType,         // AccessTypeKeyword
-       LockRule,           // LockRuleKeyword
-       UpdateRule          // UpdateRuleKeyword
-     ) {FieldUnitList}
+     | IndexField (
+     |   IndexName,          // NameString_ => FieldUnit_
+     |   DataName,           // NameString => FieldUnit
+     |   AccessType,         // AccessTypeKeyword_
+     |   LockRule,           // LockRuleKeyword_
+     |   UpdateRule          // UpdateRuleKeyword_
+     | ) {FieldUnitList}
+
+.. _IndexSymbolicTerm:
 
    IndexSymbolicTerm :=
-     Source                // TermArg => <string \| buffer \| packageterm>
-     [*Index*]             // TermArg => Integer
-     => ObjectReference
+     | Source                // TermArg_ => <string \| buffer \| packageterm_>
+     | [*Index*]             // TermArg => Integer
+     | => ObjectReference
+
+.. _IndexTerm:
 
    IndexTerm :=
-     Index (
-       Source,             // TermArg => <string \| buffer \| packageterm>
-       Index,              // TermArg => Integer
-       Destination         // Target
-     ) => ObjectReference
+     | Index (
+     |   Source,             // TermArg_ => <string \| buffer \| packageterm_>
+     |   Index,              // TermArg => Integer
+     |   Destination         // Target_
+     | ) => ObjectReference
+
+.. _LAndSymbolicTerm:
 
    LAndSymbolicTerm :=
-     Source1               // TermArg => Integer
-     &&
-     Source2               // TermArg => Integer
-     => Boolean
+     | Source1               // TermArg_ => Integer
+     | &&
+     | Source2               // TermArg => Integer
+     | => Boolean
+
+.. _LAndTerm:
 
    LAndTerm :=
-     LAnd (
-       Source1,            // TermArg => Integer
-       Source2             // TermArg => Integer
-     ) => Boolean
+     | LAnd (
+     |   Source1,            // TermArg_ => Integer
+     |   Source2             // TermArg => Integer
+     | ) => Boolean
+
+.. _LEqualSymbolicTerm:
 
    LEqualSymbolicTerm :=
-     Source1               // TermArg => ComputationalData
-     ==
-     Source2               // TermArg => ComputationalData
-     => Boolean
+     | Source1               // TermArg_ => ComputationalData_
+     | ==
+     | Source2               // TermArg => ComputationalData
+     | => Boolean
+
+.. _LEqualTerm:
 
    LEqualTerm :=
-     LEqual (
-       Source1,            // TermArg => ComputationalData
-       Source2             // TermArg => ComputationalData
-     ) => Boolean
+     | LEqual (
+     |   Source1,            // TermArg_ => ComputationalData_
+     |   Source2             // TermArg => ComputationalData
+     | ) => Boolean
+
+.. _LGreaterEqualSymbolicTerm:
 
    LGreaterEqualSymbolicTerm :=
-     Source1               // TermArg => ComputationalData
-     >=
-     Source2               // TermArg => ComputationalData
-     => Boolean
+     | Source1               // TermArg_ => ComputationalData_
+     | >=
+     | Source2               // TermArg => ComputationalData
+     | => Boolean
+
+.. _LGreaterEqualTerm:
 
    LGreaterEqualTerm :=
-     LGreaterEqual (
-       Source1,            // TermArg => ComputationalData
-       Source2             // TermArg => ComputationalData
-     ) => Boolean
+     | LGreaterEqual (
+     |   Source1,            // TermArg_ => ComputationalData_
+     |   Source2             // TermArg => ComputationalData
+     | ) => Boolean
+
+.. _LGreaterSymbolicTerm:
 
    LGreaterSymbolicTerm :=
-     Source1               // TermArg => ComputationalData
-     >
-     Source2               // TermArg => ComputationalData
-     => Boolean
+     | Source1               // TermArg_ => ComputationalData_
+     | >
+     | Source2               // TermArg => ComputationalData
+     | => Boolean
+
+.. _LGreaterTerm:
 
    LGreaterTerm :=
-     LGreater (
-       Source1,            // TermArg => ComputationalData
-       Source2 // TermArg => ComputationalData
-     ) => Boolean
+     | LGreater (
+     |   Source1,            // TermArg_ => ComputationalData_
+     |   Source2             // TermArg => ComputationalData
+     | ) => Boolean
+
+.. _LLessEqualSymbolicTerm:
 
    LLessEqualSymbolicTerm :=
-     Source1               // TermArg => ComputationalData
-     <=
-     Source2               // TermArg => ComputationalData
-     => Boolean
+     | Source1               // TermArg_ => ComputationalData_
+     | <=
+     | Source2               // TermArg => ComputationalData
+     | => Boolean
+
+.. _LLessEqualTerm:
 
    LLessEqualTerm :=
-     LLessEqual (
-       Source1,            // TermArg => ComputationalData
-       Source2             // TermArg => ComputationalData
-     ) => Boolean
+     | LLessEqual (
+     |   Source1,            // TermArg_ => ComputationalData_
+     |   Source2             // TermArg => ComputationalData
+     | ) => Boolean
+
+.. _LLessSymbolicTerm:
 
    LLessSymbolicTerm :=
-     Source1               // TermArg => ComputationalData
-     <
-     Source2               // TermArg => ComputationalData
-     => Boolean
+     | Source1               // TermArg_ => ComputationalData_
+     | <
+     | Source2               // TermArg => ComputationalData
+     | => Boolean
+
+.. _LLessTerm:
 
    LLessTerm :=
-     LLess (
-       Source1,            // TermArg => ComputationalData
-       Source2             // TermArg => ComputationalData
-     ) => Boolean
+     | LLess (
+     |   Source1,            // TermArg_ => ComputationalData_
+     |   Source2             // TermArg => ComputationalData
+     | ) => Boolean
+
+.. _LNotEqualTerm:
 
    LNotEqualTerm :=
-     LNotEqual (
-       Source1,            // TermArg => ComputationalData
-       Source2             // TermArg => ComputationalData
-     ) => Boolean
+     | LNotEqual (
+     |   Source1,            // TermArg_ => ComputationalData_
+     |   Source2             // TermArg => ComputationalData
+     | ) => Boolean
+
+.. _LNotEqualSymbolicTerm:
 
    LNotEqualSymbolicTerm :=
-     Source1               // TermArg => ComputationalData
-     !=
-     Source2               // TermArg => ComputationalData
-     => Boolean
+     | Source1               // TermArg_ => ComputationalData_
+     | !=
+     | Source2               // TermArg => ComputationalData
+     | => Boolean
+
+.. _LNotSymbolicTerm:
 
    LNotSymbolicTerm :=
-     !
-     Source                // TermArg => Integer
-     => Boolean
+     | !
+     | Source                // TermArg_ => Integer
+     | => Boolean
+
+.. _LNotTerm:
 
    LNotTerm :=
-     LNot (
-       Source,             // TermArg => Integer
-     ) => Boolean
+     | LNot (
+     |   Source,             // TermArg_ => Integer
+     | ) => Boolean
+
+.. _LOrSymbolicTerm:
 
    LOrSymbolicTerm :=
-     Source1               // TermArg => Integer
-     ||
-     Source2               // TermArg => Integer
-     => Boolean
+     | Source1               // TermArg_ => Integer
+     | ||
+     | Source2               // TermArg => Integer
+     | => Boolean
+
+.. _LoadTableTerm:
 
    LoadTableTerm :=
-     LoadTable (
-       SignatureString,      // TermArg => String
-       OemIDString,          // TermArg => String
-       OemTableIDString,     // TermArg => String
-       RootPathString,       // Nothing \| TermArg => String
-       ParameterPathString,  // Nothing \| TermArg => String
-       ParameterData         // Nothing \| TermArg => DataRefObject
-     ) => DDBHandle
+     | LoadTable (
+     |   SignatureString,      // TermArg_ => :ref:`String <asl-string>`
+     |   OemIDString,          // TermArg => String
+     |   OemTableIDString,     // TermArg => String
+     |   RootPathString,       // Nothing \| TermArg => String
+     |   ParameterPathString,  // Nothing \| TermArg => String
+     |   ParameterData         // Nothing \| TermArg => DataRefObject_
+     | ) => DDBHandle
+
+.. _LoadTerm:
 
    LoadTerm :=
-     Load (
-       Object,               // NameString
-       DDBHandle             // SuperName
-     )
+     | Load (
+     |   Object,               // NameString_
+     |   DDBHandle             // SuperName_
+     | )
+
+.. _LocalTerm:
 
    LocalTerm :=
      Local0 \| Local1 \| Local2 \| Local3 \| Local4 \| Local5 \| Local6 \| Local7
 
+.. _LOrTerm:
+
    LOrTerm :=
-     LOr (
-       Source1,              // TermArg => Integer
-       Source2               // TermArg => Integer
-     ) => Boolean
+     | LOr (
+     |   Source1,              // TermArg_ => Integer
+     |   Source2               // TermArg => Integer
+     | ) => Boolean
+
+.. _MatchTerm:
 
    MatchTerm :=
-     Match (
-       SearchPackage,        // TermArg => Package
-       Op1,                  // MatchOpKeyword
-       MatchObject1,         // TermArg => ComputationalData
-       Op2,                  // MatchOpKeyword
-       MatchObject2,         // TermArg => ComputationalData
-       StartIndex            // TermArg => Integer
-     ) => <ones \| integer>
+     | Match (
+     |   SearchPackage,        // TermArg_ => Package
+     |   Op1,                  // MatchOpKeyword_
+     |   MatchObject1,         // TermArg => ComputationalData_
+     |   Op2,                  // MatchOpKeyword_
+     |   MatchObject2,         // TermArg => ComputationalData
+     |   StartIndex            // TermArg => Integer
+     | ) => <ones \| integer>
+
+.. _MethodTerm:
 
    MethodTerm :=
-     Method (
-       MethodName,           // NameString
-       NumArgs,              // Nothing \| ByteConstExpr
-       SerializeRule,        // Nothing \| SerializeRuleKeyword
-       SyncLevel,            // Nothing \| ByteConstExpr
-       ReturnType,           // Nothing \| ParameterTypePackage
-      ParameterTypes         // Nothing \| ParameterTypesPackage
-     ) {TermList}
+     | Method (
+     |   MethodName,           // NameString_
+     |   NumArgs,              // Nothing \| ByteConstExpr_
+     |   SerializeRule,        // Nothing \| SerializeRuleKeyword_
+     |   SyncLevel,            // Nothing \| ByteConstExpr_
+     |   ReturnType,           // Nothing \| ParameterTypePackage_
+     |  ParameterTypes         // Nothing \| ParameterTypesPackage_
+     | ) {TermList}
+
+.. _MidTerm:
 
    MidTerm :=
-     Mid (
-       Source,               // TermArg => <buffer \| string>
-       Index,                // TermArg => Integer
-       Length,               // TermArg => Integer
-       Result                // Target
-     ) => <buffer \| string>
+     | Mid (
+     |   Source,               // TermArg_ => <buffer \| :ref:`String <asl-string>`>
+     |   Index,                // TermArg => Integer
+     |   Length,               // TermArg => Integer
+     |   Result                // Target_
+     | ) => <buffer \| string>
 
+.. _ModCompoundTerm:
  
    ModCompoundTerm :=
-     Dividend-Result         // TermArg => Integer => Target
-     %=
-     Divisor                 // TermArg => Integer
-     => Integer
+     | Dividend-Result         // TermArg_ => Integer => Target_
+     | %=
+     | Divisor                 // TermArg => Integer
+     | => Integer
+
+.. _ModSymbolicTerm:
 
    ModSymbolicTerm :=
-     Dividend                // TermArg => Integer
-     %
-     Divisor                 // TermArg => Integer
-     => Integer
+     | Dividend                // TermArg_ => Integer
+     | %
+     | Divisor                 // TermArg => Integer
+     | => Integer
+
+.. _ModTerm:
 
    ModTerm :=
-     Mod (
-       Dividend,             // TermArg => Integer
-       Divisor,              // TermArg => Integer
-       Result                // Target
-     ) => Integer            // Returns Result
+     | Mod (
+     |   Dividend,             // TermArg_ => Integer
+     |   Divisor,              // TermArg => Integer
+     |   Result                // Target_
+     | ) => Integer            // Returns Result
+
+.. _MultiplyCompoundTerm:
 
    MultiplyCompoundTerm :=
-     Multiplicand-Result     // TermArg => Integer => Target
-     *=
-     Multiplier              // TermArg => Integer
-     => Integer
+     | Multiplicand-Result     // TermArg_ => Integer => Target_
+     | \*=
+     | Multiplier              // TermArg => Integer
+     | => Integer
+
+.. _MultiplySymbolicTerm:
 
    MultiplySymbolicTerm :=
-     Multiplicand            // TermArg => Integer
-     *
-     Multiplier              // TermArg => Integer
-     => Integer
+     | Multiplicand            // TermArg_ => Integer
+     | \*
+     | Multiplier              // TermArg => Integer
+     | => Integer
+
+.. _MultiplyTerm:
 
    MultiplyTerm :=
-     Multiply (
-       Multiplicand,         // TermArg => Integer
-       Multiplier,           // TermArg => Integer
-       Result                // Target
-     ) => Integer
+     | Multiply (
+     |   Multiplicand,         // TermArg_ => Integer
+     |   Multiplier,           // TermArg => Integer
+     |   Result                // Target_
+     | ) => Integer
+
+.. _MutexTerm:
 
    MutexTerm :=
-     Mutex (
-       MutexName,            // NameString
-       SyncLevel             // ByteConstExpr
-     )
+     | Mutex (
+     |   MutexName,            // NameString_
+     |   SyncLevel             // ByteConstExpr_
+     | )
+
+.. _NameTerm:
 
    NameTerm :=
-     Name (
-       ObjectName,           // NameString
-       Object                // DataObject
-     )
+     | Name (
+     |   ObjectName,           // NameString_
+     |   Object                // DataObject_
+     | )
+
+.. _NAndTerm:
 
    NAndTerm :=
-     NAnd (
-       Source1,              // TermArg => Integer
-       Source2,              // TermArg => Integer
-       Result                // Target
-     ) => Integer
+     | NAnd (
+     |   Source1,              // TermArg_ => Integer
+     |   Source2,              // TermArg => Integer
+     |   Result                // Target_
+     | ) => Integer
+
+.. _NoOpTerm:
 
    NoOpTerm :=
      NoOp
 
+.. _NOrTerm:
+
    NOrTerm :=
-     NOr (
-       Source1,              // TermArg => Integer
-       Source2,              // TermArg => Integer
-       Result                // Target
-     ) => Integer
+     | NOr (
+     |   Source1,              // TermArg_ => Integer
+     |   Source2,              // TermArg => Integer
+     |   Result                // Target_
+     | ) => Integer
+
+.. _NotifyTerm:
 
    NotifyTerm :=
-     Notify (
-       Object,               // SuperName => <thermalzone \| processor \| device>
-       NotificationValue     // TermArg => Integer
-     )
+     | Notify (
+     |   Object,               // SuperName_ => <thermalzone \| processor \| device>
+     |   NotificationValue     // TermArg_ => Integer
+     | )
+
+.. _NotSymbolicTerm:
 
    NotSymbolicTerm :=
-     ~
-     Source                  // TermArg => Integer
-     => Integer
+     | ~
+     | Source                  // TermArg_ => Integer
+     | => Integer
+
+.. _NotTerm:
 
    NotTerm :=
-     Not (
-       Source,               // TermArg => Integer
-       Result                // Target
-     ) => Integer
+     | Not (
+     |   Source,               // TermArg_ => Integer
+     |   Result                // Target_
+     | ) => Integer
+
+.. _ObjectTypeTerm:
 
    ObjectTypeTerm :=
-     ObjectType (
-       Object                // NameString \| ArgTerm \| LocalTerm \| DebugTerm \|
-                             // RefOfTerm \| DerefOfTerm \| IndexTerm
-     ) => Integer
+     | ObjectType (
+     |   Object                // NameString_ \| ArgTerm_ \| LocalTerm_ \| DebugTerm_ \|
+     |                         // RefOfTerm_ \| DerefOfTerm_ \| IndexTerm_
+     | ) => Integer
+
+.. _OffsetTerm:
 
    OffsetTerm :=
-     Offset (
-       ByteOffset // IntegerData
-     )
+     | Offset (
+     |   ByteOffset // IntegerData
+     | )
+
+.. _OpRegionTerm:
 
    OpRegionTerm :=
-     OperationRegion (
-       RegionName,           // NameString
-       RegionSpace,          // RegionSpaceKeyword
-       Offset,               // TermArg => Integer
-       Length                // TermArg => Integer
-     )
+     | OperationRegion (
+     |   RegionName,           // NameString_
+     |   RegionSpace,          // RegionSpaceKeyword_
+     |   Offset,               // TermArg_ => Integer
+     |   Length                // TermArg => Integer
+     | )
+
+.. _OrCompoundTerm:
 
    OrCompoundTerm :=
-     Source1-Result          // TermArg => Integer => Target
-     |=
-     Source2                 // TermArg => Integer
-     => Integer
+     | Source1-Result          // TermArg_ => Integer => Target_
+     | \|=
+     | Source2                 // TermArg => Integer
+     | => Integer
+
+.. _OrSymbolicTerm:
 
    OrSymbolicTerm :=
-     Source1                 // TermArg => Integer
-     |
-     Source2                 // TermArg => Integer
-     => Integer
+     | Source1                 // TermArg_ => Integer
+     | \|
+     | Source2                 // TermArg => Integer
+     | => Integer
+
+.. _OrTerm:
 
    OrTerm :=
-     Or (
-       Source1,              // TermArg => Integer
-       Source2,              // TermArg => Integer
-       Result                // Target
-     ) => Integer
+     | Or (
+     |   Source1,              // TermArg_ => Integer
+     |   Source2,              // TermArg => Integer
+     |   Result                // Target_
+     | ) => Integer
+
+.. _PackageTerm:
 
    PackageTerm :=
-     Package (
-       NumElements           // Nothing \| ByteConstExpr \| TermArg => Integer
-     ) {PackageList} => Package
+     | Package (
+     |   NumElements           // Nothing \| ByteConstExpr_ \| TermArg_ => Integer
+     | ) {PackageList} => Package
+
+.. _PLDKeyword:
 
    PLDKeyword :=
      PLD_Revision \| PLD_IgnoreColor \| PLD_Red \| PLD_Green \| PLD_Blue \|
@@ -1164,251 +1553,339 @@ ASL Primary (Terminal) Terms
      PLD_GroupOrientation \| PLD_GroupToken \| PLD_GroupPosition \| PLD_Bay
      PLD_Ejectable \| PLD_EjectRequired \| PLD_CabinetNumber
 
+.. _PLDKeywordList:
+
    PLDKeywordList :=
-     PLDKeyword = StringData \| PLDKeyword = IntegerData \|
-     PLDKeyword = StringData, PLDKeywordList, PLDKeyword = IntegerData, PLDKeywordList
+     PLDKeyword = StringDataPLD_Revision \| PLDKeyword = IntegerDataPLD_Revision \|
+     PLDKeyword = StringDataPLD_Revision, PLDKeywordListPLD_Revision, PLDKeyword = IntegerDataPLD_Revision, PLDKeywordListPLD_Revision
+
+.. _PowerResTerm:
 
    PowerResTerm :=
-     PowerResource (
-       ResourceName,         // NameString
-       SystemLevel,          // ByteConstExpr
-       ResourceOrder         // WordConstExpr
-     ) {TermList}
+     | PowerResource (
+     |   ResourceName,         // NameString_
+     |   SystemLevel,          // ByteConstExpr_
+     |   ResourceOrder         // WordConstExpr_
+     | ) {TermList}
+
+.. _PrintfArgList:
 
    PrintfArgList :=
-     TermArg \| TermArg , PrintfArgList
+     TermArg_ \| TermArg_ , PrintfArgList_
+
+.. _PrintfTerm:
 
    PrintfTerm :=
-     Printf (
-       String,
-       PrintfArgList
-     ) => String
+     | Printf (
+     |   String,
+     |   PrintfArgList
+     | ) => String
+
+.. _ProcessorTerm:
 
    ProcessorTerm :=
-     Processor (
-       ProcessorName,        // NameString
-       ProcessorID,          // ByteConstExpr
-       PBlockAddress,        // DWordConstExpr \| Nothing (=0)
-       PblockLength          // ByteConstExpr \| Nothing (=0)
-     ) {TermList}
+     | Processor (
+     |   ProcessorName,        // NameString_
+     |   ProcessorID,          // ByteConstExpr_
+     |   PBlockAddress,        // DWordConstExpr_ \| Nothing (=0)
+     |   PblockLength          // ByteConstExpr_ \| Nothing (=0)
+     | ) {TermList}
+
+.. _RawDataBufferTerm:
 
    RawDataBufferTerm :=
-     RawDataBuffer (
-       BuffSize              // Nothing \| WordConst
-     ) { ByteList} => RawDataBuffer
+     | RawDataBuffer (
+     |   BuffSize              // Nothing \| WordConst_
+     | ) { ByteList} => RawDataBuffer
+
+.. _RefOfTerm:
 
    RefOfTerm :=
-     RefOf (
-       Source                // NameString \| ArgTerm \| LocalTerm \| DerefOfTerm
-     ) => ObjectReference
+     | RefOf (
+     |   Source                // NameString_ \| ArgTerm_ \| LocalTerm_ \| DerefOfTerm_
+     | ) => ObjectReference
+
+.. _ReleaseTerm:
 
    ReleaseTerm :=
-     Release (
-       SyncObject            // SuperName
-     )
+     | Release (
+     |   SyncObject            // SuperName_
+     | )
+
+.. _ResetTerm:
 
    ResetTerm :=
-     Reset (
-       SyncObject            // SuperName
-     )
+     | Reset (
+     |   SyncObject            // SuperName_
+     | )
+
+.. _ReturnTerm:
 
    ReturnTerm :=
-     Return (
-       Arg                   // Nothing \| TermArg => DataRefObject
-     )
+     | Return (
+     |   Arg                   // Nothing \| TermArg_ => DataRefObject_
+     | )
+
+.. _ScopeTerm:
 
    ScopeTerm :=
-     Scope (
-       Location              // NameString
-     ) {TermList}
+     | Scope (
+     |   Location              // NameString_
+     | ) {TermList_}
+
+.. _ShiftLeftCompoundTerm:
 
    ShiftLeftCompoundTerm :=
-     Source-Result           // TermArg => Integer => Target
-     <<=
-     ShiftCount              // TermArg => Integer
-     => Integer
+     | Source-Result           // TermArg_ => Integer => Target_
+     | <<=
+     | ShiftCount              // TermArg => Integer
+     | => Integer
+
+.. _ShiftLeftSymbolicTerm:
 
    ShiftLeftSymbolicTerm :=
-     Source                  // TermArg => Integer
-     <<
-     ShiftCount              // TermArg => Integer
-     => Integer
-	 
+     | Source                  // TermArg_ => Integer
+     | <<
+     | ShiftCount              // TermArg => Integer
+     | => Integer
+
+.. _ShiftLeftTerm:
+
    ShiftLeftTerm :=
-     ShiftLeft (
-       Source,               // TermArg => Integer
-       ShiftCount,           // TermArg => Integer
-       Result                // Target
-     ) => Integer
+     | ShiftLeft (
+     |   Source,               // TermArg_ => Integer
+     |   ShiftCount,           // TermArg => Integer
+     |   Result                // Target_
+     | ) => Integer
+
+.. _ShiftRightCompoundTerm:
 
    ShiftRightCompoundTerm :=
-     Source-Result           // TermArg => Integer => Target
-     >>=
-     ShiftCount              // TermArg => Integer
-     => Integer
+     | Source-Result           // TermArg_ => Integer => Target_
+     | >>=
+     | ShiftCount              // TermArg => Integer
+     | => Integer
+
+.. _ShiftRightSymbolicTerm:
 
    ShiftRightSymbolicTerm :=
-     Source                  // TermArg => Integer
-     >>
-     ShiftCount              // TermArg => Integer
-     => Integer
+     | Source                  // TermArg_ => Integer
+     | >>
+     | ShiftCount              // TermArg => Integer
+     | => Integer
+
+.. _ShiftRightTerm:
 
    ShiftRightTerm :=
-     ShiftRight (
-       Source,               // TermArg => Integer
-       ShiftCount,           // TermArg => Integer
-       Result                // Target
-     ) => Integer
+     | ShiftRight (
+     |   Source,               // TermArg_ => Integer
+     |   ShiftCount,           // TermArg => Integer
+     |   Result                // Target_
+     | ) => Integer
+
+.. _SignalTerm:
 
    SignalTerm :=
-     Signal (
-       SyncObject            // SuperName
-     )
+     | Signal (
+     |   SyncObject            // SuperName_
+     | )
+
+.. _SizeOfTerm:
 
    SizeOfTerm :=
-     SizeOf (
-       DataObject            // SuperName => <string \| buffer \| package>
-     ) => Integer
+     | SizeOf (
+     |   DataObject            // SuperName_ => <string \| buffer \| package>
+     | ) => Integer
+
+.. _SleepTerm:
 
    SleepTerm :=
-     Sleep (
-       MilliSeconds          // TermArg => Integer
-     )
+     | Sleep (
+     |   MilliSeconds          // TermArg_ => Integer
+     | )
+
+.. _StallTerm:
 
    StallTerm :=
-     Stall (
-       MicroSeconds          // TermArg => Integer
-     )
+     | Stall (
+     |   MicroSeconds          // TermArg_ => Integer
+     | )
+
+.. _StoreSymbolicTerm:
 
    StoreSymbolicTerm :=
-     Destination             // SuperName
-     =
-     Source                  // TermArg => DataRefObject
-     => DataRefObject
+     | Destination             // SuperName_
+     | =
+     | Source                  // TermArg_ => DataRefObject_
+     | => DataRefObject_
+
+.. _StoreTerm:
 
    StoreTerm :=
-     Store (
-       Source,               // TermArg => DataRefObject
-       Destination           // SuperName
-     ) => DataRefObject
+     | Store (
+     |   Source,               // TermArg_ => DataRefObject_
+     |   Destination           // SuperName_
+     | ) => DataRefObject_
+
+.. _SubtractCompoundTerm:
 
    SubtractCompoundTerm :=
-     Minuend-Result          // TermArg => Integer => Target
-     -=
-     Subtrahend              // TermArg => Integer
-     => Integer
-	 
+     | Minuend-Result          // TermArg_ => Integer => Target_
+     | -=
+     | Subtrahend              // TermArg => Integer
+     | => Integer
+
+.. _SubtractSymbolicTerm:
+
    SubtractSymbolicTerm :=
-     Minuend                 // TermArg => Integer
-     Subtrahend              // TermArg => Integer
-     => Integer
+     | Minuend                 // TermArg_ => Integer
+     | Subtrahend              // TermArg => Integer
+     | => Integer
+
+.. _SubtractTerm:
 
    SubtractTerm :=
-     Subtract (
-       Minuend,              // TermArg => Integer
-       Subtrahend,           // TermArg => Integer
-       Result                // Target
-     ) => Integer
+     | Subtract (
+     |   Minuend,              // TermArg_ => Integer
+     |   Subtrahend,           // TermArg => Integer
+     |   Result                // Target_
+     | ) => Integer
+
+.. _SwitchTerm:
 
    SwitchTerm :=
-     Switch (
-       Predicate // TermArg => ComputationalData
-     ) {CaseTermList}
-   
+     | Switch (
+     |   Predicate // TermArg_ => ComputationalData_
+     | ) {CaseTermList_}
+
+.. _ThermalZoneTerm:
+
    ThermalZoneTerm :=
-     ThermalZone (
-       ThermalZoneName       // NameString
-     ) {TermList}
-   
+     | ThermalZone (
+     |   ThermalZoneName       // NameString_
+     | ) {TermList_}
+
+.. _TimerTerm:
+
    TimerTerm :=
      Timer => Integer
-   
+
+.. _ToBCDTerm:
+
    ToBCDTerm :=
-     ToBCD (
-       Value,                // TermArg => Integer
-       Result                // Target
-     ) => Integer
+     | ToBCD (
+     |   Value,                // TermArg_ => Integer
+     |   Result                // Target_
+     | ) => Integer
+
+.. _ToBufferTerm:
 
    ToBufferTerm :=
-     ToBuffer (
-       Data,                 // TermArg => ComputationalData
-       Result                // Target
-     ) => ComputationalData
+     | ToBuffer (
+     |   Data,                 // TermArg_ => ComputationalData_
+     |   Result                // Target_
+     | ) => ComputationalData_
+
+.. _ToDecimalStringTerm:
 
    ToDecimalStringTerm :=
-     ToDecimalString (
-       Data,                 // TermArg => ComputationalData
-       Result                // Target
-     ) => String
+     | ToDecimalString (
+     |   Data,                 // TermArg_ => ComputationalData_
+     |   Result                // Target_
+     | ) => :ref:`String <asl-string>`
+
+.. _ToHexStringTerm:
 
    ToHexStringTerm :=
-     ToHexString (
-       Data,                 // TermArg => ComputationalData
-       Result                // Target
-     ) => String
+     | ToHexString (
+     |   Data,                 // TermArg_ => ComputationalData_
+     |   Result                // Target_
+     | ) => :ref:`String <asl-string>`
+
+.. _ToIntegerTerm:
 
    ToIntegerTerm :=
-     ToInteger (
-       Data,                 // TermArg => ComputationalData
-       Result                // Target
-     ) => Integer
+     | ToInteger (
+     |   Data,                 // TermArg_ => ComputationalData_
+     |   Result                // Target_
+     | ) => Integer
+
+.. _ToPLDTerm:
 
    ToPLDTerm :=
-     ToPLD (
-       PLDKeywordList
-     ) => Buffer
+     | ToPLD (
+     |   PLDKeywordList
+     | ) => Buffer
+
+.. _ToStringTerm:
 
    ToStringTerm :=
-     ToString (
-       Source,               // TermArg => Buffer
-       Length,               // Nothing \| TermArg => Integer
-       Result                // Target
-     ) => String
+     | ToString (
+     |   Source,               // TermArg_ => Buffer
+     |   Length,               // Nothing \| TermArg => Integer
+     |   Result                // Target_
+     | ) => :ref:`String <asl-string>`
+
+.. _ToUUIDTerm:
 
    ToUUIDTerm :=
-     ToUUID (
-       String                // StringData
-     ) => Buffer
+     | ToUUID (
+     |   :ref:`String <ASL-String>`       // StringData_
+     | ) => Buffer
+
+.. _UnicodeTerm:
 
    UnicodeTerm :=
-     Unicode (
-       String                // StringData
-     ) => Buffer
+     | Unicode (
+     |   :ref:`String <ASL-String>`       // StringData_
+     | ) => Buffer
+
+.. _UnloadTerm:
 
    UnloadTerm :=
-     Unload (
-       DDBHandle             // SuperName
-     )
+     | Unload (
+     |   DDBHandle             // SuperName_
+     | )
+
+.. _WaitTerm:
 
    WaitTerm :=
-     Wait (
-       SyncObject,           // SuperName => Event
-       TimeoutValue          // TermArg => Integer
-     ) => Boolean            // True means timed-out
+     | Wait (
+     |   SyncObject,           // SuperName_ => Event
+     |   TimeoutValue          // TermArg_ => Integer
+     | ) => Boolean            // True means timed-out
+
+.. _WhileTerm:
 
    WhileTerm :=
-     While (
-       Predicate             // TermArg => Integer
-     ) {TermList}
+     | While (
+     |   Predicate             // TermArg_ => Integer
+     | ) {TermList}
+
+.. _XorCompoundTerm:
 
    XorCompoundTerm :=
-     Source1-Result          // TermArg => Integer => Target
-     ^=
-     Source2                 // TermArg => Integer
-     => Integer
+     | Source1-Result          // TermArg_ => Integer => Target_
+     | ^=
+     | Source2                 // TermArg => Integer
+     | => Integer
+
+.. _XorSymbolicTerm:
 
    XorSymbolicTerm :=
-     Source1                 // TermArg => Integer
-     ^
-     Source2                 // TermArg => Integer
-     => Integer
+     | Source1                 // TermArg_ => Integer
+     | ^
+     | Source2                 // TermArg => Integer
+     | => Integer
+
+.. _XOrTerm:
 
    XOrTerm :=
-     XOr (
-       Source1,              // TermArg => Integer
-       Source2,              // TermArg => Integer
-       Result                // Target
-     ) => Integer
+     | XOr (
+     |   Source1,              // TermArg_ => Integer
+     |   Source2,              // TermArg_ => Integer
+     |   Result                // Target_
+     | ) => Integer
 
 
 .. _asl-parameter-keyword-terms:
@@ -1416,136 +1893,218 @@ ASL Primary (Terminal) Terms
 ASL Parameter Keyword Terms
 #############################
 
-.. code-block::
+.. _AccessAttribKeyword:
 
    AccessAttribKeyword :=
      AttribQuick \| AttribSendReceive \| AttribByte \| AttribBytes (n) \| AttribRawBytes (n) \|
      AttribRawProcessBytes (n) \| AttribWord \| AttribBlock \|AttribProcessCall \|
      AttribBlockProcessCall // Note: Used for SMBus and GenericSerialBus BufferAcc only \|
 
+.. _AccessTypeKeyword:
+
    AccessTypeKeyword :=
      AnyAcc \| ByteAcc \| WordAcc \| DWordAcc \| QWordAcc \| BufferAcc
+
+.. _AddressKeyword:
 
    AddressKeyword :=
      AddressRangeMemory \| AddressRangeReserved \| AddressRangeNVS \| AddressRangeACPI
 
+.. _AddressSpaceKeyword:
+
    AddressSpaceKeyword :=
-     RegionSpaceKeyword \| FFixedHW
+     RegionSpaceKeyword_ \| FFixedHW
+
+.. _AddressingModeKeyword:
 
    AddressingModeKeyword :=
      AddressingMode7Bit \| AddressingMode10Bit
 
+.. _ByteLengthKeyword:
+
    ByteLengthKeyword :=
      DataBitsFive \| DataBitsSix \| DataBitsSeven \| DataBitsEight \| DataBitsNine
+
+.. _BusMasterKeyword:
 
    BusMasterKeyword :=
      BusMaster \| NotBusMaster
 
+.. _ClockPhaseKeyword:
+
    ClockPhaseKeyword :=
      ClockPhaseFirst \| ClockPhaseSecond
+
+.. _ClockPolarityKeyword:
 
    ClockPolarityKeyword :=
      ClockPolarityLow \| ClockPolarityHigh
 
+.. _DecodeKeyword:
+
    DecodeKeyword :=
      SubDecode \| PosDecode
 
+.. _EndianKeyword:
+
    EndianKeyword :=
      BigEndianing \| LittleEndian
+
+.. _ExtendedAccessAttribKeyword:
 
    ExtendedAccessAttribKeyword :=
      AttribBytes \| AttribRawBytes \| AttribRawProcessBytes
      // Note: Used for GenericSerialBus BufferAcc only.
 
+.. _FlowControlKeyword:
+
    FlowControlKeyword :=
      FlowControlNone \| FlowControlXon \| FlowControlHardware
+
+.. _InterruptTypeKeyword:
 
    InterruptTypeKeyword :=
      Edge \| Level
 
+.. _InterruptLevel:
+
    InterruptLevel :=
      ActiveHigh \| ActiveLow
+
+.. _InterruptLevelKeyword:
 
    InterruptLevelKeyword :=
      ActiveHigh \| ActiveLow \| ActiveBoth
 
+.. _IODecodeKeyword:
+
    IODecodeKeyword :=
      Decode16 \| Decode10
+
+.. _IoRestrictionKeyword:
 
    IoRestrictionKeyword :=
      IoRestrictionNone \| IoRestrictionInputOnly \| IoRestrictionOutputOnly \| IoRestrictionNoneAndPreserve
 
+.. _LockRuleKeyword:
+
    LockRuleKeyword :=
      Lock \| NoLock
+
+.. _MatchOpKeyword:
 
    MatchOpKeyword :=
      MTR \| MEQ \| MLE \| MLT \| MGE \| MGT
 
+.. _MaxKeyword:
+
    MaxKeyword :=
      MaxFixed \| MaxNotFixed
+
+.. _MemTypeKeyword:
 
    MemTypeKeyword :=
      Cacheable \| WriteCombining \| Prefetchable \| NonCacheable
 
+.. _MinKeyword:
+
    MinKeyword :=
      MinFixed \| MinNotFixed
 
+.. _ObjectTypeKeyword:
+
    ObjectTypeKeyword :=
      UnknownObj \| IntObj \| StrObj \| BuffObj \| PkgObj \| FieldUnitObj \| DeviceObj \| 
-	 EventObj \| MethodObj \| MutexObj \| OpRegionObj \| PowerResObj \| ProcessorObj \|
+     EventObj \| MethodObj \| MutexObj \| OpRegionObj \| PowerResObj \| ProcessorObj \|
      ThermalZoneObj \| BuffFieldObj \| DDBHandleObj
+
+.. _ParityKeyword:
 
    ParityKeyword :=
      ParityTypeNone \| ParityTypeSpace \| ParityTypeMark \| ParityTypeOdd \| ParityTypeEven
 
+.. _PinConfigKeyword:
+
    PinConfigKeyword :=
      PullDefault \| PullUp \| PullDown \| PullNone
+
+.. _PolarityKeyword:
 
    PolarityKeyword :=
      PolarityHigh \| PolarityLow
 
+.. _RangeTypeKeyword:
+
    RangeTypeKeyword :=
      ISAOnlyRanges \| NonISAOnlyRanges \| EntireRange
 
+.. _ReadWriteKeyword:
+
    ReadWriteKeyword :=
      ReadWrite \| ReadOnly
+
+.. _RegionSpaceKeyword:
 
    RegionSpaceKeyword :=
      SystemIO \| SystemMemory \| PCI_Config \| EmbeddedControl \| SMBus \| SystemCMOS \|
      PciBarTarget \| IPMI \| GeneralPurposeIO \| GenericSerialBus \| PCC
 
+.. _ResourceTypeKeyword:
+
    ResourceTypeKeyword :=
      ResourceConsumer \| ResourceProducer
+
+.. _SerializeRuleKeyword:
 
    SerializeRuleKeyword :=
      Serialized \| NotSerialized
 
+.. _ShareTypeKeyword:
+
    ShareTypeKeyword :=
      Shared \| Exclusive \| SharedAndWake \| ExclusiveAndWake
+
+.. _SlaveModeKeyword:
 
    SlaveModeKeyword :=
      ControllerInitiated \| DeviceInitiated
 
+.. _StopBitsKeyword:
+
    StopBitsKeyword :=
       StopBitsZero \| StopBitsOne \| StopBitsOnePlusHalf \| StopBitsTwo
+
+.. _TransferWidthKeyword:
 
    TransferWidthKeyword :=
      Width8Bit \| Width16Bit \| Width32Bit \| Width64Bit \| Width128Bit \| Width256Bit
 
+.. _TranslationKeyword:
+
    TranslationKeyword :=
      SparseTranslation \| DenseTranslation
+
+.. _TypeKeyword:
 
    TypeKeyword :=
      TypeTranslation \| TypeStatic
 
+.. _UpdateRuleKeyword:
+
    UpdateRuleKeyword :=
      Preserve \| WriteAsOnes \| WriteAsZeros
+
+.. _UserDefRegionSpace:
 
    UserDefRegionSpace :=
      IntegerData => 0x80 - 0xFF
 
+.. _XferTypeKeyword:
+
    XferTypeKeyword :=
      Transfer8 \| Transfer16 \| Transfer8_16
+
+.. _WireModeKeyword:
 
    WireModeKeyword :=
      ThreeWireMode \| FourWireMode
@@ -1556,497 +2115,570 @@ ASL Parameter Keyword Terms
 ASL Resource Template Terms
 ############################
 
-.. code-block:: 
+.. _ResourceMacroList:
 
    ResourceMacroList :=
-     Nothing \| <resourcemacroterm resourcemacrolist>
+     Nothing \| <resourcemacroterm_ resourcemacrolist_>
+
+.. _ResourceMacroTerm:
 
    ResourceMacroTerm := 
-     DMATerm \| DWordIOTerm \| DWordMemoryTerm \| DWordSpaceTerm \| EndDependentFnTerm \| ExtendedIOTerm \| 
-     ExtendedMemoryTerm \| ExtendedSpaceTerm \| FixedDMATerm \| FixedIOTerm \| GpioIntTerm \| GpioIOTerm \| 
-     I2CSerialBusTerm \| InterruptTerm \| IOTerm \| IRQNoFlagsTerm \| IRQTerm \| Memory24Term \| Memory32FixedTerm \| 
-     Memory32Term \| PinConfigTerm \| PinFunctionTerm \| PinGroupTerm \| PinGroupConfigTerm \| PinGroupFunctionTerm \| 
-     QWordIOTerm \| QWordMemoryTerm \| QWordSpaceTerm \| RegisterTerm \| SPISerialBusTerm \| StartDependentFnTerm \| 
-     StartDependentFnNoPriTerm \| UARTSerialBusTerm \| VendorLongTerm \| VendorShortTerm \| WordBusNumberTerm \| 
-     WordIOTerm \| WordSpaceTerm
+     DMATerm_ \| DWordIOTerm_ \| DWordMemoryTerm_ \| DWordSpaceTerm_ \| EndDependentFnTerm_ \| ExtendedIOTerm_ \| 
+     ExtendedMemoryTerm_ \| ExtendedSpaceTerm_ \| FixedDMATerm_ \| FixedIOTerm_ \| GpioIntTerm_ \| GpioIOTerm_ \| 
+     I2CSerialBusTerm_ \| InterruptTerm_ \| IOTerm_ \| IRQNoFlagsTerm_ \| IRQTerm_ \| Memory24Term_ \| Memory32FixedTerm_ \| 
+     Memory32Term_ \| PinConfigTerm_ \| PinFunctionTerm_ \| PinGroupTerm_ \| PinGroupConfigTerm_ \| PinGroupFunctionTerm_ \| 
+     QWordIOTerm_ \| QWordMemoryTerm_ \| QWordSpaceTerm_ \| RegisterTerm_ \| SPISerialBusTerm_ \| StartDependentFnTerm_ \| 
+     StartDependentFnNoPriTerm_ \| UARTSerialBusTerm_ \| VendorLongTerm_ \| VendorShortTerm_ \| WordBusNumberTerm_ \| 
+     WordIOTerm_ \| WordSpaceTerm_
  
+.. _DMATerm:
+
    DMATerm :=
-     DMA (
-       DMAType,              // DMATypeKeyword (_TYP)
-       BusMaster,            // BusMasterKeyword (_BM)
-       XferType,             // XferTypeKeyword (_SIZ)
-       DescriptorName        // Nothing \| NameString
-     ) {ByteList}            // List of channels (0-7 bytes)
+     | DMA (
+     |   DMAType,              // DMATypeKeyword (_TYP)
+     |   BusMaster,            // BusMasterKeyword_ (_BM)
+     |   XferType,             // XferTypeKeyword_ (_SIZ)
+     |   DescriptorName        // Nothing \| NameString_
+     | ) {ByteList}            // List of channels (0-7 bytes)
+
+.. _DWordIOTerm:
 
    DWordIOTerm :=
-     DWordIO (
-       ResourceUsage,        // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       MinType,              // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType,              // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       Decode,               // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       RangeType,            // Nothing (EntireRange) \| RangeTypeKeyword (_RNG)
-       AddressGranularity,   // DWordConstExpr (_GRA)
-       MinAddress,           // DWordConstExpr (_MIN)
-       MaxAddress,           // DWordConstExpr (_MAX)
-       AddressTranslation,   // DWordConstExpr (_TRA)
-       AddressLength,        // DWordConstExpr (_LEN)
-       ResourceSourceIndex,  // Nothing \| ByteConstExpr
-       ResourceSource,       // Nothing \| StringData
-       DescriptorName,       // Nothing \| NameString
-       TranslationType,      // Nothing \| TypeKeyword (_TTP)
-       TranslationDensity    // Nothing \| TranslationKeyword (_TRS)
-     )
+     | DWordIO (
+     |   ResourceUsage,        // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   MinType,              // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType,              // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   Decode,               // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   RangeType,            // Nothing (EntireRange) \| RangeTypeKeyword_ (_RNG)
+     |   AddressGranularity,   // DWordConstExpr_ (_GRA)
+     |   MinAddress,           // DWordConstExpr (_MIN)
+     |   MaxAddress,           // DWordConstExpr (_MAX)
+     |   AddressTranslation,   // DWordConstExpr (_TRA)
+     |   AddressLength,        // DWordConstExpr (_LEN)
+     |   ResourceSourceIndex,  // Nothing \| ByteConstExpr_
+     |   ResourceSource,       // Nothing \| StringData_
+     |   DescriptorName,       // Nothing \| NameString_
+     |   TranslationType,      // Nothing \| TypeKeyword_ (_TTP)
+     |   TranslationDensity    // Nothing \| TranslationKeyword_ (_TRS)
+     | )
+
+.. _DWordMemoryTerm:
 
    DWordMemoryTerm :=
-     DWordMemory (
-       ResourceUsage,        // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       Decode,               // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       MinType,              // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType,              // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       MemType,              // Nothing (NonCacheable) \| MemTypeKeyword (_MEM)
-       ReadWriteType,        // ReadWriteKeyword (_RW)
-       AddressGranularity,   // DWordConstExpr (_GRA)
-       MinAddress,           // DWordConstExpr (_MIN)
-       MaxAddress,           // DWordConstExpr (_MAX)
-       AddressTranslation,   // DWordConstExpr (_TRA)
-       AddressLength,        // DWordConstExpr (_LEN)
-       ResourceSourceIndex,  // Nothing \| ByteConstExpr
-       ResourceSource,       // Nothing \| StringData
-       DescriptorName,       // Nothing \| NameString
-       MemoryRangeType,      // Nothing \| AddressKeyword (_MTP)
-       TranslationType       // Nothing \| TypeKeyword (_TTP)
-     )
+     | DWordMemory (
+     |   ResourceUsage,        // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   Decode,               // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   MinType,              // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType,              // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   MemType,              // Nothing (NonCacheable) \| MemTypeKeyword_ (_MEM)
+     |   ReadWriteType,        // ReadWriteKeyword_ (_RW)
+     |   AddressGranularity,   // DWordConstExpr_ (_GRA)
+     |   MinAddress,           // DWordConstExpr (_MIN)
+     |   MaxAddress,           // DWordConstExpr (_MAX)
+     |   AddressTranslation,   // DWordConstExpr (_TRA)
+     |   AddressLength,        // DWordConstExpr (_LEN)
+     |   ResourceSourceIndex,  // Nothing \| ByteConstExpr_
+     |   ResourceSource,       // Nothing \| StringData_
+     |   DescriptorName,       // Nothing \| NameString_
+     |   MemoryRangeType,      // Nothing \| AddressKeyword_ (_MTP)
+     |   TranslationType       // Nothing \| TypeKeyword_ (_TTP)
+     | )
+
+.. _DWordSpaceTerm:
 
    DWordSpaceTerm :=
-     DWordSpace (
-       ResourceType,         // ByteConstExpr (_RT), 0xC0 - 0xFF
-       ResourceUsage,        // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       Decode,               // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       MinType,              // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType,              // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       TypeSpecificFlags,    // ByteConstExpr (_TSF)
-       AddressGranularity,   // DWordConstExpr (_GRA)
-       MinAddress,           // DWordConstExpr (_MIN)
-       MaxAddress,           // DWordConstExpr (_MAX)
-       AddressTranslation,   // DWordConstExpr (_TRA)
-       AddressLength,        // DWordConstExpr (_LEN)
-       ResourceSourceIndex,  // Nothing \| ByteConstExpr
-      ResourceSource,        // Nothing \| StringData
-       DescriptorName        // Nothing \| NameString
-     )
+     | DWordSpace (
+     |   ResourceType,         // ByteConstExpr_ (_RT), 0xC0 - 0xFF
+     |   ResourceUsage,        // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   Decode,               // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   MinType,              // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType,              // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   TypeSpecificFlags,    // ByteConstExpr_ (_TSF)
+     |   AddressGranularity,   // DWordConstExpr_ (_GRA)
+     |   MinAddress,           // DWordConstExpr (_MIN)
+     |   MaxAddress,           // DWordConstExpr (_MAX)
+     |   AddressTranslation,   // DWordConstExpr (_TRA)
+     |   AddressLength,        // DWordConstExpr (_LEN)
+     |   ResourceSourceIndex,  // Nothing \| ByteConstExpr_
+     |  ResourceSource,        // Nothing \| StringData_
+     |   DescriptorName        // Nothing \| NameString_
+     | )
+
+.. _EndDependentFnTerm:
 
    EndDependentFnTerm :=
      EndDependentFn ()
 
+.. _ExtendedIOTerm:
+
    ExtendedIOTerm :=
-     ExtendedIO (
-       ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       MinType,                // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType,                // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       Decode,                 // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       RangeType,              // Nothing (EntireRange) \| RangeTypeKeyword (_RNG)
-       AddressGranularity,     // QWordConstExpr (_GRA)
-       MinAddress,             // QWordConstExpr (_MIN)
-       MaxAddress,             // QWordConstExpr (_MAX)
-       AddressTranslation,     // QWordConstExpr (_TRA)
-       AddressLength,          // QWordConstExpr (_LEN)
-       TypeSpecificAttributes, // Nothing \| QWordConstExpr
-       DescriptorName,         // Nothing \| NameString
-       TranslationType,        // Nothing \| TypeKeyword (_TTP)
-       TranslationDensity      // Nothing \| TranslationKeyword (_TRS)
-     )
+     | ExtendedIO (
+     |   ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   MinType,                // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType,                // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   Decode,                 // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   RangeType,              // Nothing (EntireRange) \| RangeTypeKeyword_ (_RNG)
+     |   AddressGranularity,     // QWordConstExpr_ (_GRA)
+     |   MinAddress,             // QWordConstExpr (_MIN)
+     |   MaxAddress,             // QWordConstExpr (_MAX)
+     |   AddressTranslation,     // QWordConstExpr (_TRA)
+     |   AddressLength,          // QWordConstExpr (_LEN)
+     |   TypeSpecificAttributes, // Nothing \| QWordConstExpr_
+     |   DescriptorName,         // Nothing \| NameString_
+     |   TranslationType,        // Nothing \| TypeKeyword_ (_TTP)
+     |   TranslationDensity      // Nothing \| TranslationKeyword_ (_TRS)
+     | )
+
+.. _ExtendedMemoryTerm:
 
    ExtendedMemoryTerm :=
-     ExtendedMemory (
-       ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       Decode,                 // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       MinType,                // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType,                // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       MemType,                // Nothing (NonCacheable) \| MemTypeKeyword (_MEM)
-       ReadWriteType,          // ReadWriteKeyword (_RW)
-       AddressGranularity,     // QWordConstExpr (_GRA)
-       MinAddress,             // QWordConstExpr (_MIN)
-       MaxAddress,             // QWordConstExpr (_MAX)
-       AddressTranslation,     // QWordConstExpr (_TRA)
-       AddressLength,          // QWordConstExpr (_LEN)
-       TypeSpecificAttributes, // Nothing \| QWordConstExpr
-       DescriptorName,         // Nothing \| NameString
-       MemoryRangeType,        // Nothing \| AddressKeyword (_MTP)
-       TranslationType         // Nothing \| TypeKeyword (_TTP)
-     )
+     | ExtendedMemory (
+     |   ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   Decode,                 // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   MinType,                // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType,                // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   MemType,                // Nothing (NonCacheable) \| MemTypeKeyword_ (_MEM)
+     |   ReadWriteType,          // ReadWriteKeyword_ (_RW)
+     |   AddressGranularity,     // QWordConstExpr_ (_GRA)
+     |   MinAddress,             // QWordConstExpr (_MIN)
+     |   MaxAddress,             // QWordConstExpr (_MAX)
+     |   AddressTranslation,     // QWordConstExpr (_TRA)
+     |   AddressLength,          // QWordConstExpr (_LEN)
+     |   TypeSpecificAttributes, // Nothing \| QWordConstExpr_
+     |   DescriptorName,         // Nothing \| NameString_
+     |   MemoryRangeType,        // Nothing \| AddressKeyword_ (_MTP)
+     |   TranslationType         // Nothing \| TypeKeyword_ (_TTP)
+     | )
+
+.. _ExtendedSpaceTerm:
 
    ExtendedSpaceTerm :=
-     ExtendedSpace (
-       ResourceType,           // ByteConstExpr (_RT), 0xC0 - 0xFF
-       ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       Decode,                 // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       MinType,                // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType,                // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       TypeSpecificFlags,      // ByteConstExpr (_TSF)
-       AddressGranularity,     // QWordConstExpr (_GRA)
-       MinAddress,             // QWordConstExpr (_MIN)
-       MaxAddress,             // QWordConstExpr (_MAX)
-       AddressTranslation,     // QWordConstExpr (_TRA)
-       AddressLength,          // QWordConstExpr (_LEN)
-       TypeSpecificAttributes, // Nothing \| QWordConstExpr (_ATT)
-       DescriptorName          // Nothing \| NameString
-     )
+     | ExtendedSpace (
+     |   ResourceType,           // ByteConstExpr_ (_RT), 0xC0 - 0xFF
+     |   ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   Decode,                 // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   MinType,                // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType,                // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   TypeSpecificFlags,      // ByteConstExpr_ (_TSF)
+     |   AddressGranularity,     // QWordConstExpr_ (_GRA)
+     |   MinAddress,             // QWordConstExpr (_MIN)
+     |   MaxAddress,             // QWordConstExpr (_MAX)
+     |   AddressTranslation,     // QWordConstExpr (_TRA)
+     |   AddressLength,          // QWordConstExpr (_LEN)
+     |   TypeSpecificAttributes, // Nothing \| QWordConstExpr_ (_ATT)
+     |   DescriptorName          // Nothing \| NameString_
+     | )
+
+.. _FixedDMATerm:
 
    FixedDMATerm :=
-     FixedDMA (
-       DMAReq,                 //WordConstExpr (_DMA)
-       Channel,                //WordConstExpr (_TYP)
-       XferWidth,              //Nothing (Width32Bit) \| TransferWidthKeyword (_SIZ)
-       DescriptorName,         //Nothing \| NameString
-     )
+     | FixedDMA (
+     |   DMAReq,                 // WordConstExpr_ (_DMA)
+     |   Channel,                // WordConstExpr_ (_TYP)
+     |   XferWidth,              // Nothing (Width32Bit) \| TransferWidthKeyword_ (_SIZ)
+     |   DescriptorName,         // Nothing \| NameString_
+     | )
+
+.. _FixedIOTerm:
 
    FixedIOTerm :=
-     FixedIO (
-       AddressBase,            // WordConstExpr (_BAS)
-       RangeLength,            // ByteConstExpr (_LEN)
-       DescriptorName          // Nothing \| NameString
-     )
+     | FixedIO (
+     |   AddressBase,            // WordConstExpr_ (_BAS)
+     |   RangeLength,            // ByteConstExpr_ (_LEN)
+     |   DescriptorName          // Nothing \| NameString_
+     | )
+
+.. _GpioIntTerm:
 
    GpioIntTerm :=
-     GpioInt (
-       InterruptType,          // InterruptTypeKeyword (_MOD)
-       InterruptLevel,         // InterruptLevelKeyword (_POL)
-       ShareType,              // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
-       PinConfig,              // PinConfigKeyword \| ByteConstExpr (_PPI)
-       DeBounceTime            // Nothing \| WordConstExpr (_DBT)
-       ResourceSource,         // StringData
-       ResourceSourceIndex,    // Nothing (0) \| ByteConstExpr
-       ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       DescriptorName,         // Nothing \| NameString
-       VendorData              // Nothing \| RawDataBuffer (_VEN)
-      ) {DWordList}            // List of GPIO pins (_PIN)
+     | GpioInt (
+     |   InterruptType,          // InterruptTypeKeyword_ (_MOD)
+     |   InterruptLevel,         // InterruptLevelKeyword_ (_POL)
+     |   ShareType,              // Nothing (Exclusive) \| ShareTypeKeyword_ (_SHR)
+     |   PinConfig,              // PinConfigKeyword \| ByteConstExpr_ (_PPI)
+     |   DeBounceTime            // Nothing \| WordConstExpr_ (_DBT)
+     |   ResourceSource,         // StringData_
+     |   ResourceSourceIndex,    // Nothing (0) \| ByteConstExpr_
+     |   ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   DescriptorName,         // Nothing \| NameString_
+     |   VendorData              // Nothing \| RawDataBuffer (_VEN)
+     |  ) {DWordList}            // List of GPIO pins (_PIN)
+
+.. _GpioIOTerm:
 
    GpioIOTerm :=
-     GpioIO (
-       ShareType,              // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
-       PinConfig,              // PinConfigKeyword \| ByteConstExpr (_PPIC)
-       DeBounceTime            // Nothing \| WordConstExpr (_DBT)
-       DriveStrength           // Nothing \| WordConstExpr (_DRS)
-       IORestriction           // Nothing (None) \| IORestrictionKeyword (_IOR)
-       ResourceSource,         // StringData
-       ResourceSourceIndex,    // Nothing (0) \| ByteConstExpr
-       ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       DescriptorName,         // Nothing \| NameString
-       VendorData              // Nothing \| RawDataBuffer (_VEN)
-     ) {DWordList}             // List of GPIO pins (_PIN)
+     | GpioIO (
+     |   ShareType,              // Nothing (Exclusive) \| ShareTypeKeyword_ (_SHR)
+     |   PinConfig,              // PinConfigKeyword_ \| ByteConstExpr_ (_PPIC)
+     |   DeBounceTime            // Nothing \| WordConstExpr_ (_DBT)
+     |   DriveStrength           // Nothing \| WordConstExpr (_DRS)
+     |   IORestriction           // Nothing (None) \| IORestrictionKeyword_ (_IOR)
+     |   ResourceSource,         // StringData
+     |   ResourceSourceIndex,    // Nothing (0) \| ByteConstExpr_
+     |   ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   DescriptorName,         // Nothing \| NameString_
+     |   VendorData              // Nothing \| RawDataBuffer (_VEN)
+     | ) {DWordList}             // List of GPIO pins (_PIN)
+
+.. _I2CSerialBusTerm:
 
    I2CSerialBusTerm :=
-     I2CSerialBusV2 (
-       SlaveAddress,           // WordConstExpr (_ADR)
-       SlaveMode,              // Nothing (ControllerInitiated) \| SlaveModeKeyword (_SLV)
-       ConnectionSpeed,        // DWordConstExpr (_SPE)
-       AddressingMode,         // Nothing (AddressingMode7Bit) \| AddressModeKeyword (_MOD)
-       ResourceSource,         // StringData
-       ResourceSourceIndex,    // Nothing \| ByteConstExpr
-       ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       DescriptorName,         // Nothing \| NameString
-       ShareType,              // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
-       VendorData              // Nothing \| RawDataBuffer (_VEN)
-     )
-	 
+     | I2CSerialBusV2 (
+     |   SlaveAddress,           // WordConstExpr_ (_ADR)
+     |   SlaveMode,              // Nothing (ControllerInitiated) \| SlaveModeKeyword_ (_SLV)
+     |   ConnectionSpeed,        // DWordConstExpr_ (_SPE)
+     |   AddressingMode,         // Nothing (AddressingMode7Bit) \| AddressModeKeyword (_MOD)
+     |   ResourceSource,         // StringData_
+     |   ResourceSourceIndex,    // Nothing \| ByteConstExpr_
+     |   ResourceUsage,          // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   DescriptorName,         // Nothing \| NameString_
+     |   ShareType,              // Nothing (Exclusive) \| ShareTypeKeyword_ (_SHR)
+     |   VendorData              // Nothing \| RawDataBuffer (_VEN)
+     | )
+
+.. _InterruptTerm:
+
    InterruptTerm :=
-     Interrupt (
-       ResourceType, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       InterruptType, // InterruptTypeKeyword (_LL, \_HE)
-       InterruptLevel, // InterruptLevelKeyword (_LL, \_HE)
-       ShareType, // Nothing (Exclusive) ShareTypeKeyword (_SHR)
-       ResourceSourceIndex, // Nothing \| ByteConstExpr
-       ResourceSource, // Nothing \| StringData
-       DescriptorName // Nothing \| NameString
-     ) {DWordList} // list of interrupts (_INT)
-	 
+     | Interrupt (
+     |   ResourceType, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   InterruptType, // InterruptTypeKeyword_ (_LL, \_HE)
+     |   InterruptLevel, // InterruptLevelKeyword_ (_LL, \_HE)
+     |   ShareType, // Nothing (Exclusive) ShareTypeKeyword_ (_SHR)
+     |   ResourceSourceIndex, // Nothing \| ByteConstExpr_
+     |   ResourceSource, // Nothing \| StringData_
+     |   DescriptorName // Nothing \| NameString_
+     | ) {DWordList} // list of interrupts (_INT)
+
+.. _IOTerm:
+
    IOTerm :=
-     IO (
-       IODecode, // IODecodeKeyword (_DEC)
-       MinAddress, // WordConstExpr (_MIN)
-       MaxAddress, // WordConstExpr (_MAX)
-       Alignment, // ByteConstExpr (_ALN)
-       RangeLength, // ByteConstExpr (_LEN)
-       DescriptorName // Nothing \| NameString
-     )
+     | IO (
+     |   IODecode, // IODecodeKeyword_ (_DEC)
+     |   MinAddress, // WordConstExpr_ (_MIN)
+     |   MaxAddress, // WordConstExpr_ (_MAX)
+     |   Alignment, // ByteConstExpr_ (_ALN)
+     |   RangeLength, // ByteConstExpr_ (_LEN)
+     |   DescriptorName // Nothing \| NameString_
+     | )
+
+.. _IRQNoFlagsTerm:
 
    IRQNoFlagsTerm :=
-     IRQNoFlags (
-       DescriptorName // Nothing \| NameString
-     ) {ByteList} // list of interrupts (0-15 bytes)
+     | IRQNoFlags (
+     |   DescriptorName // Nothing \| NameString_
+     | ) {ByteList} // list of interrupts (0-15 bytes)
+
+.. _IRQTerm:
 
    IRQTerm :=
-     IRQ (
-       InterruptType, // InterruptTypeKeyword (_LL, \_HE)
-       InterruptLevel, // InterruptLevelKeyword (_LL, \_HE)
-       ShareType, // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
-       DescriptorName // Nothing \| NameString
-     ) {ByteList} // list of interrupts (0-15 bytes)
+     | IRQ (
+     |   InterruptType, // InterruptTypeKeyword_ (_LL, \_HE)
+     |   InterruptLevel, // InterruptLevelKeyword_ (_LL, \_HE)
+     |   ShareType, // Nothing (Exclusive) \| ShareTypeKeyword_ (_SHR)
+     |   DescriptorName // Nothing \| NameString_
+     | ) {ByteList} // list of interrupts (0-15 bytes)
+
+.. _Memory24Term: 
 
    Memory24Term :=
-     Memory24 (
-       ReadWriteType, // ReadWriteKeyword (_RW)
-       MinAddress[23:8], // WordConstExpr (_MIN)
-       MaxAddress[23:8], // WordConstExpr (_MAX)
-       Alignment, // WordConstExpr (_ALN)
-       RangeLength, // WordConstExpr (_LEN)
-       DescriptorName // Nothing \| NameString
-     )
+     | Memory24 (
+     |   ReadWriteType, // ReadWriteKeyword_ (_RW)
+     |   MinAddress[23:8], // WordConstExpr_ (_MIN)
+     |   MaxAddress[23:8], // WordConstExpr (_MAX)
+     |   Alignment, // WordConstExpr (_ALN)
+     |   RangeLength, // WordConstExpr (_LEN)
+     |   DescriptorName // Nothing \| NameString_
+     | )
+
+.. _Memory32FixedTerm:
 
    Memory32FixedTerm :=
-     Memory32Fixed (
-       ReadWriteType, // ReadWriteKeyword (_RW)
-       AddressBase, // DWordConstExpr (_BAS)
-       RangeLength, // DWordConstExpr (_LEN)
-       DescriptorName // Nothing \| NameString
-     )
+     | Memory32Fixed (
+     |   ReadWriteType, // ReadWriteKeyword_ (_RW)
+     |   AddressBase, // DWordConstExpr_ (_BAS)
+     |   RangeLength, // DWordConstExpr (_LEN)
+     |   DescriptorName // Nothing \| NameString_
+     | )
+
+.. _Memory32Term:
 
    Memory32Term :=
-     Memory32 (
-       ReadWriteType, // ReadWriteKeyword (_RW)
-       MinAddress, // DWordConstExpr (_MIN)
-       MaxAddress, // DWordConstExpr (_MAX)
-       Alignment, // DWordConstExpr (_ALN)
-       RangeLength, // DWordConstExpr (_LEN)
-       DescriptorName // Nothing \| NameString
-     )
+     | Memory32 (
+     |   ReadWriteType, // ReadWriteKeyword_ (_RW)
+     |   MinAddress, // DWordConstExpr_ (_MIN)
+     |   MaxAddress, // DWordConstExpr (_MAX)
+     |   Alignment, // DWordConstExpr (_ALN)
+     |   RangeLength, // DWordConstExpr (_LEN)
+     |   DescriptorName // Nothing \| NameString_
+     | )
+
+.. _PinConfigTerm:
 
    PinConfigTerm :=
-     PinConfig (
-       ShareType, // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
-       PinConfigType, // ByteData (_TYP)
-       PinConfigValue, // ByteData (_VAL)
-       ResourceSource, // StringData
-       ResourceSourceIndex, // Nothing (0) \| ByteConstExpr
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       DescriptorName, // Nothing \| NameString
-       VendorData // Nothing \| RawDataBuffer (_VEN)
-     ) {DWordList} (_PIN)
+     | PinConfig (
+     |   ShareType, // Nothing (Exclusive) \| ShareTypeKeyword_ (_SHR)
+     |   PinConfigType, // ByteData (_TYP)
+     |   PinConfigValue, // ByteData (_VAL)
+     |   ResourceSource, // StringData_
+     |   ResourceSourceIndex, // Nothing (0) \| ByteConstExpr_
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   DescriptorName, // Nothing \| NameString_
+     |   VendorData // Nothing \| RawDataBuffer (_VEN)
+     | ) {DWordList} (_PIN)
+
+.. _PinFunctionTerm:
 
    PinFunctionTerm :=
-     PinFunction (
-       ShareType, // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
-       PinPullConfiguration, // PinConfigKeyword \| ByteConstExpr (_PPI)
-       FunctionNumber, // WordData
-       ResourceSource, // StringData
-       ResourceSourceIndex, // Nothing (0) \| ByteConstExpr
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       DescriptorName, // Nothing \| NameString
-       VendorData // Nothing \| RawDataBuffer (_VEN)
-     ) {DWordList} (_PIN)
+     | PinFunction (
+     |   ShareType, // Nothing (Exclusive) \| ShareTypeKeyword_ (_SHR)
+     |   PinPullConfiguration, // PinConfigKeyword \| ByteConstExpr_ (_PPI)
+     |   FunctionNumber, // WordData
+     |   ResourceSource, // StringData_
+     |   ResourceSourceIndex, // Nothing (0) \| ByteConstExpr_
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   DescriptorName, // Nothing \| NameString_
+     |   VendorData // Nothing \| RawDataBuffer (_VEN)
+     | ) {DWordList} (_PIN)
+
+.. _PinGroupTerm:
 
    PinGroupTerm :=
-     PinGroup (
-       ResourceLabel, // StringData
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       DescriptorName, // Nothing \| NameString
-       VendorData // Nothing \| RawDataBuffer (_VEN)
-     ) {DWordList} (_PIN)
+     | PinGroup (
+     |   ResourceLabel, // StringData_
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
+     |   DescriptorName, // Nothing \| NameString_
+     |   VendorData // Nothing \| RawDataBuffer (_VEN)
+     | ) {DWordList} (_PIN)
+
+.. _PinGroupConfigTerm:
 
    PinGroupConfigTerm :=
-     PinGroupConfig (
-       ShareType, // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
-       PinConfigType, // ByteData (_TYP)
-       PinConfigValue, // ByteData (_VAL)
-       ResourceSource, // StringData
-       ResourceSourceIndex, // Nothing (0) \| ByteConstExpr
-       ResourceSourceLabel, // StringData
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       DescriptorName, // Nothing \| NameString
-       VendorData // Nothing \| RawDataBuffer (_VEN)
-	 )
+     | PinGroupConfig (
+     |   ShareType, // Nothing (Exclusive) \| ShareTypeKeyword_ (_SHR)
+     |   PinConfigType, // ByteData (_TYP)
+     |   PinConfigValue, // ByteData (_VAL)
+     |   ResourceSource, // StringData_
+     |   ResourceSourceIndex, // Nothing (0) \| ByteConstExpr_
+     |   ResourceSourceLabel, // StringData_
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   DescriptorName, // Nothing \| NameString_
+     |   VendorData // Nothing \| RawDataBuffer (_VEN)
+     | )
+
+.. _PinGroupFunctionTerm:
 
    PinGroupFunctionTerm :=
-     PinGroupFunction (
-       ShareType, // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
-       FunctionNumber, // WordData (_FUN)
-       ResourceSource, // StringData
-       ResourceSourceIndex, // Nothing (0) \| ByteConstExpr
-       ResourceSourceLabel, // StringData
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       DescriptorName, // Nothing \| NameString
-       VendorData // Nothing \| RawDataBuffer (_VEN)
-	 )
+     | PinGroupFunction (
+     |   ShareType, // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
+     |   FunctionNumber, // WordData (_FUN)
+     |   ResourceSource, // StringData
+     |   ResourceSourceIndex, // Nothing (0) \| ByteConstExpr
+     |   ResourceSourceLabel, // StringData
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
+     |   DescriptorName, // Nothing \| NameString
+     |   VendorData // Nothing \| RawDataBuffer (_VEN)
+     | )
+
+.. _QWordIOTerm:
 
    QWordIOTerm :=
-     QWordIO (
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       MinType, // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType, // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       Decode, // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       RangeType, // Nothing (EntireRange) \| RangeTypeKeyword (_RNG)
-       AddressGranularity, // QWordConstExpr (_GRA)
-       MinAddress, // QWordConstExpr (_MIN)
-       MaxAddress, // QWordConstExpr (_MAX)
-       AddressTranslation, // QWordConstExpr (_TRA)
-       AddressLength, // QWordConstExpr (_LEN)
-       ResourceSourceIndex, // Nothing \| ByteConstExpr
-       ResourceSource, // Nothing \| StringData
-       DescriptorName, // Nothing \| NameString
-       TranslationType, // Nothing \| TypeKeyword (_TTP)
-       TranslationDensity // Nothing \| TranslationKeyword (_TRS)
-     )
+     | QWordIO (
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   MinType, // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType, // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   Decode, // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   RangeType, // Nothing (EntireRange) \| RangeTypeKeyword_ (_RNG)
+     |   AddressGranularity, // QWordConstExpr_ (_GRA)
+     |   MinAddress, // QWordConstExpr (_MIN)
+     |   MaxAddress, // QWordConstExpr (_MAX)
+     |   AddressTranslation, // QWordConstExpr (_TRA)
+     |   AddressLength, // QWordConstExpr (_LEN)
+     |   ResourceSourceIndex, // Nothing \| ByteConstExpr
+     |   ResourceSource, // Nothing \| StringData_
+     |   DescriptorName, // Nothing \| NameString_
+     |   TranslationType, // Nothing \| TypeKeyword_ (_TTP)
+     |   TranslationDensity // Nothing \| TranslationKeyword_ (_TRS)
+     | )
+
+.. _QWordMemoryTerm:
 
    QWordMemoryTerm :=
-     QWordMemory (
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       Decode, // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       MinType, // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType, // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       MemType, // Nothing (NonCacheable) \| MemTypeKeyword (_MEM)
-       ReadWriteType, // ReadWriteKeyword (_RW)
-       AddressGranularity, // QWordConstExpr (_GRA)
-       MinAddress, // QWordConstExpr (_MIN)
-       MaxAddress, // QWordConstExpr (_MAX)
-       AddressTranslation, // QWordConstExpr (_TRA)
-       AddressLength, // QWordConstExpr (_LEN)
-       ResourceSourceIndex, // Nothing \| ByteConstExpr
-       ResourceSource, // Nothing \| StringData
-       DescriptorName, // Nothing \| NameString
-       MemoryRangeType, // Nothing \| AddressKeyword (_MTP)
-       TranslationType // Nothing \| TypeKeyword (_TTP)
-     )
+     | QWordMemory (
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   Decode, // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   MinType, // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType, // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   MemType, // Nothing (NonCacheable) \| MemTypeKeyword_ (_MEM)
+     |   ReadWriteType, // ReadWriteKeyword_ (_RW)
+     |   AddressGranularity, // QWordConstExpr_ (_GRA)
+     |   MinAddress, // QWordConstExpr (_MIN)
+     |   MaxAddress, // QWordConstExpr (_MAX)
+     |   AddressTranslation, // QWordConstExpr (_TRA)
+     |   AddressLength, // QWordConstExpr (_LEN)
+     |   ResourceSourceIndex, // Nothing \| ByteConstExpr_
+     |   ResourceSource, // Nothing \| StringData_
+     |   DescriptorName, // Nothing \| NameString_
+     |   MemoryRangeType, // Nothing \| AddressKeyword_ (_MTP)
+     |   TranslationType // Nothing \| TypeKeyword_ (_TTP)
+     | )
+
+.. _QWordSpaceTerm:
 
    QWordSpaceTerm :=
-     QWordSpace (
-       ResourceType, // ByteConstExpr (_RT), 0xC0 - 0xFF
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       Decode, // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       MinType, // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType, // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       TypeSpecificFlags, // ByteConstExpr (_TSF)
-       AddressGranularity, // QWordConstExpr (_GRA)
-       MinAddress, // QWordConstExpr (_MIN)
-       MaxAddress, // QWordConstExpr (_MAX)
-       AddressTranslation, // QWordConstExpr (_TRA)
-       AddressLength, // QWordConstExpr (_LEN)
-       ResourceSourceIndex, // Nothing \| ByteConstExpr
-       ResourceSource, // Nothing \| StringData
-       DescriptorName // Nothing \| NameString
-     )
+     | QWordSpace (
+     |   ResourceType, // ByteConstExpr_ (_RT), 0xC0 - 0xFF
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   Decode, // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   MinType, // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType, // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   TypeSpecificFlags, // ByteConstExpr_ (_TSF)
+     |   AddressGranularity, // QWordConstExpr_ (_GRA)
+     |   MinAddress, // QWordConstExpr (_MIN)
+     |   MaxAddress, // QWordConstExpr (_MAX)
+     |   AddressTranslation, // QWordConstExpr (_TRA)
+     |   AddressLength, // QWordConstExpr (_LEN)
+     |   ResourceSourceIndex, // Nothing \| ByteConstExpr_
+     |   ResourceSource, // Nothing \| StringData_
+     |   DescriptorName // Nothing \| NameString_
+     | )
 
-   RawDataBufferTerm :=
-     RawDataBuffer (
-       (BuffSize) // Nothing \| Integer
-     ) {ByteList} => ByteList
+.. _RegisterTerm:
 
    RegisterTerm :=
-     Register (
-       AddressSpaceID, // AddressSpaceKeyword (_ASI)
-       RegisterBitWidth, // ByteConstExpr (_RBW)
-       RegisterOffset, // ByteConstExpr (_RBO)
-       RegisterAddress, // QWordConstExpr (_ADR)
-       AccessSize, // ByteConstExpr (_ASZ)
-       DescriptorName // Nothing \| NameString
-     )
+     | Register (
+     |   AddressSpaceID,    // AddressSpaceKeyword_ (_ASI)
+     |   RegisterBitWidth,  // ByteConstExpr_ (_RBW)
+     |   RegisterOffset,    // ByteConstExpr_ (_RBO)
+     |   RegisterAddress,   // QWordConstExpr_ (_ADR)
+     |   AccessSize,        // ByteConstExpr_ (_ASZ)
+     |   DescriptorName     // Nothing \| NameString_
+     | )
+
+.. _SPISerialBusTerm:
 
    SPISerialBusTerm :=
-     SPISerialBusV2 (
-       DeviceSelection, // WordConstExpr (_ADR)
-       DeviceSelectionPolarity, // Nothing (PolarityLow) \|
-       DevicePolarityKeyword (_DPL)
-       WireMode, // Nothing (FourWireMode) \| WireModeKeyword (_MOD)
-       DataBitLength, // ByteConstExpr (_LEN)
-       SlaveMode, // Nothing (ControllerInitiated) \| SlaveModeKeyword (_SLV)
-       ConnectionSpeed, // DWordConstExpr (_SPE)
-       ClockPolarity, // ClockPolarityKeyword (_POL)
-       ClockPhase, // ClockPhaseKeyword (_PHA)
-       ResourceSource, // StringData
-       ResourceSourceIndex, // Nothing \| ByteConstExpr
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       DescriptorName, // Nothing \| NameString
-       ShareType, // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
-       VendorData // Nothing \| RawDataBuffer (_VEN)
-     )
+     | SPISerialBusV2 (
+     |   DeviceSelection,                // WordConstExpr_ (_ADR)
+     |   DeviceSelectionPolarity,        // Nothing (PolarityLow) \|
+     |   DevicePolarityKeyword (_DPL)
+     |   WireMode,                       // Nothing (FourWireMode) \| WireModeKeyword_ (_MOD)
+     |   DataBitLength,                  // ByteConstExpr_ (_LEN)
+     |   SlaveMode,                      // Nothing (ControllerInitiated) \| SlaveModeKeyword_ (_SLV)
+     |   ConnectionSpeed,                // DWordConstExpr_ (_SPE)
+     |   ClockPolarity,                  // ClockPolarityKeyword_ (_POL)
+     |   ClockPhase,                     // ClockPhaseKeyword_ (_PHA)
+     |   ResourceSource,                 // StringData_
+     |   ResourceSourceIndex,            // Nothing \| ByteConstExpr_
+     |   ResourceUsage,                  // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   DescriptorName,                 // Nothing \| NameString_
+     |   ShareType,                      // Nothing (Exclusive) \| ShareTypeKeyword_ (_SHR)
+     |   VendorData                      // Nothing \| RawDataBuffer (_VEN)
+     | )
+
+.. _StartDependentFnNoPriTerm:
 
    StartDependentFnNoPriTerm :=
-     StartDependentFnNoPri () {ResourceMacroList}
-       StartDependentFnTerm :=
-       StartDependentFn (
-       CompatPriority, // ByteConstExpr (0-2)
-       PerfRobustPriority // ByteConstExpr (0-2)
-     ) {ResourceMacroList}
+     | StartDependentFnNoPri () {ResourceMacroList}
+
+.. _StartDependentFnTerm:
+
+   StartDependentFnTerm :=
+     |   StartDependentFn (
+     |   CompatPriority,       // ByteConstExpr_ (0-2)
+     |   PerfRobustPriority    // ByteConstExpr_ (0-2)
+     | ) {ResourceMacroList}
+
+.. _UARTSerialBusTerm:
 
    UARTSerialBusTerm :=
-     UARTSerialBusV2(
-       Initial BaudRate, // DwordConstExpr (_SPE)
-       BitsPerByte, // Nothing (DataBitsEight) \| DataBitsKeyword (_LEN)
-       StopBits, // Nothing (StopBitsOne) \| StopBitsKeyword (_STB)
-       LinesInUse, // ByteConstExpr (_LIN)
-       IsBigEndian, // Nothing (LittleEndian) \| EndianessKeyword (_END)
-       Parity, // Nothing (ParityTypeNone) \| ParityTypeKeyword (_PAR)
-       FlowControl, // Nothing (FlowControlNone) \| FlowControlKeyword (_FLC)
-       ReceiveBufferSize, // WordConstExpr (_RXL)
-       TransmitBufferSize, // WordConstExpr (_TXL)
-       ResourceSource, // StringData
-       ResourceSourceIndex, // Nothing \| ByteConstExpr
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       DescriptorName, // Nothing \| NameString
-       ShareType, // Nothing (Exclusive) \| ShareTypeKeyword (_SHR)
-       VendorData // Nothing \| Object (_VEN)
-     )
+     | UARTSerialBusV2(
+     |   Initial BaudRate, // DwordConstExpr_ (_SPE)
+     |   BitsPerByte, // Nothing (DataBitsEight) \| DataBitsKeyword (_LEN)
+     |   StopBits, // Nothing (StopBitsOne) \| StopBitsKeyword_ (_STB)
+     |   LinesInUse, // ByteConstExpr_ (_LIN)
+     |   IsBigEndian, // Nothing (LittleEndian) \| EndianessKeyword (_END)
+     |   Parity, // Nothing (ParityTypeNone) \| ParityTypeKeyword (_PAR)
+     |   FlowControl, // Nothing (FlowControlNone) \| FlowControlKeyword_ (_FLC)
+     |   ReceiveBufferSize, // WordConstExpr_ (_RXL)
+     |   TransmitBufferSize, // WordConstExpr_ (_TXL)
+     |   ResourceSource, // StringData_
+     |   ResourceSourceIndex, // Nothing \| ByteConstExpr_
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   DescriptorName, // Nothing \| NameString_
+     |   ShareType, // Nothing (Exclusive) \| ShareTypeKeyword_ (_SHR)
+     |   VendorData // Nothing \| Object_ (_VEN)
+     | )
+
+.. _VendorLongTerm:
 
    VendorLongTerm :=
-     VendorLong (
-       DescriptorName // Nothing \| NameString
-     ) {ByteList}
+     | VendorLong (
+     |   DescriptorName // Nothing \| NameString_
+     | ) {ByteList}
+
+.. _VendorShortTerm:
 
    VendorShortTerm :=
-     VendorShort (
-       DescriptorName // Nothing \| NameString
-     ) {ByteList} // Up to 7 bytes
+     | VendorShort (
+     |   DescriptorName // Nothing \| NameString_
+     | ) {ByteList} // Up to 7 bytes
+
+.. _WordBusNumberTerm:
 
    WordBusNumberTerm :=
-     WordBusNumber (
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       MinType, // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType, // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       Decode, // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       AddressGranularity, // WordConstExpr (_GRA)
-       MinAddress, // WordConstExpr (_MIN)
-       MaxAddress, // WordConstExpr (_MAX)
-       AddressTranslation, // WordConstExpr (_TRA)
-       AddressLength, // WordConstExpr (_LEN)
-       ResourceSourceIndex, // Nothing \| ByteConstExpr
-       ResourceSource, // Nothing \| StringData
-       DescriptorName // Nothing \| NameString
-     )
+     | WordBusNumber (
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   MinType, // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType, // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   Decode, // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   AddressGranularity, // WordConstExpr_ (_GRA)
+     |   MinAddress, // WordConstExpr_ (_MIN)
+     |   MaxAddress, // WordConstExpr_ (_MAX)
+     |   AddressTranslation, // WordConstExpr_ (_TRA)
+     |   AddressLength, // WordConstExpr_ (_LEN)
+     |   ResourceSourceIndex, // Nothing \| ByteConstExpr_
+     |   ResourceSource, // Nothing \| StringData_
+     |   DescriptorName // Nothing \| NameString_
+     | )
+
+.. _WordIOTerm:
 
    WordIOTerm :=
-     WordIO (
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       MinType, // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType, // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       Decode, // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       RangeType, // Nothing (EntireRange) \| RangeTypeKeyword (_RNG)
-       AddressGranularity, // WordConstExpr (_GRA)
-       MinAddress, // WordConstExpr (_MIN)
-       MaxAddress, // WordConstExpr (_MAX)
-       AddressTranslation, // WordConstExpr (_TRA)
-       AddressLength, // WordConstExpr (_LEN)
-       ResourceSourceIndex, // Nothing \| ByteConstExpr
-       ResourceSource, // Nothing \| StringData
-       DescriptorName, // Nothing \| NameString
-       TranslationType, // Nothing \| TypeKeyword (_TTP)
-       TranslationDensity // Nothing \| TranslationKeyword (_TRS)
-     )
+     | WordIO (
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   MinType, // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType, // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   Decode, // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   RangeType, // Nothing (EntireRange) \| RangeTypeKeyword_ (_RNG)
+     |   AddressGranularity, // WordConstExpr_ (_GRA)
+     |   MinAddress, // WordConstExpr_ (_MIN)
+     |   MaxAddress, // WordConstExpr_ (_MAX)
+     |   AddressTranslation, // WordConstExpr_ (_TRA)
+     |   AddressLength, // WordConstExpr_ (_LEN)
+     |   ResourceSourceIndex, // Nothing \| ByteConstExpr_
+     |   ResourceSource, // Nothing \| StringData_
+     |   DescriptorName, // Nothing \| NameString_
+     |   TranslationType, // Nothing \| TypeKeyword_ (_TTP)
+     |   TranslationDensity // Nothing \| TranslationKeyword_ (_TRS)
+     | )
+
+.. _WordSpaceTerm:
 
    WordSpaceTerm :=
-     WordSpace (
-       ResourceType, // ByteConstExpr (_RT), 0xC0 - 0xFF
-       ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword
-       Decode, // Nothing (PosDecode) \| DecodeKeyword (_DEC)
-       MinType, // Nothing (MinNotFixed) \| MinKeyword (_MIF)
-       MaxType, // Nothing (MaxNotFixed) \| MaxKeyword (_MAF)
-       TypeSpecificFlags, // ByteConstExpr (_TSF)
-       AddressGranularity, // WordConstExpr (_GRA)
-       MinAddress, // WordConstExpr (_MIN)
-       MaxAddress, // WordConstExpr (_MAX)
-       AddressTranslation, // WordConstExpr (_TRA)
-       AddressLength, // WordConstExpr (_LEN)
-       ResourceSourceIndex, // Nothing \| ByteConstExpr
-       ResourceSource, // Nothing \| StringData
-       DescriptorName // Nothing \| NameString
-     )
+     | WordSpace (
+     |   ResourceType, // ByteConstExpr_ (_RT), 0xC0 - 0xFF
+     |   ResourceUsage, // Nothing (ResourceConsumer)\| ResourceTypeKeyword_
+     |   Decode, // Nothing (PosDecode) \| DecodeKeyword_ (_DEC)
+     |   MinType, // Nothing (MinNotFixed) \| MinKeyword_ (_MIF)
+     |   MaxType, // Nothing (MaxNotFixed) \| MaxKeyword_ (_MAF)
+     |   TypeSpecificFlags, // ByteConstExpr_ (_TSF)
+     |   AddressGranularity, // WordConstExpr_ (_GRA)
+     |   MinAddress, // WordConstExpr_ (_MIN)
+     |   MaxAddress, // WordConstExpr_ (_MAX)
+     |   AddressTranslation, // WordConstExpr_ (_TRA)
+     |   AddressLength, // WordConstExpr_ (_LEN)
+     |   ResourceSourceIndex, // Nothing \| ByteConstExpr_
+     |   ResourceSource, // Nothing \| StringData_
+     |   DescriptorName // Nothing \| NameString_
+     | )
 
-.. <end of file>

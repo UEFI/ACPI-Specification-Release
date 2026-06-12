@@ -18,7 +18,8 @@ shows the memory map of a typical system.
 
 .. list-table:: **Sample Memory Map**
    :name: sample-memory-map
-   :widths: auto
+   :class: longtable
+   :widths: 14 12 24 50
 
    *
      - **Base (Hex)**

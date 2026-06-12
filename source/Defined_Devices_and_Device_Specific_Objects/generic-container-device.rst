@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _generic-container-device:
 
 Generic Container Device

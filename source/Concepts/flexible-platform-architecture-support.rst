@@ -137,18 +137,18 @@ platform requirements.
    - 
       - 0
       - 0
-      - Fixed hardware interface accessed for features, events and system power management. Traditional Sleep/Resume power management.
-      - Implement Fixed-feature hardware interface.
+      - Fixed hardware interface accessed for features, events and system power management. Optionally accesses GPIO-signaled ACPI events if implemented in ACPI FW. Traditional Sleep/Resume power management. 
+      - Implement Fixed-feature hardware interface. Optionally implements GPIO-signaled ACPI events.
    - 
       - 0
       - 1
-      - Fixed-feature hardware interface not accessed. Sleep/Resume Power Management using FADT SLEEP_*_REG fields and Interrupt-based wake signaling.
+      - Fixed-feature hardware interface not accessed. Sleep/Resume Power Management using FADT SLEEP\_\*\_REG fields and Interrupt-based wake signaling.
       - Implement GPIO-signaled ACPI Events; Implement software alternatives to any ACPI fixed features, including the Sleep registers. Implement wake-capable interrupts for wake events.
    - 
       - 1
       - 0
-      - Fixed hardware interface accessed for features and events. Platform-specific Low-power Idle power management.
-      - Implement Fixed-feature hardware interface. Implement low-power hardware such that the platform achieves power savings in S0 similar to or better than those typically achieved in S3.
+      - Fixed hardware interface accessed for features and events. Platform-specific Low-power Idle power management. Optionally accesses GPIO-signaled ACPI events if implemented in ACPI FW.
+      - Implement Fixed-feature hardware interface. Optionally implements GPIO-signaled ACPI events. Implement low-power hardware such that the platform achieves power savings in S0 similar to or better than those typically achieved in S3.
    - 
       - 1
       - 1

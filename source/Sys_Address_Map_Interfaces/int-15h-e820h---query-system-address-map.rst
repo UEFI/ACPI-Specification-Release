@@ -89,7 +89,7 @@ the new system memory configuration.
 
 .. list-table:: **Address Range Descriptor Structure**
    :name: address-range-descriptor-structure
-   :widths: 10 15 75
+   :widths: 10 25 65
 
    *
      - **Offset in Bytes**
@@ -134,7 +134,7 @@ defined in :ref:`address-range-types`.
 
 .. list-table:: **Extended Attributes for Address Range Descriptor Structure**
    :name: extended-attributes-for-address-range-descriptor-structure
-   :widths: 10 15 75
+   :widths: 10 25 65
 
    *
      - **Bit**

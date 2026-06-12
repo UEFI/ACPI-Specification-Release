@@ -25,7 +25,8 @@ The following table describes the necessary details for EINJ.
 
 .. list-table:: **Error Injection Table (EINJ)**
    :name: error-injection-table
-   :widths: auto
+   :class: longtable
+   :widths: 30 10 10 50
 
    - 
       - **Field**
@@ -116,7 +117,7 @@ The following table describes the necessary details for EINJ.
       - Injection Instruction Entries
       -  
       - 48
-      - A series of error injection instruction entries
+      - A series of error injection instruction entries, per Injection Entry Count See :numref:`Injection-Instruction-Entry`.
 
 
 The following table identifies the supported error injection actions.
@@ -124,7 +125,8 @@ The following table identifies the supported error injection actions.
 
 .. list-table:: **Error Injection Actions**
    :name: error-injection-actions
-   :widths: auto
+   :class: longtable
+   :widths: 10 35 55
 
    - 
       - **Value**
@@ -137,12 +139,9 @@ The following table identifies the supported error injection actions.
         beginning. This allows the platform to set its operational context.
    - 
       - 0x1
-      - GET_TRIGGER_ERROR_ACTION_TABLE
+      - GET_TRIGGER_ERROR_ACTION-_TABLE
       - Returns a 64-bit physical memory pointer to the
-        TRIGGER_ERROR action table.
-        The TRIGGER_ERROR action instructions when executed
-        by software trigger the error that was injected by
-        the immediately prior SET_ERROR_TYPE action.
+        Trigger Action Table. See :numref:`trigger-error-action`
    - 
       - 0x2
       - SET_ERROR_TYPE
@@ -150,6 +149,7 @@ The following table identifies the supported error injection actions.
         injected at any given time. If there is request for
         multiple injections at the same time, then the
         platform will return an error condition.
+        See :numref:`error-types`.
    - 
       - 0x3
       - GET_ERROR_TYPE
@@ -182,38 +182,27 @@ The following table identifies the supported error injection actions.
    - 
       - 0x7
       - GET_COMMAND_STATUS
-      - Returns the status of the current operation. The platform is expected to maintain a status code
-        for each operation. Bits [8:1] of the returned value indicate the command status. See the :ref:`command-status-error-injection` table for a list of valid command status codes.
+      - Returns the status of the current operation. See :numref:`command-status-definition` for a list of valid command status codes.
    - 
       - 0x8
-      - SET_ERROR_TYPE_WITH_ADDRESS
-      - Type of error to Inject, and the address to inject.
+      - SET_ERROR_TYPE-_WITH_ADDRESS
+      -
+        Type of error to Inject, and the address to inject.
         Only one Error type can be injected at any given
         time. If there is request for multiple injections
         at the same time, then the platform will return an
         error condition.
 
-        Both this Action and the SET_ERROR_TYPE action will
-        be present as part of this EINJ action table. OSPM
-        is free to choose either of these two actions to
-        inject an error. The platform will give precedence
-        to SET_ERROR_TYPE_WITH_ADDRESS. In other words, if
-        a non-zero value is set using
-        SET_ERROR_TYPE_WITH_ADDRESS, then any error type
-        value set by SET_ERROR_TYPE will be ignored. If, on
-        the other hand, if no error type is specified using
-        SET_ERROR_TYPE_WITH_ADDRESS, then the platform will
-        use SET_ERROR_TYPE to identify the error type to
-        inject.
+        The RegisterRegion field (See :numref:`injection-instruction-entry`) in SET_ERROR_TYPE_WITH_ADDRESS points to a data structure whose format is defined in :numref:`set_error_type_with_address-data-structure`.
 
-        The RegisterRegion field (See the :ref:`Injection Instruction Entry <injection-instruction-entry>`) in SET_ERROR_TYPE_WITH_ADDRESS points to a data structure whose format is defined in the :ref:`SET_ERROR_TYPE_WITH_ADDRESS Data Structure <set_error_type_with_address-data-structure>`.
+        Note that executing SET_ERROR_TYPE_WITH_ADDRESS
+        without specifying an address has the same effect as
+        executing SET_ERROR_TYPE.
 
-        Note that calling set error type with address
-        without specifying address has the same behavior as
-        calling SET_ERROR_TYPE.
+        See :numref:`error-type-definition`, error type definition.
    - 
       - 0x9
-      - GET_EXECUTE_OPERATION_TIMINGS
+      - GET_EXECUTE_OPERATION-_TIMINGS
       - Returns an encoded QWORD : [63:32] value in
         microseconds that the platform expects would be the
         maximum amount of time it will take to process and
@@ -224,12 +213,7 @@ The following table identifies the supported error injection actions.
    - 
       - 0xFF
       - TRIGGER_ERROR
-      - This is not a true error injection action. In
-        response to error injection, the platform returns a
-        trigger error action table.
-        This table consists of a series of injection
-        instruction entries where the injection action is
-        set to TRIGGER_ERROR to distinguish such entries.
+      - This Value is reserved for entries declared in the Trigger Error Action Table returned in response to a GET_TRIGGER_ERROR_ACTION_TABLE action. The returned table consists of a series of actions each of which is set to TRIGGER_ERROR (see :numref:`trigger-error-action`). When executed by software, the series of TRIGGER_ERROR actions triggers the error injected as a result of the successful completion of an EXECUTE_OPERATION action.
 
 
 .. _injection-instruction-entries:
@@ -250,7 +234,8 @@ The following table details the layout of an Injection Instruction Entry.
 
 .. list-table:: **Injection Instruction Entry**
    :name: injection-instruction-entry
-   :widths: auto
+   :class: longtable
+   :widths: 15 10 10 65
 
    - 
       - **Field**
@@ -260,28 +245,28 @@ The following table details the layout of an Injection Instruction Entry.
    - 
       - Injection Action
       - 1
-      - N+0
+      - 0
       - The injection action that this instruction is a part of. See the Error Injection Actions table for supported injection actions.
    - 
       - Instruction
       - 1
-      - N+1
+      - 1
       - Identifies the instruction to execute. See the Injection Instructions table
         for a list of valid instructions.
    - 
       - Flags
       - 1
-      - N+2
+      - 2
       - Flags that qualify the instruction.
    - 
       - *Reserved*
       - 1
-      - N+3
+      - 3
       - Must be zero.
    - 
       - Register Region
       - 12
-      - N+4
+      - 4
       - The Generic Address Structure is used to describe the address and bit.
 
         Address_Space_ID must be 0 (System Memory) or 1
@@ -291,13 +276,13 @@ The following table details the layout of an Injection Instruction Entry.
    - 
       - Value
       - 8
-      - N+16
+      - 16
       - This is the value field that is used by the
         instruction READ or WRITE_REGISTER_VALUE.
    - 
       - Mask
       - 8
-      - N+24
+      - 24
       - The bit mask required to obtain the bits
         corresponding to the injection instruction in a
         given bit range defined by the register region.
@@ -321,7 +306,7 @@ range. In the example used above, the mask would be 11011b or 0x1B.
 
 .. list-table:: **Instruction Flags**
    :name: instruction-flags-table
-   :widths: auto
+   :widths: 10 30 60
 
    - 
       - **Value**
@@ -336,7 +321,7 @@ range. In the example used above, the mask would be 11011b or 0x1B.
         must be preserved rather than destroyed.
 
         For READ_REGISTER instructions, this flag is ignored.
-						
+
 
 .. _injection-instructions:
 
@@ -347,7 +332,7 @@ The table below lists the supported Injection Instructions for Injection Instruc
 
 .. list-table:: **Injection Instructions**
    :name: injection-instructions-table
-   :widths: auto
+   :widths: 10 30 60
 
    - 
       - **Opcode**
@@ -372,7 +357,7 @@ The table below lists the supported Injection Instructions for Injection Instruc
    - 
       - 0x02
       - WRITE_REGISTER
-      - A WRITE_REGISTER instruction writes a value to the
+      - A WRITE_REGISTER instruction writes a value chosen by software to the
         specified Register Region. The Value field is ignored.
    - 
       - 0x03
@@ -388,8 +373,8 @@ The table below lists the supported Injection Instructions for Injection Instruc
 The table below defines the error injection status codes returned from GET_COMMAND_STATUS.
 
 .. list-table:: **Command Status Definition**
-   :name: command-status-error-injection
-   :widths: 10 30
+   :name: command-status-definition
+   :widths: 10 20
 
    - 
       - **Value**
@@ -403,13 +388,21 @@ The table below defines the error injection status codes returned from GET_COMMA
    - 
       - 0x2
       - Invalid Access
-	  
-	
-The table below defines the error type codes returned from GET_ERROR_TYPE.
+
+
+.. _error-types:
+
+Error Types
+############
+
+The table below defines the error type codes returned from GET_ERROR_TYPE, as well as the error type set by SET_ERROR_TYPE and the Error Type field set by SET_ERROR_TYPE_WITH_ADDRESS (see :numref:`SET_ERROR_TYPE_WITH_ADDRESS-Data-Structure`). 
+
+Both the SET_ERROR_TYPE and SET_ERROR_TYPE_WITH_ADDRESS actions must be present as part of the EINJ Action Table. OSPM is free to choose either of these two actions to inject an error type. The platform will give precedence to SET_ERROR_TYPE_WITH_ADDRESS. That is, if a non-zero Error Type value is set by SET_ERROR_TYPE_WITH_ADDRESS, then any Error Type value set by SET_ERROR_TYPE will be ignored. But if no Error Type is specified by SET_ERROR_TYPE_WITH_ADDRESS, then the platform will use SET_ERROR_TYPE to identify the error type to inject.
 
 .. list-table:: **Error Type Definition**
    :name: error-type-definition
-   :widths: auto
+   :class: longtable
+   :widths: 15 85
 
    - 
       - **Bit**
@@ -462,7 +455,8 @@ The table below defines the error type codes returned from GET_ERROR_TYPE.
 
 .. list-table:: SET_ERROR_TYPE_WITH_ADDRESS Data Structure
    :name: set_error_type_with_address-data-structure
-   :widths: auto
+   :class: longtable
+   :widths: 25 10 10 55
    
    -
       - **Field**
@@ -483,16 +477,11 @@ The table below defines the error type codes returned from GET_ERROR_TYPE.
       - Flags
       - 4
       - 0x8
-      - 
-	    Bit [0] - Processor Identification Field Valid
-		
-	    Bit [1]- Memory Address and Memory address Mask Field Valid
-		
-	    Bit [2] - PCIe SBDF field valid
-		
-	    Bit [31:3] - RESERVED
-		
-	    This field is cleared by the platform once it is consumed.
+      - | Bit [0] - Processor Identification Field Valid
+        | Bit [1]- Memory Address and Memory address Mask Field Valid
+        | Bit [2] - PCIe SBDF field valid
+        | Bit [31:3] - RESERVED
+        | This field is cleared by the platform once it is consumed.
    - 
       - **Processor Error**
       -
@@ -522,19 +511,18 @@ The table below defines the error type codes returned from GET_ERROR_TYPE.
       - PCIe SBDF
       - 4
       - 0x20
-      - 
-        Byte 3 - PCIe Segment
-
-        Byte 2 - Bus Number
-
-        Byte 1 - Device Number [Bits 7:3], Function Number Bits [2:0]
-
-        Byte 0 - RESERVED
+      - | Byte 3 - PCIe Segment
+        | Byte 2 - Bus Number
+        | Byte 1:  
+        |   Bits [7:3] Device Number
+        |   Bits [2:0] Function Number
+        | Byte 0 - RESERVED
 
 
 .. list-table:: **Vendor Error Type Extension Structure**
    :name: vendor-error-type-extension-structure
-   :widths: auto
+   :class: longtable
+   :widths: 15 10 10 25 40
 
    - 
        - **Field**
@@ -546,42 +534,33 @@ The table below defines the error type codes returned from GET_ERROR_TYPE.
        - Length
        - 4
        - 0x0
-       - Set by software. RO for Platform
-       -   
+       - Set by Platform. RO for Software.
+       - Length, in bytes, of the entire Vendor Error Type Extension Structure. 
    - 
        - SBDF
        - 4
        - 0x04
        - Set by Platform. RO for Software
-       - This provides a PCIe Segment, Bus, Device and Function number
-         which can be used to read the Vendor ID, Device ID and Rev
-         ID, so that software can identify the system for error
-         injection purposes.
-
-         The platform sets this field and is RO for Software
+       - This provides a PCIe Segment, Bus, Device and Function number which can be used to read the Vendor ID, Device ID and Rev ID, so that software can identify the system for error
+         injection purposes. The platform sets this field and is RO for Software.
    - 
        - Vendor ID
        - 2
        - 0x08
        - Set by Platform. RO for Software
-       - Vendor ID which identifies the device manufacturer. This is
-         same as the PCI SIG defined Vendor ID
-         The platform sets this field and is RO for Software
+       - Vendor ID which identifies the device manufacturer. This is the same as the PCI SIG defined Vendor ID. The platform sets this field and is RO for Software
    - 
        - Device ID
        - 2
        - 0x0A
        - Set by Platform. RO for Software
-       - This 16-bit ID is assigned by the manufacturer that
-         identifies this device.
-         The platform sets this field and is RO for Software
+       - This 16-bit ID is assigned by the manufacturer that identifies this device. The platform sets this field and is RO for Software
    - 
        - Rev ID
        - 1
        - 0x0C
        - Set by Platform. RO for Software
-       - This 8-bit value is assigned by the manufacturer and identifies the revision number of the device.
-         The platform sets this field and is RO for Software
+       - This 8-bit value is assigned by the manufacturer and identifies the revision number of the device. The platform sets this field and is RO for Software
    - 
        - *Reserved*
        - 3
@@ -601,13 +580,14 @@ The table below defines the error type codes returned from GET_ERROR_TYPE.
 Trigger Action Table
 #####################
 
-Error injection operation is a two-step process where the error is
+An error injection operation is a two-step process where the error is
 injected into the platform and subsequently triggered. After software
-injects an error into the platform using *SET_ERROR_TYPE* action, it
-needs to trigger the error. In order to trigger the error, the software
-invokes *GET_TRIGGER_ERROR_ACTION_TABLE* action which returns a pointer
-to a Trigger Error Action table. The following table shows the 
-instruction entries specified in order to trigger the injected error.
+injects an error into the platform using the EXECUTE_OPERATION action, it then
+needs to trigger the error. In order to trigger the error, software
+executes the GET_TRIGGER_ERROR_ACTION_TABLE action, which returns a pointer
+to a Trigger Error Action table. The format of this table is shown in the table below. 
+Software then executes the instruction entries specified in the Trigger Error Action Table 
+in order to trigger the injected error.
 
 .. list-table:: **Trigger Error Action**
    :name: trigger-error-action
@@ -682,59 +662,29 @@ order to consume the error. If a specific error type is such that it is
 automatically consumed on injection, the platform will return a trigger
 error action table consisting of NO_OP.
 
-#. Executes a BEGIN\_ INJECTION_OPERATION action to notify the platform
-   that an error injection operation is beginning.
-#. Executes a GET_ERROR_TYPE action to determine the error injection
-   capabilities of the system. This action returns a DWORD bit map of
-   the error types supported by the platform. See :ref:`Error Type Definition <error-type-definition>` for a
-   definition of error types.
-#. If GET_ERROR_TYPE returns the DWORD with Bit [31] set, it means that
-   vendor defined error types are present, apart from the standard error
-   types defined in :ref:`Error Type Definition <error-type-definition>`.
-#. OSPM chooses the type of error to inject.
-#. If the OSPM chooses to inject one of the supported standard error
-   types, then it sets the corresponding bit in the "Error Type" field
-   (see :ref:`set_error_type_with_address-data-structure` ), by
-   executing a SET_ERROR_TYPE_WITH_ADDRESS command. For example, if OSPM
-   chooses to inject "Memory Correctable" error, then the OSPM executes
-   SET_ERROR_TYPE_WITH_ADDRESS with an "Error Type" value of
-   0x0000_0080.
-#. Optionally, the OSPM can choose the target of the injection, such as
-   a memory range, PCIe Segment/Device/Function or Processor APIC ID,
-   depending on the type of error. The OSPM does this by filling in the
-   appropriate fields of the "SET_ERROR_TYPE_WITH_ADDRESS Data
-   structure". See :ref:`set_error_type_with_address-data-structure`  for details.
-#. If the OSPM chooses to inject one of the vendor defined error types,
-   then it executes SET_ERROR_TYPE_WITH_ADDRESS with Bit[3]1 of "Error
-   Type" field set.
-#. OSPM gets of the location of the "Vendor Error Type Extension
-   Structure", by reading the "Vendor Error Type Extension Structure
-   Offset" (see :ref:`vendor-error-type-extension-structure` ).
-#. OSPM reads the Vendor ID, Device ID and Rev ID from the PCI config
-   space whose path (PCIe Segment/Device/Function) is provided in the
-   "SBDF" field of the Vendor Error Type Extension Structure.
-#. If the Vendor ID/Device ID and Rev IDs match, then the OSPM can
-   identify the platform it is running on and would know the Vendor
-   error types that are supported by this platform
-#. The OSPM writes the vendor error type to inject in the "OEM Defined
-   Structure" field. (see :ref:`vendor-error-type-extension-structure` )
-#. Optionally, the OSPM can choose the target of the injection, such as
-   a memory range, PCIe Segment/Device/Function or Processor APIC ID,
-   depending on the type of error. The OSPM does this by filling in the
-   appropriate fields of the "SET_ERROR_TYPE_WITH_ADDRESS Data
-   structure". See :ref:`set_error_type_with_address-data-structure`  for details
-#. Executes an EXECUTE_OPERATION action to instruct the platform to
-   begin the injection operation.
-#. Busy waits by continually executing CHECK_BUSY_STATUS action until
-   the platform indicates that the operation is complete by clearing the
-   abstracted Busy bit.
-#. Executes a GET_COMMAND_STATUS action to determine the status of the
-   read operation.
+#. Executes a BEGIN_INJECTION_OPERATION action to notify the platform that an error injection operation is beginning.
+#. Executes a GET_ERROR_TYPE action to determine the error injection capabilities of the system. This action returns a DWORD bit map of the error types supported by the platform (see :numref:`error-type-definition`).
+#. If GET_ERROR_TYPE returns the DWORD with Bit [31] set, it means that vendor defined error types are present, apart from the standard error types (see :numref:`error-type-definition`).
+#. OSPM chooses the type of error to inject by executing a SET_ERROR_TYPE or a SET_ERROR_TYPE_WITH_ADDRESS _WITH_ADDRESS action (see :numref:`error-types`).
+
+   a. If the OSPM chooses to inject one of the supported standard error types, then it sets the corresponding bit in the error type bitmap. For example, if OSPM chooses to inject a "Memory Correctable" error, then the OSPM sets the value 0x0000_0080 in the error type bitmap.
+
+   b. If the OSPM chooses to inject one of the vendor defined error types, then it sets bit[31] in the error type bitmap.
+
+      \* OSPM exectures the SET_ERROR_TYPE_WITH_ADDRESS_WITH_ADDRESS action to retrieve the location of the "SET_ERROR_TYPE_WITH_ADDRESS data structure", to then get the location of the "Vendor Error Type Extension Structure" by reading the "Vendor Error Type Extension Structure Offset" (see :numref:`vendor-error-type-extension-structure`).
+
+         \- OSPM reads the Vendor ID, Device ID and Rev ID from the PCI config space whose path (PCIe Segment/Device/Function) is provided in the "SBDF" field of the Vendor Error Type Extension Structure.
+
+         \- If the Vendor ID/Device ID and Rev IDs match, then the OSPM can identify the platform it is running on and would know the Vendor error types that are supported by this platform.
+
+         \- The OSPM writes the vendor error type to inject in the "OEM Defined Structure" field (see :numref:`vendor-error-type-extension-structure`).
+
+      \* Optionally, for either standard or vendor-defined error types, the OSPM can choose the target of the injection, such as a memory range, PCIe Segment/Device/Function or Processor APIC ID, depending on the type of error. The OSPM does this by executing the SET_ERROR_TYPE_WITH_ADDRESS action to fill in the appropriate fields of the "SET_ERROR_TYPE_WITH_ADDRESS Data structure" (see :numref:`set_error_type_with_address-data-structure`).
+
+#. Executes an EXECUTE_OPERATION action to instruct the platform to begin the injection operation.
+#. Busy waits by continually executing CHECK_BUSY_STATUS action until the platform indicates that the operation is complete by clearing the abstracted Busy bit.
+#. Executes a GET_COMMAND_STATUS action to determine the status of the completed operation.
 #. If the status indicates that the platform cannot inject errors, stop.
-#. Executes a GET_TRIGGER_ERROR_ACTION_TABLE operation to get the
-   physical pointer to the TRIGGER_ERROR action table. This provides the
-   flexibility in systems where injecting an error is a two (or more)
-   step process.
+#. Executes a GET_TRIGGER_ERROR_ACTION_TABLE operation to get the physical pointer to the TRIGGER_ERROR action table. This provides the flexibility in systems where injecting an error is a two (or more) step process.
 #. Executes the actions specified in the TRIGGER_ERROR action table.
-#. Execute an END_OPERATION to notify the platform that the error
-   injection operation is complete.
+#. Execute an END_OPERATION to notify the platform that the error injection operation is complete.

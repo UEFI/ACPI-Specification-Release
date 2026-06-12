@@ -1,17 +1,18 @@
+.. highlight:: none
+
 .. _device-identification-objects:
 
 Device Identification Objects
----------------------------------------
+------------------------------
 
 Device identification objects associate each platform device with a Plug
 and Play device ID for each device. All the device identification
 objects are listed in the table below:
 
 .. list-table:: Device Identification Objects
-   :name: device-identification-objects-1
-   :header-rows: 1
+   :name: device-identification-objects-table
    :widths: 5 30
-			
+
    - 
       - Object
       - Description
@@ -40,9 +41,6 @@ objects are listed in the table below:
       - \_PLD
       - Object that provides physical location description information.
    - 
-      - \_PRD {deprecated}
-      - Object that evaluates to a package of device property subpackages.
-   - 
       - \_SUB
       - Object that evaluates to a device's Plug and Play subsystem ID.
    - 
@@ -63,7 +61,7 @@ that. For devices on an enumerable type of bus, such as a PCI bus, the
 ACPI system must identify which device on the enumerable bus is
 identified by a particular address; the ACPI system firmware must supply
 an \_ADR object for each device to enable this. A device object must
-contain either an \_HID object or an \_ADR object, but should not
+contain either an \_HID object or an \_ADR object, but must not
 contain both.
 
 If any of these objects are implemented as control methods, these
@@ -88,7 +86,8 @@ This object is used to supply OSPM with the address of a device on its
 parent bus. An \_ADR object must be used when specifying the address of
 any device on a bus that has a standard enumeration algorithm (see
 :ref:`configuration-and-plug-and-play`, for the situations when these devices
-do appear in the ACPI namespace).
+do appear in the ACPI namespace). The \_ADR object is valid only within an 
+Augmented Device Descriptor.
 
 **Arguments:**
    
@@ -110,9 +109,9 @@ do appear in the ACPI namespace).
 
 .. list-table:: ADR Object Address Encodings
    :name: adr-object-address-encodings
-   :widths: 10 40
+   :widths: 30 70
    :header-rows: 1
-			
+
    - 
       - BUS
       - Address Encoding
@@ -180,6 +179,8 @@ do appear in the ACPI namespace).
 This optional object is used to supply OSPM with a device's Plug and
 Play-Compatible Device ID. Use \_CID objects when a device has no other
 defined hardware standard method to report its compatible IDs.
+The \_CID object is valid only within a Full Device Descriptor. 
+An \_HID object must also be present.
 
 **Arguments:**
    
@@ -307,7 +308,8 @@ However, a \_HID object must be used to describe any device that will be
 enumerated by OSPM. OSPM only enumerates a device when no bus enumerator
 can detect the device ID. For example, devices on an ISA bus are
 enumerated by OSPM. Use the \_ADR object to describe devices enumerated
-by bus enumerators other than OSPM.
+by bus enumerators other than OSPM. The \_HID object is valid only within 
+a Full Device Descriptor.
 
 **Arguments:**
 
@@ -477,9 +479,10 @@ corner when the user is facing the respective Panel. The Top Panel shall
 be viewed with the system is viewed resting on its Front Panel, and the
 Bottom Panel shall be viewed with the system resting on its Back Panel.
 All other Panels shall be viewed with the system resting on its Bottom
-Panel. Refer to :ref:`system-panel-and-panel-origin-positions` for more information.
+Panel. See :ref:`system-panel-and-panel-origin-positions` for more information.
 
 .. figure:: Device_Configuration-2.png
+   :scale: 20 %
    :name: system-panel-and-panel-origin-positions
 
    **System Panel and Panel Origin Positions**
@@ -495,6 +498,7 @@ describes the device's connection point location when the system with
 the lid closed.
 
 .. figure:: Device_Configuration-3.png
+   :scale: 20 %
    :name: laptop-panel-and-panel-origin-position
 
    **Laptop Panel and Panel Origin Positions** 
@@ -524,15 +528,13 @@ change location after such an event.
 
    A variable-length **Package** containing a list of **Buffers**
 
-   This method returns a **package** containing a single or multiple buffer
-   entries. At least one buffer entry must be returned using the bit
-   definitions below.
+This method returns a **package** containing a single or multiple buffer entries. At least one buffer entry must be returned using the bit definitions below.
 
 .. list-table:: Buffer 0 Return Value
    :name: buffer-0-return-value
    :widths: 15 30 10 10 10 10
-   :header-rows: 1
-   
+   :class: longtable
+
    - 
       - Name
       - Definition
@@ -556,14 +558,10 @@ change location after such an event.
       - 1
    - 
       - Color
-      - 24-bit RGB value for the color of the device connection point:
-	  
-		Bits [15:8]=red value
-		
-		Bits [23:16]=green value
-		
-		Bits [31:24]=blue value
-		
+      - | 24-bit RGB value for the color of the device connection point:
+        | Bits [15:8]=red value
+        | Bits [23:16]=green value
+        | Bits [31:24]=blue value
       - 0
       - 8
       - 8
@@ -605,34 +603,23 @@ change location after such an event.
       - 1
    - 
       - Panel
-      - Describes which panel surface of the system's housing the device connection point resides on:
-	  
-		0 - Top
-		
-		1 - Bottom
-		
-		2 - Left
-		
-		3 - Right
-		
-		4 - Front
-		
-		5 - Back
-		
-		6 - Unknown (Vertical Position and Horizontal Position will be ignored)
+      - | Describes which panel surface of the system's housing the device connection point resides on:
+        | 0 - Top
+        | 1 - Bottom
+        | 2 - Left
+        | 3 - Right
+        | 4 - Front
+        | 5 - Back
+        | 6 - Unknown (Vertical Position and Horizontal Position will be ignored)
       - 2
       -  
       - 67
       - 3
    - 
       - Vertical Position on the panel where the device connection point resides
-      - 
-        0 - Upper
-		
-        1 - Center
-		
-        2 - Lower
-		
+      - | 0 - Upper
+        | 1 - Center
+        | 2 - Lower
       - 2
       -  
       - 70
@@ -646,19 +633,17 @@ change location after such an event.
       - 2
    - 
       - Shape
-      - Describes the shape of the device connection point. The Width and Height fields may be used to distort a shape, e.g. A Round shape will look like an Oval shape if the Width and Height are not equal. And a Vertical Rectangle or Horizontal Rectangle may look like a square if Width and Height are equal. See :ref:`Default-Shape-Definitions`. ::
-	  
-		0 - Round
-		1 - Oval
-		2 - Square
-		3 - Vertical Rectangle
-		4 - Horizontal Rectangle
-		5 - Vertical Trapezoid
-		6 - Horizontal Trapezoid
-		7 - Unknown - Shape rendered as a Rectangle with dotted lines
-		8 - Chamfered
-		15:9 - *Reserved*
-		
+      - | Describes the shape of the device connection point. The Width and Height fields may be used to distort a shape, e.g. A Round shape will look like an Oval shape if the Width and Height are not equal. And a Vertical Rectangle or Horizontal Rectangle may look like a square if Width and Height are equal. See :ref:`Default-Shape-Definitions`:
+        | 0 - Round
+        | 1 - Oval
+        | 2 - Square
+        | 3 - Vertical Rectangle
+        | 4 - Horizontal Rectangle
+        | 5 - Vertical Trapezoid
+        | 6 - Horizontal Trapezoid
+        | 7 - Unknown - Shape rendered as a Rectangle with dotted lines
+        | 8 - Chamfered
+        | 15:9 - *Reserved*
       - 2
       -  
       - 74
@@ -720,7 +705,7 @@ change location after such an event.
       - 106
       - 8
    - 
-      - reference
+      - Reference
       - if Set, this \_PLD defines a "reference" shape that is used to help orient the user with respect to the other shapes when rendering \_PLDs.
       - 2
       -  
@@ -728,30 +713,26 @@ change location after such an event.
       - 1
    - 
       - Rotation
-      - Rotates the Shape clockwise in 45 degree steps around its origin where::
-	  
-          0 - 0°
-          1 - 45°
-          2 - 90°
-          3 - 135°
-          4 - 180°
-          5 - 225°
-          6 - 270°
-          7 - 315°
-		  
+      - | Rotates the Shape clockwise in 45 degree steps around its origin where:
+        | 0 - 0°
+        | 1 - 45°
+        | 2 - 90°
+        | 3 - 135°
+        | 4 - 180°
+        | 5 - 225°
+        | 6 - 270°
+        | 7 - 315°
       - 2
       -  
       - 115
       - 4
    - 
       - Order
-      - Identifies the drawing order of the connection point described by a \_PLD::
-	  
-          Order = 0 connection points are drawn before Order = 1 connection points. 
-          Order = 1 before Order = 2, and so on. 
-          Order = 31 connection points are drawn last. 
-          Order should always start at 0 and be consecutively assigned.
-		  
+      - | Identifies the drawing order of the connection point described by a \_PLD:
+        | Order = 0 connection points are drawn before Order = 1 connection points. 
+        | Order = 1 before Order = 2, and so on. 
+        | Order = 31 connection points are drawn last. 
+        | Order should always start at 0 and be consecutively assigned.
       - 2
       -  
       - 119
@@ -778,10 +759,7 @@ change location after such an event.
       - 144
       - 16
 
-.. Note:: All additional buffer entries returned may contain OEM-specific data,
-   but must begin in a {GUID, data} pair. These additional data may
-   provide complimentary physical location information specific to
-   certain systems or class of machines.
+.. Note:: All additional buffer entries returned may contain OEM-specific data, but must begin in a {GUID, data} pair. These additional data may provide complimentary physical location information specific to certain systems or class of machines.
 
 
 .. figure:: Device_Configuration-4.png
@@ -815,13 +793,10 @@ to Back and 0, respectively. And the Reference flag of the System Back
 Panel, Power Supply, and MB Connector Area connection points are set to
 1. in this example are used to render :ref:`pld-back-panel-rendering`:
 
-.. _pld-back-panel-example-settings:
-
 .. list-table:: PLD Back Panel Example Settings
-   :name: ld-back-panel-example-settings
-   :widths: 10 5 5 5 5 5 5 5 5 5 5 5 5
-   :header-rows: 1
-			   
+   :name: pld-back-panel-example-settings
+   :widths: auto
+
    - 
       - Name
       - Ignore Color
@@ -1208,6 +1183,7 @@ and up, respectively.
 
 
 .. figure:: Device_Configuration-5.png
+   :scale: 33 %
    :name: pld-back-panel-rendering
 
    **PLD Back Panel Rendering**
@@ -1311,7 +1287,7 @@ information, is remembered for the device even if its relative location
 changes. For most integrated devices, this object contains a unique
 identifier.
 
-A \_UID object evaluates to either a numeric value or a string.
+In general, a \_UID object evaluates to either a numeric value or a string. However, when defining an object with an \_HID of ACPI0007 (processor definition objects), the \_UID object must return an integer. This integer is used as an identifier in the MADT, PPTT and other tables to connect non-enumerable devices to a processor object. When a string is used in these cases, there is no mechanism for connecting these devices.
 
 **Arguments:**
 

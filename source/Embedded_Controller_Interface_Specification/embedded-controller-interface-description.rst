@@ -30,12 +30,10 @@ also includes a second decode range that shares the same properties as
 the keyboard interface by having a command/status register and a data
 register. The following diagram graphically depicts this interface.
 
-
 .. figure:: ACPI_Embedded_Controller_Interface_Specification-2.png
    :name: shared-interface
 
    **Shared Interface**
-
 
 The diagram above depicts the general register model supported by the
 ACPI Embedded Controller Interface.
@@ -47,12 +45,11 @@ dedicated embedded controller decode range for sole use by OSPM driver.
 The following diagram illustrates the embedded controller architecture
 that includes a dedicated ACPI interface.
 
-
 .. figure:: ACPI_Embedded_Controller_Interface_Specification-3.png
    :name: private-interface
+   :scale: 75%
 
    **Private Interface**
-   
 
 The private interface allows OSPM to communicate with the embedded
 controller without the additional software overhead associated with
@@ -98,11 +95,8 @@ This method, as described in this section, requires several changes:
 Access to the shared embedded controller interface requires additional
 software to arbitrate between the operating system's use of the
 interface and the system management handler's use of the interface. This
-is done using the Global Lock as described 
-[*See Section*: Global Lock], but
+is done using the Global Lock as described in :numref:`glk-global-lock`, but
 is not supported on HW-reduced ACPI platforms.
-
-.. Text:  Reference Global Lock is section 5.2.10.1
 
 This interface sharing protocol also requires embedded controller
 firmware changes, in order to ensure that collisions do not occur at the

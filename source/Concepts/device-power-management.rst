@@ -129,7 +129,7 @@ Generally, these states are defined in terms of the following criteria:
 More specifically, power management specifications for each class of
 device (for example, modem, network adapter, hard disk, and so on) more
 precisely define the power states and power policy for the class. See
-:ref:`appendix-a-device-power-states` for a detailed description of the 
+:ref:`apx-a-device-power-states` for a detailed description of the 
 general device power states (D0-D3). 
 
  
@@ -164,5 +164,5 @@ class-specific power characteristics must also be standardized:
   Each class of device has a standard definition of its wake policy.
 
 The Device Class power management specifications define these power
-state characteristics for each class of device. See :ref:`device-class-specifications`.
+state characteristics for each class of device. See :ref:`appendix-a`.
 

@@ -1,11 +1,17 @@
+.. sectnum:: 
+   :prefix: A-
+   :start: 9
+   
 .. _network-device-class:
 
 Network Device Class
----------------------
+-------------------------
 
 The requirements expressed in this section apply to Ethernet and token
 ring adapters. ATM and ISDN adapters are not supported by this
 specification.
+
+.. _network-device-power-state-definitions:
 
 Network Device Power State Definitions
 #######################################
@@ -15,8 +21,10 @@ means that transmit requests from the host processor are not honored,
 and "no bus reception" means that received data are not transferred to
 host memory.
 
+**Table A-18: Network Device Power State Definitions**
+
 .. list-table::
-   :widths: auto
+   :widths: 15 15 70
 
    *
      - **State**
@@ -53,11 +61,15 @@ Magic Packet™ wake, and that service is available in the bus device's D1
 power state but not in D2. Also, a device might include both state D1
 and state D2 to provide a choice between lower power and lower latency.
 
+.. _network-device-power-management-policy:
+
 Network Device Power Management Policy
 #######################################
 
+**Table A-19: Network Device Power Management Policy**
+
 .. list-table::
-   :widths: auto
+   :widths: 15 15 70
    
    *
      - **Present State**

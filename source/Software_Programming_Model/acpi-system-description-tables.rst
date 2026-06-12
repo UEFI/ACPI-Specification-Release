@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _acpi-system-description-tables:
 
 ACPI System Description Tables
@@ -198,7 +200,6 @@ means to describe register locations. This structure, described below
 (:ref:`generic-address-structure-gas` ), is used to
 express register addresses within tables defined by ACPI .
 
-
 .. list-table:: Generic Address Structure (GAS)
    :name: generic-address-structure-gas
    :widths: 15 10 10 65
@@ -229,7 +230,7 @@ express register addresses within tables defined by ACPI .
           0x7F Functional Fixed Hardware
           0x80 to 0xBF Reserved
           0xC0 to 0xFF OEM Defined
-		  
+
    - 
       - Register Bit Width
       - 1
@@ -269,15 +270,13 @@ express register addresses within tables defined by ACPI .
    * - 1-System I/O
      - The 64-bit I/O address (relative to the processor) of the register. 32-bit platforms must have the high DWORD set to 0.
    * - 2-PCI Configuration Space
-     - PCI Configuration space addresses must be confined to devices on PCI Segment Group 0, bus 0. This restriction exists to accommodate access to fixed hardware prior to PCI bus enumeration. The format of addresses are defined as follows::
-
-         Word Location     Description
-         Highest Word      Reserved (must be 0)
-         ---               PCI Device number on bus 0
-         ---               PCI Function number
-         Longest Word      Offset in the configuration space header
-
-         For example: Offset 23h of Function 2 on device 7 on bus 0 segment 0 would be represented as: 0x0000000700020023.
+     - | PCI Configuration space addresses must be confined to devices on PCI Segment Group 0, bus 0. This restriction exists to accommodate access to fixed hardware prior to PCI bus enumeration. The format of addresses are defined as follows:
+       | Word Location     Description
+       | Highest Word      Reserved (must be 0)
+       | ---               PCI Device number on bus 0
+       | ---               PCI Function number
+       | Longest Word      Offset in the configuration space header
+       | For example: Offset 23h of Function 2 on device 7 on bus 0 segment 0 would be represented as: 0x0000000700020023.
    * - 0x7F-Functional Fixed Hardware
      - Use of GAS fields other than Address_Space_ID is specified by the CPU manufacturer. The use of functional fixed hardware carries with it a reliance on OS specific software that must be considered. OEMs should consult OS vendors to ensure that specific functional fixed hardware interfaces are supported by specific operating systems.
    * - 0x0A-PCC
@@ -445,8 +444,8 @@ All system description tables begin with the structure shown in the :ref:`descri
 
    .. list-table:: DESCRIPTION_HEADER Fields
       :name: description-header-fields
-      :widths: 15 10 10 65
-	  
+      :widths: 25 10 10 55
+
       - 
          - **Field**
          - **Byte Length**
@@ -456,7 +455,7 @@ All system description tables begin with the structure shown in the :ref:`descri
          - Signature
          - 4
          - 0
-         - The ASCII string representation of the table identifier. Note that if OSPM finds a signature in a table that is not listed in :ref:`description-header-signatures-for-tables-defined-by-ACPI`, then OSPM ignores the entire table (it is not loaded into ACPI namespace); OSPM ignores the table even though the values in the Length and Checksum fields are correct.
+         - The ASCII string representation of the table identifier. Note that if OSPM finds a signature in a table that is not listed in :numref:`description-header-signatures-for-tables-defined-by-ACPI`, then OSPM ignores the entire table (it is not loaded into ACPI namespace); OSPM ignores the table even though the values in the Length and Checksum fields are correct.
       - 
          - Length
          - 4
@@ -497,7 +496,7 @@ All system description tables begin with the structure shown in the :ref:`descri
          - 4
          - 32
          - Revision of utility that created the table. For tables containing Definition Blocks, this is the revision for the ASL Compiler.
-			
+
 For OEMs, good design practices will ensure consistency when assigning
 OEMID and OEM Table ID fields in any table. The intent of these fields
 is to allow for a binary control system that support services can use.
@@ -525,10 +524,9 @@ latest known reference URLs can be found at "Links to ACPI-Related
 Documents" ( *http://uefi.org/acpi* ), which should conspicuously be
 placed in the same location as this specification.
 
-
-   .. list-table:: DESCRIPTION_HEADER Signatures for tables defined by ACPI
+   .. list-table:: **DESCRIPTION_HEADER Signatures for tables defined by ACPI**
       :name: description-header-signatures-for-tables-defined-by-acpi
-      :widths: 10 20 70
+      :widths: 15 40 40
       
       - 
          - **Signature**
@@ -537,122 +535,123 @@ placed in the same location as this specification.
       - 
          - "APIC"
          - Multiple APIC Description Table
-         - :ref:`multiple-apic-description-table-madt`
+         - :numref:`multiple-apic-description-table-madt`
       - 
          - "BERT"
          - Boot Error Record Table
-         - 
+         - :numref:`boot-error-source`
       - 
          - "BGRT"
          - Boot Graphics Resource Table
-         - 
+         - :numref:`boot-graphics-resource-table-bgrt`
       - 
          - "CPEP"
          - Corrected Platform Error Polling Table
-         - See Corrected Platform Error Polling Table (CPEP). 
+         - :numref:`corrected-platform-error-polling-table-cpep`
       - 
          - "DSDT"
          - Differentiated System Description Table
-         - See Differentiated System Description Table (DSDT). 
+         - :numref:`differentiated-system-description-table-dsdt`
       - 
          - "ECDT"
          - Embedded Controller Boot Resources Table
-         - See Embedded Controller Boot Resources Table (ECDT). 
+         - :numref:`Embedded-Controller-Boot-Resources-Table-ECDT`
       - 
          - "EINJ"
          - Error Injection Table
-         - See Error Injection Table (EINJ). 
+         - :numref:`Error-Injection-Table-EINJ`
       - 
          - "ERST"
          - Error Record Serialization Table
-         - See Error Serialization. 
+         - :numref:`error-serialization`
       - 
          - "FACP"
          - Fixed ACPI Description Table (FADT)
-         - See Fixed ACPI Description Table (FADT). 
+         - :numref:`fixed-acpi-description-table-fadt`
       - 
          - "FACS"
          - Firmware ACPI Control Structure
-         - See Firmware ACPI Control Structure (FACS). 
+         - :numref:`firmware-acpi-control-structure-facs`
       - 
          - "FPDT"
          - Firmware Performance Data Table
-         - See Firmware Performance Data Table (FPDT). 
+         - :numref:`firmware-performance-data-table-fpdt`
       - 
          - "GTDT"
          - Generic Timer Description Table
-         - See Generic Timer Description Table (GTDT). 
+         - :numref:`generic-timer-description-table-gtdt`
       - 
          - "HEST"
          - Hardware Error Source Table
-         - See ACPI Error Source. 
+         - :numref:`acpi-error-source`
       - 
          - "MSCT"
          - Maximum System Characteristics Table
-         - See Maximum System Characteristics Table (MSCT). 
+         - :numref:`Maximum-System-Characteristics-Table-MSCT`
       - 
          - "MPST"
          - Memory Power StateTable
-         - See Memory Power State Table (MPST). 
+         - :numref:`memory-power-state-table-mpst`
       - 
          - "NFIT"
          - NVDIMM Firmware Interface Table
-         - See :ref:`nvdimm-firmware-interface-table-nfit-table`. 
+         - :numref:`nvdimm-firmware-interface-table-nfit`
       - 
          - "OEMx"
          - OEM Specific Information Tables
-         - OEM Specific tables. All table signatures starting with "OEM" are reserved for OEM use.
+         - OEM Specific tables. All table signatures 
+           starting with "OEM" are reserved for OEM use.
       - 
          - "PCCT"
          - Platform Communications Channel Table
-         - See Platform Communications Channel Table. 
+         - :numref:`Platform-Communications-Channel-Table`
       - 
          - "PMTT"
          - Platform Memory Topology Table
-         - See Memory Topology Table (PMTT). 
+         - :numref:`platform-memory-topology-table-pmtt`
       - 
          - "PSDT"
          - Persistent System Description Table
-         - See Persistent System Description Table (PSDT). 
+         - :numref:`persistent-system-description-table-psdt`
       - 
          - "RASF"
-         - ACPI RAS FeatureTable
-         - See RASF Communication Channel. 
+         - ACPI RAS Feature Table
+         - :numref:`acpi-ras-feature-table-rasf`
       - 
          - "RSDT"
          - Root System Description Table
-         - See Root System Description Table (RSDT).
+         - :numref:`root-system-description-table-rsdt`
       - 
          - "SBST"
          - Smart Battery Specification Table
-         - See Smart Battery Table (SBST). 
+         - :numref:`smart-battery-table-sbst`
       - 
          - "SDEV"
          - Secure DEVices Table
-         - See Secure Devices (SDEV) ACPI Table. 
+         - :numref:`secure-devices-sdev-acpi-table`
              
       - 
          - "SLIT"
          - System Locality Distance Information Table
-         - See Generic Initiator Affinity Structure. 
+         - :numref:`system-locality-information-table-slit`  
       - 
          - "SRAT"
          - System Resource Affinity Table
-         - See System Resource Affinity Table (SRAT). 
+         - :numref:`system-resource-affinity-table-srat`
       - 
          - "SSDT"
          - Secondary System Description Table
-         - See Secondary System Description Table (SSDT). 
+         - :numref:`secondary-system-description-table-ssdt`
       - 
          - "XSDT"
          - Extended System Description Table
-         - See Extended System Description Table (XSDT). 
-		 
+         - :numref:`extended-system-description-table-xsdt`
 
-   .. list-table:: DESCRIPTION_HEADER Signatures for tables reserved by ACPI
+
+   .. list-table:: **DESCRIPTION_HEADER Signatures for tables reserved by ACPI**
       :name: description-header-signatures-for-tables-reserved-by-acpi
       :widths: 15 85
-      
+
       - 
          - Signature
          - Description and External Reference
@@ -661,201 +660,97 @@ placed in the same location as this specification.
          - Reserved Signature
       - 
          - "CDIT"
-         - Component Distance Information Table
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Component
-            Distance Information Table"
+         - **Component Distance Information Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Component Distance Information Table".
       - 
          - "CRAT"
-         - Component Resource Attribute Table
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Component
-            Resource Attribute Table"
+         - **Component Resource Attribute Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Component Resource Attribute Table".
       - 
          - "CSRT"
-         - Core System Resource Table
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Core System
-            Resource Table".
-      - 
-         - "DBG2"
-         - Debug Port Table 2
-            Microsoft Debug Port Table 2 Specification
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Debug Port Table
-            2".
+         - **Core System Resource Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Core System Resource Table".
       - 
          - "DBGP"
-         - | Debug Port Table
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "Debug Port
-              Table".
+         - **Debug Port Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Debug Port Table".
+      - 
+         - "DBPG2"
+         - **Debug Port Table 2**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Debug Port Table 2".
       - 
          - "DMAR"
-         - | DMA Remapping Table
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "DMA Remapping
-              Table".
+         - **DMA Remapping Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "DMA Remapping Table".
       - 
          - "DPPT"
-         - DMA Protection Policy Table
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi)* under the heading "DMA Protection
-            Policy Table".
+         - **DMA Protection Policy Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "DMA Protection Policy Table".
       - 
          - "DRTM"
-         - Dynamic Root of Trust for Measurement Table
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "TCG D-RTM
-            Architecture Specification".
+         - **Dynamic Root of Trust for Measurement Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "TCG D-RTM Architecture Specification". 
       - 
          - "ETDT"
-         - | Event Timer Description Table (Obsolete)
-            | IA-PC Multimedia Timers Specification. This signature has
-              been superseded by "HPET" and is now obsolete.
+         - **Event Timer Description Table (Obsolete)**. IA-PC Multimedia Timers Specification. This signature has been superseded by "HPET" (below) and is now obsolete.
       - 
          - "HPET"
-         - | IA-PC High Precision Event Timer Table
-            | IA-PC High Precision Event Timer Specification
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "IA-PC High
-              Precision Event Timer Table".
+         - **IA-PC High Precision Event Timer Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "IA-PC High Precision Event Timer Table".
       - 
          - "IBFT"
-         - | iSCSI Boot Firmware Table
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "iSCSI Boot
-              Firmware Table".
+         - **iSCSI Boot Firmware Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "iSCSI Boot Firmware Table". 
       - 
          - "IORT"
-         - I/O Remapping Table
-            See "Links to ACPI-Related Documents" (http://uefi.org/acpi)
-            under the heading "I/O Remapping Table"
+         - **I/O Remapping Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "I/O Remapping Table".
       - 
          - "IVRS"
-         - | I/O Virtualization Reporting Structure
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "I/O
-              Virtualization Reporting Structure".
+         - **I/O Virtualization Reporting Structure**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "I/O Virtualization Reporting Structure".
       - 
          - "LPIT"
-         - Low Power Idle Table
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Low Power Idle
-            Table".
+         - **Low Power Idle Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Low Power Idle Table".
       - 
          - "MCFG"
-         - | PCI Express memory mapped configuration space base address
-              Description Table
-            | PCI Firmware Specification, Revision 3.0
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "PCI Sig".
+         - PCI Express **Memory-mapped Configuration** Space base address description table. PCI Firmware Specification, Revision 3.0. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "PCI Sig".
       - 
          - "MCHI"
-         - | Management Controller Host Interface Table
-            | DSP0256 Management Component Transport Protocol (MCTP)
-              Host Interface Specification
-            | See"Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "Management
-              Controller Host Interface Table".
+         - **Management Controller Host Interface table**. DSP0256 Management Component Transport Protocol (MCTP) Host Interface Specification. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Management Controller Host Interface Table".
       - 
          - "MSDM"
-         - Microsoft Data Management Table
-            See: Microsoft Data Management Table Specification
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Microsoft Data
-            Management Table".
+         - **Microsoft Data Management Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Microsoft Software Licensing Tables".
       - 
          - "SDEI"
-         - Software Delegated Exceptions Interface
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Software
-            Delegated Exceptions Interface."
+         - **Software Delegated Exceptions Interface**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Software Delegated Exceptions Interface."
       - 
          - "SLIC"
-         - Microsoft Software Licensing Table Specification
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Microsoft
-            Software Licensing Table Specification".
+         - Microsoft **Software Licensing** table. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Microsoft Software Licensing Table Specification".
       - 
          - "SPCR"
-         - | Serial Port Console Redirection Table
-            | Microsoft Serial Port Console Redirection Table
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "Serial Port
-              Console Redirection Table".
+         - Microsoft **Serial Port Console Redirection** table. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Serial Port Console Redirection Table".
       - 
          - "SPMI"
-         - Server Platform Management Interface Table
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Server Platform
-            Management Interface Table".
+         - **Server Platform Management Interface** table. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Server Platform Management Interface Table".
       - 
          - "STAO"
-         - \_STA Override Table
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "_STA Override
-            Table".
+         - **\_STA Override** table. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "\_STA Override Table".
       - 
          - "TCPA"
-         - | Trusted Computing Platform Alliance Capabilities Table
-            | TCPA PC Specific Implementation Specification
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "Trusted
-              Computing Platform Alliance Capabilities Table".
+         - **Trusted Computing Platform Alliance** Capabilities Table. TCPA PC Specific Implementation Specification. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Trusted Computing Platform Alliance Capabilities Table".
       - 
          - TPM2
-         - Trusted Platform Module 2 Table
-            See: Trusted Platform Module 2 Table Specification
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Trusted Platform
-            Module 2 Table".
+         - **Trusted Platform Module 2** Table. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Trusted Platform Module 2 Table".
       - 
          - "UEFI"
-         - | UEFI ACPI Data Table
-            | UEFI Specification
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "Unified
-              Extensible Firmware Interface Specifications".
+         - **Unified Extensible Firmware Interface** Specification. See the `UEFI Specifications <https://uefi.org/specifications>`_ web page. 
       - 
          - "WAET"
-         - | Windows ACPI Emulated Devices Table
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "Windows ACPI
-              Emulated Devices Table".
+         - Windows ACPI Emulated Devices Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Windows ACPI Emulated Devices Table".
       - 
          - "WDAT"
-         - | Watch Dog Action Table
-            | Requirements for Hardware Watchdog Timers Supported by
-              Windows - Design Specification
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "Watchdog
-              Action Table".
+         - **Watch Dog Action Table**. Requirements for Hardware Watchdog Timers Supported by Windows - Design Specification. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Watchdog Action Table (WDAT)".
       - 
          - "WDRT"
-         - | Watchdog Resource Table
-            | Watchdog Timer Hardware Requirements for Windows Server
-              2003
-            | See "Links to ACPI-Related Documents" (
-              *http://uefi.org/acpi* ) under the heading "Watchdog Timer
-              Resource Table (WDRT)".
+         - **Watchdog Resource Table**. Watchdog Timer Hardware Requirements for Windows Server 2003. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Watchdog Timer Resource Table (WDRT)".
       - 
          - "WPBT"
-         - Windows Platform Binary Table
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Windows Platform
-            Binary Table".
+         - **Windows Platform Binary Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Windows Platform Binary Table".
       - 
          - "WSMT"
-         - See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Windows SMM
-            Security Mitigation Table (WSMT)."
+         - **Windows Security Mitigations Table**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading "Windows SMM Security Mitigations Table (WSMT)."
       - 
          - "XENV"
-         - Xen Project Table
-            See "Links to ACPI-Related Documents" (
-            *http://uefi.org/acpi* ) under the heading "Xen Project
-            Table".
+         - **Xen Project**. See `Links to ACPI-Related Documents <http://uefi.org/acpi>`_ under the heading Xen Project Table. 
 
 
 .. _root-system-description-table-rsdt:
@@ -877,7 +772,7 @@ RSDT functionality.
 
    .. list-table:: Root System Description Table Fields (RSDT)
       :name: root-system-description-table-fields-rsdt
-      :widths: 15 10 10 65
+      :widths: 25 10 10 55
       
       - 
          - **Field**
@@ -948,8 +843,8 @@ structure. An ACPI-compatible OS must use the XSDT if present.
 
 
    .. list-table:: Extended System Description Table Fields (XSDT)
-      :name: extended-system-description-table-fields-xsdt   
-      :widths: 15 10 10 65
+      :name: extended-system-description-table-fields-xsdt
+      :widths: 25 10 10 55
       
       - 
          - **Field**
@@ -1044,7 +939,7 @@ processor-relative physical addresses.
 
 .. list-table:: FADT Format
    :name: fadt-format
-   :widths: 15 10 10 65
+   :widths: 30 10 10 50
       
    - 
       - **Field**
@@ -1093,7 +988,7 @@ processor-relative physical addresses.
       - 24
       - OEM revision of FADT for supplied OEM Table ID.
    - 
-      -  reator ID
+      - Creator ID
       - 4
       - 28
       - Vendor ID of utility that created the table. For tables containing Definition Blocks, this is the ID for the ASL Compiler.
@@ -1106,7 +1001,7 @@ processor-relative physical addresses.
       - FIRMWARE_CTRL
       - 4
       - 36
-      - Physical memory address of the FACS, where OSPM and Firmware exchange control information. See :ref:`firmware-acpi-control-structure-facs` for more information about the FACS. If the X_FIRMWARE_CTRL field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM. If the HARDWARE_REDUCED_ACPI flag is set, and both this field and the X_FIRMWARE_CTRL field are zero, there is no FACS available.
+      - Physical memory address of the FACS, where OSPM and Firmware exchange control information. See :numref:`firmware-acpi-control-structure-facs` for more information about the FACS. If the X_FIRMWARE_CTRL field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM. If the HARDWARE_REDUCED_ACPI flag is set, and both this field and the X_FIRMWARE_CTRL field are zero, there is no FACS available.
    - 
       - DSDT
       - 4
@@ -1156,7 +1051,7 @@ processor-relative physical addresses.
       - S4BIOS_REQ
       - 1
       - 54
-      - The value to write to SMI_CMD to enter the S4BIOS state. The S4BIOS state provides an alternate way to enter the S4 state where the firmware saves and restores the memory context. A value of zero in S4BIOS_F indicates S4BIOS_REQ is not supported. (See :ref:`firmware-acpi-control-structure-facs`)
+      - The value to write to SMI_CMD to enter the S4BIOS state. The S4BIOS state provides an alternate way to enter the S4 state where the firmware saves and restores the memory context. A value of zero in S4BIOS_F indicates S4BIOS_REQ is not supported. (See :numref:`firmware-acpi-control-structure-facs`)
    - 
       - PSTATE_CNT
       - 1
@@ -1166,42 +1061,42 @@ processor-relative physical addresses.
       - PM1a_EVT_BLK
       - 4
       - 56
-      - System port address of the PM1a Event Register Block. See :ref:`pm1-event-grouping` for a hardware description layout of this register block. This is a required field. If the X_PM1a_CNT_BLK field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
+      - System port address of the PM1a Event Register Block. See :numref:`pm1-event-grouping` for a hardware description layout of this register block. This is a required field. If the X_PM1a_CNT_BLK field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
    - 
       - PM1b_EVT_BLK
       - 4
       - 60
-      - System port address of the PM1b Event Register Block. See :ref:`pm1-event-grouping` for a hardware description layout of this register block. This field is optional; if this register block is not supported, this field contains zero. If the X_PM1b_EVT_BLK field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
+      - System port address of the PM1b Event Register Block. See :numref:`pm1-event-grouping` for a hardware description layout of this register block. This field is optional; if this register block is not supported, this field contains zero. If the X_PM1b_EVT_BLK field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
    - 
       - PM1a_CNT_BLK
       - 4
       - 64
-      - System port address of the PM1a Control Register Block. See :ref:`pm1-event-grouping` for a hardware description layout of this register block. This is a required field. If the X_PM1a_CNT_BLK field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
+      - System port address of the PM1a Control Register Block. See :numref:`pm1-event-grouping` for a hardware description layout of this register block. This is a required field. If the X_PM1a_CNT_BLK field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
    - 
       - PM1b_CNT_BLK
       - 4
       - 68
-      - System port address of the PM1b Control Register Block. See :ref:`pm1-event-grouping` for a hardware description layout of this register block. This field is optional; if this register block is not supported, this field contains zero. If the X_PM1b_CNT_BLK field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
+      - System port address of the PM1b Control Register Block. See :numref:`pm1-event-grouping` for a hardware description layout of this register block. This field is optional; if this register block is not supported, this field contains zero. If the X_PM1b_CNT_BLK field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
    - 
       - PM2_CNT_BLK
       - 4
       - 72
-      - System port address of the PM2 Control Register Block. See :ref:`pm2-control-register` for a hardware description layout of this register block. This field is optional; if this register block is not supported, this field contains zero. If the X_PM2_CNT_BLK field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
+      - System port address of the PM2 Control Register Block. See :numref:`pm2-control-register` for a hardware description layout of this register block. This field is optional; if this register block is not supported, this field contains zero. If the X_PM2_CNT_BLK field contains a non zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
    - 
       - PM_TMR_BLK
       - 4
       - 76
-      - System port address of the Power Management Timer Control Register Block. See the :ref:`power-management-timer-pm-tmr` for a hardware description layout of this register block. This is an optional field; if this register block is not supported, this field contains zero. If the X_PM2_CNT_BLK field contains a non-zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
+      - System port address of the Power Management Timer Control Register Block. See the :numref:`power-management-timer-pm-tmr` for a hardware description layout of this register block. This is an optional field; if this register block is not supported, this field contains zero. If the X_PM_TMR_BLK field contains a non-zero value which can be used by the OSPM, then this field must be ignored by the OSPM.
    - 
       - GPE0_BLK
       - 4
       - 80
-      - System port address of General-Purpose Event 0 Register Block. See :ref:`general-purpose-event-register-blocks` for more information. If this register block is not supported, this field contains zero. If the X_GPE0_BLK field contains a nonzero value which can be used by the OSPM, then this field must be ignored by the OSPM.
+      - System port address of General-Purpose Event 0 Register Block. See :numref:`general-purpose-event-register-blocks` for more information. If this register block is not supported, this field contains zero. If the X_GPE0_BLK field contains a nonzero value which can be used by the OSPM, then this field must be ignored by the OSPM.
    - 
       - GPE1_BLK
       - 4
       - 84
-      - System port address of General-Purpose Event 1 Register Block. See :ref:`general-purpose-event-register-blocks` for more information. This is an optional field; if this register block is not supported, this field contains zero. If the X_GPE1_BLK field contains a nonzero value which can be used by the OSPM, then this field must be ignored by the OSPM.
+      - System port address of General-Purpose Event 1 Register Block. See :numref:`general-purpose-event-register-blocks` for more information. This is an optional field; if this register block is not supported, this field contains zero. If the X_GPE1_BLK field contains a nonzero value which can be used by the OSPM, then this field must be ignored by the OSPM.
    - 
       - PM1_EVT_LEN
       - 1
@@ -1328,7 +1223,7 @@ processor-relative physical addresses.
         alarm feature is not supported. If this field has a non-zero
         value, then this field contains an index into RTC RAM space
         that OSPM can use to program the day of the month alarm. See
-        :ref:`real-time-clock-alarm` for a description of how this hardware works.
+        :numref:`real-time-clock-alarm` for a description of how this hardware works.
    - 
       - MON_ALRM
       - 1
@@ -1354,7 +1249,7 @@ processor-relative physical addresses.
       - IAPC_BOOT_ARCH
       - 2
       - 109
-      - IA-PC Boot Architecture Flags. See :ref:`arm-boot-architecture-flags` for a description of this field. 
+      - IA-PC Boot Architecture Flags. See :numref:`arm-boot-architecture-flags` for a description of this field. 
    - 
       -  *Reserved*
       - 1
@@ -1364,14 +1259,13 @@ processor-relative physical addresses.
       - Flags
       - 4
       - 112
-      - Fixed feature flags. See the :ref:`fixed-acpi-description-table-fixed-feature-flags` for a description of this field.
+      - Fixed feature flags. See :numref:`fixed-acpi-description-table-fixed-feature-flags` for a description of this field.
    - 
       - RESET_REG
       - 12
       - 116
-      - The address of the reset register represented in Generic
-        Address Structure format 
-        (See :ref:`reset-register` for a description of the reset mechanism.)
+      - The address of the reset register represented in Generic Address Structure format 
+        (See :numref:`reset-register` for a description of the reset mechanism.)
         Note: Only System I/O space, System Memory space and PCI
         Configuration space (bus #0) are valid for values for
         Address_Space_ID. Also, Register_Bit_Width must be 8 and
@@ -1381,17 +1275,17 @@ processor-relative physical addresses.
       - 1
       - 128
       - Indicates the value to write to the RESET_REG port to reset
-        the system. (See :ref:`reset-register` for a description of the reset mechanism.)
+        the system. (See :numref:`reset-register` for a description of the reset mechanism.)
    - 
       - ARM_BOOT_ARCH
       - 2
       - 129
-      - ARM Boot Architecture Flags. See the :ref:`arm-boot-architecture-flags` for a description of this field.
+      - ARM Boot Architecture Flags. See :numref:`arm-boot-architecture-flags` for a description of this field.
    - 
-      -  *FADT Minor Version*
+      - FADT Minor Version
       - 1
       - 131
-      - 3
+      - 3. 
         Minor Version of this FADT structure, in "Major.Minor" form,
         where 'Major' is the value in the Major Version Field (Byte
         offset 8 in this table).
@@ -1417,7 +1311,7 @@ processor-relative physical addresses.
       - 12
       - 148
       - Extended address of the PM1a Event Register Block,
-        represented in Generic Address Structure format. See :ref:`pm1-event-grouping` for a hardware description layout of
+        represented in Generic Address Structure format. See :numref:`pm1-event-grouping` for a hardware description layout of
         this register block. This is a required field. If this field
         contains a nonzero value which can be used by the OSPM, then
         the PM1a_EVT_BLK field must be ignored by the OSPM.
@@ -1426,7 +1320,7 @@ processor-relative physical addresses.
       - 12
       - 160
       - Extended address of the PM1b Event Register Block,
-        represented in Generic Address Structure format. See :ref:`pm1-event-grouping` for a hardware description layout of
+        represented in Generic Address Structure format. See :numref:`pm1-event-grouping` for a hardware description layout of
         this register block. This field is optional; if this
         register block is not supported, this field contains zero.
         If this field contains a nonzero value which can be used by
@@ -1437,7 +1331,7 @@ processor-relative physical addresses.
       - 12
       - 172
       - Extended address of the PM1a Control Register Block,
-        represented in Generic Address Structure format. See :ref:`pm1-control-grouping` for a hardware description layout of
+        represented in Generic Address Structure format. See :numref:`pm1-control-grouping` for a hardware description layout of
         this register block. This is a required field. If this field
         contains a nonzero value which can be used by the OSPM, then
         the PM1a_CNT_BLK field must be ignored by the OSPM.
@@ -1446,7 +1340,7 @@ processor-relative physical addresses.
       - 12
       - 184
       - Extended address of the PM1b Control Register Block,
-        represented in Generic Address Structure format. See :ref:`pm1-control-grouping` for a hardware description layout of
+        represented in Generic Address Structure format. See :numref:`pm1-control-grouping` for a hardware description layout of
         this register block. This field is optional; if this
         register block is not supported, this field contains zero.
         If this field contains a nonzero value which can be used by
@@ -1470,7 +1364,7 @@ processor-relative physical addresses.
       - 208
       - Extended address of the Power Management Timer Control
         Register Block, represented in Generic Address Structure
-        format. See :ref:`power-management-timer-pm-tmr` for a hardware
+        format. See :numref:`power-management-timer-pm-tmr` for a hardware
         description layout of this register block. This field is
         optional; if this register block is not supported, this
         field contains zero. If this field contains a nonzero value
@@ -1482,19 +1376,18 @@ processor-relative physical addresses.
       - 220
       - Extended address of the General-Purpose Event 0 Register
         Block, represented in Generic Address Structure format. See
-        :ref:`general-purpose-event-register-blocks` for more information. This is an optional
+        :numref:`general-purpose-event-register-blocks` for more information. This is an optional
         field; if this register block is not supported, this field
         contains zero. If this field contains a nonzero value which
         can be used by the OSPM, then the GPE0_BLK field must be
-        ignored by the OSPM.ns a non-zero value then this field must
-        be zero.
+        ignored by the OSPM.
    - 
       - X_GPE1_BLK
       - 12
       - 232
       - Extended address of the General-Purpose Event 1 Register
         Block, represented in Generic Address Structure format. See
-        :ref:`general-purpose-event-register-blocks` for more information. This is an optional
+        :numref:`general-purpose-event-register-blocks` for more information. This is an optional
         field; if this register block is not supported, this field
         contains zero. If this field contains a nonzero value which
         can be used by the OSPM, then the GPE1_BLK field must be
@@ -1504,7 +1397,7 @@ processor-relative physical addresses.
       - 12
       - 244
       - The address of the Sleep register, represented in Generic
-        Address Structure format (see :ref:`sleep-control-and-status-registers` 
+        Address Structure format (see :numref:`sleep-control-and-status-registers` 
         for a description of the sleep mechanism).
         Note: Only System I/O space, System Memory space and PCI
         Configuration space (bus #0) are valid for values for
@@ -1515,7 +1408,7 @@ processor-relative physical addresses.
       - 12
       - 256
       - The address of the Sleep status register, represented in
-        Generic Address Structure format (see :ref:`sleep-control-and-status-registers`
+        Generic Address Structure format (see :numref:`sleep-control-and-status-registers`
         for a description of the sleep mechanism).
         Note: Only System I/O space, System Memory space and PCI
         Configuration space (bus #0) are valid for values for
@@ -1541,12 +1434,12 @@ processor-relative physical addresses.
 .. Note:: [Hypervisor Vendor Identity ] A firmware implementer would place
           zero bytes into this field, denoting that no hypervisor is present
           in the actual firmware.
-		  
+
 .. Note:: [Hypervisor Vendor Identity ] A hypervisor vendor that presents
           ACPI tables of its own construction to a guest (for 'virtual'
           firmware or its 'virtual' platform), would provide its identity in
           this field.
-		  
+
 .. Note:: [Hypervisor Vendor Identity ] If a guest operating system is aware
           of this field it can consult it and act on the result, based on
           whether it recognized the vendor and knows how to use the API that
@@ -1555,7 +1448,8 @@ processor-relative physical addresses.
 
 .. list-table:: Fixed ACPI Description Table Fixed Feature Flags
    :name: fixed-acpi-description-table-fixed-feature-flags
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 40 10 10 40
 
    - 
       - **FACP - Flag**
@@ -1668,7 +1562,7 @@ processor-relative physical addresses.
       - 1
       - 10
       - If set, indicates the system supports system reset via the
-        FADT RESET_REG as described in :ref:`reset-register`.
+        FADT RESET_REG as described in :numref:`reset-register`.
    - 
       - SEALED_CASE
       - 1
@@ -1726,7 +1620,7 @@ processor-relative physical addresses.
       - 16
       - A one indicates that the contents of the RTC_STS flag is
         valid when waking the system from S4.
-        See :ref:`pm1-status-registers-fixed-hardware-feature-status-bits`
+        See :numref:`pm1-status-registers-fixed-hardware-feature-status-bits`
         for more information. Some existing systems do not reliably set this
         input today, and this bit allows OSPM to differentiate
         correctly functioning platforms from platforms with this errata.
@@ -1744,7 +1638,7 @@ processor-relative physical addresses.
         allows OSPM to differentiate correctly functioning platforms
         from platforms with this type of errata.
    - 
-      - FORCE\_ APIC_CLUSTER_MODEL
+      - FORCE_APIC_CLUSTER_MODEL
       - 1
       - 18
       - A one indicates that all local APICs must be configured for
@@ -1759,7 +1653,7 @@ processor-relative physical addresses.
         destination model even when 8 or fewer local APICs are
         present in the machine.
    - 
-      - FORCE_APIC_PHYSICAL_DESTINATION_MODE
+      - FORCE_APIC_PHYSICAL\_-DESTINATION_MODE
       - 1
       - 19
       - A one indicates that all local xAPICs must be configured for
@@ -1859,14 +1753,14 @@ present. For example, if there are no ISA devices, an OS could skip code
 that assumes the presence of these devices and their associated
 resources. These flags are used independently of the ACPI namespace. The
 presence of other devices must be described in the ACPI namespace as
-specified in :ref:`device-configuration`
+specified in :numref:`device-configuration`
 These flags pertain only to IA-PC platforms. On other system
 architectures, the entire field should be set to 0.
 
       .. list-table:: Fixed ACPI Description Table Boot IA-PC Boot
          :name: fixed-acpi-description-table-boot-ia-pc-boot-architecture-flags
-         :widths: 15 10 10 65
-		 
+         :widths: 30 10 10 60
+
          - 
             - **IAPC_BOOT_ARCH**
             - **Bit length**
@@ -1946,7 +1840,7 @@ The ARM Architecture boot flags are described in the following table.
 
 .. list-table:: **Fixed ACPI Description Table ARM Boot Architecture Flags**
    :name: arm-boot-architecture-flags
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **ARM_BOOT_ARCH**
@@ -1979,19 +1873,20 @@ The Firmware ACPI Control Structure (FACS) is a structure in read/write
 memory that the platform boot firmware reserves for ACPI usage. This
 structure is optional if and only if the HARDWARE_REDUCED_ACPI flag in
 the FADT is set. The FACS is passed to an ACPI-compatible OS using the
-FADT. For more information about the FADT FIRMWARE_CTRL field, see :ref:`fixed-acpi-description-table-fadt`
+FADT. For more information about the FADT FIRMWARE_CTRL field, see :numref:`fixed-acpi-description-table-fadt`
 
 The platform boot firmware aligns the FACS on a 64-byte boundary
 anywhere within the system's memory address space. The memory where the
 FACS structure resides must not be reported as system AddressRangeMemory
 in the system address map. For example, the E820 address map reporting
 interface would report the region as AddressRangeReserved. For more
-information, see :ref:`system-address-map-interfaces`.
+information, see :numref:`system-address-map-interfaces`.
 
 
 .. list-table:: Firmware ACPI Control Structure (FACS)
    :name: firmware-acpi-control-structure-facs-table
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 30 10 10 50
          
    - 
       - **Field**
@@ -2021,7 +1916,7 @@ information, see :ref:`system-address-map-interfaces`.
         EfiPersistentMemory is not saved/restored by OS during S4, any change to
         persistent memory that impacts any OS visible firmware
         interfaces must change hardware signature (see  
-        :ref:`uefi-memory-types-and-mapping-to-acpi-address-range-types`). Any change to
+        :numref:`uefi-memory-types-and-mapping-to-acpi-address-range-types`). Any change to
         the data in Persistent Memory itself should not be
         included in computing the hardware signature.
         OSPM uses this information in waking from an S4 state, by
@@ -2076,13 +1971,13 @@ information, see :ref:`system-address-map-interfaces`.
         For example, the Global Lock can be used to protect an
         embedded controller interface such that only OSPM or the
         firmware will access the embedded controller interface at
-        any one time. See :ref:`global-lock`
+        any one time. See :numref:`global-lock`
         for more information on acquiring and releasing the Global Lock.
    - 
       - Flags
       - 4
       - 20
-      - :ref:`Firmware-Control-Structure-Feature-Flags`
+      - :numref:`Firmware-Control-Structure-Feature-Flags`
    - 
       - X Firmware Waking Vector
       - 8
@@ -2145,8 +2040,8 @@ information, see :ref:`system-address-map-interfaces`.
       - 4
       - 36
       - OSPM enabled firmware control structure flags. Platform
-        firmware must initialize this field to zero. See :ref:
-        :ref:`ospm-enabled-firmware-control-structure-feature-flags`
+        firmware must initialize this field to zero. See :numref:
+        :numref:`ospm-enabled-firmware-control-structure-feature-flags`
         for more details.
    - 
       -  *Reserved*
@@ -2157,8 +2052,8 @@ information, see :ref:`system-address-map-interfaces`.
 
 .. list-table:: Firmware Control Structure Feature Flags
    :name: firmware-control-structure-feature-flags
-   :widths: 15 10 10 65
-		 
+   :widths: 35 10 10 45
+
    - 
       - **FACS - Flag**
       - **Bit Length**
@@ -2191,7 +2086,7 @@ information, see :ref:`system-address-map-interfaces`.
 
 .. list-table:: OSPM Enabled Firmware Control Structure Feature Flags
    :name: ospm-enabled-firmware-control-structure-feature-flags
-   :widths: 15 10 10 65
+   :widths: 20 10 10 60
 
    - 
       - **FACS - Flag**
@@ -2357,7 +2252,7 @@ needs to be protected under the Global Lock.
 Definition Blocks
 ###########################
 
-A Definition Block consists of data in AML format (see :ref:`definition-block-encoding`
+A Definition Block consists of data in AML format (see :numref:`definition-block-encoding`
 "Definition Block Encoding") and contains information about hardware
 implementation details in the form of AML objects that contain data, AML
 code, or other AML objects. The top-level organization of this
@@ -2372,8 +2267,8 @@ Differentiated System Description Table (DSDT), which contains the
 Differentiated Definition Block, using the DSDT pointer retrieved from
 the FADT. OSPM will load other definition blocks during initialization
 as a result of encountering Secondary System Description Table (SSDT)
-definitions in the RSDT/XSDT. The DSDT and SSDT are described in the
-following sections.
+definitions in the RSDT/XSDT. Each SSDT must be loaded in the order presented
+in the RSDT/XSDT. The DSDT and SSDT are described in the following sections.
 
 As mentioned, the AML Load() and LoadTable() operators make it possible
 for a Definition Block to load other Definition Blocks, either
@@ -2401,7 +2296,7 @@ many useful hardware designs to be easily expressed, not to allow all
 hardware designs to be expressed.
 
 Note: To accommodate addressing beyond 32 bits, the integer type was
-expanded to 64 bits in ACPI 2.0, see :ref:`asl-data-types` . Existing ACPI definition block implementations may contain an
+expanded to 64 bits in ACPI 2.0, see :numref:`asl-data-types` . Existing ACPI definition block implementations may contain an
 inherent assumption of a 32-bit integer width. Therefore, to maintain
 backwards compatibility, OSPM uses the Revision field, in the header
 portion of system description tables containing Definition Blocks, to
@@ -2410,7 +2305,7 @@ be evaluated as 32-bit or 64-bit values. A Revision field value greater
 than or equal to 2 signifies that integers declared within the
 Definition Block are to be evaluated as 64-bit values. The ASL writer
 specifies the value for the Definition Block table header's Revision
-field via the ASL Definition Block's ComplianceRevision field. See :ref:`definitionblock-declare-definition-block` , for more information. It
+field via the ASL Definition Block's ComplianceRevision field. See :numref:`definitionblock-declare-definition-block` , for more information. It
 is the responsibility of the ASL writer to ensure the Definition Block's
 compatibility with the corresponding integer width when setting the
 ComplianceRevision field.
@@ -2422,14 +2317,14 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The Differentiated System Description Table (DSDT) is part of the system
 fixed description. The DSDT is comprised of a system description table
-header followed by data in Definition Block format. See :ref:`definition-blocks`  for a description of Definition Blocks. During
+header followed by data in Definition Block format. See :numref:`definition-blocks`  for a description of Definition Blocks. During
 initialization, OSPM finds the pointer to the DSDT in the Fixed ACPI
 Description Table (using the FADT's DSDT or X_DSDT fields) and then
 loads the DSDT to create the ACPI Namespace.
 
 .. list-table:: Differentiated System Description Table Fields (DSDT)
    :name: differentiated-system-description-table-fields-dsdt
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
 
    - 
       - **Field**
@@ -2485,8 +2380,8 @@ loads the DSDT to create the ACPI Namespace.
       - Definition Block
       - n
       - 36
-      - n bytes of AML code (see :ref:`Definition-Block-Encoding`.)
-	
+      - n bytes of AML code (see :numref:`Definition-Block-Encoding`.)
+
 
 .. _secondary-system-description-table-ssdt:
 
@@ -2498,7 +2393,7 @@ DSDT. The SSDT is comprised of a system description table header
 followed by data in Definition Block format. There can be multiple SSDTs
 present. After OSPM loads the DSDT to create the ACPI Namespace, each
 secondary system description table listed in the RSDT/XSDT with a unique
-OEM Table ID is loaded.
+OEM Table ID is loaded in the order presented in the RSDT/XSDT.
 
 -  Additional tables can only add data; they cannot overwrite data from
    previous tables.
@@ -2512,7 +2407,7 @@ it.
 
 .. list-table:: Secondary System Description Table Fields (SSDT)
    :name: secondary-system-description-table-fields-ssdt
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
 
    - 
       - **Field**
@@ -2574,8 +2469,7 @@ it.
       - n
       - 36
       - n bytes of AML code (see ___).
-			   
-			   
+
 
 .. _persistent-system-description-table-psdt:
 
@@ -2587,7 +2481,7 @@ Table (PSDT) defined in the ACPI 1.0 specification. The PSDT was judged
 to provide no specific benefit and as such has been deleted from
 follow-on versions of the ACPI specification. OSPM will evaluate a table
 with the "PSDT" signature in like manner to the evaluation of an SSDT as
-described in :ref:`secondary-system-description-table-ssdt`
+described in :numref:`secondary-system-description-table-ssdt`
 
 .. _multiple-apic-description-table-madt:
 
@@ -2617,9 +2511,8 @@ systems with APIC, SAPIC or GIC implementations.
 ACPI represents all interrupts as "flat" values known as global system
 interrupts. Therefore to support APICs, SAPICs or GICs on an
 ACPI-enabled system, each used interrupt input must be mapped to the
-global system interrupt value used by ACPI. See :ref:`global-system-interrupts` .
-Global System Interrupts," for a description of Global System
-Interrupts.
+global system interrupt value used by ACPI. See :numref:`global-system-interrupts` 
+for more details. 
 
 Additional support is required to handle various multi-processor
 functions that implementations might support (for example, identifying
@@ -2627,11 +2520,12 @@ each processor's local interrupt controller ID).
 
 All addresses in the MADT are processor-relative physical addresses.
 
+Starting with ACPI Specification 6.3, the use of the Processor() object was deprecated. Only legacy systems should continue with this usage.  On the Itanium architecture only, a _UID is provided for the Processor() that is a string object.  This usage of _UID is also deprecated since it can preclude an OSPM from being able to match a processor to a non-enumerable device, such as those defined in the MADT. From ACPI Specification 6.3 onward, all processor objects for all architectures except Itanium must now use Device() objects with an _HID of ACPI0007, and use only integer _UID values. 
 
 .. list-table:: Multiple APIC Description Table (MADT) Format
    :name: multiple-apic-description-table-madt-format
-   :widths: 15 10 10 65
-   
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -2710,12 +2604,11 @@ All addresses in the MADT are processor-relative physical addresses.
         structures from Interrupt Controller Structure
         Types needed to support this platform. These structures are
         described in the following sections.
-			   
 
 .. list-table:: Multiple APIC Flags
    :name: multiple-apic-flags
-   :widths: 15 10 10 65
-		 
+   :widths: 25 10 10 55
+
    - 
       - Multiple APIC Flags
       - Bit Length
@@ -2737,10 +2630,9 @@ controller structures that declare the interrupt features of the
 machine. The first byte of each structure declares the type of that
 structure and the second byte declares the length of that structure.
 
-
 .. list-table:: Interrupt Controller Structure Types
    :name: interrupt-controller-structure-types
-   :widths: 10 33 12 12 33
+   :widths: 15 35 15 15 20
 
    - 
      - **Value**
@@ -2748,102 +2640,102 @@ structure and the second byte declares the length of that structure.
      - **\_MAT for Processor object (a)**
      - **\_MAT for an I/O APIC object (b)**
      - **Reference**
-   - 	 
+   - 
      - 0
      - Processor Local APIC
      - yes
      - no
-     - 
+     - :numref:`processor-local-apic-structure`
    - 
      - 1
      - I/O APIC
      - no
      - yes
-     - 
+     - :numref:`io-apic-structure`
    - 
      - 2
      - Interrupt Source Override
      - no
      - yes
-     - 
+     - :numref:`interrupt-source-override-structure`
    - 
      - 3
      - Non-maskable Interrupt (NMI) Source
      - no
      - yes
-     - 
+     - :numref:`non-maskable-interrupt-nmi-source-structure`
    - 
      - 4
      - Local APIC NMI
      - yes
      - no
-     - 
+     - :numref:`local-apic-nmi-structure`
    - 
      - 5
      - Local APIC Address Override
      - no
      - no
-     - 
+     - :numref:`local-apic-address-override-structure`
    - 
      - 6
      - I/O SAPIC
      - no
      - yes
-     - 
+     - :numref:`io-sapic-structure`
    - 
      - 7
      - Local SAPIC
      - yes
      - no
-     - 
+     - :numref:`local-sapic-structure`
    - 
      - 8
      - Platform Interrupt Sources
      - no
      - yes
-     - 
+     - :numref:`platform-interrupt-source-structure`
    - 
      - 9
      - Processor Local x2APIC
      - yes
      - no
-     - 
+     - :numref:`processor-local-x2apic-structure`
    - 
      - 0xA
      - Local x2APIC NMI
      - yes
      - no
-     - 
+     - :numref:`local-x2apic-nmi-structure`
    - 
      - 0xB
      - GIC CPU Interface (GICC)
      - yes
      - no
-     - 
+     - :numref:`gic-cpu-interface-gicc-structure`
    - 
      - 0xC
      - GIC Distributor (GICD)
      - no
      - no
-     - 
+     - :numref:`gic-distributor-gicd-structure`
    - 
      - 0xD
      - GIC MSI Frame
      - no
      - no
-     - 
+     - :numref:`gic-msi-frame-structure`
    - 
      - 0xE
      - GIC Redistributor (GICR)
      - no
      - no
-     - 
+     - :numref:`gic-redistributor-gicr-structure`
    - 
      - 0xF
      - GIC Interrupt Translation Service (ITS)
      - no
      - no
-     - 
+     - :numref:`gic-interrupt-translation-service-its-structure`
    - 
      - 0x10 \- 0x7F
      - Reserved. OSPM skips structures of the reserved type.
@@ -2857,12 +2749,14 @@ structure and the second byte declares the length of that structure.
      - no
      - 
 
-.. Note:: (a) When \_MAT (see :ref:`mat-multiple-apic-table-entry` ) appears under a
-   Processor Device object (see :ref:`declaring-processors` ),
+**Notes**
+
+   (a) When \_MAT (see :numref:`mat-multiple-apic-table-entry` ) appears under a
+   Processor Device object (see :numref:`declaring-processors` ),
    OSPM processes the Interrupt Controller Structures returned by \_MAT
    with the types labeled "yes" and ignores other types.
 
-.. Note:: (b) When \_MAT appears under an I/O APIC Device,
+   (b) When \_MAT appears under an I/O APIC Device,
    OSPM processes the Interrupt Controller Structures returned by \_MAT
    with the types labeled "yes" and ignores other types.
 
@@ -2911,11 +2805,11 @@ their APIC ID or Flags change. When a processor is not present, the
 Processor Local APIC information is either not reported or flagged as
 disabled.
 
-
 .. list-table:: Processor Local APIC Structure
    :name: processor-local-apic-structure-1
-   :widths: 15 10 10 65
-	  
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -2952,14 +2846,15 @@ disabled.
       - 4
       - 4
       - Local APIC flags. See ___ for a description of this field.
-			
 
-.. list-table:: Local APIC Flags
+
+.. list-table:: **Local APIC Flags**
    :name: local-apic-flags
-   :widths: 15 10 10 65
-	  
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
-      - **LocalAPIC Flags**
+      - **Local APIC Flags**
       - **Bit Length**
       - **Bit Offset**
       - **Description**
@@ -2975,7 +2870,7 @@ disabled.
         clear, this processor is unusable, and OSPM shall ignore the
         contents of the Processor Local APIC Structure.
    - 
-      - Online Capbable
+      - Online Capable
       - 1
       - 1
       - The information conveyed by this bit depends on the value of
@@ -2989,7 +2884,7 @@ disabled.
       - 30
       - 2
       - Must be zero.
-		 
+ 
 
 .. _io-apic-structure:
 
@@ -3002,12 +2897,12 @@ value of n is from 0 to the number of the last interrupt input on the
 I/O APIC. The I/O APIC structure declares which global system interrupts
 are uniquely associated with the I/O APIC interrupt inputs. There is one
 I/O APIC structure for each I/O APIC in the system. For more information
-on global system interrupts see :ref:`global-system-interrupts`
+on global system interrupts see :numref:`global-system-interrupts`
 
 
 .. list-table:: I/O APIC Structure
    :name: io-apic-structure-1
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -3056,7 +2951,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Systems that support both APIC and dual 8259 interrupt models must map
 global system interrupts 0-15 to the 8259 IRQs 0-15, except where
-Interrupt Source Overrides are provided (see :ref:`interrupt-source-override-structure`  below). This means that I/O APIC
+Interrupt Source Overrides are provided (see :numref:`interrupt-source-override-structure`  below). This means that I/O APIC
 interrupt inputs 0-15 must be mapped to global system interrupts 0-15
 and have identical sources as the 8259 IRQs 0-15 unless overrides are
 used. This allows a platform to support OSPM implementations that use
@@ -3070,7 +2965,8 @@ ignored. If OSPM implements APIC support, it will enable the APIC as
 described by the APIC specification and will use all reported global
 system interrupts that fall within the limits of the interrupt inputs
 defined by the I/O APIC structures. For more information on hardware
-resource configuration see :ref:`device-configuration`
+resource configuration see :numref:`device-configuration`
+
 
 .. _interrupt-source-override-structure:
 
@@ -3098,8 +2994,8 @@ where the source entry is '0' and the Global System Interrupt is '2.'
 
 .. list-table:: Interrupt Source Override Structure
    :name: interrupt-source-override-structure-1
-   :widths: 15 10 10 65
-	  
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -3137,40 +3033,39 @@ where the source entry is '0' and the Global System Interrupt is '2.'
       - 8
       - MPS INTI flags. See the corresponding tabel below for a description of this field.
 
-The MPS INTI flags listed in :ref:`mps-inti-flags` are identical to
+The MPS INTI flags listed in :numref:`mps-inti-flags` are identical to
 the flags used in the MPS version 1.4 specification, Table 4-10. The
 Polarity flags are the PO bits and the Trigger Mode flags are the EL bits.
 
 .. list-table:: MPS INTI Flags
    :name: mps-inti-flags
-   :widths: 15 10 10 65
-	  
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Local APIC - Flags**
       - **Bit Length**
       - **Bit Offset**
       - **Description**
    - 
-      - Polarity      
+      - Polarity 
       - 2
       - 0
-      - Polarity of the APIC I/O input signals:
-        00 Conforms to the specifications of the bus
-        (For example, EISA is active-low for level-triggered
-        interrupts) | 
-        01 Active high | 
-        10 *Reserved* | 
-        11 Active low
+      - | Polarity of the APIC I/O input signals:
+        | 00 Conforms to the specifications of the bus (for example, EISA is active-low for level-triggered interrupts).
+        | 01 Active high
+        | 10 *Reserved* 
+        | 11 Active low
    - 
       - Trigger Mode
        
       - 2
       - 2
-      - Trigger mode of the APIC I/O Input signals:
-        00 Conforms to specifications of the bus (For example, ISA is edge-triggered) | 
-        01 Edge-triggered | 
-        10 *Reserved* | 
-        11 Level-triggered
+      - | Trigger mode of the APIC I/O Input signals:
+        | 00 Conforms to specifications of the bus (For example, ISA is edge-triggered)
+        | 01 Edge-triggered
+        | 10 *Reserved*
+        | 11 Level-triggered
    - 
       -  *Reserved*
       - 12
@@ -3199,7 +3094,7 @@ non-maskable will not be available for use by devices.
 
 .. list-table:: NMI Source Structure
    :name: nmi-source-structure
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -3245,8 +3140,8 @@ would be needed in the MADT.
 
 .. list-table:: Local APIC NMI Structure
    :name: local-apic-nmi-structure-1
-   :widths: 15 10 10 65
-	  
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -3303,7 +3198,7 @@ may be defined.
 
 .. list-table:: Local APIC Address Override Structure
    :name: local-apic-address-override-structure-1
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -3334,7 +3229,7 @@ may be defined.
         address of the Processor Interrupt Block. See the Intel®
         ItaniumTM Architecture Software Developer's Manual for more
         information.
-			
+
 
 .. _io-sapic-structure:
 
@@ -3352,8 +3247,8 @@ address and reserved field have been added.
 
 .. list-table:: I/O SAPIC Structure
    :name: io-sapic-structure-1
-   :widths: 15 10 10 65
-	  
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -3421,8 +3316,8 @@ as disabled.
 
 .. list-table:: Processor Local SAPIC Structure
    :name: processor-local-sapic-structure
-   :widths: 15 10 10 65
-	  
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -3543,7 +3438,7 @@ Interrupt.
 
 .. list-table:: Platform Interrupt Source Structure
    :name: platform-interrupt-source-structure-1
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
 
    - 
       - **Field**
@@ -3641,7 +3536,7 @@ Processor Local X2APIC structure.
    information to OSPM, and those processors must be declared in the
    DSDT using the Processor() keyword. Logical processors with APIC ID
    values 255 and greater must use the Processor Local x2APIC structure
-   and be declared using the Device() keyword. See :ref:`processor-declare-processor`
+   and be declared using the Device() keyword. See :numref:`processor-declare-processor`
    "Processor (Declare Processor)" for more information.
 
 OSPM does not expect the information provided in this table to be
@@ -3651,11 +3546,11 @@ added or removed, nor can their X2APIC ID or x2APIC Flags change. When a
 logical processor is not present, the processor local X2APIC information
 is either not reported or flagged as disabled.
 
-The format of x2APIC structure is listed in :ref:`processor-local-x2apic-structure` .
+The format of x2APIC structure is listed in :numref:`processor-local-x2apic-structure` .
 
 .. list-table:: Processor Local x2APIC Structure
    :name: processor-local-x2apic-structure-1
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
 	  
    - 
       - **Field**
@@ -3722,11 +3617,11 @@ processors if all logical processors have x2APIC ID less than 255. If
 the platform contains any logical processors with an x2APIC ID of 255 or
 greater then the Local X2APIC NMI structure must be used to specify
 global LINTx for ALL logical processors. The format of x2APIC NMI
-structure is listed in :ref:`local-x2apic-nmi-structure` .
+structure is listed in :numref:`local-x2apic-nmi-structure` .
 
 .. list-table:: Local x2APIC NMI Structure
    :name: local-x2apic-nmi-structure-1
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -3767,14 +3662,6 @@ structure is listed in :ref:`local-x2apic-nmi-structure` .
       - 9
       - Reserved - Must be zero.
 
-
-.. _apic-global-system-interrupts:
-
-.. figure:: Images/ACPI_Software_Programming_Model-4.png
-
-   APIC-Global System Interrupts
-   
-
 .. _gic-cpu-interface-gicc-structure:
 
 GIC CPU Interface (GICC) Structure
@@ -3788,7 +3675,8 @@ The format of the GICC structure is shown in the following table.
 
 .. list-table:: GICC Structure
    :name: gicc-structure
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 25 10 10 55
       
    - 
       - **Field**
@@ -3896,21 +3784,18 @@ The format of the GICC structure is shown in the following table.
       - MPIDR
       - 8
       - 68
-      - This fields follows the MPIDR formatting of ARM architecture.
-        If ARMv7 architecure is used then the format must be::
-		
-          Bits [63:24] Must be zero
-          Bits [23:16] Aff2 : Match Aff2 of target processor MPIDR
-          Bits [15:8] Aff1 : Match Aff1 of target processor MPIDR
-          Bits [7:0] Aff0 : Match Aff0 of target processor MPIDR
-          For platforms implementing ARMv8 the format must be:
-          Bits [63:40] Must be zero
-          Bits [39:32] Aff3 : Match Aff3 of target processor MPIDR
-          Bits [31:24] Must be zero
-          Bits [23:16] Aff2 : Match Aff2 of target processor MPIDR
-          Bits [15:8] Aff1 : Match Aff1 of target processor MPIDR
-          Bits [7:0] Aff0 : Match Aff0 of target processor MPIDR
-		
+      - | This fields follows the MPIDR formatting of ARM architecture. If ARMv7 architecture is used then the format must be as follows:
+        | Bits [63:24] Must be zero
+        | Bits [23:16] Aff2 : Match Aff2 of target processor MPIDR
+        | Bits [15:8] Aff1 : Match Aff1 of target processor MPIDR
+        | Bits [7:0] Aff0 : Match Aff0 of target processor MPIDR
+        | For platforms implementing ARMv8 the format must be:
+        | Bits [63:40] Must be zero
+        | Bits [39:32] Aff3 : Match Aff3 of target processor MPIDR
+        | Bits [31:24] Must be zero
+        | Bits [23:16] Aff2 : Match Aff2 of target processor MPIDR
+        | Bits [15:8] Aff1 : Match Aff1 of target processor MPIDR
+        | Bits [7:0] Aff0 : Match Aff0 of target processor MPIDR
    - 
       - Processor Power Efficiency Class
       - 1
@@ -3937,7 +3822,7 @@ The format of the GICC structure is shown in the following table.
 
 .. list-table:: GICC CPU Interface Flags
    :name: gicc-cpu-interface-flags
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **GIC Flags**
@@ -3973,7 +3858,7 @@ GIC Distributor (GICD) Structure
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 ACPI represents all wired interrupts as "flat" values known as global
-system interrupts (GSIVs) as described in :ref:`global-system-interrupts` . On
+system interrupts (GSIVs) as described in :numref:`global-system-interrupts` . On
 ARM-based systems the Generic Interrupt Controller (GIC) manages
 interrupts on the system. Each interrupt is identified in the GIC by an
 interrupt identifier (INTID). ACPI GSIVs map one to one to GIC INTIDs
@@ -3982,11 +3867,11 @@ GIC distributor structure describes the GIC distributor to the OS. One,
 and only one, GIC distributor structure must be present in the MADT for
 an ARM based system.
 
-The format of the GICD structure is listed in :ref:`gicd-structure` .
+The format of the GICD structure is listed in :numref:`gicd-structure` .
 
 .. list-table:: GICD Structure
    :name: gicd-structure
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -4053,11 +3938,11 @@ multiple MSI frames, and separate frames may be defined for secure and
 non-secure access. This structure must only be used to describe
 non-secure MSI frames.
 
-The format of the GIC MSI Frame Structure is listed in :ref:`gic-msi-frame-structure` .
+The format of the GIC MSI Frame Structure is listed in :numref:`gic-msi-frame-structure` .
 
 .. list-table:: GIC MSI Frame Structure
    :name: gic-msi-frame-structure-1
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
       
    - 
       - **Field**
@@ -4094,7 +3979,7 @@ The format of the GIC MSI Frame Structure is listed in :ref:`gic-msi-frame-struc
       - Flags
       - 4
       - 16
-      - GIC MSI Frame Flags. See :ref:`gic-msi-frame-structure`
+      - GIC MSI Frame Flags. See :numref:`gic-msi-frame-structure`
    - 
       - SPI Count
       - 2
@@ -4113,7 +3998,7 @@ The format of the GIC MSI Frame Structure is listed in :ref:`gic-msi-frame-struc
 
 .. list-table:: GIC MSI Frame Flags
    :name: gic-msi-frame-flags
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
 	  
    - 
       - **GIC MSI Frame Flags**
@@ -4142,7 +4027,7 @@ The format of the GIC MSI Frame Structure is listed in :ref:`gic-msi-frame-struc
 GIC Redistributor (GICR) Structure
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The GICR Structure is described in :ref:`gicr-structure`. This structure enables
+The GICR Structure is described in :numref:`gicr-structure`. This structure enables
 the discovery of GIC Redistributor base addresses by providing the
 Physical Base Address of a page range containing the GIC Redistributors.
 More than one GICR Structure may be presented in the MADT. GICR
@@ -4154,7 +4039,7 @@ GICC structures (see the following table).
 
 .. list-table:: GICR Structure
    :name: gicr-structure
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -4195,11 +4080,11 @@ GIC Interrupt Translation Service (ITS) Structure
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The GIC ITS is optionally supported in GICv3/v4 implementations. The
-format of the GIC ITS Structure is listed in :ref:`gic-its-structure` :
+format of the GIC ITS Structure is listed in :numref:`gic-its-structure` :
 
 .. list-table:: GIC ITS Structure
    :name: gic-its-structure
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -4237,7 +4122,7 @@ format of the GIC ITS Structure is listed in :ref:`gic-its-structure` :
       - 4
       - 16
       - Reserved - Must be zero
-		 
+
 
 .. _global-system-interrupts:
 
@@ -4250,8 +4135,7 @@ methods that perform resource allocation of interrupts. Do not confuse
 global system interrupts with ISA IRQs although in the case of the IA-PC
 8259 interrupts they correspond in a one-to-one fashion.
 
-There are two interrupt models used in ACPI-enabled systems.
-
+There are two interrupt models used in ACPI-enabled systems. 
 The first model is the APIC model. In the APIC model, the number of
 interrupt inputs supported by each I/O APIC can vary. OSPM determines
 the mapping of the Global System Interrupts by determining how many
@@ -4261,26 +4145,40 @@ Structure. OSPM determines the number of interrupt inputs by reading the
 Max Redirection register from the I/O APIC. The global system interrupts
 mapped to that I/O APIC begin at the global system interrupt base and
 extending through the number of interrupts specified in the Max
-Redirection register. This mapping is depicted in :ref:`apic-global-system-interrupts` .
+Redirection register. There is exactly one I/O APIC structure 
+per I/O APIC in the system. This mapping is depicted in the following figure.
 
-There is exactly one I/O APIC structure per I/O APIC in the system.
+.. raw:: latex
 
-.. _global-system-interrupts-1:
+   \newpage
 
-.. figure:: Images/ACPI_Software_Programming_Model-5.png
+.. figure:: Images/APIC_global_system_interrupts.PNG
+   :name: apic-global-system-interrupts
+   :scale: 90 %
+
+   APIC-Global System Interrupts
+
+.. raw:: latex
+
+   \newpage
+   
+The other interrupt model is the standard AT style mentioned above which
+uses ISA IRQs attached to a master/slave pair of 8259 PICs. The system
+vectors correspond to the ISA IRQs. The ISA IRQs and their mappings to
+the 8259 pair are part of the AT standard and are well defined. This
+mapping is depicted in the following figure.
+
+.. figure:: Images/8259_global_system_interrupts.PNG
+   :name: global-system-interrupts-figure
+   :scale: 80 %
 
    8259 - Global System Interrupts
 
-The other interrupt model is the standard AT style mentioned above which
-uses ISA IRQs attached to a master slave pair of 8259 PICs. The system
-vectors correspond to the ISA IRQs. The ISA IRQs and their mappings to
-the 8259 pair are part of the AT standard and are well defined. This
-mapping is depicted in the figure above.
 
 .. _smart-battery-table-sbst:
 
 Smart Battery Table (SBST)
-####################################
+############################
 
 If the platform supports batteries as defined by the Smart Battery
 Specification 1.0 or 1.1, then an Smart Battery Table (SBST) is present.
@@ -4292,11 +4190,11 @@ report either in current (mA/mAh) or in energy (mW/mWh), OSPM must set
 them to operate in energy (mW/mWh) mode so that the energy levels
 specified in the SBST can be used. OSPM uses these tables with the
 capabilities of the batteries to determine the different trip points.
-For more precise definitions of these levels, see :ref:`battery-gas-gauge`
+For more precise definitions of these levels, see :numref:`battery-gas-gauge`
 
 .. list-table:: Smart Battery Description Table (SBST) Format
    :name: smart-battery-description-table-sbst-format
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
       
    - 
       - **Field**
@@ -4393,7 +4291,7 @@ device.
 
 .. list-table:: Embedded Controller Boot Resources Table Format
    :name: embedded-controller-boot-resources-table-format
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
       
    - 
       - **Field**
@@ -4496,7 +4394,7 @@ device.
         qualified reference to the namespace object that is this
         embedded controller device (for example,
         "\\_SB.PCI0.ISA.EC"). Quotes are omitted in the data field.
-			
+
 ACPI OSPM implementations supporting Embedded Controller devices must
 also support the ECDT. ACPI 1.0 OSPM implementation will not recognize
 or make use of the ECDT. The following example code shows how to detect
@@ -4504,7 +4402,6 @@ whether the Embedded Controller operation regions are available in a
 manner that is backward compatible with prior versions of ACPI/OSPM.
 
 .. code-block:: c
-
 
     Device(EC0)
     {
@@ -4540,7 +4437,6 @@ manner that is backward compatible with prior versions of ACPI/OSPM.
 To detect the availability of the region, call the ECAV method. For
 example:
 
- 
 .. code-block:: 
 
     If (\_SB.PCI0.EC0.ECAV())
@@ -4584,13 +4480,12 @@ ancestors in the ACPI Namespace.
 provides a mechanism to associate a device object (and its children) to
 an SRAT-defined proximity domain.
 
-See :ref:`pxm-proximity`  (_PXM
-Proximity) for more information.
+See :numref:`pxm-proximity` (_PXM Proximity) for more information.
 
 .. list-table:: Static Resource Affinity Table Format
    :name: static-resource-affinity-table-format
-   :widths: 15 10 10 65
-      
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -4666,7 +4561,7 @@ Proximity) for more information.
         platform. See Processor Local APIC/SAPIC Affinity
         Structure, Memory Affinity Structure, Processor Local x2APIC
         Affinity Structure, and GICC Affinity Structure. 
-		
+
 
 .. _processor-local-apicsapic-affinity-structure:
 
@@ -4678,9 +4573,9 @@ association between the APIC ID or SAPIC ID/EID of a processor and the
 proximity domain to which the processor belongs. See the Processor Local APIC/SAPIC Affinity structure.
 
 .. list-table:: Processor Local APIC/SAPIC Affinity Structure
-   :name: processor-local-apicsapic-affinity-structure-1
-   :widths: 15 10 10 65
-      
+   :name: processor-local-apic-sapic-affinity-structure
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -4726,11 +4621,11 @@ proximity domain to which the processor belongs. See the Processor Local APIC/SA
       - 4
       - 12
       - The clock domain to which the processor belongs. See \_CDM (Clock Domain).
-		 
-			
+
+
 .. list-table:: Flags - Processor Local APIC/SAPIC Affinity Structure
-   :name: flags---processor-local-apicsapic-affinity-structure
-   :widths: 15 10 10 65
+   :name: flags-processor-local-apicsapic-affinity-structure
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -4750,7 +4645,7 @@ proximity domain to which the processor belongs. See the Processor Local APIC/SA
       - 31
       - 1
       - Must be zero.
-		
+
 
 .. _memory-affinity-structure:
 
@@ -4768,7 +4663,7 @@ See the table below for more details.
 
 .. list-table:: Memory Affinity Structure
    :name: memory-affinity-structure-1
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - Field
@@ -4825,18 +4720,18 @@ See the table below for more details.
       - Flags
       - 4
       - 28
-      - Flags - Memory Affinity Structure. Indicates whether the region of memory is enabled and can be hot plugged. See the		corresponding table below for more details. 
+      - Flags - Memory Affinity Structure. Indicates whether the region of memory is enabled and can be hot plugged. See the corresponding table below for more details. 
    - 
       - *Reserved*
       - 8
       - 32
       - Reserved
-		 
+
 
 .. list-table:: Flags - Memory Affinity Structure
-   :name: flags---memory-affinity-structure
-   :widths: 15 10 10 65
-   
+   :name: flags-memory-affinity-structure
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Bit Length**
@@ -4883,13 +4778,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The Processor Local x2APIC Affinity structure provides the association
 between the local x2APIC ID of a processor and the proximity domain to
-which the processor belongs. :ref:`processor-local-x2apic-affinity-structure`  provides the
+which the processor belongs. :numref:`processor-local-x2apic-affinity-structure`  provides the
 details of the Processor Local x2APIC Affinity structure.
 
 .. list-table:: Processor Local x2APIC Affinity Structure
    :name: processor-local-x2apic-affinity-structure-1
-   :widths: 15 10 10 65
-	  
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -4935,7 +4830,7 @@ details of the Processor Local x2APIC Affinity structure.
       - 4
       - 20
       - Reserved.
-		 
+
 
 On x86-based platforms, the OSPM uses the Hot Pluggable bit to
 determine whether it should shift into PAE mode to allow for insertion
@@ -4949,13 +4844,13 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The GICC Affinity Structure provides the association between the ACPI
 Processor UID of a processor and the proximity domain to which the
-processor belongs. :ref:`gicc-affinity-structure`  provides the
+processor belongs. :numref:`gicc-affinity-structure`  provides the
 details of the GICC Affinity structure.
 
 .. list-table:: GICC Affinity Structure
    :name: gicc-affinity-structure-1
-   :widths: 15 10 10 65
-   
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -4991,11 +4886,11 @@ details of the GICC Affinity structure.
       - 4
       - 14
       - The clock domain to which the logical processor belongs. See \_CDM (Clock Domain). 
-			
+
 
 .. list-table:: Flags - GICC Affinity Structure
    :name: flags-gicc-affinity-structure
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -5025,14 +4920,14 @@ The GIC ITS Affinity Structure provides the association between a GIC
 ITS and a proximity domain. This enables the OSPM to discover the memory
 that is closest to the ITS, and use that in allocating its management
 tables and command queue. The ITS is identified using an ID matching a
-declaration of a GIC ITS in the MADT, see :ref:`gic-interrupt-translation-service-its-structure`
+declaration of a GIC ITS in the MADT, see :numref:`gic-interrupt-translation-service-its-structure`
 for details. The following table provides the details of the GIC ITS
 Affinity structure.
 
 .. list-table:: Architecture Specific Affinity Structure
    :name: architecture-specific-affinity-structure
-   :widths: 15 10 10 65
-	  
+   :widths: 20 10 10 70
+
    - 
       - **Field**
       - **Byte Length**
@@ -5063,7 +4958,7 @@ Affinity structure.
       - 4
       - 8
       - ITS ID matching a GIC ITS entry in the MADT
-		 
+
 
 .. _generic-initiator-affinity-structure:
 
@@ -5072,15 +4967,15 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The Generic Initiator Affinity Structure provides the association
 between a generic initiator and the proximity domain to which the
-initiator belongs. See :ref:`generic-initiator-affinity-structure`  for details.
+initiator belongs. See :numref:`generic-initiator-affinity-structure`  for details.
 
 Support of Generic Initiator Affinity Structures by OSPM is optional,
 and the platform may query whether the OS supports it via the \_OSC
-method. See :ref:`platform-wide-ospm-capabilities` .
+method. See :numref:`platform-wide-ospm-capabilities` .
 
 .. list-table:: Generic Initiator Affinity Structure
    :name: generic-initiator-affinity-structure-1
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -5107,7 +5002,7 @@ method. See :ref:`platform-wide-ospm-capabilities` .
       - 1
       - 3
       - Device Handle Type::
-	  
+
           0 - ACPI Device Handle
           1 - PCI Device Handle
           2-255 - Reserved
@@ -5132,11 +5027,11 @@ method. See :ref:`platform-wide-ospm-capabilities` .
       - 4
       - 28
       - Reserved and must be zero.
-		 
+
 
 .. list-table:: Device Handle - ACPI
    :name: device-handle-acpi
-   :widths: 15 10 10 65
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -5158,12 +5053,12 @@ method. See :ref:`platform-wide-ospm-capabilities` .
       - 4
       - 12
       - Must be zero.
-		 
-		 
+
+
 .. list-table:: Device Handle - PCI
-   :name: device-handle---pci
-   :widths: 15 10 10 65
-   
+   :name: device-handle-pci
+   :widths: 20 10 10 60
+
    - 
       - **Field**
       - **Byte Length**
@@ -5186,11 +5081,11 @@ method. See :ref:`platform-wide-ospm-capabilities` .
       - 12
       - 4
       - Must be zero
-		 
+
 
 .. list-table:: Flags - Generic Initiator Affinity Structure
-   :name: flags---generic-initiator-affinity-structure
-   :widths: 15 10 10 65
+   :name: flags-generic-initiator-affinity-structure
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -5240,7 +5135,7 @@ other System Locality j in the system (including itself).
 
 The i,j row and column values correlate to Proximity Domain values in
 the System Resource Affinity Table (SRAT), and to values returned by
-\_PXM objects in the ACPI namespace. See :ref:`system-resource-affinity-table-srat`  for
+\_PXM objects in the ACPI namespace. See :numref:`system-resource-affinity-table-srat`  for
 more information.
 
 The entry value is a one-byte unsigned integer. The relative distance
@@ -5363,7 +5258,6 @@ no meaning.
       - 1
       -  
       - Matrix entry (Number of System Localities-1, Number of System Localities-1), contains a value of 10
-			
 
 
 .. _corrected-platform-error-polling-table-cpep:
@@ -5378,7 +5272,7 @@ underlying hardware support, the means for retrieving corrected platform
 error information varies. If the platform hardware supports
 interrupt-based signaling of corrected platform errors, the MADT
 Platform Interrupt Source Structure describes the Corrected Platform
-Error Interrupt (CPEI). See :ref:`platform-interrupt-source-structure`. 
+Error Interrupt (CPEI). See :numref:`platform-interrupt-source-structure`. 
 Alternatively, OSPM may poll processors for
 corrected platform error information. Error log information retrieved
 from a processor may contain information for all processors within an
@@ -5390,7 +5284,7 @@ corrected platform error information.
 
 .. list-table:: Corrected Platform Error Polling Table Format
    :name: corrected-platform-error-polling-table-format
-   :widths: 15 10 10 65
+   :widths: 30 10 10 50
       
    - 
       - **Field**
@@ -5465,7 +5359,7 @@ corrected platform error information.
       - 44
       - A list of Corrected Platform Error Polling Processor
         structures for the platform. See corresponding table below. 
-			
+
 
 .. _corrected-platform-error-polling-processor-structure:
 
@@ -5478,8 +5372,8 @@ See corresponding table below for details of the Corrected Platform Error Pollin
 
 .. list-table:: Corrected Platform Error Polling Processor Structure
    :name: corrected-platform-error-polling-processor-structure-1
-   :widths: 15 10 10 65
-   
+   :widths: 20 10 10 60
+
    - 
       - **Field**
       - **Byte Length**
@@ -5510,7 +5404,7 @@ See corresponding table below for details of the Corrected Platform Error Pollin
       - 4
       - 4
       - Platform-suggested polling interval (in milliseconds)
-		 
+
 
 .. _maximum-system-characteristics-table-msct:
 
@@ -5527,8 +5421,8 @@ clock domains defined in the SRAT.
 
 .. list-table:: Maximum System Characteristics Table (MSCT) Format
    :name: maximum-system-characteristics-table-msct-format
-   :widths: 15 10 10 65
-      
+   :widths: 35 12 13 40
+
    - 
       - **Field**
       - **Byte Length**
@@ -5620,7 +5514,7 @@ clock domains defined in the SRAT.
    - 
       - Proximity Domain Information Structure[Maximum Number of Proximity Domains]
       - --
-      - [OffsetProxDomInfo]
+      - [OffsetProx-DomInfo]
       - A list of Proximity Domain Information for this
         implementation. The structure format is defined in the
         Maximum Proximity Domain Information Structure section.
@@ -5643,8 +5537,8 @@ structures.
 
 .. list-table:: Maximum Proximity Domain Information Structure
    :name: maximum-proximity-domain-information-structure-1
-   :widths: 15 10 10 65
-   
+   :widths: 30 10 10 50
+
    - 
       - **Field**
       - **Byte Length**
@@ -5688,7 +5582,7 @@ structures.
       - The Maximum Memory Capacity (size in bytes) of the Proximity
         Domains specified in the range. A value of 0 means that the
         proximity domains do not contain memory.
-			
+
 
 .. _acpi-ras-feature-table-rasf:
 
@@ -5699,7 +5593,7 @@ The following table describes the structure of ACPI RAS Feature Table.
 
 .. list-table:: RASF Table format
    :name: rasf-table-format
-   :widths: 15 10 10 65
+   :widths: 30 10 10 50
    
    - 
       - **Field**
@@ -5777,7 +5671,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 RASF PCC Sub Channel Identifier is used by the OSPM to identify the PCC
 Sub channel structure. RASF table references its PCC Subspace by this
-identifier as shown in :ref:`rasf-table-format` .
+identifier as shown in :numref:`rasf-table-format` .
 
 .. _using-pcc-registers:
 
@@ -5785,7 +5679,7 @@ Using PCC registers
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 OSPM will write PCC registers by filling in the register value in PCC
-sub channel space and issuing a PCC Execute command. See :ref:`pcc-command-codes-used-by-rasf-platform-communication-channel`.
+sub channel space and issuing a PCC Execute command. See :numref:`pcc-command-codes-used-by-rasf-platform-communication-channel`.
 
 To minimize the cost of PCC transactions, OSPM should read or write all
 registers in the same PCC subspace via a single read or write command.
@@ -5799,7 +5693,8 @@ RASF Action Entries are defined in the PCC sub channel as below.
 
 .. list-table:: RASF Platform Communication Channel Shared Memory Region
    :name: rasf-platform-communication-channel-shared-memory-region
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 30 10 10 50
       
    - 
       - **Field**
@@ -5841,7 +5736,7 @@ RASF Action Entries are defined in the PCC sub channel as below.
       - 16
       - 26
       - Bit Map of the RAS features for which the OSPM is invoking
-        the command. The Bit Map is described in :ref:`platform-ras-capabilities`.
+        the command. The Bit Map is described in :numref:`platform-ras-capabilities`.
         OSPM sets the bit corresponding to a RAS capability to
         invoke a command on that capability. The bitmap
         implementation allows OSPM to invoke a command on each RAS
@@ -5859,7 +5754,7 @@ RASF Action Entries are defined in the PCC sub channel as below.
       - 4
       - 44
       - Status::
-	  
+
           0000b = Success
           0001b = Not Valid
           0010b = Not Supported
@@ -5876,12 +5771,12 @@ RASF Action Entries are defined in the PCC sub channel as below.
         These parameter blocks are used as communication mailbox
         between the OSPM and the platform, and there is 1 parameter
         block for each RAS feature. NOTE: There can be only on parameter block per type.
-	  
+
 
 .. list-table:: PCC Command Codes used by RASF Platform Communication Channel
    :name: pcc-command-codes-used-by-rasf-platform-communication-channel
-   :widths: 40 60
-      
+   :widths: 15 30
+
    - 
       - **Command**
       - **Description**
@@ -5936,12 +5831,13 @@ The following table describes the Parameter Blocks. The structure is
 used to pass parameters for controlling the corresponding RAS Feature.
 
 Each RAS Feature is assigned a TYPE number, which is the bit index into
-the RAS capabilities bitmap described in :ref:`platform-ras-capabilities-bitmap` .
+the RAS capabilities bitmap described in :numref:`platform-ras-capabilities-bitmap` .
 
 .. list-table:: Parameter Block Structure for PATROL_SCRUB
    :name: parameter-block-structure-for-patrol_scrub
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 30 10 10 50
+
    - 
       - **Field**
       - **Byte Length**
@@ -5966,7 +5862,9 @@ the RAS capabilities bitmap described in :ref:`platform-ras-capabilities-bitmap`
       - Patrol Scrub Command (INPUT)
       - 2
       - 6
-      - 0x01 - GET_PATROL_PARAMETERS | 0x02 - START_PATROL_SCRUBBER | 0x03 - STOP_PATROL_SCRUBBER
+      - | 0x01 - GET_PATROL_PARAMETERS 
+        | 0x02 - START_PATROL_SCRUBBER 
+        | 0x03 - STOP_PATROL_SCRUBBER
    - 
       - Requested Address Range(INPUT)
       - 16
@@ -5986,52 +5884,41 @@ the RAS capabilities bitmap described in :ref:`platform-ras-capabilities-bitmap`
       - Flags (OUTPUT)
       - 2
       - 40
-      - The platform returns this value in response to GET_PATROL_PARAMETERS::
-        
-		  Bit [0]: Will be set if patrol scrubber is already running for address range specified in "Actual Address Range"   
-		  Bits [3:1]: Current Patrol Speeds, if Bit [0] is set
-		    000b - Slow
-		    100b - Medium
-		    111b - Fast
-		    All other combinations are reserved.         
-		  Bits [15:4]: RESERVED
-		
+      - | The platform returns this value in response to GET_PATROL_PARAMETERS:
+        | Bit [0]: Will be set if patrol scrubber is already running for address range specified in "Actual Address Range"
+        | Bits [3:1]: Current Patrol Speeds, if Bit [0] is set:
+        |   000b - Slow
+        |   100b - Medium
+        |   111b - Fast
+        |   All other combinations are reserved.
+        | Bits [15:4]: RESERVED
+
    - 
       - Requested Speed (INPUT)
       - 1
       - 42
-      - The OSPM Sets this field as follows, for the START_PATROL_SCRUBBER command::
-	   
-          Bit [0]: Will be set if patrol scrubber is already running for address range specified in "Actual Address Range"     
-          Bits [2:0]: Requested Patrol Speeds
-            000b - Slow
-            100b - Medium
-            111b - Fast
-            All other combinations are reserved.
-          Bits [7:3]: RESERVED
-	
+      - | The OSPM Sets this field as follows, for the START_PATROL_SCRUBBER command::
+        | Bit [0]: Will be set if patrol scrubber is already running for address range specified in "Actual Address Range"     
+        | Bits [2:0]: Requested Patrol Speeds
+        |   000b - Slow
+        |   100b - Medium
+        |   111b - Fast
+        |   All other combinations are reserved.
+        | Bits [7:3]: RESERVED
+
 
 .. _sequence-of-operations:
 
 Sequence of Operations:
 %%%%%%%%%%%%%%%%%%%%%%%%
 
-The following sequence documents the steps for OSPM to identify whether
-the platform supports hardware based patrol scrub and invoke commands to
-request hardware to patrol scrub the specified address range.
+The following sequence documents the steps for OSPM to identify whether the platform supports hardware based patrol scrub and invoke commands to request hardware to patrol scrub the specified address range.
 
-.. rubric:: Identify whether the platform supports hardware based patrol
-   scrub and exposes the support to software by reading the RAS
-   capabilities bitmap in RASF table
-   :name: identify-whether-the-platform-supports-hardware-based-patrol-scrub-and-exposes-the-support-to-software-by-reading-the-ras-capabilities-bitmap-in-rasf-table
-   :class: StepNumList-1
-
+#. Identify whether the platform supports hardware based patrol scrub and exposes the support to software by reading the RAS capabilities bitmap in the RASF table.
 #. Call GET_PATROL_PARAMETERS, by setting the Requested Address Range.
 #. Platform Returns Actual Address Range and Flags.
-#. Based on the above two data, if the OPSM decides to start the patrol
-   scrubber or change the speed of the patrol scrubber, then the OSPM
-   calls START_PATROL_SCRUBBER, by setting the Requested Address Range
-   and Requested Speed.
+#. Based on the above two data, if the OPSM decides to start the patrol scrubber or change the speed of the patrol scrubber, then the OSPM calls START_PATROL_SCRUBBER, by setting the Requested Address Range and Requested Speed.
+
 
 .. _memory-power-state-table-mpst:
 
@@ -6040,7 +5927,7 @@ Memory Power State Table (MPST)
 
 The following table describes the structure of new ACPI memory power
 state table (MPST). This table defines the memory power node topology of
-the configuration, as described earlier in :ref:`introduction` . The configuration includes
+the configuration, as described earlier in :numref:`introduction` . The configuration includes
 specifying memory power nodes and their associated information. Each
 memory power node is specified using address ranges, supported memory
 power states. The memory power states will include both hardware
@@ -6053,17 +5940,18 @@ firmware.
 
 The following figure provides a structured organization overview of MPST table.
 
-.. _mpst-acpi-table-overview:
-
-.. figure:: Images/ACPI_Software_Programming_Model-6.png
+.. figure:: Images/MPST_ACPI_table_overview.PNG
+   :name: mpst-acpi-table-overview
+   :scale: 75 %
 
    MPST ACPI Table Overview
 
 
 .. list-table:: MPST Table Structure
    :name: mpst-table-structure
-   :widths: 20 10 10 60
-   
+   :class: longtable
+   :widths: 35 10 10 45
+
    - 
       - **Field**
       - **Byte Length**
@@ -6180,8 +6068,8 @@ The following figure provides a structured organization overview of MPST table.
       - This field provides information of memory power states
         supported in the system. The information includes power
         consumed, transition latencies, relevant flags.
-		
-		
+
+
 .. _mpst-pcc-sub-channel:
 
 MPST PCC Sub Channel
@@ -6190,7 +6078,7 @@ $$$$$$$$$$$$$$$$$$$$$
 The MPST PCC Sub Channel Identifier value provided by the platform in
 this field should be programmed to the Type field of PCC Communications
 Subspace Structure. The MPST table references its PCC Subspace in a
-given platform by this identifier, as shown in :ref:`mpst-table-structure` .
+given platform by this identifier, as shown in :numref:`mpst-table-structure`.
 
 .. _using-pcc-registers-1:
 
@@ -6204,7 +6092,7 @@ command values are reserved.
 .. list-table:: PCC Command Codes used by MPST Platform Communication Channel
    :name: pcc-command-codes-used-by-mpst-platform-communication-channel
    :widths: 25 75
-   
+
    - 
       - Command
       -  Description
@@ -6217,11 +6105,12 @@ command values are reserved.
    - 
       - 0x04-0xFF
       - All other values are reserved.
-		 
+
 
 .. list-table:: MPST Platform Communication Channel Shared Memory Region
    :name: mpst-platform-communication-channel-shared-memory-region
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 35 10 10 45
 
    - 
      - **Field**
@@ -6237,31 +6126,31 @@ command values are reserved.
      - Command
      - 2
      - 4
-     - PCC command field: see :ref:`platform-communications-channel-pcc` and table ___
+     - PCC command field: see :numref:`platform-communications-channel-pcc`
    -
      - Status
      - 2
      - 6
-     - PCC status field: see :ref:`platform-communications-channel-pcc`
+     - PCC status field: see :numref:`platform-communications-channel-pcc`
    - 
      - **Communication Space**
      - 
      - 
      -
    - 
-     - MEMORY_POWER_COMMAND_REGISTER
+     - MEMORY_POWER\_-COMMAND_REGISTER
      - 4
      - 8
      - Memory region for OSPM to write the requested memory power state. ::
-	   
-        Write:
+
+         Write:
           1 to this field to GET the memory power state
           2 to this field to set the memory power state
           3 - GET AVERAGE POWER CONSUMED
           4 - GET MEMORY ENERGY CONSUMED
-		   
+
    - 
-     - MEMORY_POWER_STATUS_REGISTER
+     - MEMORY_POWER\_-STATUS_REGISTER
      - 4
      - 12
      - Bits [3:0]: Status (specific to MEMORY_POWER_COMMAND_REGISTER)::
@@ -6275,7 +6164,7 @@ command values are reserved.
          -  0110b = Invalid Data
          -  Other values reserved
 
-       Bit [4]: Background Activity specific to the following MEMORY_POWER \_COMMAND_REGISTER value::
+       Bit [4]: Background Activity specific to the following MEMORY_POWER_COMMAND_REGISTER value::
 
          3 - GET AVERAGE POWER CONSUMED
          4 - GET MEMORY ENERGY CONSUMED
@@ -6283,9 +6172,9 @@ command values are reserved.
          1b = background memory activity is in progress
 
        Bits [31:5]: Reserved
-	   
+
    - 
-     - POWER STATE ID
+     - POWER_STATE_ID
      - 4
      - 16
      - On completion of a GET operation, OSPM reads the current platform state ID from this field. Prior to a SET operation, OSPM populates this field with the power state value which needs to be triggered. Power State values will be based on the platform capability. 
@@ -6300,7 +6189,7 @@ command values are reserved.
      - 24
      - This field returns the energy consumed by the memory that constitutes the MEMORY_POWER_NODE_ID specified in the previous field. A value of all 1s in this field indicates that platform does not implement this field.
    - 
-     - EXPECTED_AVERAGE_POWER_CONSUMED
+     - EXPECTED_AVERAGE\_-POWER_CONSUMED
      - 8
      - 32
      - This field returns the expected average power consumption for the memory constituted by MEMORY_POWER_NODE_ID. A value of all 1s in this field indicates that platform does not implement this field.
@@ -6334,7 +6223,7 @@ address range for the corresponding memory power node.
 Transitions to more aggressive memory power states (for example, from
 MPS1 to MPS2) can be entered on progressive idling but require
 transition through MPS0 (i.e. :math:`MPS1 \rightarrow MPS0 \rightarrow MPS2`). Power state transition
-diagram is shown in :ref:`memory-power-state-transitions` .
+diagram is shown in :numref:`memory-power-state-transitions` .
 
 It is possible that after OSPM request a memory power state, a brief
 period of activity returns the memory power node to MPS0 state . If
@@ -6342,22 +6231,18 @@ platform is capable of returning to a memory power state on subsequent
 period of idle, the platform must treat the previously requested memory
 power state as a persistent hint.
 
-
-.. _memory-power-state-transitions:
-
-.. figure:: Images/ACPI_Software_Programming_Model-7.png
+.. figure:: Images/Memory_power_state_transitions.PNG
+   :name: memory-power-state-transitions
 
    Memory Power State Transitions
-
 
 The following table enumerates the power state values that a node can
 transition to.
 
-
-.. list-table:: Power state Values
+.. list-table:: Power State Values
    :name: power-state-values
-   :widths: 10 15 75
-   
+   :widths: 10 25 65
+
    - 
       - **Value**
       - **State Name**
@@ -6380,14 +6265,14 @@ transition to.
       - 2,3...n
       - MPS2, MPS3, ... MPSn
       - Same description as MPS1.
-		 
+
 
 The following table provides the list of command status options:
 
 .. list-table:: Command Status
    :name: command-status
-   :widths: 15 10 10 65
-   
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Bit Length**
@@ -6432,7 +6317,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
 
 #. Write target POWER NODE ID value to MEMORY_POWER_NODE_ID register of PCC sub channel. StepNumList-1 Write target POWER NODE ID value to MEMORY_POWER_NODE_ID register of PCC sub channel.
 #. Write desired POWER STATE ID value to POWER STATE ID register of PCC sub channel.
-#. Write SET (See :ref:`mpst-platform-communication-channel-shared-memory-region` ) to MEMORY_POWER_STATE register of PCC sub channel.
+#. Write SET (See :numref:`mpst-platform-communication-channel-shared-memory-region` ) to MEMORY_POWER_STATE register of PCC sub channel.
 #. Write PCC EXECUTE (See PCC Command Codes used by MPST Platform Communication Channel)
 #. OSPM rings the door bell by writing to Doorbell register.
 #. Platform completes the request and will generate SCI to indicate that the command is complete.
@@ -6442,7 +6327,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
 current memory power state. 
 
 #. Write target POWER NODE ID value to MEMORY_POWER_NODE_ID register of PCC sub channel. StepNumList-1 Write target POWER NODE ID value to MEMORY_POWER_NODE_ID register of PCC sub channel.
-#. Write GET (See :ref:`mpst-platform-communication-channel-shared-memory-region` ) to MEMORY_POWER_STATE register of PCC sub channel.
+#. Write GET (See :numref:`mpst-platform-communication-channel-shared-memory-region` ) to MEMORY_POWER_STATE register of PCC sub channel.
 #. Write PCC EXECUTE (See PCC Command Codes used by MPST Platform Communication Channel)
 #. OSPM rings the door bell by writing to Doorbell register.
 #. Platform completes the request and will generate SCI to indicate that command is complete.
@@ -6461,7 +6346,7 @@ This logical memory region is made up of one more system memory address
 range(s). A Memory Power Node is uniquely identified by Memory Power
 Node ID.
 
-Note that memory power node structure defined in :ref:`memory-power-node-structure-definition`  can
+Note that memory power node structure defined in :numref:`memory-power-node-structure-definition`  can
 only represent a single address range. This address range should be 4K
 aligned. If a Memory Power Node contains more than one memory address
 range (i.e. non-contiguous range), firmware must construct a Memory
@@ -6511,8 +6396,9 @@ memory topology table entries.
 
 .. list-table:: Memory Power Node Structure definition
    :name: memory-power-node-structure-definition
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -6522,7 +6408,7 @@ memory topology table entries.
       - Flag
       - 1
       - 0
-      - The flag describes type of memory node. See the :ref:`flag-format` table below for details.
+      - The flag describes type of memory node. See the :numref:`flag-format` table below for details.
    - 
       - *Reserved*
       - 1
@@ -6598,12 +6484,13 @@ memory topology table entries.
       - 2
       - ---
       - 2 byte identifier of distinct physical component that makes up this memory power node
-			
+
 
 .. list-table:: Flag format
    :name: flag-format
-   :widths: 10 20 70
-      
+   :class: longtable
+   :widths: 10 25 65
+
    - 
       - **Bit**
       - **Name**
@@ -6617,18 +6504,8 @@ memory topology table entries.
    - 
       - 1
       - Power Managed Flag
-      - ::
-	    
-          1 - Memory node is power managed
-		  
-          0 - Memory node is not power managed. For non power managed
-          node, OSPM shall not attempt to transition node into low
-          power state. System behavior is undefined if OSPM attempts this.
-          NOTE: If the memory range corresponding to the memory node
-          includes platform firmware reserved memory that cannot be
-          power managed, the platform should indicate such memory as
-          "not power managed" to OSPM. This allows OSPM to ignore such
-          ranges from its power optimization.
+      - | 1 - Memory node is power managed
+        | 0 - Memory node is not power managed. For non power managed node, OSPM shall not attempt to transition node into low power state. System behavior is undefined if OSPM attempts this. NOTE: If the memory range corresponding to the memory node includes platform firmware reserved memory that cannot be power managed, the platform should indicate such memory as "not power managed" to OSPM. This allows OSPM to ignore such ranges from its power optimization.
    - 
       - 2
       - Hot Pluggable
@@ -6647,7 +6524,8 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: Memory Power State Structure definition
    :name: memory-power-state-structure-definition
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 20 10 10 60
    
    - 
       - **Field**
@@ -6675,7 +6553,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
         (and hence reduce potential for mismatch errors) of memory
         power state characteristics entries across multiple memory
         nodes.
-			
+
 
 .. _memory-power-state-characteristics-structure:
 
@@ -6688,6 +6566,7 @@ memory power node.
 
 .. list-table:: Memory Power State Characteristics Structure
    :name: memory-power-state-characteristics-structure-table
+   :class: longtable
    :widths: 25 10 10 55
 
    - 
@@ -6700,7 +6579,7 @@ memory power node.
      - 1
      - 0
      - Bit [5:0] = This field describes the format of table Structure
-	 
+
        Power State Structure ID Value = 1 
 
        Bit [7:6] = Structure Revision | Current revision is 1
@@ -6708,7 +6587,7 @@ memory power node.
      - Flag
      - 1
      - 1
-     - The flag describes the caveats associated with entering the specified power state. Refer to :ref:`flag-format-of-memory-power-state-characteristics-structure`  for details.
+     - The flag describes the caveats associated with entering the specified power state. Refer to :numref:`flag-format-of-memory-power-state-characteristics-structure`  for details.
    -
      - Reserved*
      - 2
@@ -6749,6 +6628,7 @@ memory power node.
 
 .. list-table:: Flag format of Memory Power State Characteristics Structure
    :name: flag-format-of-memory-power-state-characteristics-structure
+   :class: longtable
    :widths: 10 20 70
       
    - 
@@ -6853,7 +6733,7 @@ reserved memory is in use.
 
 If the platform firmware reserved memory impacts the ability of the
 memory power node to enter memory power state(s), the platform must
-indicate to OSPM (by clearing the Power Managed Flag - see :ref:`flag-format`  for details) that
+indicate to OSPM (by clearing the Power Managed Flag - see :numref:`flag-format`  for details) that
 this memory power node cannot be power managed. This allows OSPM to
 ignore such ranges from its memory power optimization.
 
@@ -6884,7 +6764,7 @@ Interaction with Memory Hot Plug
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The hot pluggable memory regions are described using memory device
-objects (see :ref:`memory-devices` ).
+objects (see :numref:`memory-devices` ).
 The memory address ranges of these memory device objects are defined
 using the \_CRS method.
 
@@ -6987,8 +6867,9 @@ to the last level physical component (e.g. DIMM).
 
 .. list-table:: Platform Memory Topology Table
    :name: platform-memory-topology-table
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -7060,13 +6941,14 @@ to the last level physical component (e.g. DIMM).
       - Memory Aggregator Device Structure [n]
       - ---
       - 40
-      - A list of memory aggregator device structures for the platform. See :ref:`common-memory-aggregator-device-structure`.
+      - A list of memory aggregator device structures for the platform. See :numref:`common-memory-aggregator-device-structure`.
 
 
-.. list-table:: Common Memory Aggregator Device Structure
+.. list-table:: **Common Memory Aggregator Device Structure**
    :name: common-memory-aggregator-device-structure
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 20 10 10 60
+
    - 
       - **Field**
       - **Byte Length**
@@ -7076,12 +6958,11 @@ to the last level physical component (e.g. DIMM).
       - Type
       - 1
       - 0
-      - This field describes the type of the Memory Aggregator Device::
-
-         0 - Socket
-         1 - Memory Controller
-         2 - DIMM
-         3 - 0xFF - Reserved
+      - | This field describes the type of the Memory Aggregator Device:
+        | 0 - Socket
+        | 1 - Memory Controller
+        | 2 - DIMM
+        | 3 - 0xFF - Reserved
    - 
       - *Reserved*
       - 1
@@ -7091,27 +6972,19 @@ to the last level physical component (e.g. DIMM).
       - Length
       - 2
       - 2
-      - Length in bytes for this Structure. This length implies the
-        length of the Type Specific Data at the end of the
-        structure.
+      - Length in bytes for this Structure. This length implies the length of the Type Specific Data at the end of the structure.
    - 
       - Flags
       - 2
       - 4
-      - 	  
-	    Bit [0] - set to 1 to indicate that this is a top level aggregator device. This device must be counted in the number of top level aggregator devices in PMTT table and must be surfaces via PMTT.
-		
-	    Bit [0] - set to 0 indicates that this is not a top level aggregator device.
-		
-	    Bit [1] - 1 indicates a physical element of the topology. 0 indicates a logical element of topology
-        
-	    Bits [2] and [3]::
-		
-	      01 - Indicates that components aggregated by this device implement both volatile and non-volatile memory
-	      10 - Indicates that all components aggregated by this device implement non-volatile memory
-	      11 - Reserved
-		  
-	    Bits [15:4] Reserved, must be zero
+      - | Bit [0] - set to 1 to indicate that this is a top level aggregator device. This device must be counted in the number of top level aggregator devices in PMTT table and must be surfaces via PMTT.
+        | Bit [0] - set to 0 indicates that this is not a top level aggregator device.
+        | Bit [1] - 1 indicates a physical element of the topology. 0 indicates a logical element of topology
+        | Bits [2] and [3]:
+        |   01 - Indicates that components aggregated by this device implement both volatile and non-volatile memory
+        |   10 - Indicates that all components aggregated by this device implement non-volatile memory
+        |   11 - Reserved
+        | Bits [15:4] Reserved, must be zero
    - 
       - *Reserved*
       - 2
@@ -7121,15 +6994,14 @@ to the last level physical component (e.g. DIMM).
       - Type Specific Data
       - ---
       - 8
-      - Type specific data. Interpretation of this data is specific
-        to the type of the memory aggregator device. See Socket
-        Structure, Memory Controller Structure, 
-        and Physical Components Identifier Structure. 
-			
+      - Type specific data. Interpretation of this data is specific to the type of the memory aggregator device. See Socket Structure, Memory Controller Structure, 
+        and Physical Components Identifier Structure.
+
 
 .. list-table:: Socket Structure
    :name: socket-structure
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 20 10 10 60
       
    - 
       - **Field**
@@ -7150,26 +7022,19 @@ to the last level physical component (e.g. DIMM).
       - Length
       - 2
       - 2
-      - Length in bytes for this Structure. The length implies the
-        number of memory controller structures at the end of this
-        structure.
+      - Length in bytes for this Structure. The length implies the number of memory controller structures at the end of this structure.
    - 
       - Flags
       - 2
       - 4
-      - 
-        Bit [0] - 1 indicates that this is a top level aggregator device.
-		
-        Bit [1] - Set to 1 since socket is a physical element of the topology.
-
-        Bit [2] and [3]::
-
-          00 - Indicates that all components aggregated by this device implement volatile memory
-          01 - Indicates that components aggregated by this device implement both volatile and non-volatile memory
-          10 - Indicates that all components aggregated by this device implement non-volatile memory
-          11 - Reserved
-
-        Bit [4] - Bit [15] Reserved, must be zero
+      - | Bit [0] - 1 indicates that this is a top level aggregator device.
+        | Bit [1] - Set to 1 since socket is a physical element of the topology.
+        | Bit [2] and [3]:
+        |   00 - Indicates that all components aggregated by this device implement volatile memory
+        |   01 - Indicates that components aggregated by this device implement both volatile and non-volatile memory
+        |   10 - Indicates that all components aggregated by this device implement non-volatile memory
+        |   11 - Reserved
+        | Bit [4] - Bit [15] Reserved, must be zero
    - 
       - *Reserved*
       - 2
@@ -7189,14 +7054,13 @@ to the last level physical component (e.g. DIMM).
       - Memory Controller Structure [n]
       - ---
       - 12
-      - A list of Memory Controller Structures.This list provides
-        information on the memory controllers present in the socket.
-        See *Memory Controller Structure*. 
-			
+      - A list of Memory Controller Structures.This list provides information on the memory controllers present in the socket. See the :numref:`memory-controller-structure` table.
+
 
 .. list-table:: Memory Controller Structure
    :name: memory-controller-structure
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 25 10 10 55
       
    - 
       - **Field**
@@ -7217,26 +7081,19 @@ to the last level physical component (e.g. DIMM).
       - Length
       - 2
       - 2
-      - Length in bytes for this Structure. The length implies the
-        number of physical component identifier structures at the
-        end of this structure.
+      - Length in bytes for this Structure. The length implies the number of physical component identifier structures at the end of this structure.
    - 
       - Flag
       - 2
       - 4
-      - 
-        Bit [0] - 1 indicates that this is a top level aggregator device.
-
-        Bit [1] - 1 indicates a physical element of the topology. 0 indicates a logical element of the topology. 
-		
-        Bit [2] and [3]::
-
-          -  00 - Indicates that all components aggregated by this device implement volatile memory
-          -  01 - Indicates that components aggregated by this device implement both volatile and non-volatile memory
-          -  10 - Indicates that all components aggregated by this device implement non-volatile memory
-          -  11 - Reserved
-
-        Bit [4] - Bit [15] Reserved
+      - | Bit [0] - 1 indicates that this is a top level aggregator device.
+        | Bit [1] - 1 indicates a physical element of the topology. 0 indicates a logical element of the topology. 
+        | Bit [2] and [3]:
+        |   00 - Indicates that all components aggregated by this device implement volatile memory
+        |   01 - Indicates that components aggregated by this device implement both volatile and non-volatile memory
+        |   10 - Indicates that all components aggregated by this device implement non-volatile memory
+        |   11 - Reserved
+        | Bit [4] - Bit [15] Reserved
    - 
       - *Reserved*
       - 2
@@ -7297,11 +7154,12 @@ to the last level physical component (e.g. DIMM).
       - ---
       - A list of Physical Components structures for this memory
         controller. See *Physical Components Identifier Structure*.
-			
+
 
 .. list-table:: Physical Components Identifier Structure
    :name: physical-components-identifier-structure
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 25 10 10 55
       
    - 
       - **Field**
@@ -7327,19 +7185,14 @@ to the last level physical component (e.g. DIMM).
       - Flag
       - 2
       - 4
-      - 
-        Bit [0] - 0 indicates that this is not a top level memory aggregator. DIMM is typically behind a memory controller or a socket device or both.
-
-        Bit [1] - 1 indicates a physical element of the topology. Set to 0 to indicate a logical element of the topology
-
-        Bit [2] and [3]::
-
-          00 - Indicates that all components aggregated by this device implement volatile memory
-          01 - Indicates that components aggregated by this device implement both volatile and non-volatile memory
-          10 - Indicates that all components aggregated by this device implement non-volatile memory
-          11 - Reserved
-
-        Bit [4] - Bit [15] Reserved
+      - | Bit [0] - 0 indicates that this is not a top level memory aggregator. DIMM is typically behind a memory controller or a socket device or both.
+        | Bit [1] - 1 indicates a physical element of the topology. Set to 0 to indicate a logical element of the topology
+        | Bit [2] and [3]:
+        |   00 - Indicates that all components aggregated by this device implement volatile memory
+        |   01 - Indicates that components aggregated by this device implement both volatile and non-volatile memory
+        |   10 - Indicates that all components aggregated by this device implement non-volatile memory
+        |   11 - Reserved
+        | Bit [4] - Bit [15] Reserved
    - 
       - *Reserved*
       - 2
@@ -7364,15 +7217,7 @@ to the last level physical component (e.g. DIMM).
       - SMBIOS Handle
       - 4
       - 16
-      - Refers to Type 17 table handle of corresponding SMBIOS
-        record. The platform indicates that this field is not valid
-        by setting a value of 0xFFFFFFFF. If the platform provides a
-        valid handle, the upper 2 bytes must be 0 ( since SMBIOS
-        handles are 2 bytes only).
-        NOTE: The use of this handle is for management software to
-        be able to cross-reference the physical DIMM described in
-        SMBIOS against the topology described in this table. It is
-        not expected that OSPM will utilize this field.
+      - Refers to Type 17 table handle of corresponding SMBIOS record. The platform indicates that this field is not valid by setting a value of 0xFFFFFFFF. If the platform provides a valid handle, the upper 2 bytes must be 0 (since SMBIOS handles are 2 bytes only). NOTE: The use of this handle is for management software to be able to cross-reference the physical DIMM described in SMBIOS against the topology described in this table. It is not expected that OSPM will utilize this field.
 
 
 .. _boot-graphics-resource-table-bgrt:
@@ -7393,9 +7238,10 @@ to indicate to the OS that the current image is invalidated.
 
 This table is only supported on UEFI systems.
 
-.. list-table:: Boot Graphics Resource Table Fields
+.. list-table:: **Boot Graphics Resource Table Fields**
    :name: boot-graphics-resource-table-fields
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 20 10 10 60
       
    - 
       - **Field**
@@ -7408,55 +7254,50 @@ This table is only supported on UEFI systems.
       -  
       -  
    - 
-      - Signature
+      - \-Signature
       - 4
       - 0
       - "BGRT" Signature for the table.
    - 
-      - Length
+      - \-Length
       - 4
       - 4
       - Length, in bytes, of the entire table
    - 
-      - Revision
+      - \-Revision
       - 1
       - 8
       - 1
    - 
-      - Checksum
+      - \-Checksum
       - 1
       - 9
       - Entire table must sum to zero.
    - 
-      - OEMID
+      - \-OEMID
       - 6
       - 10
       - OEM ID
    - 
-      - OEM Table ID
+      - \-OEM Table ID
       - 8
       - 16
       - The table ID is the manufacturer model ID.
    - 
-      - OEM Revision
+      - \-OEM Revision
       - 4
       - 24
       - OEM revision for supplied OEM Table ID.
    - 
-      - Creator ID
+      - \-Creator ID
       - 4
       - 28
       - Vendor ID of utility that created the table.
    - 
-      - Creator Revision
+      - \-Creator Revision
       - 4
       - 32
       - Revision of utility that created the table.
-   - 
-      - 
-      -  
-      -  
-      -  
    - 
       - Version
       - 2
@@ -7466,22 +7307,21 @@ This table is only supported on UEFI systems.
       - Status
       - 1
       - 38
-      - 1-byte status field indicating current status of the image::
-
-          Bits [7:3] = Reserved (must be zero)
-          Bits [2:1] = *Orientation Offset* . These bits describe the clockwise degree offset from the image's default orientation.
-                       [00] = 0, no offset
-                       [01] = 90
-                       [10] = 180
-                       [11] = 270
+      - | 1-byte status field indicating current status of the image:
+        | Bits [7:3] = Reserved (must be zero)
+        | Bits [2:1] = Orientation Offset. These bits describe the clockwise degree offset from the image's default orientation.
+        |   [00] = 0, no offset
+        |   [01] = 90
+        |   [10] = 180
+        |   [11] = 270
+        | Bit [0] = Displayed. A one indicates the boot image graphic is displayed.
    - 
       - Image Type
       - 1
       - 39
-      - 1-byte enumerated type field indicating format of the image::
-
-           0 = Bitmap
-           1 - 255 Reserved (for future use)
+      - | 1-byte enumerated type field indicating format of the image:
+        | 0 = Bitmap
+        | 1 - 255 Reserved (for future use)
    - 
       - Image Address
       - 8
@@ -7491,66 +7331,30 @@ This table is only supported on UEFI systems.
       - Image Offset X
       - 4
       - 48
-      - A 4-byte (32-bit) unsigned long describing the display
-        X-offset of the boot image. (X, Y) display offset of the top
-        left corner of the boot image. The top left corner of the
-        display is at offset (0, 0).
+      - A 4-byte (32-bit) unsigned long describing the display X-offset of the boot image. (X, Y) display offset of the top left corner of the boot image. The top left corner of the display is at offset (0, 0).
    - 
       - Image Offset Y
       - 4
       - 52
-      - A 4-byte (32-bit) unsigned long describing the display
-        Y-offset of the boot image. (X, Y) display offset of the top
-        left corner of the boot image. The top left corner of the
-        display is at offset (0, 0).
+      - A 4-byte (32-bit) unsigned long describing the display Y-offset of the boot image. (X, Y) display offset of the top left corner of the boot image. The top left corner of the display is at offset (0, 0).
 
 The BGRT is a dynamic ACPI table that enables boot firmware to provide
 OPSM with a pointer to the location in memory where the boot graphics
 image is stored.
 
-
-.. _version:
-
 Version
-$$$$$$$$$$$$$$$$$
+$$$$$$$$
 
 The version field identifies which revision of the BGRT table is
 implemented. The version field should be set to 1.
 
-.. _status:
-
 Status
-$$$$$$$$$$$$$$$$
+$$$$$$$
 
-.. table:: Status Description Field
-   :name: status-description-field
-
-   +-----------------------------------+-----------------------------------+
-   | **Offset**                        | **Field Name**                    |
-   +-----------------------------------+-----------------------------------+
-   | Bit 0                             | Displayed                         |
-   +-----------------------------------+-----------------------------------+
-
-The status field contains information about the current status of the
-table. The Valid bit is bit 0 of the lowest byte. It should be set to 1
-while the image resource is displayed on the screen, and set to 0 while
-it is not displayed.
-
-All other bits are reserved.
-
-.. _image-type:
+The status field contains information about the current status of the BGRT image (see :numref:`boot-graphics-resource-table-fields` above).
 
 Image Type
 $$$$$$$$$$$
-
-.. table:: Image Type Description Field
-   :name: image-type-description-field
-
-   +-----------------------------------+-----------------------------------+
-   | **Value**                         | **Definition**                    |
-   +-----------------------------------+-----------------------------------+
-   | 0                                 | Image Type is Bitmap              |
-   +-----------------------------------+-----------------------------------+
 
 The Image type field contains information about the format of the image
 being returned. If the value is 0, the Image Type is Bitmap. The format
@@ -7559,8 +7363,6 @@ ACPI-Related Documents" ( *http://uefi.org/acpi* ) under the heading
 "Types of Bitmaps".
 
 All other values not defined in the table are reserved for future use.
-
-.. _image-address:
 
 Image Address
 $$$$$$$$$$$$$$
@@ -7574,8 +7376,6 @@ Implementations must present the image in a 24 bit bitmap with pixel
 format 0xRRGGBB, or a32-bit bitmap with the pixel format 0xrrRRGGBB,
 where 'rr' is reserved.
 
-.. _image-offset:
-
 Image Offset
 $$$$$$$$$$$$$
 
@@ -7583,10 +7383,8 @@ The Image Offset contains 2 consecutive 4 byte unsigned longs describing
 the (X, Y) display offset of the top left corner of the boot image. The
 top left corner of the display is at offset (0, 0).
 
-
-.. _image-offset-1:
-
-.. figure:: Images/ACPI_Software_Programming_Model-8.png
+.. figure:: Images/Image_offset.PNG
+   :name: image-offset-figure
 
    Image Offset
 
@@ -7620,8 +7418,9 @@ of +/- 10%.
 
 .. list-table:: Firmware Performance Data Table (FPDT) Format
    :name: firmware-performance-data-table-fpdt-format
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -7691,8 +7490,8 @@ of +/- 10%.
       - --
       - 36
       - The set of Performance Records.
-	  
-	  
+
+
 .. _performance-record-format:
 
 Performance Record Format
@@ -7706,7 +7505,8 @@ of data to be conveyed.
 
 .. list-table:: Performance Record Structure
    :name: performance-record-structure
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 20 10 10 60
       
    - 
       - **Field**
@@ -7754,6 +7554,7 @@ during the boot process.
 
 .. list-table:: Performance Record Types
    :name: performance-record-types-1
+   :class: longtable
    :widths: 20 20 60
 
    - 
@@ -7802,7 +7603,8 @@ pointer records in the FPDT.
 
 .. list-table:: Runtime Performance Record Types
    :name: runtime-performance-record-types-1
-   :widths: 15 15 70
+   :class: longtable
+   :widths: 25 25 50
       
    - 
       - **Record Type Value**
@@ -7840,7 +7642,7 @@ pointer records in the FPDT.
       - 0x4000 - 0xFFFF
       - Reserved
       - Reserved for future use
-	  
+
 
 .. _s3-performance-table-pointer-record:
 
@@ -7856,8 +7658,9 @@ physical address. Only one of these records will be produced.
 
 .. list-table:: S3 Performance Table Pointer Record
    :name: s3-performance-table-pointer-record-1
-   :widths: 15 10 10 65
-   
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -7905,7 +7708,8 @@ be produced.
 
 .. list-table:: S4 Performance Table Pointer Record
    :name: s4-performance-table-pointer-record
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -7945,7 +7749,7 @@ S3 Performance Table
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The S3 Performance Table resides outside of the FPDT. It includes a
-header, defined in :ref:`basic-s3-resume-performance-record` , and one or more
+header, defined in :numref:`basic-s3-resume-performance-record` , and one or more
 Performance Records.
 
 All event entries must be initialized to zero during the initial boot
@@ -7955,8 +7759,9 @@ Performance Record. Other entries are optional.
 
 .. list-table:: S3 Performance Table Header
    :name: s3-performance-table-header
-   :widths: 15 10 10 65
-   
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -7975,12 +7780,13 @@ Performance Record. Other entries are optional.
         and allocated size of the subsequent records. This size
         would at minimum include the size of the header and the
         Basic S3 Resume Performance Record.
-			
+
 
 .. list-table:: Basic S3 Resume Performance Record
    :name: basic-s3-resume-performance-record
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
        - **Field**
        - **Byte Length**
@@ -8023,12 +7829,13 @@ Performance Record. Other entries are optional.
         retained in order to calculate this average.
         AverageResumenew = (AverageResumeold \* (ResumeCount -1) +
         FullResume) / ResumeCount
-			
+
 
 .. list-table:: Basic S3 Suspend Performance Record
    :name: basic-s3-suspend-performance-record
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -8070,7 +7877,7 @@ Firmware Basic Boot Performance Table
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 The Firmware Basic Boot Performance Table resides outside of the FPDT.
-It includes a header, defined in :ref:`firmware-basic-boot-performance-table-header` , and one or
+It includes a header, defined in :numref:`firmware-basic-boot-performance-table-header` , and one or
 more Performance Records.
 
 All event entries will be overwritten during the platform runtime
@@ -8079,7 +7886,8 @@ must include the Firmware Basic Boot Performance Table.
 
 .. list-table:: Firmware Basic Boot Performance Table Header
    :name: firmware-basic-boot-performance-table-header
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -8113,8 +7921,9 @@ these records will be produced.
 
 .. list-table:: Firmware Basic Boot Performance Data Record Structure
    :name: firmware-basic-boot-performance-data-record-structure
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -8169,8 +7978,7 @@ these records will be produced.
       - Timer value logged at the point just prior to the OS loader
         gaining control back from the ExitBootServices function for
         UEFI compatible firmware. For non-UEFI compatible boots, this field must be zero.
-			
-			
+
 
 .. _generic-timer-description-table-gtdt:
 
@@ -8202,8 +8010,9 @@ and defines the following memory-mapped Platform timers:
 
 .. list-table:: GTDT Table Structure
    :name: gtdt-table-structure
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 30 10 10 50
+
    - 
       - **Field**
       - **Byte Length**
@@ -8360,13 +8169,15 @@ and defines the following memory-mapped Platform timers:
       - Array of Platform Timer Type structures describing
         memory-mapped Timers available on this platform. These
         structures are described in the sections below.
-			
+
+
 The following flags each have the same definition, as shown in the table below: Secure EL1 Timer Flags, Non-Secure EL1 Timer Flags, EL2 Timer Flags, Virtual EL1 Timer Flags, and Virtual EL2 Timer Flags. 
    
 .. list-table:: Flag Definitions: Secure EL1 Timer, Non-Secure EL1 Timer, EL2 Timer, Virtual EL1 Timer and Virtual EL2 Timer
    :name: flag-definitions-secure-el1-timer-non-secure-el1-timer-el2-timer-virtual-el1-timer-and-virtual-el2-timer
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Bit Field**
       - **Bit Offset**
@@ -8376,32 +8187,29 @@ The following flags each have the same definition, as shown in the table below: 
       - Timer interrupt Mode
       - 0
       - 1
-      - This bit indicates the mode of the timer interrupt:: 
-
-          1: Interrupt is Edge triggered
-          0: Interrupt is Level triggered
+      - | This bit indicates the mode of the timer interrupt:
+        | 1: Interrupt is Edge triggered
+        | 0: Interrupt is Level triggered
    - 
       - Timer Interrupt polarity
       - 1
       - 1
-      - This bit indicates the polarity of the timer interrupt::
-
-          1: Interrupt is Active low
-          0: Interrupt is Active high
+      - | This bit indicates the polarity of the timer interrupt:
+        | 1: Interrupt is Active low
+        | 0: Interrupt is Active high
    - 
       - Always-on Capability
       - 2
       - 1
-      - This bit indicates the always-on capability of the timer implementation::
-       
-          1: This timer is guaranteed to assert its interrupt and wake a processor, regardless of the processor's power state. All of the methods by which an ARM Generic Timer may generate an interrupt must be supported, and must be capable of waking the processor.
-          0: This timer may lose context or may not be guaranteed to assert interrupts when its associated processor enters a low-power state
+      - | This bit indicates the always-on capability of the timer implementation:
+        | 1: This timer is guaranteed to assert its interrupt and wake a processor, regardless of the processor's power state. All of the methods by which an ARM Generic Timer may generate an interrupt must be supported, and must be capable of waking the processor.
+        | 0: This timer may lose context or may not be guaranteed to assert interrupts when its associated processor enters a low-power state.
    - 
       - *Reserved*
       - 3
       - 29
       - Reserved, must be zero.
-		 
+
 The GTDT Platform Timer Structure [] field is an array of Platform Timer
 Type structures, each of which describes the configuration of an
 available platform timer. These timers are in addition to the
@@ -8410,7 +8218,7 @@ per-processor timers described above them in the GTDT.
 
 .. list-table:: Platform Timer Type Structures
    :name: platform-timer-type-structures
-   :widths: 20 80
+   :widths: 15 40
    
    - 
       - **Value**
@@ -8440,7 +8248,8 @@ The format of the GT Block structure is shown in the following table.
 
 .. list-table:: GT Block Structure Format
    :name: gt-block-structure-format
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 30 10 10 50
 
    - 
      - **Field**
@@ -8486,8 +8295,9 @@ The format of the GT Block structure is shown in the following table.
 
 .. list-table:: GT Block Timer Structure Format
    :name: gt-block-timer-structure-format
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 30 10 10 50
+
    - 
       - **Field**
       - **Byte Length**
@@ -8543,11 +8353,11 @@ The format of the GT Block structure is shown in the following table.
       - 4
       - 36
       - See Common Flags. 
-			
+
 
 .. list-table:: Flag Definitions: GT Block Physical Timers and Virtual Timers
    :name: flag-definitions-gt-block-physical-timers-and-virtual-timers
-   :widths: 15 10 10 65
+   :widths: 30 10 10 50
    
    - 
       - Bit Field
@@ -8558,18 +8368,16 @@ The format of the GT Block structure is shown in the following table.
       - Timer interrupt Mode
       - 0
       - 1
-      - This bit indicates the mode of the timer interrupt::
-	  
-          1: Interrupt is Edge triggered.
-          0: Interrupt is Level triggered.
+      - | This bit indicates the mode of the timer interrupt:
+        |   1: Interrupt is Edge triggered.
+        |   0: Interrupt is Level triggered.
    - 
       - Timer Interrupt polarity
       - 1
       - 1
-      - This bit indicates the polarity of the timer interrupt::
-
-          1: Interrupt is Active low
-          0: Interrupt is Active high
+      - | This bit indicates the polarity of the timer interrupt:
+        |   1: Interrupt is Active low
+        |   0: Interrupt is Active high
    - 
       - Reserved
       - 2
@@ -8582,7 +8390,7 @@ Flag Definitions: Common Flags
 
 .. list-table:: Flag Definitions - Common Flags
    :name: flag-definitions-common-flags
-   :widths: 15 10 10 65
+   :widths: 30 10 10 50
    
    - 
       - **Bit Field**
@@ -8593,24 +8401,22 @@ Flag Definitions: Common Flags
       - Secure Timer
       - 0
       - 1
-      - This bit indicates whether the timer is secure or non-secure::
-	  
-          1: Timer is Secure
-          0: Timer is Non-secure
+      - | This bit indicates whether the timer is secure or non-secure::
+        | 1: Timer is Secure
+        | 0: Timer is Non-secure
    - 
       - Always-on Capability
       - 1
       - 1
-      - This bit indicates the always-on capability of the Physical and Virtual Timers implementation::
-
-          1: This timer is guaranteed to assert its interrupt and wake a processor, regardless of the processor's power state. All of the methods by which an ARM Generic Timer may generate an interrupt must be supported, and must be capable of waking the processor.
-          0: This timer may lose context or may not be guaranteed to assert interrupts when its associated processor enters a low-power state.
+      - | This bit indicates the always-on capability of the Physical and Virtual Timers implementation::
+        | 1: This timer is guaranteed to assert its interrupt and wake a processor, regardless of the processor's power state. All of the methods by which an ARM Generic Timer may generate an interrupt must be supported, and must be capable of waking the processor.
+        | 0: This timer may lose context or may not be guaranteed to assert interrupts when its associated processor enters a low-power state.
    - 
       - Reserved
       - 2
       - 30
       - Reserved, must be zero.
-		 
+
 
 .. _sbsa-generic-watchdog-structure:
 
@@ -8626,11 +8432,11 @@ The format of the SBSA Generic Watchdog structure is shown in the corresponding 
 For more information about SBSA, see 
 http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.den0029/index.html. 
 
-
 .. list-table:: SBSA Generic Watchdog Structure Format
    :name: sbsa-generic-watchdog-structure-format
-   :widths: 15 10 10 65
-   
+   :class: longtable
+   :widths: 30 10 10 50
+
    - 
       - **Field**
       - **Byte Length**
@@ -8676,7 +8482,8 @@ http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.den0029/index.html.
 
 .. list-table:: Flag Definitions - SBSA Generic Watchdog Timer
    :name: flag-definitions-sbsa-generic-watchdog-timer
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 30 10 10 50
    
    - 
       - Bit Field
@@ -8687,42 +8494,36 @@ http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.den0029/index.html.
       - Timer interrupt Mode
       - 0
       - 1
-      - This bit indicates the mode of the timer interrupt::
-	  
-           1: Interrupt is Edge triggered
-           0: Interrupt is Level triggered
+      - | This bit indicates the mode of the timer interrupt:
+        | 1: Interrupt is Edge triggered
+        | 0: Interrupt is Level triggered
    - 
       - Timer Interrupt polarity
       - 1
       - 1
-      - This bit indicates the polarity of the timer interrupt::
-	  
-          1: Interrupt is Active low
-          0: Interrupt is Active high
+      - | This bit indicates the polarity of the timer interrupt:
+        | 1: Interrupt is Active low
+        | 0: Interrupt is Active high
    - 
       - Secure Timer
       - 2
       - 1
-      - This bit indicates whether the timer is secure or non-secure::
-	  
-          1: Timer is Secure
-          0: Timer is Non-secure
+      - | This bit indicates whether the timer is secure or non-secure:
+        | 1: Timer is Secure
+        | 0: Timer is Non-secure
    - 
       - Reserved
       - 3
       - 29
       - Reserved, must be zero.
-		 
+
 
 .. _nvdimm-firmware-interface-table-nfit:
 
 NVDIMM Firmware Interface Table (NFIT)
 #######################################
 
-.. _nfit-overview:
-
-NFIT Overview
-$$$$$$$$$$$$$$
+**Overview**
 
 This optional table provides information that allows OSPM to enumerate
 NVDIMMs present in the platform and associate system physical address
@@ -8731,35 +8532,34 @@ NVDIMM devices under a single NVDIMM root device in ACPI namespace.
 
 OSPM evaluates NFIT only during system initialization. Any changes to
 the NVDIMM state at runtime or information regarding hot added NVDIMMs
-are communicated using the \_FIT method (See :ref:`fit-firmware-interface-table` ) of the NVDIMM
+are communicated using the \_FIT method (See :numref:`fit-firmware-interface-table` ) of the NVDIMM
 root device.
 
 The NFIT consists of the following structures:
 
-#. System Physical Address (SPA) Range Structure(s) (see Section 5.2.25.2) – Describes the SPA ranges occupied by NVDIMMs and the types of the SPA ranges.
-#. NVDIMM Region Mapping Structure(s) (see Section 5.2.25.3)  – Describes mappings of NVDIMM regions to SPA ranges and NVDIMM region properties.
-#. Interleave Structure(s) (see Section 5.2.25.4)  – Describes the various interleave options used by NVDIMM regions.
-#. SMBIOS Management Information Structure(s) (see Section 5.2.25.5) – Describes SMBIOS Table entries for hot added NVDIMMs.
-#. NVDIMM Control Region Structure(s) (see Section 5.2.25.6) – Describes NVDIMM function interfaces, and if applicable, their Block Control Windows.
-#. NVDIMM Block Data Window Region Structure(s) (see Section 5.2.25.7) – Describes Block Data Windows for a NVDIMM function interfaces that have Block Control Windows.
-#. Flush Hint Address Structure(s) (see Section 5.2.25.8) – Describes special system physical addresses that when written help achieve durability for writes to NVDIMM regions.
-#. Platform Capabilities Structure (see Section 5.2.25.9) – Describes the Platform Capabilities to inform OSPM of platform-wide NVDIMM capabilities.
+#. System Physical Address (SPA) Range Structure(s) (see :numref:`system-physical-address-spa-range-structure`) – Describes the SPA ranges occupied by NVDIMMs and the types of the SPA ranges.
+#. NVDIMM Region Mapping Structure(s) (see :numref:`nvdimm-region-mapping-structure`)  – Describes mappings of NVDIMM regions to SPA ranges and NVDIMM region properties.
+#. Interleave Structure(s) (see :numref:`interleave-structure`)  – Describes the various interleave options used by NVDIMM regions.
+#. SMBIOS Management Information Structure(s) (see :numref:`smbios-management-information-structure`) – Describes SMBIOS Table entries for hot added NVDIMMs.
+#. NVDIMM Control Region Structure(s) (see :numref:`nvdimm-control-region-structure`) – Describes NVDIMM function interfaces, and if applicable, their Block Control Windows.
+#. NVDIMM Block Data Window Region Structure(s) (see :numref:`nvdimm-block-data-window-region-structure`) – Describes Block Data Windows for a NVDIMM function interfaces that have Block Control Windows.
+#. Flush Hint Address Structure(s) (see :numref:`flush-hint-address-structure`) – Describes special system physical addresses that when written help achieve durability for writes to NVDIMM regions.
+#. Platform Capabilities Structure (see :numref:`platform-capabilities-structure`) – Describes the Platform Capabilities to inform OSPM of platform-wide NVDIMM capabilities.
 
 
 The following figure illustrates the above structures and how they are associated with each other.
 
-.. _nvdimm-firmware-interface-table-nfit-overview:
-
-.. figure:: Images/ACPI_Software_Programming_Model-9.png
+.. figure:: Images/NVDIMM_firmware_interface_table_overview.PNG
+   :name: nvdimm-firmware-interface-table-nfit-overview
 
    **NVDIMM Firmware Interface Table (NFIT) Overview**
-
 
 The following table defines the NFIT.
 
 .. list-table:: NVDIMM Firmware Interface Table (NFIT)
    :name: nvdimm-firmware-interface-table-nfit-table
-   :widths: 15 10 15 60
+   :class: longtable
+   :widths: 25 10 25 40
 
    - 
      - **Field**
@@ -8830,13 +8630,14 @@ The following table defines the NFIT.
      - ---
      - 40
      - A list of NFIT structures for this implementation.
-     - Each NFIT Structure must start with a 2 byte Type field followed by a 2 byte length field. This allows OSPM to ignore unrecognized types. Supported NFIT Structure types are listed in :ref:`nfit-structure-types`.
+     - Each NFIT Structure must start with a 2 byte Type field followed by a 2 byte length field. This allows OSPM to ignore unrecognized types. Supported NFIT Structure types are listed in :numref:`nfit-structure-types`.
 
 
 .. list-table:: NFIT Structure Types
    :name: nfit-structure-types
-   :widths: 20 80
-   
+   :class: longtable
+   :widths: 15 40
+
    - 
       - **Value**
       - **Description**
@@ -8867,12 +8668,12 @@ The following table defines the NFIT.
    - 
       - 8-0xFFFF
       - Reserved
-		 
+
 
 .. _system-physical-address-spa-range-structure:
 
 System Physical Address (SPA) Range Structure
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 This structure describes the system physical address ranges occupied by
 NVDIMMs, and their corresponding Region Types.
@@ -8896,8 +8697,9 @@ type in E820 and EfiMemoryMappedIO type in UEFI GetMemoryMap.
 
 .. list-table:: SPA Range Structure
    :name: spa-range-structure
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 30 10 10 50
+
    - 
       - **Field**
       - **Byte Length**
@@ -8917,18 +8719,14 @@ type in E820 and EfiMemoryMappedIO type in UEFI GetMemoryMap.
       - SPA Range Structure Index
       - 2
       - 4
-      - Used by NVDIMM Region Mapping Structure to uniquely refer to
-        this structure. Value of 0 is Reserved and shall not be used
-        as an index.
+      - Used by NVDIMM Region Mapping Structure to uniquely refer to this structure. Value of 0 is Reserved and shall not be used as an index.
    - 
       - Flags
       - 2
       - 6
-      - Bit [0] set to 1 indicates that Control region is strictly
-        for management during hot add/online operation.
-        Bit [1] set to 1 to indicate that data in Proximity Domain
-        field is valid.
-        Bits [15:2] : Reserved
+      - | Bit [0] set to 1 indicates that Control region is strictly for management during hot add/online operation.
+        | Bit [1] set to 1 to indicate that data in Proximity Domain field is valid.
+        | Bits [15:2] : Reserved
    - 
       - Reserved
       - 4
@@ -8938,16 +8736,12 @@ type in E820 and EfiMemoryMappedIO type in UEFI GetMemoryMap.
       - Proximity Domain
       - 4
       - 12
-      - Integer that represents the proximity domain to which the
-        memory belongs. This number must match with corresponding
-        entry in the SRAT table.
+      - Integer that represents the proximity domain to which the memory belongs. This number must match with corresponding entry in the SRAT table.
    - 
       - Address Range Type GUID
       - 16
       - 16
-      - GUID that defines the type of the Address Range Type. The
-        GUID can be any of the values defined in this section, or a
-        vendor defined GUID.
+      - GUID that defines the type of the Address Range Type. The GUID can be any of the values defined in this section, or a vendor defined GUID.
    - 
       - System Physical Address Range Base
       - 8
@@ -8962,56 +8756,52 @@ type in E820 and EfiMemoryMappedIO type in UEFI GetMemoryMap.
       - Address Range Memory Mapping Attribute
       - 8
       - 48
-      - Memory mapping attributes for this address range::
-	  
-            EFI_MEMORY_UC = 0x00000001
-            EFI_MEMORY_WC = 0x00000002
-            EFI_MEMORY_WT = 0x00000004
-            EFI_MEMORY_WB = 0x00000008
-            EFI_MEMORY_UCE = 0x00000010
-            EFI_MEMORY_WP = 0x00001000
-            EFI_MEMORY_RP = 0x00002000
-            EFI_MEMORY_XP = 0x00004000
-            EFI_MEMORY_NV = 0x00008000
-            EFI_MEMORY_MORE_RELIABLE = 0x00010000
-            EFI_MEMORY_RO = 0x00020000
-            EFI_MEMORY_SP = 0x00040000
-			
+      - | Memory mapping attributes for this address range:
+        | EFI_MEMORY_UC = 0x00000001
+        | EFI_MEMORY_WC = 0x00000002
+        | EFI_MEMORY_WT = 0x00000004
+        | EFI_MEMORY_WB = 0x00000008
+        | EFI_MEMORY_UCE = 0x00000010
+        | EFI_MEMORY_WP = 0x00001000
+        | EFI_MEMORY_RP = 0x00002000
+        | EFI_MEMORY_XP = 0x00004000
+        | EFI_MEMORY_NV = 0x00008000
+        | EFI_MEMORY_MORE_RELIABLE = 0x00010000
+        | EFI_MEMORY_RO = 0x00020000
+        | EFI_MEMORY_SP = 0x00040000
 
-The following GUIDs are used to describe the NVDIMM Region Types. Additional GUIDs can be generated to describe additional Address Range Types: 
+The following GUIDs are used to describe the NVDIMM Region Types. Additional GUIDs can be generated to describe additional Address Range Types. 
 
-* Persistent Memory (PM) Region::
+Persistent Memory (PM) Region:
 
   { 0x66F0D379, 0xB4F3, 0x4074, 0xAC, 0x43, 0x0D, 0x33, 0x18, 0xB7, 0x8C, 0xDB }
 
-* NVDIMM Control Region::
+NVDIMM Control Region:
 
   { 0x92F701F6, 0x13B4, 0x405D, 0x91, 0x0B, 0x29, 0x93, 0x67, 0xE8, 0x23, 0x4C }
 
-* NVDIMM Block Data Window Region::
+NVDIMM Block Data Window Region:
 
   { 0x91AF0530, 0x5D86, 0x470E, 0xA6, 0xB0, 0x0A, 0x2D, 0xB9, 0x40, 0x82, 0x49 }
 
-* RAM Disk supporting a Virtual Disk Region - Volatile (a volatile memory region that contains a raw disk format)::
+RAM Disk supporting a Virtual Disk Region - Volatile (a volatile memory region that contains a raw disk format):
 
   { 0x77AB535A,0x45FC,0x624B,0x55,0x60,0xF7,0xB2,0x81,0xD1,0xF9,0x6E }
 
-* RAM Disk supporting a Virtual CD Region - Volatile (a volatile memory region that contains an ISO image)::
+RAM Disk supporting a Virtual CD Region - Volatile (a volatile memory region that contains an ISO image):
 
   { 0x3D5ABD30,0x4175,0x87CE,0x6D,0x64,0xD2,0xAD,0xE5,0x23,0xC4,0xBB }
 
-* RAM Disk supporting a Virtual Disk Region - Persistent (a persistent memory region that contains a raw disk format)::
+RAM Disk supporting a Virtual Disk Region - Persistent (a persistent memory region that contains a raw disk format):
 
   { 0x5CEA02C9,0x4D07,0x69D3,0x26,0x9F,0x44,0x96,0xFB,0xE0,0x96,0xF9 }
 
-* RAM Disk supporting a Virtual CD Region - Persistent (a persistent memory region that contains an ISO image)::
+RAM Disk supporting a Virtual CD Region - Persistent (a persistent memory region that contains an ISO image):
 
   { 0x08018188,0x42CD,0xBB48,0x10,0x0F,0x53,0x87,0xD5,0x3D,0xED,0x3D }
 
-.. Note:: The Address Range Type GUID values used in the ACPI NFIT must match
-   the corresponding values in the Disk Type GUID of the RAM Disk device
-   path that describe the same RAM Disk Type. Refer to the UEFI
-   specification for details.
+
+.. Note:: The Address Range Type GUID values used in the ACPI NFIT must match the corresponding values in the Disk Type GUID of the RAM Disk device path that describe the same RAM Disk Type. Refer to the UEFI specification for details.
 
 
 .. _nvdimm-region-mapping-structure:
@@ -9023,8 +8813,9 @@ The NVDIMM Region Mapping structure describes an NVDIMM region and its
 mapping, if any, to an SPA range.
 
 .. list-table:: NVDIMM Region Mapping Structure
-   :name: nvdimm-region-mapping-structure-1:
-   :widths: 20 10 10 60
+   :name: nvdimm-region-mapping-structure-1
+   :class: longtable
+   :widths: 25 10 10 55
 
    - 
      - **Field**
@@ -9045,7 +8836,7 @@ mapping, if any, to an SPA range.
      - NFIT Device Handle
      - 4
      - 4
-     - The \_ADR of the NVDIMM device (see :ref:`nvdimm-device`) containing the NVDIMM region
+     - The \_ADR of the NVDIMM device (see :numref:`nvdimm-device`) containing the NVDIMM region
    - 
      - NVDIMM Physical ID
      - 2
@@ -9060,42 +8851,31 @@ mapping, if any, to an SPA range.
      - SPA Range Structure Index
      - 2
      - 12
-     - The SPA range, if any, associated with the NVDIMM region::
-
-         0x0000: The NVDIMM region does not map to a SPA range. 
-		         The following fields are not valid and should be ignored:
-                   -  NVDIMM Region Size;
-                   -  Region Offset;
-                   -  NVDIMM Physical Address Region Base;
-                   -  Interleave Structure Index; and
-                   -  Interleave Ways.
-                 Fields other than the above (e.g. NFIT Device Handle, NVDIMM Physical ID, 
-				 NVDIMM Region ID, and NVDIMM State Flags) are valid.
-
-         0x0001 to 0xFFFF: The index of the SPA Range Structure (see :ref:`system-physical-address-spa-range-structure` ) for the NVDIMM region.
+     - | The SPA range, if any, associated with the NVDIMM region::
+       | 0x0000: The NVDIMM region does not map to a SPA range. 
+       | The following fields are not valid and should be ignored:
+       | -  NVDIMM Region Size;
+       | -  Region Offset;
+       | -  NVDIMM Physical Address Region Base;
+       | -  Interleave Structure Index; and
+       | -  Interleave Ways.
+       | Fields other than the above (e.g. NFIT Device Handle, NVDIMM Physical ID, NVDIMM Region ID, and NVDIMM State Flags) are valid:
+       | - 0x0001 to 0xFFFF: The index of the SPA Range Structure (see :numref:`system-physical-address-spa-range-structure`) for the NVDIMM region.
    -
      - NVDIMM Control Region Structure Index
      - 2
      - 14
-     - The index of the NVDIMM Control Region Structure (see :ref:`nvdimm-control-region-structure` ) for the NVDIMM region.
+     - The index of the NVDIMM Control Region Structure (see :numref:`nvdimm-control-region-structure` ) for the NVDIMM region.
    - 
      - NVDIMM Region Size
      - 8
      - 16
-     - 
-	   The size of the NVDIMM region, in bytes. 
-	 
-	   If SPA Range Structure Index and Interleave Ways are both non-zero, this field shall match System Physical Address Range Length divided by Interleave Ways.
-	   
-	   NOTE: the size in SPA Range occupied by the NVDIMM for this region will not be the same as the NVDIMM Region Size when Interleave Ways is greater than 1.
+     - The size of the NVDIMM region, in bytes. If SPA Range Structure Index and Interleave Ways are both non-zero, this field shall match System Physical Address Range Length divided by Interleave Ways. NOTE: the size in SPA Range occupied by the NVDIMM for this region will not be the same as the NVDIMM Region Size when Interleave Ways is greater than 1.
    - 
      - Region Offset
      - 8
      - 24
-     - 
-	   In bytes: The Starting Offset for the NVDIMM region in the Interleave Set. This offset is with respect to System Physical Address Range Base in the SPA Range Structure.
-
-       NOTE: The starting SPA of the NVDIMM region in the NVDIMM is provided by System Physical Address Range Base + Region Offset
+     - In bytes: The Starting Offset for the NVDIMM region in the Interleave Set. This offset is with respect to System Physical Address Range Base in the SPA Range Structure. NOTE: The starting SPA of the NVDIMM region in the NVDIMM is provided by System Physical Address Range Base + Region Offset
    - 
      - NVDIMM Physical Address Region Base
      - 8
@@ -9105,44 +8885,30 @@ mapping, if any, to an SPA range.
      - Interleave Structure Index
      - 2 
      - 40
-     - The Interleave Structure (see ___), if any, for the NVDIMM region, as defined in ___. 
+     - The :ref:`interleave-structure`, if any, for the NVDIMM region, as defined in :numref:`interleave-structure-index-and-interleave-ways-definition`. 
    - 
      - Interleave Ways
      - 2
      - 42
-     - Number of NVDIMMs in the interleave set, including the NVDIMM containing the NVDIMM region, as defined in :ref:`interleave-structure-index-and-interleave-ways-definition`.
+     - Number of NVDIMMs in the interleave set, including the NVDIMM containing the NVDIMM region, as defined in :numref:`interleave-structure-index-and-interleave-ways-definition`.
    - 
      - NVDIMM State Flags
      - 2
      - 44
-     - 
-       Bit [0] set to 1 indicates that the previous SAVE operation to the NVDIMM containing the NVDIMM region failed.
-
-       Bit [0] set to 0 indicates that the previous SAVE succeeded, or there was no previous SAVE.
-
-       Bit [1] set to 1 indicates that the last RESTORE operation from the NVDIMM containing the NVDIMM region failed.
-
-       Bit [1] set to 0 indicates that the last RESTORE succeeded or there was no last RESTORE.
-
-       Bit [2] set to 1 indicates that the platform flush of data to the NVDIMM containing the NVDIMM region before the previous SAVE failed. As a result, the restored data content may be inconsistent even if Bit [0] and Bit [1] do not indicate failure.
-
-       Bit [2] set to 0 indicates that the platform flush succeeded, or there was no platform flush.
-
-       Bit [3] set to 1 indicates that the NVDIMM containing the NVDIMM region is not able to accept persistent writes. For an energy-source backed NVDIMM device, Bit [3] is set if it is not armed or the previous ERASE operation did not complete.
-
-       Bit [3] set to 0 indicates that the NVDIMM containing the NVDIMM region is armed.
-
-       Bit [4] set to 1 indicates that the NVDIMM containing the NVDIMM region observed SMART and health events prior to OSPM handoff.
-
-       Bit [5] set to 1 indicates that platform firmware is enabled to notify OSPM of SMART and health events related to the NVDIMM containing the NVDIMM region using Notify codes as specified in NVDIMM Device Notification Values.
-
-       Bit [6] set to 1 indicates that the platform firmware did not map the NVDIMM containing the NVDIMM region into an SPA range. This could be due to various issues such as a device initialization error, device error, insufficient hardware resources to map the device, or a disabled device.
-
-       Implementation Note: In case of device error, Bit [4] might be set along with Bit [6].
-
-       Bit [7] to Bit [15] are reserved.
-
-       Implementation Note: Platform firmware might report several set bits.
+     - | Bit [0] set to 1 indicates that the previous SAVE operation to the NVDIMM containing the NVDIMM region failed.
+       | Bit [0] set to 0 indicates that the previous SAVE succeeded, or there was no previous SAVE.
+       | Bit [1] set to 1 indicates that the last RESTORE operation from the NVDIMM containing the NVDIMM region failed.
+       | Bit [1] set to 0 indicates that the last RESTORE succeeded or there was no last RESTORE.
+       | Bit [2] set to 1 indicates that the platform flush of data to the NVDIMM containing the NVDIMM region before the previous SAVE failed. As a result, the restored data content may be inconsistent even if Bit [0] and Bit [1] do not indicate failure.
+       | Bit [2] set to 0 indicates that the platform flush succeeded, or there was no platform flush.
+       | Bit [3] set to 1 indicates that the NVDIMM containing the NVDIMM region is not able to accept persistent writes. For an energy-source backed NVDIMM device, Bit [3] is set if it is not armed or the previous ERASE operation did not complete.
+       | Bit [3] set to 0 indicates that the NVDIMM containing the NVDIMM region is armed.
+       | Bit [4] set to 1 indicates that the NVDIMM containing the NVDIMM region observed SMART and health events prior to OSPM handoff.
+       | Bit [5] set to 1 indicates that platform firmware is enabled to notify OSPM of SMART and health events related to the NVDIMM containing the NVDIMM region using Notify codes as specified in NVDIMM Device Notification Values.
+       | Bit [6] set to 1 indicates that the platform firmware did not map the NVDIMM containing the NVDIMM region into an SPA range. This could be due to various issues such as a device initialization error, device error, insufficient hardware resources to map the device, or a disabled device.
+       | Implementation Note: In case of device error, Bit [4] might be set along with Bit [6].
+       | Bit [7] to Bit [15] are reserved.
+       | Implementation Note: Platform firmware might report several set bits.
    - 
      - *Reserved*
      - 2
@@ -9152,16 +8918,17 @@ mapping, if any, to an SPA range.
 
 .. list-table:: Interleave Structure Index and Interleave Ways definition
    :name: interleave-structure-index-and-interleave-ways-definition
+   :class: longtable
    :widths: 15 15 70
-   
+
    - 
      - **Interleave Structure Index**
      - **Interleave Ways**
      - **Interpretation**
    - 
-	 - 0
-	 - 0 
-	 - Interleaving, if any, of the NVDIMM region is not reported
+     - 0
+     - 0 
+     - Interleaving, if any, of the NVDIMM region is not reported
    - 
      - 0
      - 1 
@@ -9174,9 +8941,8 @@ mapping, if any, to an SPA range.
      - > 0
      - > 1
      - The NVDIMM region is part of an interleave set with:
-       
-	   a) the number of NVDIMMs indicated in the Interleave Ways field, including the NVDIMM containing the NVDIMM region; and
-	   b) the Interleave Structure (see :ref:`interleave-structure`) indicated by the Interleave Structure Index field.
+       a) the number of NVDIMMs indicated in the Interleave Ways field, including the NVDIMM containing the NVDIMM region; and
+       b) the Interleave Structure (see :numref:`interleave-structure`) indicated by the Interleave Structure Index field.
    - 
      - All other combinations
      - 
@@ -9203,7 +8969,8 @@ the memory interleave before the pattern start to repeat.
 
 .. list-table:: Interleave Structure
    :name: interleave-structure-table
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 15 10 15 60
 
    - 
       - Field
@@ -9261,10 +9028,7 @@ the memory interleave before the pattern start to repeat.
       - Line m Offset
       - 4
       - 16+((m-1)*4)
-      - 
-        Line m Offset refers to the offset of the line, in multiples of Line Size, from the corresponding SPA Range Base for the NVDIMM region.
-		
-        Line m SPA = SPA Range Base + Region Offset + (Line m Offset*Line Size) where m is the last line number before the pattern repeats.
+      - Line m Offset refers to the offset of the line, in multiples of Line Size, from the corresponding SPA Range Base for the NVDIMM region. Line m SPA = SPA Range Base + Region Offset + (Line m Offset*Line Size) where m is the last line number before the pattern repeats.
 
 
 .. _smbios-management-information-structure:
@@ -9278,7 +9042,8 @@ entries beyond the entries provided by SMBIOS Table at boot to the OS
 
 .. list-table:: SMBIOS Management Information Structure
    :name: smbios-management-information-structure-1
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 25 10 10 55
    
    - 
       - **Field**
@@ -9305,7 +9070,7 @@ entries beyond the entries provided by SMBIOS Table at boot to the OS
       - \_
       - 8
       - SMBIOS Table Entries
-		 
+
 
 .. _nvdimm-control-region-structure:
 
@@ -9317,7 +9082,8 @@ Function Interface in the NVDIMM.
 
 .. list-table:: NVDIMM Control Region Structure Mark
    :name: nvdimm-control-region-structure-mark
-   :widths: 20 10 10 60
+   :class: longtable
+   :widths: 25 10 10 55
 
    - 
      - **Field**
@@ -9368,17 +9134,20 @@ Function Interface in the NVDIMM.
      - Subsystem Revision ID
      - 2
      - 16
-     - Revision of the NVDIMM non-volatile memory subsystem controller, assigned by the non-volatile memory subsystem controller vendor. Byte 1 of this field is reserved. Byte 0 of this field shall be set to the value of the NVDIMM SPD Non-Volatile Memory Subsystem Controller Revision Code field :sup:`\(b\)` (i.e. SPD byte 198).
+     - Revision of the NVDIMM non-volatile memory subsystem controller, assigned by the non-volatile memory subsystem controller vendor. Byte 1 of this field is reserved. Byte 0 of this field shall be set to the value of the NVDIMM SPD Non-Volatile Memory Subsystem Controller Revision Code field :sup:`b` (i.e. SPD byte 198).
    - 
      - Valid Fields
      - 1
      - 18
-     - Valid bits for fields defined after the initial NFIT definition in ACPI 6.0 within the initially defined lengths of 32 and 80 bytes. Bits [7-1]: Reserved. Bit [0]: Manufacturing Location field and Manufacturing Date field. Bit [0] set to one indicates that the Manufacturing Location field and Manufacturing Date field are valid. Bit [0] set to zero indicates that the Manufacturing Location field and Manufacturing Date field are not valid and should be ignored. Systems compliant with this specification shall set Bit [0] to one. Systems that were compliant with ACPI 6.0 had Bit [0] set to zero, meaning they did not have Manufacturing Location and Manufacturing Date fields.
+     - | Valid bits for fields defined after the initial NFIT definition in ACPI 6.0 within the initially defined lengths of 32 and 80 bytes. 
+       | Bits [7-1]: Reserved. Bit [0]: Manufacturing Location field and Manufacturing Date field. 
+       | Bit [0] set to one indicates that the Manufacturing Location field and Manufacturing Date field are valid. 
+       | Bit [0] set to zero indicates that the Manufacturing Location field and Manufacturing Date field are not valid and should be ignored. Systems compliant with this specification shall set Bit [0] to one. Systems that were compliant with ACPI 6.0 had Bit [0] set to zero, meaning they did not have Manufacturing Location and Manufacturing Date fields.
    - 
      - Manufacturing Location
      - 1
      - 19 
-     - Manufacturing location for the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM SPD Module Manufacturing Location field :sup:`\(a\)` (SPD byte 322). Validity of this field is indicated in Valid Fields Bit [0].
+     - Manufacturing location for the NVDIMM, assigned by the module vendor. This field shall be set to the value of the NVDIMM SPD Module Manufacturing Location field :sup:`a` (SPD byte 322). Validity of this field is indicated in Valid Fields Bit [0].
    - 
      - Manufacturing Date
      - 2
@@ -9398,22 +9167,16 @@ Function Interface in the NVDIMM.
      - Region Format Interface Code
      - 2
      - 28
-     - 
-       Identifier for the programming interface.
-       
-       This field shall be set to the value of the NVDIMM SPD Function Interface descriptor :sup:`(b)` for the function interface represented by the NVDIMM Control Region structure, with:
-	   
-         a. byte 0 bits 7:5 set to 000b;
-         b. byte 0 bits 4:0 set to the Function Interface field (i.e., Function Interface descriptor bits 4:0);
-         c. byte 1 bits 7:5 set to 000b; and
-         d. byte 1 bits 4:0 set to the Function Class field (i.e., Function Interface descriptor bits 9:5).
-	   
-       EXAMPLE - A Function Interface Descriptor of 0x8021 means:
-	   
-         a. Function Interface Descriptor is implemented;
-         b. there is no Extended Function Parameter Block;
-         c. function class is byte-addressable energy backed (0x01); and
-         d. function interface is byte addressable energy backed function interface 1 (0x01) :sup:`\(d\)`, and maps to a Region Format Interface Code of 0x0101.
+     - | Identifier for the programming interface. This field shall be set to the value of the NVDIMM SPD Function Interface descriptor :sup:`b` for the function interface represented by the NVDIMM Control Region structure, with:
+       |   a. byte 0 bits 7:5 set to 000b;
+       |   b. byte 0 bits 4:0 set to the Function Interface field (Function Interface descriptor bits 4:0);
+       |   c. byte 1 bits 7:5 set to 000b; and
+       |   d. byte 1 bits 4:0 set to the Function Class field (Function Interface descriptor bits 9:5).
+       | EXAMPLE - A Function Interface Descriptor of 0x8021 means:
+       |   a. Function Interface Descriptor is implemented;
+       |   b. there is no Extended Function Parameter Block;
+       |   c. function class is byte-addressable energy backed (0x01); and
+       |   d. function interface is byte addressable energy backed function interface 1 (0x01) :sup:`d`, and maps to a Region Format Interface Code of 0x0101.
    - 
      - Number of Block Control Windows
      - 2
@@ -9424,7 +9187,6 @@ Function Interface in the NVDIMM.
      - 8
      - 32
      - In Bytes
-
    - 
      - Command Register Offset in Block Control Window
      - 8
@@ -9458,13 +9220,10 @@ Function Interface in the NVDIMM.
 
 Notes for above table:
 
-  \(a\) See JEDEC Standard No. 21-C *JEDEC Configurations for Solid State Memories* , Annex L: Serial Presence Detect (SPD) for DDR4 SDRAM modules, DDR4 SPD Document Release 2.
-  
-  \(b\) See JEDEC Standard No. 21-C *JEDEC Configurations for Solid State Memories* , Annex L: Serial Presence Detect (SPD) for DDR4 SDRAM modules, DDR4 SPD Document Release 3 (forthcoming).
-  
-  \(c\) In an NVDIMM, the module contains a non-volatile memory subsystem controller.
-  
-  \(d\) See JEDEC Standard No. 2233-22 B *yte Addressable Energy Backed Interface,* Version 1.0 (forthcoming). 
+  (a) See JEDEC Standard No. 21-C *JEDEC Configurations for Solid State Memories* , Annex L: Serial Presence Detect (SPD) for DDR4 SDRAM modules, DDR4 SPD Document Release 2.
+  (b) See JEDEC Standard No. 21-C *JEDEC Configurations for Solid State Memories* , Annex L: Serial Presence Detect (SPD) for DDR4 SDRAM modules, DDR4 SPD Document Release 3 (forthcoming).
+  (c) In an NVDIMM, the module contains a non-volatile memory subsystem controller.
+  (d) See JEDEC Standard No. 2233-22 B *yte Addressable Energy Backed Interface,* Version 1.0 (forthcoming). 
 
 .. NOTE:: "Logical offset" in the structure above refers to the offset from the start of
    NVDIMM Control Region. The logical offset is with respect to the
@@ -9482,7 +9241,8 @@ This structure shall be provided only if the number of Block Data Windows is non
 
 .. list-table:: NVDIMM Block Data Windows Region Structure
    :name: nvdimm-block-data-windows-region-structure
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 25 10 10 55
 
    - 
       - Field
@@ -9555,9 +9315,10 @@ flushed out of the intervening platform buffers to the targeted NVDIMM (to achie
 Note that the platform buffers do not include processor cache(s)! Processors typically include ISA to flush data out of processor caches.
 
 .. list-table:: Flush Hint Address Structure
-   :name: flush-hint-address-structure-1:
-   :widths: 15 10 10 65
-  
+   :name: flush-hint-address-structure-1
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -9609,8 +9370,8 @@ Note that the platform buffers do not include processor cache(s)! Processors typ
         cause durability flush. Software is allowed to write up to a
         cache line of data. The content of the data is not relevant
         to the functioning of the flush hint mechanism.
-		
-		
+
+
 .. _platform-capabilities-structure:
 
 Platform Capabilities Structure
@@ -9620,8 +9381,9 @@ This structure informs OSPM of the NVDIMM platform capabilities.
 
 .. list-table:: Platform Capabilities Structure
    :name: platform-capabilities-structure-table
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -9653,35 +9415,16 @@ This structure informs OSPM of the NVDIMM platform capabilities.
       - Capabilities
       - 4
       - 8
-      - 
-        Bit[0] - CPU Cache Flush to NVDIMM Durability on Power Loss
-        Capable. If set to 1, indicates that platform ensures the
-        entire CPU store data path is flushed to persistent memory
-        on system power loss.
-		
-        Bit[1] - Memory Controller Flush to NVDIMM Durability on
-        Power Loss Capable. If set to 1, indicates that platform
-        provides mechanisms to automatically flush outstanding write
-        data from the memory controller to persistent memory in the
-        event of platform power loss. Note: If bit 0 is set to 1
-        then this bit shall be set to 1 as well.
-		
-        Bit[2] - Byte Addressable Persistent Memory Hardware
-        Mirroring Capable. If set to 1, indicates that platform
-        supports mirroring multiple byte addressable persistent
-        memory regions together. If this feature is supported and
-        enabled, healthy hardware mirrored interleave sets will have
-        the EFI_MEMORY_MORE_RELIABLE Address Range Memory Mapping
-        Attribute set in the System Physical Address Range structure
-        in the NFIT table.
-		
-        Bits[31:3] - Reserved
+      - | Bit[0] - CPU Cache Flush to NVDIMM Durability on Power Loss Capable. If set to 1, indicates that platform ensures the entire CPU store data path is flushed to persistent memory on system power loss.
+        | Bit[1] - Memory Controller Flush to NVDIMM Durability on Power Loss Capable. If set to 1, indicates that platform provides mechanisms to automatically flush outstanding write data from the memory controller to persistent memory in the event of platform power loss. Note: If bit 0 is set to 1 then this bit shall be set to 1 as well.
+        | Bit[2] - Byte Addressable Persistent Memory Hardware Mirroring Capable. If set to 1, indicates that platform supports mirroring multiple byte addressable persistent memory regions together. If this feature is supported and enabled, healthy hardware mirrored interleave sets will have the EFI_MEMORY_MORE_RELIABLE Address Range Memory Mapping Attribute set in the System Physical Address Range structure in the NFIT table.
+        | Bits[31:3] - Reserved
    - 
       - Reserved
       - 4
       - 12
       - Reserved (1)
-		 
+
 
 .. _nvdimm-representation-format:
 
@@ -9744,42 +9487,23 @@ any security guarantees. It is the responsibility of the system
 manufacturer to ensure that the operating system is configured to enable
 security features that make use of the SDEV table.
 
-There are three options for each device in the system::
+There are three options for each device in the system:
 
-  1) Device is listed in SDEV. "Allow handoff..." flag is clear.
+1) Device is listed in SDEV. "Allow handoff..." flag is clear. This provides a hint that the device should be always protected within the secure OS. For example, the secure OS may require that a device used for user authentication must be protected to guard against tampering by malicious software.
 
-     This provides a hint that the device should be always protected within the secure OS.
+2) Device is listed in SDEV. "Allow handoff..." flag is set. This provides a hint that the device should be initially protected by the secure OS, but it is up to the discretion of the secure OS to allow the device to be handed off to the non-secure OS when requested. Any OS component that expected the device to be operating in secure mode would not correctly function after the handoff has been completed. For example, a device may be used for variety of purposes, including user authentication. If the secure OS determines that the necessary components for driving the device are missing, it may release control of the device to the non-secure OS. In this case, the device cannot be used for secure authentication, but other operations can correctly function.
 
-     For example, the secure OS may require that a device used for user authentication must be protected to guard against tampering by malicious software.
+3) Device not listed in SDEV. For example, the status quo is that no hints are provided. Any OS component that expected the device to be in secure mode would not correctly function.
 
-  2) Device is listed in SDEV. "Allow handoff..." flag is set.
+The OS vendor provides guidance on which devices can be listed in the SDEV table. In other words, which devices are compatible with the secure OS, and which devices should have the "allow handoff" flag set.
 
-     This provides a hint that the device should be initially protected by
-     the secure OS, but it is up to the discretion of the secure OS to allow
-     the device to be handed off to the non-secure OS when requested. Any OS
-     component that expected the device to be operating in secure mode would
-     not correctly function after the handoff has been completed.
-
-     For example, a device may be used for variety of purposes, including
-     user authentication. If the secure OS determines that the necessary
-     components for driving the device are missing, it may release control of
-     the device to the non-secure OS. In this case, the device cannot be used
-     for secure authentication, but other operations can correctly function.
-
-  3) Device not listed in SDEV
-
-     For example, the status quo is that no hints are provided. Any OS component that expected the device to be in secure mode would not correctly function.
-
-The OS vendor provides guidance on which devices can be listed in the
-SDEV table; in other words, which devices are compatible with the secure
-OS, and which devices should have the "allow handoff" flag set.
-
-See table below for the SDEV ACPI definition.
+See the following table for the SDEV ACPI definition.
 
 .. list-table:: SDEV ACPI Table
    :name: sdev-acpi-table
-   :widths: 20 10 10 60
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -9845,7 +9569,7 @@ See table below for the SDEV ACPI definition.
       - ---
       - 36
       - A list of structures containing one or more Secure Device Structures as defined in next section.
-			
+
 
 .. _secure-device-structures:
 
@@ -9854,7 +9578,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: Secure Device Structures
    :name: secure-device-structures-table
-   :widths: 10 90
+   :widths: 20 80
          
    - 
       - **Value**
@@ -9872,7 +9596,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$
         skipping the appropriate number of bytes indicated by the
         Length field. All new device structures must include the Type, Flags,
         and Length fields as the first 3 fields respectively.
-			   
+
 
 .. _pcie-endpoint-device-based-device-structure:
 
@@ -9881,8 +9605,9 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: PCIe Endpoint Device Based Device Structure
    :name: pcie-endpoint-device-based-device-structure-table
-   :widths: 15 10 10 65
-         
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -9917,22 +9642,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
       - PCI Path Offset
       - 2
       - 8
-      - 
-         Pointer to the PCI path entry offset in the Secure PCI Device Structure data region. 
-		 
-         A PCI Path describes the hierarchal path from the Host Bridge to the device.
-          
-         For example, a device in an N-deep hierarchy is
-         identified by N {PCI Device Number, PCI Function Number}
-         pairs, where N is a positive integer. Even offsets
-         contain the Device numbers, and odd offsets contain the
-         Function numbers. The first {Device, Function} pair
-         resides on the bus identified by the 'Start Bus Number'
-         field. Each subsequent pair resides on the bus directly
-         behind the bus of the device identified by the previous
-         pair. The identity (Bus, Device and Function) of the
-         target device is obtained by recursively walking down
-         these N {Device, Function} pairs.
+      - Pointer to the PCI path entry offset in the Secure PCI Device Structure data region. A PCI Path describes the hierarchal path from the Host Bridge to the device. For example, a device in an N-deep hierarchy is identified by N {PCI Device Number, PCI Function Number} pairs, where N is a positive integer. Even numbered offsets contain the Device numbers, and odd numbered offsets contain the Function numbers. The first {Device, Function} pair resides on the bus identified by the 'Start Bus Number' field. Each subsequent pair resides on the bus directly behind the bus of the device identified by the previous pair. The identity (Bus, Device and Function) of the target device is obtained by recursively walking down these N {Device, Function} pairs.
    - 
       - PCI Path Length
       - 2
@@ -9958,8 +9668,9 @@ Device Based Device Structure for a PCIe device (Bus 1, Dev 2, Function
 
 .. list-table:: PCIe Endpoint Device Based Device Structure Example
    :name: pcie-endpoint-device-based-device-structure-example
-   :widths: 15 10 10 65
-   
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
      - **Field**
      - **Byte Length**
@@ -10040,7 +9751,7 @@ Device Based Device Structure for a PCIe device (Bus 1, Dev 2, Function
      - 4
      - 20
      - 0xDEADBEEF
-		 
+
 
 .. _acpi_namespace_device-based-secure-device-structure:
 
@@ -10049,8 +9760,9 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 .. list-table:: ACPI_NAMESPACE_DEVICE based Secure Device Structure
    :name: acpi_namespace_device-based-secure-device-structure-1
-   :widths: 15 10 10 65
-         
+   :class: longtable
+   :widths: 30 10 10 50
+
    - 
       - **Field**
       - **Byte Length**
@@ -10097,7 +9809,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
       - 2
       - 10
       - Length of the data specific to the device supplied by the vendor.
-			   
+
 
 .. _heterogeneous-memory-attribute-table-hmat:
 
@@ -10120,30 +9832,27 @@ are communicated using the \_HMA method.
 
 The HMAT consists of the following structures:
 
-#. Memory Proximity Domain Attributes Structure(s).  
-   Describes attributes of memory proximity domains.
+#. Memory Proximity Domain Attributes Structure(s). 
+   Describes attributes of memory proximity domains. See :numref:`memory-proximity-domain-attributes-structure-table`. 
 
-#. System Locality Latency and Bandwidth Information Structure(s) (see :ref:`System-Locality-Latency-and-Bandwidth-Information-Structure`).  
-   Describes the memory access latency and bandwidth information from various memory access initiator proximity domains. 
+#. System Locality Latency and Bandwidth Information Structure(s). 
+   Describes the memory access latency and bandwidth information from various memory access initiator proximity domains. See :numref:`System-Locality-Latency-and-Bandwidth-Information-Structure`.
 
-#. Memory Side Cache Information Structure(s) (see ___).
-   Describes memory side cache information for memory proximity domains if the memory side cache is present
-   and the physical device (SMBIOS handle) forms the memory side cache.
+#. Memory Side Cache Information Structure(s). 
+   Describes memory side cache information for memory proximity domains if the memory side cache is present and the physical device (SMBIOS handle) forms the memory side cache. See :numref:`memory-side-cache-information-structure-table`.
 
 These structures are illustrated by the following figure.
 
-
-.. _hmat-representation:
-
-.. figure:: Images/ACPI_Software_Programming_Model-10.png
+.. figure:: Images/HMAT_representation.PNG
+   :name: hmat-representation
 
    HMAT Representation
 
-
 .. list-table:: Heterogeneous Memory Attribute Table Header
    :name: heterogeneous-memory-attribute-table-header
-   :widths: 15 10 10 65
-   
+   :class: longtable
+   :widths: 30 10 10 50
+
    - 
      - **Field**
      - **Byte Length**
@@ -10213,8 +9922,8 @@ These structures are illustrated by the following figure.
 
 .. list-table:: HMAT Structure Types
    :name: hmat-structure-types
-   :widths: 15 85
-   
+   :widths: 15 60
+
    - 
       - Value
       - Description
@@ -10238,20 +9947,19 @@ Memory Side Cache Overview
 $$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 Memory side cache allows to optimize the performance of memory
-subsystems. :ref:`memory-side-cache-example`  shows an example
+subsystems. :numref:`memory-side-cache-example`  shows an example
 of system physical address (SPA) range with memory side cache in front
 of actual memory that is seen by the software. When the software
 accesses an SPA, if it is present in the near memory (hit) it would be
 returned to the software, if it is not present in the near memory (miss)
 it would access the next level of memory and so on.
 
-.. _memory-side-cache-example:
-
-.. figure:: Images/ACPI_Software_Programming_Model-11.png
+.. figure:: Images/Memory_side_cache_example.PNG
+   :name: memory-side-cache-example
 
    Memory Side Cache Example
 
-The term "far memory" is used to denote the last level memory (Level 0 Memory) in the memory hierarchy as shown in :ref:`memory-side-cache-example`. The Level n Memory acts as memory side cache to Level n-1 Memory and Level n-1
+The term "far memory" is used to denote the last level memory (Level 0 Memory) in the memory hierarchy as shown in :numref:`memory-side-cache-example`. The Level n Memory acts as memory side cache to Level n-1 Memory and Level n-1
 memory acts as memory side cache for Level n-2 memory and so on. If Non-Volatile memory is cached by memory side cache, then platform is
 responsible for persisting the modified contents of the memory side cache corresponding to the Non-Volatile memory area on power failure,
 system crash or other faults.
@@ -10267,8 +9975,9 @@ occupied by the memory subsystem and its associativity with processor
 proximity domain as well as hint for memory usage.
 
 .. list-table:: Memory Proximity Domain Attributes Structure
-   :name: memory-proximity-domain-attributes-structure-1
-   :widths: 15 10 10 65
+   :name: memory-proximity-domain-attributes-structure-table
+   :class: longtable
+   :widths: 30 10 10 50
    
    - 
       - **Field**
@@ -10310,23 +10019,7 @@ proximity domain as well as hint for memory usage.
       - Proximity Domain for the Attached Initiator
       - 4
       - 12
-      - This field is valid only if the memory controller responsible
-        for satisfying the access to memory belonging to the
-        specified memory proximity domain is directly attached to an
-        initiator that belongs to a proximity domain. In that case,
-        this field contains the integer that represents the
-        proximity domain to which the initiator (Generic Initiator
-        or Processor) belongs. This number shall match the
-        corresponding entry in the SRAT table's processor affinity
-        structure (e.g., Processor Local APIC/SAPIC Affinity
-        Structure, Processor Local x2APIC Affinity Structure, GICC
-        Affinity Structure) if the initiator is a processor, or the
-        Generic Initiator Affinity Structure if the initator is a
-        generic initiator.
-        **Note:** this field provides additional information as to the
-        initiator node that is closest (as in directly attached) to
-        the memory address ranges within the specified memory
-        proximity domain, and therefore should provide the best performance.
+      - This field is valid only if the memory controller responsible for satisfying the access to memory belonging to the specified memory proximity domain is directly attached to an initiator that belongs to a proximity domain. In that case, this field contains the integer that represents the proximity domain to which the initiator (Generic Initiator or Processor) belongs. This number shall match the corresponding entry in the SRAT table's processor affinity structure (e.g., Processor Local APIC/SAPIC Affinity Structure, Processor Local x2APIC Affinity Structure, GICC Affinity Structure) if the initiator is a processor, or the Generic Initiator Affinity Structure if the initator is a generic initiator. Note: this field provides additional information as to the initiator node that is closest (as in directly attached) to the memory address ranges within the specified memory proximity domain, and therefore should provide the best performance.
    - 
       - Proximity Domain for the Memory
       - 4
@@ -10348,10 +10041,7 @@ proximity domain as well as hint for memory usage.
       - 32
       - Previously defined as the Range Length of the region in bytes. Deprecated since ACPI Specification 6.3.
 
-.. NOTE: The Proximity Domain values must first be assigned and described
-   in the SRAT table, the same values are then used in the SLIT, HMAT,
-   MSCT, and NFIT tables when the associated characteristics need to be
-   described for the matching Proximity Domains.
+.. NOTE: The Proximity Domain values must first be assigned and described in the SRAT table, the same values are then used in the SLIT, HMAT, MSCT, and NFIT tables when the associated characteristics need to be described for the matching Proximity Domains.
 
 
 .. _system-locality-latency-and-bandwidth-information-structure:
@@ -10384,20 +10074,12 @@ The following examples show how to report latency and throughput values:
   -  If the "Entry Base Unit" is 1 for BW and the matrix entry has the value of 10, the BW is 10 MB/s.
   -  If the "Entry Base Unit" is 1024 for BW and the matrix entry has the value of 100, the BW is 100 GB/s.
 
-
-.. NOTE:: The lowest latency number represents best performance and the highest bandwidth number represents best performance. 
-   The latency and bandwidth numbers represented in this structure correspond to
-   specification rated latency and bandwidth for the platform. The
-   represented latency is determined by aggregating the specification
-   rated latencies of the memory device and the interconnects from
-   initiator to target. The represented bandwidth is determined by the
-   lowest bandwidth among the specification rated bandwidth of the
-   memory device and the interconnects from the initiator to target.
-
+.. NOTE:: The lowest latency number represents best performance and the highest bandwidth number represents best performance. The latency and bandwidth numbers represented in this structure correspond to specification rated latency and bandwidth for the platform. The represented latency is determined by aggregating the specification rated latencies of the memory device and the interconnects from initiator to target. The represented bandwidth is determined by the lowest bandwidth among the specification rated bandwidth of the memory device and the interconnects from the initiator to target.
 
 .. list-table:: System Locality Latency and Bandwidth Information Structure
-   :name: system-locality-latency-and-bandwidth-information-structure-1:
-   :widths: 20 20 20 40
+   :name: system-locality-latency-and-bandwidth-information-structure-1
+   :class: longtable
+   :widths: 25 10 10 55
 
    - 
       - **Field**
@@ -10423,37 +10105,32 @@ The following examples show how to report latency and throughput values:
      - Flags
      - 1
      - 8
-     - Bits [3:0] Memory Hierarchy::
-
-         0 - Memory: If the memory side cache is not present, this structure represents the memory performance. If memory side cache is present, this structure represents the memory performance when no hits occur in any of the memory side caches associated with the memory.
-         1 - 1st level memory side cache
-         2 - 2nd level memory side cache
-         3 - 3rd level memory side cache
-
-       Bits[7:4] Reserved
+     - | Bits [3:0] Memory Hierarchy:
+       |   0 - Memory: If the memory side cache is not present, this structure represents the memory performance. If memory side cache is present, this structure represents the memory performance when no hits occur in any of the memory side caches associated with the memory.
+       |   1 - 1st level memory side cache
+       |   2 - 2nd level memory side cache
+       |   3 - 3rd level memory side cache
+       | Bits[7:4] Reserved
    - 
      - Data Type
      - 1
      - 9
-     - Type of data represented by this structure instance::
-
-         If Memory Hierarchy = 0:
-           -  0 - Access Latency (if read and write latencies are same)
-           -  1 - Read Latency
-           -  2 - Write Latency
-           -  3 - Access Bandwidth (if read and write bandwidth are same)
-           -  4 - Read Bandwidth
-           -  5 - Write Bandwidth
-		   
-         If Memory Hierarchy = 1, 2, 3, or 4:
-           -  0 - Access Hit Latency (if read hit and write hit latencies are same)
-           -  1 - Read Hit Latency
-           -  2 - Write Hit Latency
-           -  3 - Access Hit Bandwidth (if read hit and write hit latency are same)
-           -  4 - Read Hit Bandwidth
-           -  5 - Write Hit Bandwidth
-
-         Other values reserved.
+     - | Type of data represented by this structure instance:
+       | If Memory Hierarchy = 0:
+       |   -  0 - Access Latency (if read and write latencies are same)
+       |   -  1 - Read Latency
+       |   -  2 - Write Latency
+       |   -  3 - Access Bandwidth (if read and write bandwidth are same)
+       |   -  4 - Read Bandwidth
+       |   -  5 - Write Bandwidth
+       | If Memory Hierarchy = 1, 2, 3, or 4:
+       |   -  0 - Access Hit Latency (if read hit and write hit latencies are same)
+       |   -  1 - Read Hit Latency
+       |   -  2 - Write Hit Latency
+       |   -  3 - Access Hit Bandwidth (if read hit and write hit latency are same)
+       |   -  4 - Read Hit Bandwidth
+       |   -  5 - Write Hit Bandwidth
+       | Other values are reserved.
    - 
      - Reserved
      - 2
@@ -10525,7 +10202,7 @@ The following examples show how to report latency and throughput values:
      - 
      -  
    - 
-     - **Latency/bandwith values**
+     - **Latency / bandwith values**
      - 
      - 
      - Total Number Entry shall be equal to Number of Initiator Proximity Domains * Number of Target Proximity Domains
@@ -10581,11 +10258,7 @@ The following examples show how to report latency and throughput values:
      - 
      -  Matrix entry (Initiator Proximity Domain List[s-1], Target Proximity Domain List[t-1])
 
-**Implementation note:** The Flag field in this table allows read latency,
-write latency, read bandwidth and write bandwidth as well as Memory
-Hierarchy levels. Hence this structure could be repeated up to 4 x
-number of Memory Hierarchy levels if memory attributes expressed for
-each memory level.
+**Implementation note:** The Flag field in this table allows read latency, write latency, read bandwidth and write bandwidth as well as Memory Hierarchy levels. Hence this structure could be repeated up to 4 x number of Memory Hierarchy levels if memory attributes expressed for each memory level.
 
 If both SLIT table and the HMAT table with the memory latency
 information are present, the OSPM should attempt to use the data in the
@@ -10606,9 +10279,10 @@ maximize the performance of the system memory that use the memory side cache.
 
 
 .. list-table:: Memory Side Cache Information Structure
-   :name: memory-side-cache-information-structure-1
-   :widths: 15 10 10 65
-      
+   :name: memory-side-cache-information-structure-table
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Byte Length**
@@ -10651,35 +10325,29 @@ maximize the performance of the system memory that use the memory side cache.
       - Cache Attributes
       - 4
       - 24
-      - ::
-	  
-          Bits [3:0] - Total Cache Levels for this Memory Proximity Domain
-            -  0 - None
-            -  1 - One level cache
-            -  2 - Two level cache
-            -  3 - Three level cache
-            -  Other values reserved
-       
-          Bits [7:4] : Cache Level described in this structure
-            -  0 - None
-            -  1 - One level cache
-            -  2 - Two level cache
-            -  3 - Three level cache
-            -  Other values reserved
-       
-          Bits [11:8] - Cache Associativity
-            -  0 - None
-            -  1 - Direct Mapped
-            -  2 - Complex Cache Indexing (implementation specific)
-            -  Other values reserved
-       
-          Bits [15:12] - Write Policy
-            -  0 - None
-            -  1 - Write Back (WB)
-            -  2 - Write Through (WT)
-            -  Other values reserved
-       
-          Bits [31:16] - Cache Line size in bytes. Number of bytes accessed from next cache level on cache miss.
+      - | Bits [3:0] - Total Cache Levels for this Memory Proximity Domain:
+        |   -  0 - None
+        |   -  1 - One level cache
+        |   -  2 - Two level cache
+        |   -  3 - Three level cache
+        |   -  Other values reserved
+        | Bits [7:4] - Cache Level described in this structure:
+        |   -  0 - None
+        |   -  1 - One level cache
+        |   -  2 - Two level cache
+        |   -  3 - Three level cache
+        |   -  Other values reserved
+        | Bits [11:8] - Cache Associativity:
+        |   -  0 - None
+        |   -  1 - Direct Mapped
+        |   -  2 - Complex Cache Indexing (implementation specific)
+        |   -  Other values reserved
+        | Bits [15:12] - Write Policy
+        |   -  0 - None
+        |   -  1 - Write Back (WB)
+        |   -  2 - Write Through (WT)
+        |   -  Other values reserved
+        | Bits [31:16] - Cache Line size in bytes. Number of bytes accessed from next cache level on cache miss.
    - 
       - Reserved
       - 2
@@ -10696,12 +10364,7 @@ maximize the performance of the system memory that use the memory side cache.
       - 32
       - Refers to corresponding SMBIOS Type-17 Handles Structure that contains Physical Memory Component related information
 
-**Implementation Note:** A proximity domain should contain only one set of
-memory attributes. If memory attributes differ, represent them in
-different proximity domains. If the Memory Side Cache Information
-Structure is present, the System Locality Latency and Bandwidth
-Information Structure shall contain latency and bandwidth information
-for each memory side cache level.
+**Implementation Note:** A proximity domain should contain only one set of memory attributes. If memory attributes differ, represent them in different proximity domains. If the Memory Side Cache Information Structure is present, the System Locality Latency and Bandwidth Information Structure shall contain latency and bandwidth information for each memory side cache level.
 
 
 .. _platform-debug-trigger-table-pdtt:
@@ -10731,7 +10394,7 @@ After triggering debug facilities, the CPU may continue to operate as
 expected so that the kernel may continue with crash processing/handling
 (e.g. possibly attempting to attach a debugger or proceed with a full
 crash dump prior to rebooting the system), depending on the value
-defined in Trigger order. Please refer to :ref:`pdtt-pcc-trigger-order` for more details.
+defined in Trigger order. Please refer to :numref:`pdtt-pcc-trigger-order` for more details.
 
 After triggering debug facilities, the CPU must continue to operate as
 expected so that the kernel may continue with crash processing/handling
@@ -10751,7 +10414,7 @@ issues), specified by the "Run-time" flag field in the
 When multiple triggers exist, the triggers within each of the two
 groups, defined by trigger order, will be executed in order. OSPM may
 need to wait for PCC completion before executing next trigger based on
-the "Wait for Completion" flag field in :ref:`pdtt-platform-communication-channel-identifier-structure`.
+the "Wait for Completion" flag field in :numref:`pdtt-platform-communication-channel-identifier-structure`.
 
 Note: The mechanism by which this system debug state information is
 retrieved by the user is platform and vendor specific. This will most
@@ -10760,7 +10423,8 @@ parse the platform debug information captured by this trigger.
 
 .. list-table:: PDTT Structure
    :name: pdtt-structure
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 30 10 10 50
    
    - 
       - **Field**
@@ -10831,18 +10495,14 @@ parse the platform debug information captured by this trigger.
       - PDTT Platform Communication Channel Identifiers []
       - ---
       - Trigger Identifier Array Offset
-      - Array of PDTT Platform Communication Channel Identifiers to
-        notify various platform debug facilities. This identifier
-        selects the PCC subspace index that must be listed in the
-        PCCT. It also describes per trigger flags.
-        Each Identifier is 2 bytes. Must provide a minimum of one
-        identifier. 
-        See the PDTT Platform Communication Channel Identifier Structure below.
+      - Array of PDTT Platform Communication Channel Identifiers to  notify various platform debug facilities. This identifier selects the PCC subspace index that must be listed in the  PCCT. It also describes per trigger flags. Each Identifier is 2 bytes. Must provide a minimum of one identifier. See :numref:`pdtt-platform-communication-channel-identifier-structure` below.
+
 
 .. list-table:: PDTT Platform Communication Channel Identifier Structure
    :name: pdtt-platform-communication-channel-identifier-structure
-   :widths: 15 10 10 65
-   
+   :class: longtable
+   :widths: 30 10 10 50
+
    - 
       - **Field**
       - **Bit Length**
@@ -10883,7 +10543,7 @@ $$$$$$$$$$$$$$$$$$$$$
 The PDTT PCC Sub Channel Identifier value provided by the platform in
 this field should be programmed to the Type field of PCC Communications
 Subspace Structure. The PDTT references its PCC Subspace in a given
-platform by this identifier, as shown in :ref:`pdtt-platform-communication-channel-identifier-structure` .
+platform by this identifier, as shown in :numref:`pdtt-platform-communication-channel-identifier-structure` .
 
 
 .. _using-pcc-registers-2:
@@ -10891,7 +10551,7 @@ platform by this identifier, as shown in :ref:`pdtt-platform-communication-chann
 Using PCC registers
 %%%%%%%%%%%%%%%%%%%%
 
-OSPM will write PCC registers by filling in the register value in PCC sub channel space and issuing a PCC execute platform debug trigger command. See :ref:`pcc-commands-codes-used-by-platform-debug-trigger-table`. All other command values are reserved.
+OSPM will write PCC registers by filling in the register value in PCC sub channel space and issuing a PCC execute platform debug trigger command. See :numref:`pcc-commands-codes-used-by-platform-debug-trigger-table`. All other command values are reserved.
 
 .. list-table:: PCC Commands Codes used by Platform Debug Trigger Table
    :name: pcc-commands-codes-used-by-platform-debug-trigger-table
@@ -10909,11 +10569,12 @@ OSPM will write PCC registers by filling in the register value in PCC sub channe
    - 
       - 0x01-0xFF
       - All other values are reserved.
-	  
+
 
 .. list-table:: PDTT Platform Communication Channel
    :name: pdtt-platform-communication-channel
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 25 10 10 55
 
    - 
       - **Field**
@@ -10929,12 +10590,12 @@ OSPM will write PCC registers by filling in the register value in PCC sub channe
      - Command
      - 2
      - 4
-     - PCC command field, see Section 14 and Table YYY	 
+     - PCC command field, see :numref:`platform-communications-channel-pcc` and :numref:`pcc-commands-codes-used-by-platform-debug-trigger-table`
    - 
      - Status
      - 2
      - 6
-     - PCC status field (see :ref:`Platform-Communications-Channel-pcc`)
+     - PCC status field (see :numref:`Platform-Communications-Channel-pcc`)
    - 
      - **Communication Space**
      - ---
@@ -10970,12 +10631,12 @@ that will be invoked at the end of kernel operations by OSPM.
 .. _example-os-invoking-multiple-debug-triggers:
 
 Example: OS Invoking Multiple Debug Triggers
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 To illustrate how these debug triggers are intended to be used by the
 OS, consider this example of a system with 4 independent debug triggers
-as shown in :ref:`example-platform-with-4-debug-triggers-figure` . These triggers
-are described to the OS via the PDTT example in :ref:`example-platform-with-4-debug-triggers-table`.
+as shown in :numref:`example-platform-with-4-debug-triggers-figure`. These triggers
+are described to the OS via the PDTT example in :numref:`example-platform-with-4-debug-triggers-table`.
 
 **Note:** This example assumes no vendor specific communication is required,
 so only PCC command 0x0 is used.
@@ -10984,18 +10645,23 @@ When the OS encounters a fatal crash, prior to collecting a crash dump
 and rebooting the system, the OS may choose to invoke the debug triggers
 in the order listed in the PDTT. The addresses of the doorbell register
 and the PCC general communication space (if needed) are retrieved from
-the PCCT, depending on the PCC subspace type (see :ref:`pcc-subspace-structure-type-0-generic-communications-subspace`, ___, or ___).
+the PCCT, depending on the PCC subspace type (see :numref:`pcc-subspace-structure-type-0-generic-communications-subspace`, :numref:`pcc-subspace-structure-type-1-hw-reduced-communications-subspace`, or :numref:`pcc-subspace-structure-type-2-hw-reduced-communications-subspace`).
 
-.. figure:: Images/ACPI_Software_Programming_Model-12.png
+.. raw:: latex
+
+   \newpage
+
+.. figure:: Images/Platform_with_4_debug_triggers.PNG
    :name: example-platform-with-4-debug-triggers-figure
+   :scale: 75 %
 
    Example: Platform with four debug triggers
 
-
 .. list-table:: Example: Platform with 4 debug triggers
    :name: example-platform-with-4-debug-triggers-table
-   :widths: 15 10 75
-      
+   :class: longtable
+   :widths: 30 10 60
+
    - 
       - **Field**
       - **Value**
@@ -11011,7 +10677,7 @@ the PCCT, depending on the PCC subspace type (see :ref:`pcc-subspace-structure-t
    - 
       - Trigger Count
       - 4
-      - Describing the 4 triggers illustrated in Figure XXX above
+      - Describing the 4 triggers illustrated in :numref:`example-platform-with-4-debug-triggers-figure` above
    - 
       - Reserved
       - 0
@@ -11023,31 +10689,27 @@ the PCCT, depending on the PCC subspace type (see :ref:`pcc-subspace-structure-t
    - 
       - PDTT PCC Identifiers [0]
       - 0x0004
-      - 
-        [Bits 0:7] - 4 (channel subspace ID 4) |
-        [Bit 8] - 0 (Trigger may only be invoked in fatal crash scenarios) |
-        [Bit 9] - 0 (OSPM may initiate next trigger immediately)
+      - | [Bits 0:7] - 4 (channel subspace ID 4)
+        | [Bit 8] - 0 (Trigger may only be invoked in fatal crash scenarios)
+        | [Bit 9] - 0 (OSPM may initiate next trigger immediately)
    - 
       - PDTT PCC Identifiers [1]
       - 0x0201
-      - 
-        [Bits 0:7] - 1 (channel ID subspace 1) |
-        [Bit 8] - 0 (Trigger may only be invoked in fatal crash scenarios) |
-        [Bit 9] - 1 (OSPM must wait for PCC complete prior to initiating the next trigger in the list)
+      - | [Bits 0:7] - 1 (channel ID subspace 1)
+        | [Bit 8] - 0 (Trigger may only be invoked in fatal crash scenarios)
+        | [Bit 9] - 1 (OSPM must wait for PCC complete prior to initiating the next trigger in the list)
    - 
       - PDTT PCC Identifiers [2]
       - 0x0002
-      - 
-        [Bits 0:7] - 2 (channel ID subspace 2) | 
-        [Bit 8] - 0 (Trigger may only be invoked in fatal crash scenarios) |
-        [Bit 9] - 0 (OSPM may initiate next trigger immediately)
+      - | [Bits 0:7] - 2 (channel ID subspace 2) 
+        | [Bit 8] - 0 (Trigger may only be invoked in fatal crash scenarios)
+        | [Bit 9] - 0 (OSPM may initiate next trigger immediately)
    -   
       - PDTT PCC Identifiers [3]
       - 0x0203
-      - 
-        [Bits 0:7] - 3 (channel ID subspace 3) |
-        [Bit 8] - 0 (Trigger may only be invoked in fatal crash scenarios) |
-        [Bit 9] - 1 (OSPM must wait for PCC complete prior to initiating the next trigger in the list)
+      - | [Bits 0:7] - 3 (channel ID subspace 3)
+        | [Bit 8] - 0 (Trigger may only be invoked in fatal crash scenarios)
+        | [Bit 9] - 1 (OSPM must wait for PCC complete prior to initiating the next trigger in the list)
 
 Walking through the list of triggers in the PDTT, the OS may execute the
 following steps:
@@ -11071,7 +10733,7 @@ following steps:
    register per section 14 and poll for the completion bit.
 
 .. NOTE:: When wait for completion is necessary, the OS must poll bit zero
-  (completion bit) of the status field of that PCC channel (see :ref:`pcc-subspace-structure-type-2-hw-reduced-communications-subspace` and the Generic Communications Channel Shared Memory Region.
+  (completion bit) of the status field of that PCC channel (see :numref:`pcc-subspace-structure-type-2-hw-reduced-communications-subspace` and the Generic Communications Channel Shared Memory Region.
 
 
 .. _processor-properties-topology-table-pptt:
@@ -11083,11 +10745,12 @@ This optional table is used to describe the topological structure of
 processors controlled by the OSPM, and their shared resources, such as
 caches. The table can also describe additional information such as which
 nodes in the processor topology constitute a physical package. The
-structure of PPTT is described in :ref:`processor-properties-topology-table` .
+structure of PPTT is described in :numref:`processor-properties-topology-table` .
 
 .. list-table:: Processor Properties Topology Table
    :name: processor-properties-topology-table
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 30 10 10 50
       
    - 
       - **Field**
@@ -11164,7 +10827,7 @@ structure of PPTT is described in :ref:`processor-properties-topology-table` .
 Processor hierarchy node structure (Type 0)
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The processor hierarchy node structure is described in :ref:`processor-hierarchy-node-structure` . This
+The processor hierarchy node structure is described in :numref:`processor-hierarchy-node-structure` . This
 structure can be used to describe a single processor or a group. To
 describe topological relationships, each processor hierarchy node
 structure can point to a parent processor hierarchy node structure. This
@@ -11194,20 +10857,24 @@ For example, is expected that in the common case all processors will
 have identical L1 caches. For these platforms a single L1 cache
 structure could be listed by all processors, as shown in the following figure.
 
-.. _L1-cache-structure:
-
-.. figure:: Images/ACPI_Software_Programming_Model-13.png
+.. figure:: Images/L1_cache_structure.PNG
+   :name: L1-cache-structure
+   :scale: 75 %
 
    L1 Cache Structure
+
+.. raw:: latex
+
+   \newpage
 
 **Note:** though less space efficient, it is also acceptable to declare a
 node for each instance of a resource. In the example above, it would be
 legal to declare an L1 for each processor.
 
-
 .. list-table:: Processor Hierarchy Node Structure
    :name: processor-hierarchy-node-structure
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 25 10 10 55
       
    - 
       - **Field**
@@ -11282,8 +10949,9 @@ Processor Structure Flags are described in the following table.
 
 .. list-table:: Processor Structure Flags
    :name: processor-structure-flags
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
       - **Bit Length**
@@ -11362,7 +11030,7 @@ Processor Structure Flags are described in the following table.
 Cache Type Structure - Type 1
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The cache type structure is described in :ref:`cache-type-structure-table`. The cache
+The cache type structure is described in :numref:`cache-type-structure-table`. The cache
 type structure can be used to represent a set of caches that are private
 to a particular processor hierarchy node structure, that is, to a
 particular node in the processor topology tree. The set of caches is
@@ -11404,13 +11072,17 @@ level of cache then the linked lists should converge.
 
 Consider the example shown in the following figure.
 
-.. _cache-type-structure-type-1-example:
+.. raw:: latex
 
-.. figure:: Images/ACPI_Software_Programming_Model-14.png
+   \newpage
+
+.. figure:: Images/Cache_type_structure_type_1.PNG
+   :name: cache-type-structure-type-1-example
+   :scale: 75 %
 
    Cache Type Structure - Type 1 Example
 
-In this example:
+In this Type 1 example:
 
 -  Each processor has private L1 data, L1 intruction and L2 caches. The
    two processors are contained in a cluster which provides an L3 cache.
@@ -11437,7 +11109,8 @@ properties must be provided in the table.
 
 .. list-table:: Cache Type Structure
    :name: cache-type-structure-table
-   :widths: 15 10 10 65
+   :class: longtable
+   :widths: 20 10 10 60
       
    - 
       - **Field**
@@ -11497,7 +11170,7 @@ properties must be provided in the table.
         0x0 - Read allocate |
         0x1 - Write allocate | 
         0x2 or 0x03 indicate Read and Write allocate
-		  
+
         Bits:3:2: Cache type:
         0x0 Data |
         0x1 Instruction |
@@ -11518,12 +11191,13 @@ The cache type structure flags are described in the following table.
 
 .. list-table:: Cache Structure Flags
    :name: cache-structure-flags
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 25 10 10 55
+
    - 
       - **Field**
-      - **Byte Length**
-      - **Byte Offset**
+      - **Bit Length**
+      - **Bit Offset**
       - **Description**
    - 
       - Size property valid
@@ -11590,10 +11264,12 @@ The cache type structure flags are described in the following table.
 
 .. _id-structure-type-2:
 
-ID structure - Type 2
-$$$$$$$$$$$$$$$$$$$$$$
+{Deprecated} ID structure - Type 2
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The ID type structure is described in :ref:`id-type-structure`. The ID
+.. Note:: This section will be deprecated in the next full version of the ACPI Specification (e.g. 6.4).
+
+The ID type structure is described in :numref:`id-type-structure`. The ID
 structure can be used to provide an ID (or vendor specific part number)
 for a particular processor hierarchy node structure. The ID structure is
 optional, and may be used by software to determine special features
@@ -11620,8 +11296,9 @@ applying an appropriate software work around.
 
 .. list-table:: ID Type Structure
    :name: id-type-structure
-   :widths: 15 10 10 65
-      
+   :class: longtable
+   :widths: 20 10 10 60
+
    - 
       - **Field**
       - **Byte Length**

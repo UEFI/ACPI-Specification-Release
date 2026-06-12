@@ -17,14 +17,11 @@ OS must provide that synthesis.
 An ACPI-compatible battery device needs either a Smart Battery subsystem
 interface or a Control Method Battery interface.
 
--  Smart Battery is controlled by the OS directly through the embedded
-   controller (EC). For more information about the embedded controller, see   :ref:`smbus-host-controller-interface-via-embedded-controller`. For additional information about the Smart Battery subsystem interface, see :ref:`smart-battery-subsystems`.
--  Control Method Battery is completely accessed by AML code control
-   methods, allowing the OEM to choose any type of battery and any kind
-   of communication interface supported by ACPI. For more information
-   about the Control Method Battery Interface, see :ref:`control-method-batteries`.
+-  Smart Battery is controlled by the OS directly through the embedded controller (EC). See :numref:`smart-battery-subsystems` and :numref:`smbus-host-controller-interface-via-embedded-controller` for more information. 
+-  Control Method Battery is completely accessed by AML code control methods, allowing the OEM to choose any type of battery and any kind of communication interface supported by ACPI. See :numref:`control-method-batteries` for more information.
 
 This section describes concepts common to all battery types.
+
 
 .. _battery-communications:
 
@@ -44,6 +41,7 @@ run-time, information about how much power the battery is able to
 provide, and what the run-time would be at a predetermined rate of
 consumption.
 
+
 .. _battery-capacity:
 
 Battery Capacity
@@ -55,17 +53,18 @@ during usage, and it also changes depending on the environment.
 Therefore, the OS must use latest full-charged capacity to calculate the
 battery percentage. In addition the battery system must report warning
 and low battery levels at which the user must be notified and the system
-transitioned to a sleeping state. See :ref:`reporting-battery-capacity` for the relation of these five
-values.
+transitioned to a sleeping state. See :numref:`reporting-battery-capacity` 
+for the relation of these five values.
 
 A system may use either rate and capacity [mA/mAh] or power and energy
 [mW/mWh] for the unit of battery information calculation and reporting.
 Mixing [mA] and [mW] is not allowed on a system.
 
-.. figure:: Images/ACPI_Concepts-4.png
+.. figure:: Images/Reporting_battery_capacity.png
    :name: reporting-battery-capacity
    
-   Reporting Battery Capacity
+   **Reporting Battery Capacity**
+
 
 .. _battery-gas-gauge:
 
@@ -75,22 +74,27 @@ Battery Gas Gauge
 At the most basic level, the OS calculates Remaining Battery Percentage
 [%] using the following formula:
 
-.. TODO: Can we convert the following image to a formula?
+.. figure:: Images/Remaining_battery_percentage.png 
+   :name: remaining-battery-percentage-formula
 
-.. figure:: Images/ACPI_Concepts-5.png 
+   **Formula for Remaining Battery Percentage**
 
 Control Method Battery also reports the Present Drain Rate [mA or mW]
 for calculating the remaining battery life. At the most basic level,
 Remaining Battery life is calculated by following formula:
 
-.. TODO: Can we convert the following image to a formula?
+.. figure:: Images/Remaining_battery_life.png
+   :name: present-drain-rate-formula
 
-.. figure:: Images/ACPI_Concepts-6.png
+   **Formula for the Present Drain Rate**
+
+.. *Future task*: see if we can convert the above two images to formulas
 
 Smart Batteries also report the present rate of drain, but since they
 can directly report the estimated run-time, this function should be used
 instead as it can more accurately account for variations specific to the
 battery.
+
 
 .. _low-battery-levels:
 
@@ -107,10 +111,10 @@ battery capacity values based on the OEM-designed levels, but cannot set
 these values lower than the OEM-designed values, as shown in the figure
 below.
 
-.. figure:: Images/ACPI_Concepts-7.png
+.. figure:: Images/Low_battery_and_warning.png
    :name: Low-Battery-and-Warning
 
-   Low Battery and Warning
+   **Low Battery and Warning**
 
 Each Control Method Battery in a system reports the OEM-designed initial
 warning capacity and OEM-designed initial low capacity as well as a flag
@@ -122,7 +126,6 @@ Battery Table described in :ref:`smart-battery-table-sbst` .
 
 The table below describes how these values should be set by the OEM and
 interpreted by the OS.
-
 
 .. list-table:: **Low Battery Levels**
    :name: low-battery-levels-table
@@ -140,11 +143,11 @@ interpreted by the OS.
    - 
       - Critical
       - 
-	    The Critical battery state indicates that all available batteries are discharged and do not appear to be able to supply power to run the system any longer. When this occurs, the OS must attempt to perform an emergency shutdown as described below. 
-		
-	    For a smart battery system, this would typically occur when all batteries reach a capacity of 0, but an OEM may choose to put a larger value in the Smart Battery Table to provide an extra  margin of safely.
-	  
-	    For a Control Method Battery system with multiple batteries, the flag is reported per battery. If any battery in the system is in a critically low state and is still providing power to the system (in other words, the battery is discharging), the system is considered to be in a critical energy state. The \_BST control method is required to return the Critical flag on a discharging battery only when all batteries have reached a critical state; the ACPI system firmware is otherwise required to switch to a non-critical battery.
+        The Critical battery state indicates that all available batteries are discharged and do not appear to be able to supply power to run the system any longer. When this occurs, the OS must attempt to perform an emergency shutdown as described below. 
+
+        For a smart battery system, this would typically occur when all batteries reach a capacity of 0, but an OEM may choose to put a larger value in the Smart Battery Table to provide an extra  margin of safely.
+
+        For a Control Method Battery system with multiple batteries, the flag is reported per battery. If any battery in the system is in a critically low state and is still providing power to the system (in other words, the battery is discharging), the system is considered to be in a critical energy state. The \_BST control method is required to return the Critical flag on a discharging battery only when all batteries have reached a critical state; the ACPI system firmware is otherwise required to switch to a non-critical battery.
 
 
 .. _emergency-shutdown:
@@ -166,6 +169,7 @@ to save even system settings data before shutting down would have to be
 evaluated since reverting to previous settings might be less harmful
 than having the potential to corrupt the settings if power was lost
 halfway through the write operation.
+
 
 .. _battery-calibration:
 

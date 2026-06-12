@@ -15,7 +15,7 @@ or more of the physical power supplies.
 
 .. list-table:: **Power Source Objects**
    :name: power-source-objects
-   :widths: auto
+   :widths: 15 85
 
    *
      - **Object**
@@ -97,18 +97,19 @@ Source device to indicate that OSPM must re-evaluate the \_PIF object.
 .. Code-block::
 
     Package {
-        Power Source State                                  // Integer (DWORD)
-        Maximum Output Power                                // Integer (DWORD)
-        Maximum Input Power                                 // Integer (DWORD)
-        Model Number                                        // String (ASCIIZ)
-        Serial Number                                       // String (ASCIIZ)
-        OEM Information                                     // String (ASCIIZ)
+        Power Source State                      // Integer (DWORD)
+        Maximum Output Power                    // Integer (DWORD)
+        Maximum Input Power                     // Integer (DWORD)
+        Model Number                            // String (ASCIIZ)
+        Serial Number                           // String (ASCIIZ)
+        OEM Information                         // String (ASCIIZ)
     }
 
 
 .. list-table:: **PIF Method Result Codes**
    :name: pif-method-result-codes
-   :widths: auto
+   :class: longtable
+   :widths: 20 20 60
 
    *
      - **Element**
@@ -117,7 +118,10 @@ Source device to indicate that OSPM must re-evaluate the \_PIF object.
    *
      - Power Source State
      - Integer (DWORD)
-     - Bit values that describe the type of this Power Source. These bits are especially useful in server scenarios.  Bit [0] - indicates the power source is a redundant one. If this bit is set, this Power Source device should have a \_PRL object.  Bit [1] - indicates the power source is being shared across multiple machines.  Bit [31:2] - Reserved.
+     - | Bit values that describe the type of this Power Source. These bits are especially useful in server scenarios.
+       | Bit [0] - indicates the power source is a redundant one. If this bit is set, this Power Source device should have a \_PRL object.
+       | Bit [1] - indicates the power source is being shared across multiple machines.
+       | Bit [31:2] - Reserved.
    *
      - Maximum Output Power
      - Integer (DWORD)
@@ -168,11 +172,7 @@ path.
 .. Code-block::
 
     Package {
-        Power source[0], // Reference
-        Power source[1], // Reference
-        
-        Power source[n] // Reference
+        Power source[0],  // Reference
+        Power source[1],  // Reference
+        Power source[n]   // Reference
     }
-
-
-.. <end of file>

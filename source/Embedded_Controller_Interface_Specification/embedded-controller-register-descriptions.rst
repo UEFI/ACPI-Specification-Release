@@ -15,60 +15,75 @@ transferring data between the host CPU and the embedded controller.
 Embedded Controller Status, EC_SC (R)
 #######################################
 
-This is a read-only register that indicates the current status of the
-embedded controller interface.
+This is a read-only register that indicates the current status of the embedded controller interface.
 
-Read only register table
+.. list-table:: **Read Only Register Table**
+   :name: read-only-register-table
+   :widths: auto
 
-+--------+--------+--------+--------+--------+--------+--------+--------+
-| Bit7   | Bit6   | Bit5   | Bit4   | Bit3   | Bit2   | Bit1   | Bit0   |
-+--------+--------+--------+--------+--------+--------+--------+--------+
-| IGN    | SMI_EV | SCI_EV | BURST  | CMD    | IGN    | IBF    | OBF    |
-|        | T      | T      |        |        |        |        |        |
-+--------+--------+--------+--------+--------+--------+--------+--------+
+   - 
+      - Bit7
+      - Bit6
+      - Bit5
+      - Bit4
+      - Bit3
+      - Bit2
+      - Bit1
+      - Bit0
+   - 
+      - IGN
+      - SMI_EVT
+      - SCI_EVT
+      - BURST
+      - CMD
+      - IGN
+      - IBF
+      - OBF
 
 Where:
 
-Register details
+.. list-table:: 
+   :widths: auto
 
-+-----------------------------------+-----------------------------------+
-| IGN:                              | Ignored                           |
-+-----------------------------------+-----------------------------------+
-| SMI_EVT:                          | 1 - Indicates SMI event is        |
-|                                   | pending (requesting SMI query).   |
-+-----------------------------------+-----------------------------------+
-|                                   | 0 - No SMI events are pending.    |
-+-----------------------------------+-----------------------------------+
-| SCI_EVT:                          | 1 - Indicates SCI event is        |
-|                                   | pending (requesting SCI query).   |
-+-----------------------------------+-----------------------------------+
-|                                   | 0 - No SCI events are pending.    |
-+-----------------------------------+-----------------------------------+
-| BURST:                            | 1 - Controller is in burst mode   |
-|                                   | for polled command processing.    |
-+-----------------------------------+-----------------------------------+
-|                                   | 0 - Controller is in normal mode  |
-|                                   | for interrupt-driven command      |
-|                                   | processing.                       |
-+-----------------------------------+-----------------------------------+
-| CMD:                              | 1 - Byte in data register is a    |
-|                                   | command byte (only used by        |
-|                                   | controller).                      |
-+-----------------------------------+-----------------------------------+
-|                                   | 0 - Byte in data register is a    |
-|                                   | data byte (only used by           |
-|                                   | controller).                      |
-+-----------------------------------+-----------------------------------+
-| IBF:                              | 1 - Input buffer is full (data    |
-|                                   | ready for embedded controller).   |
-+-----------------------------------+-----------------------------------+
-|                                   | 0 - Input buffer is empty.        |
-+-----------------------------------+-----------------------------------+
-| OBF:                              | 1 - Output buffer is full (data   |
-|                                   | ready for host).                  |
-+-----------------------------------+-----------------------------------+
-|                                   | 0 - Output buffer is empty.       |
-+-----------------------------------+-----------------------------------+
+   - 
+      - **IGN**
+      - **Ignored**
+   - 
+      - SMI_EVT:
+      - 1 - Indicates SMI event is pending (requesting SMI query).
+   - 
+      -  
+      - 0 - No SMI events are pending.
+   - 
+      - SCI_EVT:
+      - 1 - Indicates SCI event is pending (requesting SCI query).
+   - 
+      -  
+      - 0 - No SCI events are pending.
+   - 
+      - BURST:
+      - 1 - Controller is in burst mode for polled command processing.
+   - 
+      -  
+      - 0 - Controller is in normal mode for interrupt-driven command processing.
+   - 
+      - CMD:
+      - 1 - Byte in data register is a command byte (only used by controller).
+   - 
+      -  
+      - 0 - Byte in data register is a data byte (only used by controller).
+   - 
+      - IBF:
+      - 1 - Input buffer is full (data ready for embedded controller).
+   - 
+      -  
+      - 0 - Input buffer is empty.
+   - 
+      - OBF:
+      - 1 - Output buffer is full (data ready for host).
+   - 
+      -  
+      - 0 - Output buffer is empty.
 
 The Output Buffer Full (OBF) flag is set when the embedded controller
 has written a byte of data into the command or data port but the host
@@ -95,10 +110,7 @@ attention. The embedded controller sets this bit in the status register,
 and generates an SCI to OSPM. OSPM needs this bit to differentiate
 command-complete SCIs from notification SCIs. OSPM uses the query
 command to request the cause of the SCI_EVT and take action. For more
-information, 
-[*See Section*: Embedded Controller Command Set].
-
-.. Text: Reference above, Embedded Controller Command Set is Section 12.3
+information, see :ref:`embedded-controller-command-set`. 
 
 The SMI event (SMI_EVT) flag is set when the embedded controller has
 detected an internal event that requires the system management interrupt
@@ -112,7 +124,8 @@ host. This allows OSPM or system management handler to quickly read and
 write several bytes of data at a time without the overhead of SCIs
 between the commands.
 
-.. _embedded-controller-command-ec_sc-w:
+
+.. _embedded-controller-command-ecsc-w:
 
 Embedded Controller Command, EC_SC (W)
 #########################################
@@ -124,7 +137,8 @@ Writes to this location also cause the command bit to be set in the
 status register. This allows the embedded controller to differentiate
 the start of a command sequence from a data byte write operation.
 
-.. _embedded-controller-data-ec_data-rw:
+
+.. _embedded-controller-data-ecdata-rw:
 
 Embedded Controller Data, EC_DATA (R/W)
 ############################################

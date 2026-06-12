@@ -1,4 +1,3 @@
-
 .. _acpi-embedded-controller-interface-specification:
 
 ACPI Embedded Controller Interface Specification
@@ -43,8 +42,8 @@ This interface does support sharing the ECI with an inter-environment
 interface (such as SMI) and relies on the ACPI-defined "Global Lock"
 protocol. Note, however, that HW-reduced ACPI platforms, which do not
 support the Global Lock, cannot share the EC interface. For information
-about the Global Lock interface, 
-[*See Section*: Global Lock].
+about the Global Lock interface, see :numref:`glk-global-lock`.
+
 Both the shared and private EC interfaces are described in the following
 sections.
 

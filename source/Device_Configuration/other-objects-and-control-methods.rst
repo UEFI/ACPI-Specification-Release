@@ -1,9 +1,14 @@
+.. highlight:: none
+
 .. _other-objects-and-control-methods:
 
 Other Objects and Control Methods
 -------------------------------------------
 
 .. list-table:: **Other Objects and Methods**
+   :name: other-objects-and-methods
+   :class: longtable
+   :widths: 15 85
 
    *
      - Object
@@ -89,12 +94,13 @@ The OSPM performed \_INI object actions based upon the \_STA Present and
 Functional bits are summarized in the table below.
 
 .. list-table:: **OSPM \_INI Object Actions**
-   :widths: 15 15 70
+   :name: ospm-ini-object-actions
+   :widths: 25 25 50
 
    *
-     - \_STA Present Bit
-     - \_STA Functional Bit
-     - Actions
+     - **\_STA Present Bit**
+     - **\_STA Functional Bit**
+     - **Actions**
    *
      - 0
      - 0
@@ -194,7 +200,7 @@ region writes will be ignored and reads will return indeterminate data.)
 
 **Arguments: (2)**
 
-   Arg0 – An Integer containing the Operation Region address space ID and optional supplementary qualifier (See Section 5.5.2.4 and Table 5-160.)
+   Arg0 – An Integer containing the Operation Region address space ID and optional supplementary qualifier (See :numref:`access-to-operation-regions` and :numref:`operation-region-address-space-identifiers`.)
 
    Arg1 - An Integer containing the handler connection code::
 
@@ -255,8 +261,8 @@ in that scope are available for use.
 
       Scope(\_SB.PCI0) {
          OperationRegion(OPR1, PCI_Config, ...)
-         Method(_REG, 2) {...}                     // OSPM executes this when PCIO operation region handler
-                                                   // status changes
+         Method(_REG, 2) {...}        // OSPM executes this when PCIO operation region handler
+                                      // status changes
          Device(PCI1) {
             Method(2) {...}
             Device(ETH0) {
@@ -267,8 +273,8 @@ in that scope are available for use.
             Device(EC0) {
                Name(_HID, EISAID("PNP0C09"))
                OperationRegion(OPR4, EmbeddedControl, ...)
-               Method(_REG, 2) {...}               // OSPM executes this when EC operation region
-                                                   // handler status changes
+               Method(_REG, 2) {...}  // OSPM executes this when EC operation region
+                                      // handler status changes
             }
          }
       }
@@ -358,9 +364,9 @@ number. Other bits are reserved.
 
 .. Code-block::
 
-   Device(ND0) { // this is a node 0
+   Device(ND0) {           // this is a node 0
       Name(_HID, "ACPI0004")
-                                                      // Returns the "Current Resources"
+                           // Returns the "Current Resources"
       Name(_CRS,
          ResourceTemplate() {
             ...
@@ -369,14 +375,14 @@ number. Other bits are reserved.
     Device(PCI0) {
          Name(_HID, EISAID("PNP0A03"))
          Name(_ADR, 0x00000000)
-         Name(_SEG, 0) // The buses below the host bridge belong to PCI segment 0
+         Name(_SEG, 0)     // The buses below the host bridge belong to PCI segment 0
             ...
          Name(_BBN, 0)
          ...
      }
      Device(PCI1) {
          ...
-         Name(_SEG, 0)                                // The buses below the host bridge belong to PCI segment 0
+         Name(_SEG, 0)     // The buses below the host bridge belong to PCI segment 0
          ...
          Name(_BBN, 16)
          ...
@@ -385,7 +391,7 @@ number. Other bits are reserved.
     }
     Device(ND1) { // this is a node 1
       Name(_HID, "ACPI0004")
-                                                      // Returns the "Current Resources"
+                           // Returns the "Current Resources"
       Name(_CRS,
          ResourceTemplate() {
             ...
@@ -394,14 +400,14 @@ number. Other bits are reserved.
      Device(PCI0) {
       Name(_HID, EISAID("PNP0A03"))
       Name(_ADR, 0x00000000)
-      Name(_SEG, 1) // The buses below the host bridge belong to PCI segment 1
+      Name(_SEG, 1)        // The buses below the host bridge belong to PCI segment 1
          ...
       Name(_BBN, 0)
       ...
    }
    Device(PCI1) {
       ...
-      Name(_SEG, 1) // The buses below the host bridge belong to PCI segment 1
+      Name(_SEG, 1)        // The buses below the host bridge belong to PCI segment 1
       ...
       Name(_BBN, 16)
       ...
@@ -534,9 +540,9 @@ that it needs to re-evaluate the \_FIT method.
             Return (FITD)
          }
          ...
-      }                                               // end NVDR
+      }                                  // end NVDR
       ...   
-   }                                                  // end scope \\_SB
+   }                                     // end scope \\_SB
 
  
 .. _nvdimm-label-methods:
@@ -548,7 +554,8 @@ The following table outlines the NVDIMM Label methods that are attached
 to the NVDIMM object.
 
 .. list-table:: **NVDIMM Label Methods**
-   :widths: auto
+   :name: nvdimm-label-methods-table
+   :widths: 15 85
 
    *
      - Object
@@ -595,7 +602,9 @@ for the requested device.
 
 
 .. list-table:: **\_LSI Return Package Values**
-   :widths: auto
+   :name: lsi-return-package-values
+   :class: longtable
+   :widths: 15 15 70
 
    *
      - Field
@@ -604,7 +613,9 @@ for the requested device.
    *
      - Status
      - Integer (DWORD)
-     - Indicates the status of the \_LSI request. 0x00000000 - Success - Returned package is valid 0x00000001 - Failure - The rest of the returned package is not valid
+     - | Indicates the status of the \_LSI request. 
+       | 0x00000000 - Success - Returned package is valid 
+       | 0x00000001 - Failure - The rest of the returned package is not valid
    *
      - SizeOfLabelStorageAre a
      - Integer (DWORD)
@@ -612,8 +623,10 @@ for the requested device.
    *
      - MaxTransferLength
      - Integer (DWORD)
-     - Maximum amount of data in bytes supported by a single call to the \_LSR and \_LSW methods. This is the minimum of the platform supported transfer size and the transfer size supported by the NVDIMM.  0x00000000 - the NVDIMM does not support label storage.  A non-zero value - the NVDIMM supports label storage.
-	 
+     - | Maximum amount of data in bytes supported by a single call to the \_LSR and \_LSW methods. This is the minimum of the platform supported transfer size and the transfer size supported by the NVDIMM.
+       | 0x00000000 - the NVDIMM does not support label storage.  
+       | A non-zero value - the NVDIMM supports label storage.
+
 
 .. _lsr-label-storage-read:
 
@@ -625,13 +638,12 @@ starting at the specified offset.
 
 **Arguments:**
 
-      Arg0 - Offset (Integer(DWORD) the byte offset in the Label Storage Area to start reading from
-      Arg1 - TransferLength (Integer(DWORD) the number of bytes to transfer from the Label Storage Area. A TransferLength of 0 reads no data. 
+   Arg0 - Offset (Integer(DWORD) the byte offset in the Label Storage Area to start reading from
+   Arg1 - TransferLength (Integer(DWORD) the number of bytes to transfer from the Label Storage Area. A TransferLength of 0 reads no data. 
 
 **Return Value:**
 
-   A **Package** containing label data from the Label Storage Area as described
-   below
+   A Package containing label data from the Label Storage Area as described below
 
 **Return Value Information:**
 
@@ -640,13 +652,15 @@ starting at the specified offset.
 .. Code-block::
 
    Package {
-      Status // Integer (DWORD)
-      LabelData // Buffer
+      Status       // Integer (DWORD)
+      LabelData    // Buffer
    }
 
 
 .. list-table:: **\_LSR Return Package Values**
-   :widths: auto
+   :name: lsr-return-package-values
+   :class: longtable
+   :widths: 12 13 75
 
    *
      - Field
@@ -655,12 +669,20 @@ starting at the specified offset.
    *
      - Status
      - Integer (DWORD)
-     - Indicates the status of the \_LSR request. 0x00000000 - Success 0x00000001 - Failure 0x00000002 - Invalid Input Parameters -Offset > SizeOfLabelStorageA rea reported with \_LSI -Offset + TransferLength > SizeOfLabelStorageA rea reported with \_LSI -TransferLength > MaxTransferLength reported with \_LSI 0x00000003 - Label Storage Area is locked and cannot be accessed 0x00000004 - HW failure prevented data from being read Note: Any other non-zero values reflect a failure
+     - | Indicates the status of the \_LSR request:
+       | 0x00000000 - Success 
+       | 0x00000001 - Failure 
+       | 0x00000002 - Invalid Input Parameters 
+       |   - Offset > SizeOfLabelStorageArea reported with \_LSI 
+       |   - Offset + TransferLength > SizeOfLabelStorageArea reported with \_LSI 
+       |   - TransferLength > MaxTransferLength reported with \_LSI 
+       | 0x00000003 - Label Storage Area is locked and cannot be accessed 
+       | 0x00000004 - HW failure prevented data from being read 
+       | Note: Any other non-zero values reflect a failure.
    *
      - LabelData
      - Buffer
      - Contains the returned label storage data. The size of the output is equal to TransferLength if Status is Success; otherwise, the contents of the output buffer shall be 0. The format of the Label Storage Area data is defined in UEFI.
-	 
 
 .. _lsw-label-storage-write:
 
@@ -670,29 +692,26 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$
 This optional object writes label data to the Label Storage Area
 starting at the specified offset.
 
-**Arguments:**
+**Arguments**:
 
-   -  Arg0 - Offset (Integer(DWORD) the byte offset in the Label Storage
-      Area to which the Label Data is to be written to the target NVDIMM
-   -  Arg1 - TransferLength (Integer(DWORD) the number of bytes to transfer
-      to the Label Storage Area. A TransferLength of 0 writes no data.
-   -  Arg2 - LabelData (Buffer) the label data to write in to the Label
-      Storage Area. The size of the LabelData is as indicated by
-      TransferLength field above. The format of the Label Storage Area data
-      is defined in UEFI.
+   -  Arg0 - Offset (Integer(DWORD) the byte offset in the Label Storage Area to which the Label Data is to be written to the target NVDIMM
+   -  Arg1 - TransferLength (Integer(DWORD) the number of bytes to transfer to the Label Storage Area. A TransferLength of 0 writes no data.
+   -  Arg2 - LabelData (Buffer) the label data to write in to the Label Storage Area. The size of the LabelData is as indicated by   TransferLength field above. The format of the Label Storage Area data is defined in UEFI.
 
-**Return Value:**
+**Return Value**:
 
-  An Integer (DWORD) containing the status of the \_LSW as follows::
+An Integer (DWORD) containing the status of the \_LSW as follows:
 
-      0x00000000 - Success
-      0x00000001 - Failure
-      0x00000002 - Invalid Input Parameters
-         Offset > SizeOfLabelStorageArea reported with \_LSI
-         Offset + TransferLength > SizeOfLabelStorageArea reported with \_LSI
-         TransferLength > MaxTransferLength reported with \_LSI
-      0x00000003 - Label Storage Area is locked and cannot be accessed
-      0x00000004 - HW failure prevented data from being written
-      Note: Any other non-zero values indicate a failure. 
-	  
-.. <end of file>
+- 0x00000000 - Success
+- 0x00000001 - Failure
+- 0x00000002 - Invalid Input Parameters: 
+
+  - Offset > SizeOfLabelStorageArea reported with \_LSI
+  - Offset + TransferLength > SizeOfLabelStorageArea reported with \_LSI
+  - TransferLength > MaxTransferLength reported with \_LSI
+
+- 0x00000003 - Label Storage Area is locked and cannot be accessed
+- 0x00000004 - HW failure prevented data from being written
+
+Note: Any other non-zero values indicate a failure. 
+

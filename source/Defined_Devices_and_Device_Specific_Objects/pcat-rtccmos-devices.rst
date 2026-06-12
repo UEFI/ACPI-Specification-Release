@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _pcat-rtccmos-devices:
 
 PC/AT RTC/CMOS Devices
@@ -66,8 +68,8 @@ The Intel PIIX4 contains an RTC/CMOS device that is compatible with the
 one in the PC/AT. But it contains 256 bytes of non-volatile RAM. The
 first 64 bytes are accessed via the same mechanism as the 64 bytes in
 the PC/AT. The upper 192 bytes are accessed through an interface that is
-only used on Intel chips. (See 82371AB PCI-TO-ISA / IDEXCELERATOR
-(PIIX4) for details.)
+only used on Intel chips. 
+(See the `Intel® 82371AB PIIX4 specification <https://www.intel.com/Assets/PDF/specupdate/297738.pdf>`_ for details.)
 
 Any platform containing this device or one that is compatible with it
 may use the PNP ID PNP0B01. This will allow an ACPI-compatible OS to

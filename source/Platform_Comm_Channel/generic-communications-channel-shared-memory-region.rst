@@ -5,7 +5,7 @@ Generic Communications Channel Shared Memory Region
 
 .. list-table:: Generic Communications Channel Shared Memory Region
    :name: generic-communications-channel-shared-memory-region-table
-   :widths: auto
+   :widths: 15 10 10 65
 
    *
      - **Field**
@@ -45,7 +45,7 @@ for populating this field before each command invocation.
 
 .. list-table:: Generic Communications Channel Command Field
    :name: generic-communications-channel-command-field-table
-   :widths: auto
+   :widths: 15 10 10 65
 
    *
      - **Field**
@@ -66,7 +66,7 @@ for populating this field before each command invocation.
      - Notify on completion
      - 1
      - 15
-     - If set, the platform should generate a Doorbell interrupt at the completion of this command. The interrupt is an SCI for a Type 0 subspace structure, or as described by the Doorbell Interrupt field for Type 1 and Type 2 subspace structures.    If the Doorbell bit is not set in the PCC global flags, this bit must be cleared.
+     - If set, the platform should generate a Doorbell interrupt at the completion of this command. The interrupt is an SCI for a Type 0 subspace structure, or as described by the Doorbell Interrupt field for Type 1 and Type 2 subspace structures. If the Doorbell bit is not set in the PCC global flags, this bit must be cleared.
 
 
 .. _generic-communications-channel-status-field:
@@ -76,7 +76,7 @@ Generic Communications Channel Status Field
 
 .. list-table:: Generic Communications Channel Status Field
    :name: generic-communications-channel-status-field-table
-   :widths: auto
+   :widths: 20 10 10 60
 
    *
      - **Field**
@@ -108,7 +108,7 @@ Generic Communications Channel Status Field
      - 12
      - 4
      - Reserved.
-	 
+
 .. Note:: OSPM (either in an Interrupt handler or via polling) is required to
    detect that the Command Complete bit has been set and to clear it
    before issuing another command. While waiting for this bit to be set,

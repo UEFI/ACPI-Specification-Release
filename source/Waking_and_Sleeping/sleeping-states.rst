@@ -6,9 +6,9 @@ Sleeping States
 The illustration below shows the transitions between the working state,
 the sleeping states, and the Soft Off state.
 
-.. _example-sleeping-states:
-
-.. figure:: Waking_and_Sleeping-2.png 
+.. figure:: Waking_and_Sleeping-2.png
+   :name: example-sleeping-states
+   :scale: 75 %
 
    **Example Sleeping States**
 

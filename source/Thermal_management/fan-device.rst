@@ -13,7 +13,7 @@ run full speed).
 
 ACPI 4.0 defines additional fan device interface objects enabling OSPM
 to perform more robust active cooling thermal control. These objects are
-summarized [*See Table*: Fan Specific Objects, below]. OSPM requires that all of
+summarized (see :numref:`fan-specific-objects` below). OSPM requires that all of
 the objects listed in the table below be defined under a fan device
 to enable advanced active cooling control. The absence of any of these
 objects causes OSPM to perform ACPI 1.0 style simple fan control .
@@ -81,7 +81,8 @@ information.
 
 .. list-table:: **FIF Package Details**
    :name: fif-package-details
-   :widths: auto
+   :class: longtable
+   :widths: 15 15 70
 
 
    *
@@ -160,27 +161,27 @@ entries as necessary to enable OSPM to achieve optimal results.
 .. Code-block:: 
 
     Package {
-        Revision,                           // Integer - Current revision is: 0
-        FanPState[0],                       // Package
+        Revision,             // Integer - Current revision is: 0
+        FanPState[0],         // Package
         ....
-        FanPState[n]                        // Package
+        FanPState[n]          // Package
     }
 
 Each FanPState sub-Package contains the elements described below::
 
-    Package ()                              // Fan P-State
+    Package ()                // Fan P-State
     {
-        Control,                            // Integer DWORD
-        TripPoint,                          // Integer DWORD
-        Speed,                              // Integer DWORD
-        NoiseLevel,                         // Integer DWORD
-        Power                               // Integer DWORD
+        Control,              // Integer DWORD
+        TripPoint,            // Integer DWORD
+        Speed,                // Integer DWORD
+        NoiseLevel,           // Integer DWORD
+        Power                 // Integer DWORD
     }
-
 
 .. list-table:: **FPS FanPstate Package Details**
    :name: fps-fanpstate-package-details
-   :widths: auto
+   :class: longtable
+   :widths: 20 20 60
 
    *
      - **Field**
@@ -206,7 +207,7 @@ Each FanPState sub-Package contains the elements described below::
      - Power
      - Integer (DWORD)
      - This optional field indicates the power consumption (in milliwatts) of the fan in this performance state. For example, if the fan consumes .5W in this performance state, the value of this field would be 500. A value of 0xFFFFFFFF indicates that this field is not populated.
-	 
+
 
 .. _fsl-fan-set-level:
 
@@ -257,15 +258,15 @@ _FST evaluation returns a package of the following format:
 .. Code-block::
 
     Package (){
-        Revision,                           // Integer
-        Control,                            // Integer DWORD
-        Speed                               // Integer DWORD
+        Revision,             // Integer
+        Control,              // Integer DWORD
+        Speed                 // Integer DWORD
     }
-
 
 .. list-table:: **FST Package Details**
    :name: fst-package-details
-   :widths: auto
+   :class: longtable
+   :widths: 20 20 60
 
    *
      - **Field**
@@ -283,6 +284,3 @@ _FST evaluation returns a package of the following format:
      - Speed
      - Integer (DWORD)
      - The current fan speed in revolutions per minute at which the fan is rotating. A value of 0xFFFFFFFF indicates that the fan does not support speed reporting.
-
-
-.. <end of file>

@@ -1,20 +1,24 @@
+.. sectnum:: 
+   :prefix: A-
+   :start: 11
+
 .. _storage-device-class:
 
 Storage Device Class
----------------------
+---------------------------
 
 The requirements expressed in this section apply to ATA hard disks,
 floppy disks, ATAPI and SCSI CD-ROMs, and the IDE channel.
 
+.. _storage-device-power-state-definitions:
 
 Storage Device Power State Definitions
-#######################################
+########################################
 
-Hard Disk, CD-ROM and IDE/ATAPI Removable Storage Devices
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+**Table A-22: Hard Disk, CD-ROM and IDE/ATAPI Removable Storage Devices Power State Definitions**
 
 .. list-table::
-   :widths: auto
+   :widths: 15 15 70
   
    *
      - **State**
@@ -37,11 +41,10 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - Required
      - Drive controller (for example, interface and control electronics) is not functional; context is lost.  Interface mode (for example, communications timings) is not preserved.  Drive motor (for example, spindle) is stopped.  Laser (if any) is off.  Power consumption in D3 is no more than 10% of power consumed in D0.  Note: For ATA devices, this state is invoked by the "sleep" command.
 
-Floppy Disk Devices
-$$$$$$$$$$$$$$$$$$$$
+**Table A-23: Floppy Disk Devices Power State Definitions**
 
 .. list-table::
-   :widths: auto
+   :widths: 15 15 70
    
    *
      - State
@@ -64,11 +67,10 @@ $$$$$$$$$$$$$$$$$$$$
      - Required
      - Drive controller (for example, interface and control electronics) is not functional; context is lost.  Drive motor (for example, spindle) is stopped.
 
-IDE Channel Devices
-$$$$$$$$$$$$$$$$$$$$
+**Table A-24: IDE Channel Devices Power State Definitions**
 
 .. list-table::
-   :widths: auto
+   :widths: 15 15 70
    
    *
      - State
@@ -92,14 +94,15 @@ $$$$$$$$$$$$$$$$$$$$
      - Adapter is non-functional.  Adapter interface mode (for example, communications timings) is not preserved.  Power to the bus (and all devices connected to it) may be off.
 
 
-Storage Device Power Management Policy
-#######################################
+.. _storage-device-power-management-policy:
 
-Hard Disk, Floppy Disk, CD-ROM and IDE/ATAPI Removable Storage Devices
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+Storage Device Power Management Policy
+########################################
+
+**Table A-25: Hard Disk, Floppy Disk, CD-ROM and IDE/ATAPI Removable Storage Devices Power Management Policy**
 
 .. list-table::
-   :widths: auto
+   :widths: 15 15 70
 
    *
      - Present State
@@ -118,21 +121,18 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - D3
      - Device inactivity (no high-priority I/O) for a period of time (T2=>T1).  System enters sleeping state.
    *
-     - D1\*
+     - D1 (if supported)
      - D0
      - Device usage (High-priority I/O).
-
-\* *If supported*.
 
 .. Note:: For ATA, the D3-to-D0 transition requires a reset of the IDE
    channel. This means that both devices on a channel must be placed
    into D3 at the same time.
 
-IDE Channel Devices
-$$$$$$$$$$$$$$$$$$$$
+**Table A-26: IDE Channel Devices Power Management Policy**
 
 .. list-table::
-   :widths: auto
+   :widths: 15 15 70
    
    *
      - **Present State**
@@ -165,5 +165,3 @@ state is optional.
 
 A floppy disk and IDE channel device conforming to this specification
 must support the D0 and D3 states.
-
-.. <end of file>

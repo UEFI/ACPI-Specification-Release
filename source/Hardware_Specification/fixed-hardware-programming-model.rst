@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _fixed-hardware-programming-model:
 
 Fixed Hardware Programming Model

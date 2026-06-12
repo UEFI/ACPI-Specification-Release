@@ -1,4 +1,6 @@
-﻿.. _definition-block-encoding:
+﻿.. highlight:: none
+
+.. _definition-block-encoding:
 
 Definition Block Encoding
 -----------------------------------
@@ -27,8 +29,8 @@ implicit or explicit length in the stream. All explicit length
 declarations take the form shown below, where PkgLength is the length of
 the inclusive length of the data for the operation.
 
-.. figure:: Images/ACPI_Software_Programming_Model-16.png
-   :name: aml-encoding-1
+.. figure:: Images/AML_encoding.PNG
+   :name: aml-encoding-figure
 
    AML Encoding
 

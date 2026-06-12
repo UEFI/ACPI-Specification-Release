@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _thermal-zone-examples:
 
 Thermal Zone Examples

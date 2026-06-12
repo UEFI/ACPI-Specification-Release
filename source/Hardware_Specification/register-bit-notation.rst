@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _register-bit-notation:
 
 Register Bit Notation

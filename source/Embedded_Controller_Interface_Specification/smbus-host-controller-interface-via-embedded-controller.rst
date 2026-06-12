@@ -52,10 +52,10 @@ register. This register is always written with the error code before
 clearing the protocol register. The SMB-HC query event (that is, an
 SMB-HC interrupt) is raised after the clearing of the protocol register.
 
-.. Note:: OSPM must ensure the ALRM bit is cleared after it has been serviced
-   by writing '00' to the SMB_STS register.
+.. Note:: OSPM must ensure the ALRM bit is cleared after it has been serviced by writing '00' to the SMB_STS register.
 
-.. list-table:: 
+.. list-table:: **Status Register, SMB_STS**
+   :name: status-register-smb-sts
    :widths: auto
 
    *
@@ -76,10 +76,10 @@ SMB-HC interrupt) is raised after the clearing of the protocol register.
      - STATUS
      -
      -
-	 
+
 Where:
 
-.. list-table::
+.. list-table:: 
    :widths: auto
 
    *
@@ -94,11 +94,12 @@ Where:
    *
      - STATUS:
      - Indicates SMBus communication status for one of the reasons listed in the following table.
-	 
+
 
 .. list-table:: **SMBus Status Codes**
    :name: smbus-status-codes
-   :widths: auto
+   :class: longtable
+   :widths: 15 20 65
 
    *
      - **Status Code**
@@ -166,8 +167,8 @@ indicates that PEC format should be used for the specified protocol, and
 a value of 0 (zero) indicates the standard (non-PEC) format should be
 used.
 
-
-.. list-table:: 
+.. list-table:: **Protocol Register, SMB_PRTCL**
+   :name: protocol-register-smb-prtcl-table
    :widths: auto
 
    *
@@ -179,8 +180,7 @@ used.
 
 Where the PROTOCOL values are as follows: 
 
-.. list-table:: **Protocol Register Values**
-   :name: protocol-register-values
+.. list-table:: 
    :widths: auto
    
    *
@@ -249,7 +249,8 @@ This register contains the 7-bit address to be generated on the SMBus.
 This is the first byte to be sent on the SMBus for all of the different
 protocols.
 
-.. list-table:: 
+.. list-table:: **Address Register, SMB_ADDR**
+   :name: address-register-smb-addr-table
    :widths: auto
 
    *
@@ -258,12 +259,11 @@ protocols.
    *
      - ADDRESS (A6:A0)
      - RES
-	 
 
 Where:
 
 .. list-table::
-   :widths: auto
+   :widths: 15 85
    
    *
      - RES:
@@ -285,7 +285,8 @@ and block write. It is not used for the quick commands or the receive
 byte protocol, and as such, its value is a "don't care" for those
 commands.
 
-.. list-table:: 
+.. list-table:: **Command Register, SMB_CMD**
+   :name: command-regisgter-smb-cmd-table
    :widths: auto
 
    *
@@ -312,7 +313,8 @@ received in any of the different protocols that can be run on the SMBus.
 The SMB_DATA[i] registers are defined on a per-protocol basis and, as
 such, provide efficient use of register space.
 
-.. list-table:: 
+.. list-table:: **Data Register Array, SMB_DATA[i], i=0-31**
+   :name: data-register-array-smb-data-i-0-31
    :widths: auto
 
    *
@@ -338,7 +340,8 @@ This register contains the number of bytes of data present in the
 SMB_DATA[i] registers preceding any write block and following any read
 block transaction. The data size is defined on a per protocol basis.
 
-.. list-table:: 
+.. list-table:: **Block Count Register, SMB_BCNT**
+   :name: block-count-register-smb-bcnt
    :widths: auto
 
    *
@@ -347,7 +350,7 @@ block transaction. The data size is defined on a per protocol basis.
    *
      - RES
      - BCNT
-	 
+
 
 .. _alarm-address-register-smb_alrm_addr:
 
@@ -362,7 +365,8 @@ alarm message is contained in the SMB_ALRM_DATAx registers. Once an
 alarm message has been received, the SMB-HC will not receive additional
 alarm messages until the ALRM status bit is cleared.
 
-.. list-table:: 
+.. list-table:: **Alarm Address Register, SMB_ALRM_ADDR**
+   :name: alarm-address-register-smb-alrm-addr-table
    :widths: auto
 
    *
@@ -371,7 +375,6 @@ alarm messages until the ALRM status bit is cleared.
    *
      - ADDRESS (A6:A0)
      - RES
-	 
 
 Where:
 
@@ -384,8 +387,7 @@ Where:
    *
      - ADDRESS:
      - Slave address (A6:A0) of the SMBus device that initiated the SMBus alarm message.
-	 
-	 
+
 
 .. _alarm-data-registers-smb_alrm_data0-smb_alrm_data1:
 
@@ -399,7 +401,8 @@ the alarm message, such that OSPM can take actions. Once an alarm
 message has been received, the SMB-HC will not receive additional alarm
 messages until the ALRM status bit is cleared.
 
-.. list-table:: 
+.. list-table:: **Alarm Data Registers, SMB_ALRM_DATA[0], SMB_ALRM_DATA[1]**
+   :name: alarm-data-registers-smb-alrm-data-0-smb-alrm-data-1
    :widths: auto
 
    *
@@ -461,8 +464,8 @@ $$$$$$$$$$$$$
    *
      - SMB_PRTCL:
      - 0x00 to indicate command completion.
-	 
-	 
+
+
 Read Quick
 $$$$$$$$$$$$$
 
@@ -592,7 +595,6 @@ $$$$$$$$$$$
      - SMB_PRTCL:
      - 0x00 to indicate command completion.
 
- 
 
 .. _read-byte:
 
@@ -886,8 +888,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 SMBus Register Set
 $$$$$$$$$$$$$$$$$$$
 
-The register set for the SMB-HC has the following format. All registers
-are 8 bit.
+The register set for the SMB-HC has the following format. All registers are 8 bit.
 
 .. list-table:: **SMB EC Interface**
    :name: smb-ec-interface
@@ -1057,6 +1058,3 @@ are 8 bit.
      - BASE+39
      - SMB_ALRM_DATA[1]
      - Alarm data register one
-	 
-	 
-.. <end of file>

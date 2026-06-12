@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _acpi-namespace:
 
 ACPI Namespace
@@ -95,9 +97,9 @@ directories followed by a final filename.
 The figure below shows a sample of the ACPI namespace after a
 Differentiated Definition Block has been loaded.
 
-.. _example-acpi-namespace:
-
-.. figure:: Images/ACPI_Software_Programming_Model-15.png
+.. figure:: Images/Example_ACPI_namespace.PNG
+   :name: example-acpi-namespace
+   :scale: 80 %
 
    Example ACPI NameSpace
 
@@ -121,7 +123,7 @@ Predefined Root Namespaces
 
 The following namespaces are defined under the namespace root.
 
-.. list-table:: Namespaces Defined Under the Namespace Root
+.. list-table:: **Namespaces Defined Under the Namespace Root**
    :name: namespaces-defined-under-the-namespace-root
    :widths: 25 75
          

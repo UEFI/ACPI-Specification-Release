@@ -1,7 +1,11 @@
+.. sectnum:: 
+   :prefix: A-
+   :start: 6
+
 .. _display-device-class:
 
 Display Device Class
----------------------
+--------------------------
 
 The requirements expressed in this section apply to all devices engaged
 in the display of program content, which includes full screen display
@@ -24,11 +28,12 @@ user notice of system idle by going black.
 Display Device Power State Definitions
 #######################################
 
-CRT Monitors
-$$$$$$$$$$$$$$
+.. _crt-monitors-power-state-definitions:
+
+**Table A-7: CRT Monitors Power State Definitions**
 
 .. list-table:: 
-   :widths: auto
+   :widths: 10 15 75
 
    *
      - **State**
@@ -60,11 +65,12 @@ and more effective methods of transitioning the CRT if they are
 available and known to the controller. DPMS is not recommended as
 solution for new display devices in the future.
 
-Internal Flat Panel Displays
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+.. _internal-flat-panel-displays-power-state-definitions:
+
+**Table A-8: Internal Flat Panel Displays Power State Definitions**
 
 .. list-table:: 
-   :widths: auto
+   :widths: 10 15 75
 
    *
      - **State**
@@ -102,11 +108,13 @@ brightness control that is used while in the D0 state.
 The 500 milliseconds is only to allow some existing hardware to function
 . The target for new devices should be 100 milliseconds.
 
-External Digital Displays
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+.. _external-digital-displays-power-state-definitions:
+
+**Table A-9: External Digital Displays Power State Definitions**
 
 .. list-table::
-   :widths: auto
+   :widths: 10 15 75
 
    *
      - **State**
@@ -115,28 +123,28 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$
    *
      - D0
      - Required
-     - This state is equivalent to the "On" state for a DPMS device, but is signaled to the display by the correct application of power and/or controller specific signaling.  Display is fully on  Video image is active
+     - This state is equivalent to the "On" state for a DPMS device, but is signaled to the display by the correct application of power and/or controller specific signaling. Display is fully on. Video image is active.
    *
      - D1
      - Optional
-     - This state is not required to be physically different than a D3 state if the device is able to meet the resume requirement and the driver is able to restore state. It is signaled by the removal of display output and time expiring. The physical state entered is no different than D2.  Display retains internal state but may be conserving energy  Video image is blank  Latency to return to D0 must be less than 250 milliseconds
+     - This state is not required to be physically different than a D3 state if the device is able to meet the resume requirement and the driver is able to restore state. It is signaled by the removal of display output and time expiring. The physical state entered is no different than D2.  Display retains internal state but may be conserving energy  Video image is blank  Latency to return to D0 must be less than 250 milliseconds\*.
    *
      - D2
      - Optional
-     - This state is not required to be physically different than a D3 state if the device is able to meet the resume requirement and the driver is able to restore state. It is signaled by the removal of display output and time expiring The physical state entered is no different than D1.  Display retains state but is conserving energy  Video image is blank  Latency to return to D0 is less than 250 milliseconds
+     - This state is not required to be physically different than a D3 state if the device is able to meet the resume requirement and the driver is able to restore state. It is signaled by the removal of display output and time expiring The physical state entered is no different than D1. Display retains state but is conserving energy. Video image is blank. Latency to return to D0 is less than 250 milliseconds\*.
    *
      - D3
      - Required
-     - This state is equivalent to the "Off" state defined in the VESA DPMS specification. It is signaled by the removal of display output and time expiring  Display is non-functional  Video image is blank  Latency to return to D0 is less than 250 milliseconds
+     - This state is equivalent to the "Off" state defined in the VESA DPMS specification. It is signaled by the removal of display output and time expiring. Display is non-functional. Video image is blank. Latency to return to D0 is less than 250 milliseconds\*.
 
-Although 250 milliseconds is shown here because not all devices in this
-group are fast now, the target resume time for a new device should be 100 milliseconds.
+.. Note:: \* Although a latency of 250 milliseconds is shown here, because not all devices in this group are faster, the target resume time for a new device should be less than 100 milliseconds.
 
-Standard TV Devices and Analog HDTVs
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+.. _standard-tv-devices-and-analong-hdtvs-power-state-definitions:
+
+**Table A-10: Standard TV Devices and Analog HDTVs Power State Definitions**
 
 .. list-table:: 
-   :widths: auto
+   :widths: 10 15 75
    
    *
      - **State**
@@ -159,17 +167,19 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - Required
      - This state is not equivalent to the "Off" state defined in the VESA DPMS specification because not power is actually saved.  Video image is blank  Latency to return to D0 is less than 100 milliseconds
 
-Other (new) Full Screen Display Devices
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-Some devices not specifically defined here already exist, such as
+.. _other-new-full-screen-display-devices:
+
+**Table A-11: Other (new) Full Screen Display Devices Power State Definitions**
+
+Some devices not specifically defined above already exist, such as
 projectors that emulate CRTs or HDTVs. Others may be coming. It is
 important for any device used for full screen display to support power
 transitions and power management states, but the primary requirement for
 the method should be low overhead.
 
 .. list-table::
-   :widths: auto
+   :widths: 10 15 75
    
    *
      - State
@@ -192,15 +202,15 @@ the method should be low overhead.
      - Required
      - This state is equivalent to the "Off" state defined in the VESA DPMS specification. It is signaled by the removal of display output and/or device specific methods known to the controller.  Display is non-functional  Video image is blank  Latency to return to D0 is less than 250 milliseconds
 
-Although 250 milliseconds is shown here because not all devices in this
-group are fast now, the target resume for a new device should be 100
-milliseconds.
+.. Note:: \* Although a latency of 250 milliseconds is shown here, because not all devices in this group are faster, the target resume time for a new device should be less than 100 milliseconds.
 
-Video Controllers (Graphics Adapters)
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+.. _video-controllers-power-state-definitions:
+
+**Table A-12: Video Controllers (Graphics Adapters) Power State Definitions**
 
 .. list-table:: 
-   :widths: auto
+   :widths: 10 15 75
    
    *
      - State
@@ -223,6 +233,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
      - Required
      - Back-end is off  Video controller context is lost (power removed)  Video memory contents is lost (power removed)  Latency to return to D0 is less than 200 milliseconds
 
+
 Display Codecs
 $$$$$$$$$$$$$$$$
 
@@ -235,11 +246,15 @@ either be safely powered down when its display is powered down or it may
 require power as long as the adapter receives power.
 
 
+.. _display-device-power-management-policy:
+
 Display Device Power Management Policy
 ########################################
 
+**Table A-13: Display Device Power Management Policy**
+
 .. list-table:: 
-   :widths: auto
+   :widths: 10 10 80
    
    *
      - **Present State**
@@ -391,4 +406,3 @@ arise.
 Once again, the latency on transitions and the power saved by specific
 states have to be made available to the OSPM in order to use these
 options effectively.
-

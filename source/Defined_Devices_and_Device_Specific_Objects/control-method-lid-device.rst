@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _control-method-lid-device:
 
 Control Method Lid Device
@@ -18,7 +20,8 @@ The Plug and Play ID of an ACPI control method lid device is PNP0C0D.
 
 
 .. list-table:: **Control Method Lid Device**
-   :widths: auto
+   :name: control-method-lid-device-definition
+   :widths: 10 40
 
    *
      - **Object**

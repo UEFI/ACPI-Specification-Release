@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _control-methods-and-the-acpi-source-language-asl:
 
 Control Methods and the ACPI Source Language (ASL)
@@ -13,14 +15,14 @@ statements, see :ref:`asl-reference`.
 .. code-block-asl:: 
 
     DefinitionBlock (
-     "forbook.aml", // Output Filename
-     "DSDT", // Signature
-     0x02, // DSDT Compliance Revision
-     "OEM", // OEMID
-     "forbook", // TABLE ID
-     0x1000 // OEM Revision
+     "forbook.aml",                    // Output Filename
+     "DSDT",                           // Signature
+     0x02,                             // DSDT Compliance Revision
+     "OEM",                            // OEMID
+     "forbook",                        // TABLE ID
+     0x1000                            // OEM Revision
     )
-    { // start of definition block
+    {                                  // start of definition block
          OperationRegion(\GIO, SystemIO, 0x125, 0x1)
          Field(\GIO, ByteAcc, NoLock, Preserve)
          {
@@ -35,23 +37,23 @@ statements, see :ref:`asl-reference`.
                  { // start of pwr
                      Method (_ON)
                      {
-                         CT01 = Ones // assert power
-                         Sleep (30) // wait 30ms
+                         CT01 = Ones   // assert power
+                         Sleep (30)    // wait 30ms
                      }
 
                      Method (_OFF)
                      {
-                         CT01 = Zero // assert reset#
+                         CT01 = Zero   // assert reset#
                      }
 
                      Method (_STA)
                      {
                          Return (CT01)
                      }
-                 } // end of power
-             } // end of device
-         } // end of scope
-    } // end of definition block
+                 }                     // end of power
+             }                         // end of device
+         }                             // end of scope
+    }                                  // end of definition block
  
 
 .. _asl-statements:
@@ -205,15 +207,15 @@ of the scope of the method are static. For example:
 
     Scope (\XYZ)
     {
-        Name (BAR, 5) // Creates \\XYZ.BAR
+        Name (BAR, 5)            // Creates \\XYZ.BAR
         Method (FOO, 1)
-        {
-            CREG = BAR // same effect as CREG = \XYZ.BAR
-            Name (BAR, 7) // Creates \\XYZ.FOO.BAR
-            DREG = BAR // same effect as DREG = \XYZ.FOO.BAR
-            Name (\XYZ.FOOB, 3) // Creates \\XYZ.FOOB
-        } // end method
-    } // end scope
+        { 
+            CREG = BAR           // same effect as CREG = \XYZ.BAR
+            Name (BAR, 7)        // Creates \\XYZ.FOO.BAR
+            DREG = BAR           // same effect as DREG = \XYZ.FOO.BAR
+            Name (\XYZ.FOOB, 3)  // Creates \\XYZ.FOOB
+        }                        // end method
+    }                            // end scope
  
 
 The object \\XYZ.BAR is a static object created when the table that
@@ -396,6 +398,7 @@ is the offset of the BAR within the configuration space of the device.
 This would be an example of an operation region that uses the first BAR
 in the device.
 
+
 .. _pci-header-types-and-pci-bar-target-operation-regions:
 
 PCI Header Types and PCI BAR Target Operation Regions
@@ -405,6 +408,7 @@ PCI BAR Target operation regions may only be declared in the scope of
 PCI devices that have a PCI Header Type of 0. PCI devices with other
 header types are bridges. The control of PCI bridges is beyond the scope
 of ASL.
+
 
 .. _declaring-ipmi-operation-regions:
 
@@ -449,10 +453,10 @@ the other address space types.
 The syntax for the OperationRegion term (from :ref:`operationregion-declare-operation-region` ) is described below::
 
   OperationRegion (
-    RegionName, // NameString
-    RegionSpace, // RegionSpaceKeyword
-    Offset, // TermArg=>Integer
-    Length // TermArg=>Integer
+    RegionName,   // NameString
+    RegionSpace,  // RegionSpaceKeyword
+    Offset,       // TermArg=>Integer
+    Length        // TermArg=>Integer
   )
 
 Where:
@@ -484,10 +488,10 @@ describe these IPMI functions:
 
     Device (IPMI)
     {
-        Name (_HID, "IPI0001") // IPMI device
-        Name (_IFT, 0x1) // KCS system interface type
-        OperationRegion (DEVC, IPMI, 0x0600, 0x100) // Device info network function
-        OperationRegion (POWR, IPMI, 0x3000, 0x100) // Power network function
+        Name (_HID, "IPI0001")                       // IPMI device
+        Name (_IFT, 0x1)                             // KCS system interface type
+        OperationRegion (DEVC, IPMI, 0x0600, 0x100)  // Device info network function
+        OperationRegion (POWR, IPMI, 0x3000, 0x100)  // Power network function
     }
 
 Notice that these operation regions in this example are defined within
@@ -509,10 +513,10 @@ and represents a virtual command for the targeted network function.
 The syntax for the Field term (from :ref:`event-declare-event-synchronization-object` ) is described below::
 
   Field(
-    RegionName, // NameString=>OperationRegion
-    AccessType, // AccessTypeKeyword - BufferAcc
-    LockRule, // LockRuleKeyword
-    UpdateRule // UpdateRuleKeyword - ignored
+    RegionName,       // NameString=>OperationRegion
+    AccessType,       // AccessTypeKeyword - BufferAcc
+    LockRule,         // LockRuleKeyword
+    UpdateRule        // UpdateRuleKeyword - ignored
   ) {FieldUnitList}
 
 Where:
@@ -568,11 +572,11 @@ Offset terms to represent these virtual registers:
     OperationRegion(POWR, IPMI, 0x3000, 0x100) // Power network function
     Field(POWR, BufferAcc, NoLock, Preserve)
     {
-        Offset(0xC1), // Skip to command value 0xC1
-        SPWL, 8, // Set power limit [command value 0xC1]
-        GPWL, 8, // Get power limit [command value 0xC2]
-        Offset(0xC8), // Skip to command value 0xC8
-        GPMM, 8 // Get power meter measurement [command value 0xC8]
+        Offset(0xC1),             // Skip to command value 0xC1
+        SPWL, 8,                  // Set power limit [command value 0xC1]
+        GPWL, 8,                  // Get power limit [command value 0xC2]
+        Offset(0xC8),             // Skip to command value 0xC8
+        GPMM, 8                   // Get power meter measurement [command value 0xC8]
     }
 
 Notice that command values are equivalent to the field element's byte
@@ -597,9 +601,9 @@ follows::
 
   typedef struct
   {
-    BYTE Status; // Byte 0 of the data buffer
-    BYTE Length; // Byte 1 of the data buffer
-    BYTE[64] Data; // Bytes 2 through 65 of the data buffer
+    BYTE Status;    // Byte 0 of the data buffer
+    BYTE Length;    // Byte 1 of the data buffer
+    BYTE[64] Data;  // Bytes 2 through 65 of the data buffer
   }
 
 Where:
@@ -626,28 +630,28 @@ relevant IPMI power metering commands.
 .. code-block:: 
 
     /* Create the IPMI data buffer */
-    Name(BUFF, Buffer(66){}) // Create IPMI data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
-    CreateByteField(BUFF, 0x01, LENG) // LENG = Length (Byte)
-    CreateByteField(BUFF, 0x02, MODE) // MODE = Mode (Byte)
-    CreateByteField(BUFF, 0x03, RESV) // RESV = Reserved (Byte)
+    Name(BUFF, Buffer(66){})            // Create IPMI data buffer as BUFF
+    CreateByteField(BUFF, 0x00, STAT)   // STAT = Status (Byte)
+    CreateByteField(BUFF, 0x01, LENG)   // LENG = Length (Byte)
+    CreateByteField(BUFF, 0x02, MODE)   // MODE = Mode (Byte)
+    CreateByteField(BUFF, 0x03, RESV)   // RESV = Reserved (Byte)
 
-    LENG = 0x2 // Request message is 2 bytes long
-    MODE = 0x1 // Set Mode to 1
+    LENG = 0x2                          // Request message is 2 bytes long
+    MODE = 0x1                          // Set Mode to 1
 
-    BUFF = (GPMM = BUFF) // Write the request into the GPMM command,
+    BUFF = (GPMM = BUFF)                // Write the request into the GPMM command,
+                                        // then read the results
 
-    // then read the results
-    CreateByteField (BUFF, 0x02, CMPC) // CMPC = Completion code (Byte)
-    CreateWordField (BUFF, 0x03, APOW) // APOW = Average power measurement (Word)
+    CreateByteField (BUFF, 0x02, CMPC)  // CMPC = Completion code (Byte)
+    CreateWordField (BUFF, 0x03, APOW)  // APOW = Average power measurement (Word)
 
     If ((STAT == 0x0) && (CMPC == 0x0)) // Successful?
     {
-        Return (APOW) // Return the average power measurement
+        Return (APOW)                   // Return the average power measurement
     }
     Else
     {
-        Return (Ones) // Return invalid
+        Return (Ones)                   // Return invalid
     }
 
 Notice the use of the CreateField primitives to access the data buffer's
@@ -708,14 +712,13 @@ as not to block the AML interpreter in the OSPM.
 Declaring GeneralPurposeIO Operation Regions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-For GeneralPurposeIO Operation Regions, the syntax for the
-OperationRegion term (from section :ref:`operationregion-declare-operation-region` ) is described below::
+For GeneralPurposeIO Operation Regions, the syntax for the OperationRegion term (from section :ref:`operationregion-declare-operation-region`) is described below::
 
   OperationRegion (
-    RegionName, // NameString
-    RegionSpace, // RegionSpaceKeyword
-    Offset, // TermArg=>Integer
-    Length // TermArg=>Integer
+    RegionName,         // NameString
+    RegionSpace,        // RegionSpaceKeyword
+    Offset,             // TermArg=>Integer
+    Length              // TermArg=>Integer
   )
 
 Where:
@@ -745,19 +748,13 @@ Connection descriptor. The total number of defined field bits following
 a connection descriptor must equal the number of pins listed in the
 descriptor.
 
-The syntax for the Field term (from :ref:`field-declare-field-objects`) is
-described below::
+The syntax for the Field term (from :ref:`field-declare-field-objects`) is described below::
 
    Field(
-
-     RegionName, // NameString=>OperationRegion
-
-     AccessType, // AccessTypeKeyword
-
-     LockRule, // LockRuleKeyword
-
-     UpdateRule // UpdateRuleKeyword - ignored
-
+     RegionName,  // NameString=>OperationRegion
+     AccessType,  // AccessTypeKeyword
+     LockRule,    // LockRuleKeyword
+     UpdateRule   // UpdateRuleKeyword - ignored
    ) {FieldUnitList}
 
 Where:
@@ -780,26 +777,28 @@ Offset terms as they apply to GeneralPurposeIO space.
     Device(DEVA) //An Arbitrary Device Scope
     {
         // Other required stuff for this device
-        Name (GMOD, ResourceTemplate () //An existing GPIO Connection (to be used later)
+        Name (GMOD, ResourceTemplate () 
+          //An existing GPIO Connection (to be used later)
         {
             //2 Outputs that define the Power mode of the device
             GpioIo (Exclusive, PullDown, , , , "\\_SB.GPI2") {10, 12}
         })
     } //End DEVA
 
-    Device (GPI2) //The OpRegion declaration, and the \_REG method, must be in the controller's namespace scope
+    Device (GPI2) //The OpRegion declaration, and the \_REG method, 
+                  //must be in the controller's namespace scope
     {
         //Other required stuff for the GPIO controller
-        OperationRegion(GPO2, GeneralPurposeIO, 0, 1) // Note: length of 1 means region is
-
-        // less than 1 byte (8 pins) long
+        OperationRegion(GPO2, GeneralPurposeIO, 0, 1) 
+            // Note: length of 1 means region is less than 1 byte (8 pins) long
         Method(_REG,2)
         { 
             // Track availability of GeneralPurposeIO space
         }
     }
      
-    Device (DEVB) //Access some GPIO Pins from this device scope to change the device's power mode
+    Device (DEVB) //Access some GPIO Pins from this device scope 
+                  //to change the device's power mode
     {
         //.. Other required stuff for this device
 
@@ -807,18 +806,18 @@ Offset terms as they apply to GeneralPurposeIO space.
         Field(\_SB.GPI2.GPO2, ByteAcc, NoLock, Preserve)
         {
             Connection (GMOD), // Re-Use an existing connection (defined elsewhere)
-            MODE, 2, // Power Mode
+            MODE, 2,           // Power Mode
             Connection (GpioIo(Exclusive, PullUp, , , , "\\_SB.GPI2") {7}),
-            STAT, 1, // e.g. Status signal from the device
+            STAT, 1,           // e.g. Status signal from the device
             Connection (GpioIo (Exclusive, PullUp, , , , "\\_SB.GPI2") {9}),
-            RSET, 1 // e.g. Reset signal to the device
+            RSET, 1            // e.g. Reset signal to the device
         }
 
         Method(_PS3)
         {
-            If (1) // Make sure GeneralPurposeIO OpRegion is available
+            If (1)            // Make sure GeneralPurposeIO OpRegion is available
             {
-                MODE = 0x03 //Set both MODE bits. Power Mode 3
+                MODE = 0x03   //Set both MODE bits. Power Mode 3
             }
         }
     } //End DEVB
@@ -833,10 +832,10 @@ For GenericSerialBus Operation Regions, the syntax for the
 OperationRegion term (from :ref:`operationregion-declare-operation-region` ) is described below::
 
   OperationRegion (
-    RegionName, // NameString
-    RegionSpace, // RegionSpaceKeyword
-    Offset, // TermArg=>Integer
-    Length // TermArg=>Integer
+    RegionName,     // NameString
+    RegionSpace,    // RegionSpaceKeyword
+    Offset,         // TermArg=>Integer
+    Length          // TermArg=>Integer
   )
 
 Where:
@@ -855,37 +854,42 @@ Where:
 The following ASL code shows the use of the OperationRegion, Field, and
 Offset terms as they apply to SPB space.
 
-.. code-block::
+.. code-block-asl-snippet::
 
     Scope(\_SB.I2C)
     {
         Name (SDB0, ResourceTemplate()
         {
-            I2CSerialBusV2(0x4a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,2,3,4,5,6})
+            I2CSerialBusV2(0x4a,,100000,," 
+                \\_SB.I2C",,,,,RawDataBuffer(){1,2,3,4,5,6})
         })
 
-        OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100) // GenericSerialBus device at command offset 0x00
+        OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100) 
+           // GenericSerialBus device at command offset 0x00
         Field(TOP1, BufferAcc, NoLock, Preserve)
         {
-            Connection(SDB0) // Use the Resource Descriptor defined above
-            AccessAs(BufferAcc, AttribWord) // Use the GenericSerialBus Read/Write Word protocol
-            FLD0, 8, // Virtual register at command value 0.
-            FLD1, 8 // Virtual register at command value 1.
+            Connection(SDB0), 
+              // Use the Resource Descriptor defined above
+            AccessAs(BufferAcc, AttribWord), 
+              // Use the GenericSerialBus Read/Write Word protocol
+            FLD0, 8,  // Virtual register at command value 0.
+            FLD1, 8   // Virtual register at command value 1.
         }
 
         Field(TOP1, BufferAcc, NoLock, Preserve)
         {
-            Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6}))
-            AccessAs(BufferAcc, AttribBytes (16))
-            FLD2, 8 // Virtual register at command value 0.
+            Connection(I2CSerialBusV2(0x5a,,100000,," 
+                \\_SB.I2C",,,,,RawDataBuffer(){1,6})),
+            AccessAs(BufferAcc, AttribBytes (16)),
+            FLD2, 8   // Virtual register at command value 0.
         }
 
         // Create the GenericSerialBus data buffer
 
-        Name(BUFF, Buffer(34){}) // Create GenericSerialBus data buffer as BUFF
+        Name(BUFF, Buffer(34){})  // Create GenericSerialBus data buffer as BUFF
 
-        CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
-        CreateWordField(BUFF, 0x02, DATA) // DATA = Data (Word)
+        CreateByteField(BUFF, 0x00, STAT)  // STAT = Status (Byte)
+        CreateWordField(BUFF, 0x02, DATA)  // DATA = Data (Word)
     }
 
 The Operation Region in this example is defined within the scope of the target controller device, I2C.
@@ -952,14 +956,13 @@ accessible via the Field term. Each field element is assigned a unique
 command value and represents a virtual register on the targeted
 GenericSerialBus device.
 
-The syntax for the Field term (see :ref:`field-declare-field-objects`  "Field
-(Declare Field Objects)) is described below::
+The syntax for the Field term (see :numref:`field-declare-field-objects`) is described below::
 
   Field(
-    RegionName, // NameString=>OperationRegion
-    AccessType, // AccessTypeKeyword
-    LockRule, // LockRuleKeyword - ignored for Hardware-reduced ACPI platforms
-    UpdateRule // UpdateRuleKeyword - ignored
+    RegionName,    // NameString=>OperationRegion
+    AccessType,    // AccessTypeKeyword
+    LockRule,      // LockRuleKeyword - ignored for Hardware-reduced ACPI platforms
+    UpdateRule     // UpdateRuleKeyword - ignored
   ) {FieldUnitList}
 
 Where:
@@ -1009,7 +1012,7 @@ Where:
 
 -  AccessType must be set to BufferAcc.
 -  AccessAttribute indicates the GenericSerialBus protocol to assign to
-   command values that follow this term. See:ref:`using-the-genericserialbus-protocols`  for a listing of the GenericSerialBus
+   command values that follow this term. See:ref:`using-the-genericserialbus-protocols` for a listing of the GenericSerialBus
    protocols.
 
 An AccessAs term must appear in a field definition to set the initial
@@ -1043,25 +1046,24 @@ not be returned to its initial value and a new Field must be defined to
 inherit the initial command value offset from the operation region
 definition. The following example illustrates this point.
 
-.. code-block::
+.. code-block-asl-snippet::
 
-    OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100) //Initial offset is 0
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100)  //Initial offset is 0
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,, "\_SB.I2C",,,,,RawDataBuffer(){1,6})),
-        Offset(0x0),
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer(){1,6})),
+        Offset (0x0),
         AccessAs(BufferAcc, AttribBytes (4)),
         TFK1, 8, //TFK1 at command value offset 0
-        TFK2, 8 //TFK2 at command value offset 1
-        Connection(I2CSerialBusV2(0x5c,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){3,1}))
-        Offset(0x0),
+        TFK2, 8, //TFK2 at command value offset 1
+        Connection(I2CSerialBusV2(0x5c,,100000,,"\\_SB.I2C",,,,,RawDataBuffer(){3,1})),
         AccessAs(BufferAcc, AttribBytes (12)),
         TS1, 8 //TS1 at command value offset 2
     }
 
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5b,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){2,9})),
+        Connection(I2CSerialBusV2(0x5b,,100000,,"\\_SB.I2C",,,,,RawDataBuffer(){2,9})),
         AccessAs(BufferAcc, AttribByte),
         TM1, 8 //TM1 at command value offset 0
     }
@@ -1086,50 +1088,50 @@ declaration, would be modeled as follows::
 
   typedef struct
   {
-     BYTE Status; // Byte 0 of the data buffer
-     BYTE Length; // Byte 1 of the data buffer
-     BYTE[x-1] Data; // Bytes 2-x of the arbitrary length data buffer,
-  } // where x is the last index of the overall buffer
+     BYTE Status;      // Byte 0 of the data buffer
+     BYTE Length;      // Byte 1 of the data buffer
+     BYTE[x-1] Data;   // Bytes 2-x of the arbitrary length data buffer,
+  }                    // where x is the last index of the overall buffer
 
 Where:
 
 -  Status (byte 0) indicates the status code of a given GenericSerialBus
    transaction.
 -  Length (byte 1) specifies the number of bytes of valid data that
-   exists in the data buffer. Use of this field is only defined for the
-   Read/Write Block protocol. For other protocols--where the data length
-   is implied by the protocol--this field is reserved.
+   exists in the data buffer (bytes 2-x). Use of this field is only defined
+   for the Read/Write Block protocol. For other protocols--where the data
+   length is implied by the protocol--this field is reserved. Since this field
+   is one byte, the maximum length of the data buffer is 255.
 -  Data (bytes 2-x) represents an arbitrary length buffer, and is the
    location where actual data is stored.
 
 For example, the following ASL shows the use of the GenericSerialBus
 data buffer for performing transactions to a Smart Battery device.
  
-.. code-block::
+.. code-block-asl-snippet::
 
     /* Create the GenericSerialBus data buffer */
 
-    Name(BUFF, Buffer(34){}) // Create GenericSerialBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
-    CreateByteField(BUFF, 0x01, LEN) // LEN = Length (Byte)
-    CreateWordField(BUFF, 0x02, DATW) // DATW = Data (Word - Bytes 2 & 3)
-    CreateField(BUFF, 0x10, 256, DBUF) // DBUF = Data (Block - Bytes 2-33)
+    Name (BUFF, Buffer (34){})          // Create GenericSerialBus data buffer as BUFF
+    CreateByteField (BUFF, 0x00, STAT)  // STAT = Status (Byte)
+    CreateByteField (BUFF, 0x01, LEN)   // LEN = Length (Byte)
+    CreateWordField (BUFF, 0x02, DATW)  // DATW = Data (Word - Bytes 2 & 3)
+    CreateField (BUFF, 0x10, 256, DBUF) // DBUF = Data (Block - Bytes 2-33)
 
     /* Read the battery temperature */
 
     BUFF = BTMP // Invoke Read Word transaction
 
-    If (STAT == 0x00) // Successful?
+    If (STAT == 0x00)    // Successful?
     {
-        // DATW = Battery temperature in 1/10th degrees
-        // Kelvin
+        // DATW = Battery temperature in 1/10th degrees Kelvin
     }
      
     /* Read the battery manufacturer name */
 
-    BUFF = MFGN // Invoke Read Blocktransaction
+    BUFF = MFGN          // Invoke Read Blocktransaction
 
-    If (STAT == 0x00) // Successful?
+    If (STAT == 0x00)    // Successful?
     {
         // LEN = Length of the manufacturer name
         // DBUF = Manufacturer name (as a counted string)
@@ -1148,7 +1150,10 @@ Capturing the results of a write operation, for example to check the
 status code, requires an additional Store() operator, as shown below::
 
   BUFF = (MFGN = BUFF)
-  If (STAT == 0x00) {...} // Transaction successful?
+  If (STAT == 0x00)      // Transaction successful?
+  {
+      ...
+  }
 
 Note that the outer Store() copies the results of the Write Block
 transaction back into BUFF. This is the nature of BufferAcc's
@@ -1180,25 +1185,32 @@ protocol and thus only a single element (at offset 0) can be specified
 in the field definition. This protocol transfers no data.
 
 The following ASL code illustrates how a device supporting the
-Read/Write Quick protocol should be accessed::
+Read/Write Quick protocol should be accessed:
 
-    OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100) // GenericSerialBus device at command value offset 0
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+.. code-block-asl-snippet::
+
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100) 
+      // GenericSerialBus device at command value offset 0
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6})),
-        AccessAs(BufferAcc, AttribQuick), // Use the GenericSerialBus Read/Write Quick protocol
-        FLD0, 8 // Virtual register at command value 0.
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer (){1,6})),
+        AccessAs (BufferAcc, AttribQuick), 
+                                   // Use the GenericSerialBus Read/Write Quick protocol
+        FLD0, 8                    // Virtual register at command value 0.
     }
 
     /* Create the GenericSerialBus data buffer */
 
-    Name(BUFF, Buffer(2){}) // Create GenericSerialBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
+    Name (BUFF, Buffer (2){})          // Create GenericSerialBus data buffer as BUFF
+    CreateByteField (BUFF, 0x00, STAT) // STAT = Status (Byte)
 
     /* Signal device (e.g. OFF) */
 
-    BUFF = FLD0 // Invoke Read Quick transaction
-    If (STAT == 0x00) {...} // Successful?
+    BUFF = FLD0                        // Invoke Read Quick transaction
+    If (STAT == 0x00)                  // Was the transactions successful?
+    {
+        ...
+    }
      
     /* Signal device (e.g. ON) */
 
@@ -1221,36 +1233,36 @@ are not used by this protocol and thus only a single element (at offset
 The following ASL code illustrates how a device supporting the
 Send/Receive Byte protocol should be accessed:
 
-.. code-block::
+.. code-block-asl-snippet::
 
-    OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100)  // GenericSerialBus device at command value offset 0
-
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100) 
+        // GenericSerialBus device at command value offset 0
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6})),
-        AccessAs(BufferAcc, AttribSendReceive),           // Use the GenericSerialBus Send/Receive
-        // Byte protocol
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer (){1,6})),
+        AccessAs(BufferAcc, AttribSendReceive),  
+            // Use the GenericSerialBus Send/Receive Byte protocol
         FLD0, 8 // Virtual register at command value 0.
     }
 
     // Create the GenericSerialBus data buffer
 
-    Name(BUFF, Buffer(3){})                               // Create GenericSerialBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT)                     // STAT = Status (Byte)
-    CreateByteField(BUFF, 0x02, DATA)                     // DATA = Data (Byte)
+    Name (BUFF, Buffer (3){})              // Create GenericSerialBus data buffer as BUFF
+    CreateByteField (BUFF, 0x00, STAT)     // STAT = Status (Byte)
+    CreateByteField (BUFF, 0x02, DATA)     // DATA = Data (Byte)
 
     // Receive a byte of data from the device
 
-    BUFF = FLD0                                           // Invoke a Receive Byte transaction
-    If (STAT == 0x00))                                    // Successful?
+    BUFF = FLD0 // Invoke a Receive Byte transaction
+    If (STAT == 0x00)                      // Successful?
     {
-       // DATA = Received byte...
+                                           // DATA = Received byte...
     }
 
     // Send the byte '0x16' to the device
 
-    DATA = 0x16 // Save 0x16 into the data buffer
-    FLD0 = BUFF //Invoke a Send Byte transaction
+    DATA = 0x16                            // Save 0x16 into the data buffer
+    FLD0 = BUFF                            //Invoke a Send Byte transaction
 
 In this example, a single field element (FLD0) at offset 0 is defined to
 represent the protocol's data byte. Access to FLD0 will cause a
@@ -1268,39 +1280,40 @@ registers.
 The following ASL code illustrates how a device supporting the
 Read/Write Byte protocol should be accessed:
 
-.. code-block::
+.. code-block-asl-snippet::
 
-    OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100) // GenericSerialBus device at command value offset
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100) 
+        // GenericSerialBus device at command value offset
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6})),
-        AccessAs(BufferAcc, AttribByte) // Use the GenericSerialBus Read/Write Byte protocol
-        FLD0, 8, // Virtual register at command value 0.
-        FLD1, 8, // Virtual register at command value 1.
-        FLD2, 8 // Virtual register at command value 2.
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer (){1,6})),
+        AccessAs(BufferAcc, AttribByte), // Use the GenericSerialBus Read/Write Byte protocol
+        FLD0, 8,                         // Virtual register at command value 0.
+        FLD1, 8,                         // Virtual register at command value 1.
+        FLD2, 8                          // Virtual register at command value 2.
     }
 
     // Create the GenericSerialBus data buffer
 
-    Name(BUFF, Buffer(3){})
+    Name (BUFF, Buffer (3){})
 
     // Create GenericSerialBus data buffer as BUFF
 
-    CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
-    CreateByteField(BUFF, 0x02, DATA) // DATA = Data (Byte)
+    CreateByteField (BUFF, 0x00, STAT)   // STAT = Status (Byte)
+    CreateByteField (BUFF, 0x02, DATA)   // DATA = Data (Byte)
 
     // Read a byte of data from the device using command value 1
 
-    BUFF = FLD1 // Invoke a Read Byte transaction
-    If (STAT == 0x00) // Successful?
+    BUFF = FLD1                          // Invoke a Read Byte transaction
+    If (STAT == 0x00)                    // Successful?
     {
-        // DATA = Byte read from FLD1...
+                                         // DATA = Byte read from FLD1...
     }
 
     // Write the byte '0x16' to the device using command value 2
 
-    DATA = 0x16 // Save 0x16 into the data buffer
-    FLD2 = BUFF // Invoke a Write Byte transaction
+    DATA = 0x16                          // Save 0x16 into the data buffer
+    FLD2 = BUFF                          // Invoke a Write Byte transaction
 
 In this example, three field elements (FLD0, FLD1, and FLD2) are defined
 to represent the virtual registers for command values 0, 1, and 2.
@@ -1318,35 +1331,38 @@ to 256 word-sized virtual device registers.
 The following ASL code illustrates how a device supporting the
 Read/Write Word protocol should be accessed:
 
-.. code-block::
+.. code-block-asl-snippet::
 
-    OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100)    // GenericSerialBus device at command value offset 0
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100) 
+        // GenericSerialBus device at command value offset 0
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6})),
-        AccessAs(BufferAcc, AttribWord),                    // Use the GenericSerialBus Read/Write Word protocol
-        FLD0, 8,                                            // Virtual register at command value 0.
-        FLD1, 8,                                            // Virtual register at command value 1.
-        FLD2, 8                                             // Virtual register at command value 2.
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer (){1,6})),
+        AccessAs (BufferAcc, AttribWord),   
+                   // Use the GenericSerialBus Read/Write Word protocol
+        FLD0, 8,   // Virtual register at command value 0.
+        FLD1, 8,   // Virtual register at command value 1.
+        FLD2, 8    // Virtual register at command value 2.
     }
 
     // Create the GenericSerialBus data buffer
 
-    Name(BUFF, Buffer(6){})                                 // Create GenericSerialBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT)                       // STAT = Status (Byte)
-    CreateWordField(BUFF, 0x02, DATA)                       // DATA = Data (Word)
+    Name(BUFF, Buffer(6){})            // Create GenericSerialBus data buffer as BUFF
+    CreateByteField(BUFF, 0x00, STAT)  // STAT = Status (Byte)
+    CreateWordField(BUFF, 0x02, DATA)  // DATA = Data (Word)
 
-    // Read two bytes of data from the device using command value 1
+    /* Read two bytes of data from the device using command value 1 */
 
-    BUFF = FLD1                                             // Invoke a Read Word transaction
-    If (STAT == 0x00) // Successful?
+    BUFF = FLD1                        // Invoke a Read Word transaction
+    If (STAT == 0x00)                  // Was the transaction successful?
     {
-        // DATA = Word read from FLD1...
+                                       // DATA = Word read from FLD1...
     }
 
-    // Write the word '0x5416' to the device using command value 2
-    DATA = 0x5416                                           // Save 0x5416 into the data buffer
-    FLD2 = BUFF                                             // Invoke a Write Word transaction
+    /* Write the word '0x5416' to the device using command value 2 */
+
+    DATA = 0x5416                      // Save 0x5416 into the data buffer
+    FLD2 = BUFF                        // Invoke a Write Word transaction
 
 In this example, three field elements (FLD0, FLD1, and FLD2) are defined
 to represent the virtual registers for command values 0, 1, and 2.
@@ -1370,12 +1386,12 @@ to 256 block-sized virtual registers.
 The following ASL code illustrates how a device supporting the
 Read/Write Block protocol should be accessed:
 
-.. code-block::
+.. code-block-asl-snippet::
 
-    OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100)
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100)
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6})),
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer(){1,6})),
         Offset(0x0),
         AccessAs(BufferAcc, AttribBlock),
         TFK1, 8,
@@ -1384,28 +1400,27 @@ Read/Write Block protocol should be accessed:
 
     // Create the GenericSerialBus data buffer
 
-    Name(BUFF, Buffer(34){})               // Create SerialBus buf as BUFF
-    CreateByteField(BUFF, 0x00, STAT)      // STAT = Status (Byte)
-    CreateBytefield(BUFF, 0x01, LEN)       // LEN = Length (Byte)
-    CreateWordField(BUFF, 0x03, DATW)      // DATW = Data (Word - Bytes 2 & 3, or 16 bits)
-    CreateField(BUFF, 16, 256, DBUF)       // DBUF = Data (Bytes 2-33)
-    CreateField(BUFF, 16, 32, DATD)        // DATD = Data (DWord)
+    Name (BUFF, Buffer (34){})         // Create SerialBus buf as BUFF
+    CreateByteField (BUFF, 0x00, STAT) // STAT = Status (Byte)
+    CreateBytefield (BUFF, 0x01, LEN)  // LEN = Length (Byte)
+    CreateWordField (BUFF, 0x03, DATW) // DATW = Data (Word - Bytes 2 & 3, or 16 bits)
+    CreateField (BUFF, 16, 256, DBUF)  // DBUF = Data (Bytes 2-33)
+    CreateField (BUFF, 16, 32, DATD)   // DATD = Data (DWord)
 
-    // Read block of data from the device using command value 0
+    /* Read block of data from the device using command value 0 */
 
     BUFF = TFK1
     If (STAT != 0x00)
     {
-        Return(0)
+        Return (0)
     }
 
-    // Read block of data from the device using command value 1
+    /* Read block of data from the device using command value 1 */
 
     BUFF = TFK2
-
     If (STAT != 0x00)
     {
-        Return(0)
+        Return (0)
     }
 
 
@@ -1415,15 +1430,15 @@ any of the field elements will cause a GenericSerialBus transaction to
 occur to the device.
 
 Writing blocks of data requires similar semantics, such as in the
-following example.
- 
-.. code-block::
+following example::
 
-
-    Store(16, LEN)          // In bits, so 4 bytes
+    Store (16, LEN)       // In bits, so 4 bytes
     LEN = 16
     BUFF = (TFK1 = BUFF)
-    If(STAT == 0x00) {...}  // Transaction successful?
+    If (STAT == 0x00)     // Was the transaction successful?
+    {
+        ...
+    }
 
 This accessor is not viable for some SPBs because the bus may not
 support the appropriate functionality. In cases that variable length
@@ -1440,30 +1455,32 @@ to reference up to 256 word-sized virtual registers.
 The following ASL code illustrates how a device supporting the Process
 Call protocol should be accessed:
 
-.. code-block::
+.. code-block-asl-snippet::
 
-    OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100)   // GenericSerialBus device at slave address 0x42
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100) 
+        // GenericSerialBus device at slave address 0x42
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6})),
-        AccessAs(BufferAcc, AttribProcessCall)             // Use the GenericSerialBus Process Call protocol
-        FLD0, 8,                                           // Virtual register at command value 0.
-        FLD1, 8,                                           // Virtual register at command value 1.
-        FLD2, 8                                            // Virtual register at command value 2.
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer(){1,6})),
+        AccessAs (BufferAcc, AttribProcessCall),   
+           // Use the GenericSerialBus Process Call protocol
+        FLD0, 8,                          // Virtual register at command value 0.
+        FLD1, 8,                          // Virtual register at command value 1.
+        FLD2, 8                           // Virtual register at command value 2.
     }
 
     // Create the GenericSerialBus data buffer
 
-    Name(BUFF, Buffer(6){})                                // Create GenericSerialBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT)                      // STAT = Status (Byte)
-    CreateWordField(BUFF, 0x02, DATA)                      // DATA = Data (Word)
+    Name (BUFF, Buffer (6){})             // Create GenericSerialBus data buffer as BUFF
+    CreateByteField (BUFF, 0x00, STAT)    // STAT = Status (Byte)
+    CreateWordField (BUFF, 0x02, DATA)    // DATA = Data (Word)
 
-    // Process Call with input value '0x5416' to the device using command value 1
+    /* Process Call with input value '0x5416' to the device using command value 1 */
 
-    DATA = 0x5416                                          // Save 0x5416 into the data buffer
+    DATA = 0x5416                         // Save 0x5416 into the data buffer
 
-    BUFF (FLD1 = BUFF)                                     // Invoke a Process Call transaction
-    If (STAT == 0x00)                                      // Successful?
+    BUFF = (FLD1 = BUFF)                  // Invoke a Process Call transaction
+    If (STAT == 0x00)                     // Was the transaction successful?
     {
         // DATA = Word returned from FLD1...
     }
@@ -1490,31 +1507,34 @@ block-sized virtual registers.
 The following ASL code illustrates how a device supporting the Process
 Call protocol should be accessed:
 
-.. code-block::
+.. code-block-asl-snippet::
 
-    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100)     // GenericSerialBus device at slave address 0x42
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100)
+        // GenericSerialBus device at slave address 0x42
     Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6}))
-        AccessAs(BufferAcc, AttribBlockProcessCall)           // Use the Block Process Call protocol
-        FLD0, 8,                                              // Virtual register representing a command value of 0
-        FLD1, 8                                               // Virtual register representing a command value of 1
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer(){1,6})),
+        AccessAs (BufferAcc, AttribBlockProcessCall), 
+            // Use the Block Process Call protocol
+        FLD0, 8,                   // Virtual register representing a command value of 0
+        FLD1, 8                    // Virtual register representing a command value of 1
     }
 
     // Create the GenericSerialBus data buffer as BUFF
 
-    Name(BUFF, Buffer(35)())                                  // Create GenericSerialBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT)                         // STAT = Status (Byte)
-    CreateByteField(BUFF, 0x01, LEN)                          // LEN = Length (Byte)
-    CreateField(BUFF, 0x10, 256, DATA)                        // Data (Block)
+    Name (BUFF, Buffer (35){})          // Create GenericSerialBus data buffer as BUFF
+    CreateByteField (BUFF, 0x00, STAT)  // STAT = Status (Byte)
+    CreateByteField (BUFF, 0x01, LEN)   // LEN = Length (Byte)
+    CreateField (BUFF, 0x10, 256, DATA) // Data (Block)
 
-    // Process Call with input value "ACPI" to the device using command value 1
+    /* Process Call with input value "ACPI" to the device using command value 1 */
 
-    DATA = "ACPI"                                             // Fill in outgoing data
-    LEN = 8                                                   // Length of the valid data
+    DATA = "ACPI"    // Fill in outgoing data
+    LEN = 4          // Length of the valid data not including status (STAT) 
+                     // and length (LEN) bytes.
     BUFF = (FLD1 = BUFF)
 
-    If (STAT == 0x00)                                         // Test the status
+    If (STAT == 0x00) // Test the status
     {
        // BUFF now contains information returned from PC
        // LEN now equals size of data returned
@@ -1523,43 +1543,42 @@ Call protocol should be accessed:
 **Read/Write N Bytes (AttribBytes)**
 
 The GenericSerialBus Read/Write N Bytes protocol (AttribBytes) transfers
-variable-sized data. The actual number of bytes to read or write is
-specified as part of the AccessAs attribute.
+variable-sized data. The read transfer byte length of the bi-directional call
+specified as a part of the AccessAs attribute.
 
 The following ASL code illustrates how a device supporting the
 Read/Write N Bytes protocol should be accessed:
 
-.. code-block::
+.. code-block-asl-snippet::
 
-    OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100)
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100)
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6})),
-        Offset(0x0),
-        AccessAs(BufferAcc, AttribBytes (4)),
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer(){1,6})),
+        AccessAs (BufferAcc, AttribBytes (4)),
         TFK1, 8, //TFK1 at command value 0
         TFK2, 8, //TFK2 at command value 1
-        Connection(I2CSerialBus(0x5b,,100000,,"\_SB.I2C",,,,RawDataBuffer(){2,9})),
-        // same connection attribute, but different vendor data passed to driver
-        AccessAs(BufferAcc, AttribByte),
+        Connection (I2CSerialBus (0x5b,,100000,,"\\_SB.I2C",,,,RawDataBuffer (){2,9})),
+            // same connection attribute, but different vendor data passed to driver
+        AccessAs (BufferAcc, AttribByte),
         TM1, 8 //TM1 at command value 2
     }
 
     // Create the GenericSerialBus data buffer
 
-    Name(BUFF, Buffer(34){}) // Create SerialBus buf as BUFF
-    CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
-    CreateBytefield(BUFF, 0x01, LEN) // LEN = Length (Byte)
-    CreateWordField(BUFF, 0x02, DATW) // DATW = Data (Word - Bytes 2 & 3, or 16 bits)
-    CreateField(BUFF, 16, 256, DBUF) // DBUF = Data (Bytes 2-34)
-    CreateField(BUFF, 16, 32, DATD) // DATD = Data (DWord)
+    Name (BUFF, Buffer(34) {})          // Create SerialBus buf as BUFF
+    CreateByteField (BUFF, 0x00, STAT)  // STAT = Status (Byte)
+    CreateBytefield (BUFF, 0x01, LEN)   // LEN = Length (Byte)
+    CreateWordField (BUFF, 0x02, DATW)  // DATW = Data (Word - Bytes 2 & 3, or 16 bits)
+    CreateField (BUFF, 16, 256, DBUF)   // DBUF = Data (Bytes 2-34)
+    CreateField (BUFF, 16, 32, DATD)    // DATD = Data (DWord)
 
     // Read block of data from the device using command value 0
 
     BUFF = TFK1
-    If(STAT != 0x00)
+    If (STAT != 0x00)
     {
-        Return(0)
+        Return (0)
     }
 
     // Write block of data to the device using command value 1
@@ -1567,7 +1586,7 @@ Read/Write N Bytes protocol should be accessed:
     BUFF = (TFK2 = BUFF)
     If (STAT != 0x00)
     {
-        Return(0)
+        Return (0)
     }
 
 In this example, two field elements (TFK1, and TFK2) are defined to
@@ -1578,43 +1597,44 @@ occur to the device of the length specified in the AccessAttributes.
 **Raw Read/Write N Bytes (AttribRawBytes)**
 
 The GenericSerialBus Raw Read/Write N Bytes protocol (AttribRawBytes)
-transfers variable-sized data. The actual number of bytes to read or
-write is specified as part of the AccessAs attribute. The initial
-command value specified in the operation region definition is ignored by
-Raw accesses.
+transfers variable-sized data. The read transfer byte length of the bi-
+directional transaction specified as a part of the AccessAs attribute.
+The initial command value specified in the operation region definition
+is ignored by Raw accesses.
 
 The following ASL code illustrates how a device supporting the
 Read/Write N Bytes protocol should be accessed:
 
 .. code-block::
 
-    OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100)
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100)
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6})),
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer(){1,6})),
         AccessAs(BufferAcc, AttribRawBytes (4)),
         TFK1, 8
     }
 
-    // Create the GenericSerialBus data buffer
+    /* Create the GenericSerialBus data buffer */
 
-    Name(BUFF, Buffer(34){}) // Create SerialBus buf as BUFF
-    CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
-    CreateByteField(BUFF, 0x01, LEN) // LEN = Length (Byte)
-    CreateWordField(BUFF, 0x02, DATW) // DATW = Data (Word - Bytes 2 & 3, or 16 bits)
-    CreateField(BUFF, 16, 256, DBUF) // DBUF = Data (Bytes 2-34)
-    CreateField(BUFF, 16, 32, DATD) // DATD = Data (DWord)
+    Name(BUFF, Buffer (34){})           // Create SerialBus buf as BUFF
+    CreateByteField (BUFF, 0x00, STAT)  // STAT = Status (Byte)
+    CreateByteField (BUFF, 0x01, LEN)   // LEN = Length (Byte)
+    CreateWordField (BUFF, 0x02, DATW)  // DATW = Data (Word - Bytes 2 & 3, or 16 bits)
+    CreateField (BUFF, 16, 256, DBUF)   // DBUF = Data (Bytes 2-34)
+    CreateField (BUFF, 16, 32, DATD)    // DATD = Data (DWord)
      
     DATW = 0x0B // Store appropriate reference data for driver to interpret
 
-    //Read from TFK1
+    /* Read from TFK1 */
+
     BUFF = TFK1
     If (STAT != 0x00)
     {
         Return (0)
     }
 
-    //Write to TFK1
+    /* Write to TFK1 */
 
     BUFF = (TFK1 = BUFF)
     If (STAT != 0x00)
@@ -1636,39 +1656,43 @@ communicate to a register.
 The GenericSerialBus Raw Write-Read Block Process Call protocol
 (AttribRawProcessBytes) transfers a block of data bi-directionally
 (performs a Write Block followed by a Read Block as an atomic
-transaction). The initial command value specified in the operation
-region definition is ignored by Raw accesses.
+transaction). The read transfer byte length of the bi-directional
+transaction specified as a part of the AccessAs attribute. The initial
+command value specified in the operation region definition is ignored by
+Raw accesses.
 
 The following ASL code illustrates how a device supporting the Process
 Call protocol should be accessed:
 
-.. code-block::
+.. code-block-asl-snippet::
 
-    OperationRegion(TOP1, GenericSerialBus, 0x00, 0x100) // GenericSerialBus device at slave address 0x42
-    Field(TOP1, BufferAcc, NoLock, Preserve)
+    OperationRegion (TOP1, GenericSerialBus, 0x00, 0x100) 
+        // GenericSerialBus device at slave address 0x42
+    Field (TOP1, BufferAcc, NoLock, Preserve)
     {
-        Connection(I2CSerialBusV2(0x5a,,100000,,"\_SB.I2C",,,,,RawDataBuffer(){1,6})),
-        AccessAs(BufferAcc, AttribRawProcessBytes), // Use the Raw Bytes Process Call protocol
+        Connection (I2CSerialBusV2 (0x5a,,100000,,"\\_SB.I2C",,,,,RawDataBuffer (){1,6})),
+        AccessAs (BufferAcc, AttribRawProcessBytes (2)), 
+            // Use the Raw Bytes Process Call protocol
         FLD0, 8
     }
 
     // Create the GenericSerialBus data buffer as BUFF
 
-    Name(BUFF, Buffer(34)()) // Create GenericSerialBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
-    CreateByteField(BUFF, 0x01, LEN) // LEN = Length (Byte)
-    CreateWordField(BUFF,0x02, DATW) // Data (Bytes 2 and 3)
-    CreateField(BUFF, 0x10, 256, DATA) // Data (Block)
+    Name (BUFF, Buffer (34){})          // Create GenericSerialBus data buffer as BUFF
+    CreateByteField (BUFF, 0x00, STAT)  // STAT = Status (Byte)
+    CreateByteField (BUFF, 0x01, LEN)   // LEN = Length (Byte)
+    CreateWordField (BUFF,0x02, DATW)   // Data (Bytes 2 and 3)
+    CreateField (BUFF, 0x10, 256, DATA) // Data (Block)
 
-    DATW = 0x0B //Store appropriate reference data for driver to interpret
+    DATW = 0x0B              //Store appropriate reference data for driver to interpret
 
-    // Process Call with input value "ACPI" to the device
+    /* Process Call with input value "ACPI" to the device */
 
-    DATA = "ACPI" // Fill in outgoing data
-    LEN = 8 // Length of the valid data
+    DATA = "ACPI"                      // Fill in outgoing data
+    LEN = 4                            // Length of the valid data
 
-    BUFF = (FLD0 = BUFF) // Execute the PC
-    If (STAT == 0x00) // Test the status
+    BUFF = (FLD0 = BUFF)               // Execute the PC
+    If (STAT == 0x00)                  // Test the status
     {
         // BUFF now contains information returned from PC
         // LEN now equals size of data returned
@@ -1701,19 +1725,19 @@ PCC Operation Regions must not be used as PCC subspaces for standard
 ACPI features such as CPPC, RASF, PDTT and MPST. These standard features
 must always use the PCC Table instead.
 
+
 .. _declaring-a-pcc-operationregion:
 
 Declaring a PCC OperationRegion
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The syntax for the *OperationRegion* term (:ref:`operationregion-declare-operation-region`) is
-described below::
+The syntax for the *OperationRegion* term (:ref:`operationregion-declare-operation-region`) is described below::
 
   OperationRegion (
-    RegionName, // NameString
-    RegionSpace, // RegionSpaceKeyword
-    Offset, // TermArg=>Integer
-    Length // TermArg=>Integer
+    RegionName,   // NameString
+    RegionSpace,  // RegionSpaceKeyword
+    Offset,       // TermArg=>Integer
+    Length        // TermArg=>Integer
   )
 
 The PCC Operation Region term in ACPI namespace will be defined as follows::
@@ -1731,6 +1755,7 @@ Where:
    total size of the fields that succeed the PCC signature in the shared
    memory.
 
+
 .. _declaring-message-fields-within-a-pcc-operationregion:
 
 Declaring message fields within a PCC OperationRegion
@@ -1744,8 +1769,8 @@ can comprehend and access individual fields within the subspace.
 
 Fields within an Operation region are accessed using the *Field*
 keyword, and correspond to the fields that succeed the PCC signature in
-the subspace shared memory. The syntax for the *Field* term (from :ref:`field-declare-field-objects` ) is as
-follows::
+the subspace shared memory. The syntax for the *Field* term 
+(from :ref:`field-declare-field-objects` ) is as follows::
 
   Field (
     RegionName,
@@ -1773,9 +1798,9 @@ Accordingly, for the Generic Communications subspaces (Types 0-2), the
 
   Field(NAME, ByteAcc, NoLock, Preserve)
     {
-    CMD, 16, // Command field
-    STAT, 16, // Status field, to be read on completion of the command
-    DATA, [Size] // Communication space of size [Size] bits
+    CMD, 16,      // Command field
+    STAT, 16,     // Status field, to be read on completion of the command
+    DATA, [Size]  // Communication space of size [Size] bits
   }
 
 Likewise, for the Extended Communication subspaces (Type 3), the
@@ -1783,10 +1808,10 @@ Likewise, for the Extended Communication subspaces (Type 3), the
 
   Field(NAME, ByteAcc, NoLock, Preserve)
   {
-    FLGS, 32, // Command Flags field
-    LEN, 32, // Length field
-    CMD, 32, // Command field
-    DATA, [Size] // Communication space of size [Size] bits
+    FLGS, 32,     // Command Flags field
+    LEN, 32,      // Length field
+    CMD, 32,      // Command field
+    DATA, [Size]  // Communication space of size [Size] bits
   }
 
 .. _an-example-of-pcc-operation-region-declaration:
@@ -1803,17 +1828,18 @@ the caller may declare the operation region as follows:
     OperationRegion(PFRM, PCC, 0x02, 0x10C)
     Field(PFRM, ByteAcc, NoLock, Preserve)
     {
-        Offset (4),         // Flags start at offset 4 from beginning of shared memory
-        FLGS, 32,           // Command Flags field
-        LGTH, 32,           // Length field
-        COMD, 32,           // Command field
-        COSP, 0x800         // Communication space of size 256 bytes
+        Offset (4),   // Flags start at offset 4 from beginning of shared memory
+        FLGS, 32,     // Command Flags field
+        LGTH, 32,     // Length field
+        COMD, 32,     // Command field
+        COSP, 0x800   // Communication space of size 256 bytes
     }
 
 In this example, PFRM is the name of the subspace dedicated to the
 platform feature, and the size of the shared memory region is 0x10C
 bytes (256 bytes of communication space and 16 bytes of fields excluding
 the PCC Signature).
+
 
 .. _using-a-pcc-operationregion:
 
@@ -1824,8 +1850,8 @@ The PCC Operation Region handler begins transmission of the message on
 the channel when it detects a write to the *CMD* field. The caller must
 therefore update all other fields relevant to the operation region
 first, and then in the final step, write the command itself. As
-explained in :ref:`declaring-message-fields-within-a-pcc-operationregion` , the
-fields to be updated are specific to the subspace type.
+explained in :ref:`declaring-message-fields-within-a-pcc-operationregion`, 
+the fields to be updated are specific to the subspace type.
 
 For the Generic Communication subspace type (Types 0, 1 and 2), the
 order of Operation Region writes would be as follows:
@@ -1837,12 +1863,11 @@ order of Operation Region writes would be as follows:
 For the Extended Communication subspace type (Type 3), the order of
 Operation Region writes would be as follows:
 
-#. Write the command payload, length and flags into the *CMD* , *LEN* and *FLGS* fields, respectively, in any order of preference.
-   StepNumList-1 Write the command payload, length and flags into the *CMD* , *LEN* and *FLGS* fields, respectively, in any order of preference.
+#. Write the command payload, length and flags into the *CMD* , *LEN* and *FLGS* fields, respectively, in any order of preference. StepNumList-1 Write the command payload, length and flags into the *CMD* , *LEN* and *FLGS* fields, respectively, in any order of preference.
 
 #. Write the command into the *CMD* field.
 
-In the above steps, the fields are as described in:ref:`an-example-of-pcc-operation-region-declaration` . When the
+In the above steps, the fields are as described in :numref:`an-example-of-pcc-operation-region-declaration`. When the
 platform completes processing the command, it uses the same subspace
 Shared Memory Region to return the response data. The caller can thus
 read the Operation Region to retrieve the response data.
@@ -1871,20 +1896,18 @@ in this specification. The OS can provide supplementary information in
 the \_REG method in order to indicate which exact subspaces(s) are
 supported. To accomplish this, the Arg0 parameter passed to the \_REG
 method must include both the Address Space ID (PCC) and a qualifying
-Address Space sub-type in Byte 1, as follows::
+Address Space sub-type in Byte 1, as follows:
 
   Arg0, Byte 0 = PCC = 0x0A
-  Arg0, Byte 1 = subspace type as defined in Section 14.1.2.
+  Arg0, Byte 1 = subspace type as defined in :numref:`platform-communications-channel-subspace-structures`.
 
-The OS may now indicate support for handling PCC operation region
-subspace Type 3 by invoking the \_REG method with Arg0=0x030A and Arg1 =
-0x01.
+The OS may now indicate support for handling PCC operation region subspace Type 3 by invoking the \_REG method with Arg0=0x030A and Arg1 = 0x01.
 
 
 .. _example-use-of-a-pcc-operationregion:
 
 Example Use of a PCC OperationRegion
-**********************************************
+**************************************
 
 The following sample ACPI Power Meter (:ref:`power-meters` )
 implementation describes how a PCC Operation Region can be used to read
@@ -1906,7 +1929,7 @@ payload is thus formatted as follows::
 
   typedef struct
   {
-    BYTE SensorInstance; // Which instance of the sensor is being read
+    BYTE SensorInstance;    // Which instance of the sensor is being read
     BYTE MeasurementFormat; // 0 = mW, 1 = W
   } COMMAND_PAYLOAD;
 
@@ -1918,8 +1941,8 @@ The response to the command from the platform is of the form::
 
   typedef struct
   {
-    DWORD Reading; // The sensor value read
-    DWORD Status; // Status of the operation - 0: success, non-zero: error
+    DWORD Reading;   // The sensor value read
+    DWORD Status;    // Status of the operation - 0: success, non-zero: error
   } SENSOR_RESPONSE;
 
 Here, the field *Status* pertains to the success or failure of the
@@ -1929,25 +1952,25 @@ during transmission of the request. A generic placeholder register,
 *ERROR_STATUS_BIT* , is used as an illustration of how the channel
 status register may be read to detect channel errors during transit.
 
-The ACPI Power Meter object may now be implemented for this example
-platform as follows::
+The ACPI Power Meter object may now be implemented for this example platform as follows::
 
-    Device (PMT0) // ACPI Power Meter object for CPU Cluster 0 Power Sensor
+    Device (PMT0)  // ACPI Power Meter object for CPU Cluster 0 Power Sensor
     {
-        Name (_HID, "ACPI000D") // ACPI Power Meter device
+        Name (_HID, "ACPI000D")  // ACPI Power Meter device
 
-        // The Operation Region declaration based on section 5.5.2.4.7.4
+        // The Operation Region declaration, based on "An Example of PCC Operation  
+        // Region Declaration" described earlier in this chapter.
 
         OperationRegion (PFRM, PCC, 0x07, 0x8C)
         Field(PFRM, ByteAcc, NoLock, Preserve)
         {
-        FLGS, 32, // Command Flags field
-        LEN, 32, // Length field
-        CMD, 32, // Command field
-        DATA, 0x400 // Communication space of size 128 bytes
+        FLGS, 32,                // Command Flags field
+        LEN, 32,                 // Length field
+        CMD, 32,                 // Command field
+        DATA, 0x400              // Communication space of size 128 bytes
         }
 
-        Method (_REG, 2) // Check if OS Op region handler is available
+        Method (_REG, 2)         // Check if OS Op region handler is available
         {
             /*
              * Check if Arg0.Byte0 = 0xA, PCC Operation Region Supported?
@@ -1961,17 +1984,17 @@ platform as follows::
         {
             // Create the command buffer
 
-            Name(BUFF, Buffer(0x80){}) // Create PCC data buffer as BUFF
+            Name(BUFF, Buffer(0x80){})         // Create PCC data buffer as BUFF
             Name(PAYL, Buffer(2) {0x02, 0x01}) // Instance = CPU cluster 1
 
             // Read power in units of Watts
 
-            DATA = PAYL // Only first two bytes written, the rest default to 0
+            DATA = PAYL    // Only first two bytes written, the rest default to 0
 
             // Update the length and status fields
 
-            LEN = 0x06 // 4B (command) + 2B (payload)
-            FLGS = 0x01 // Set Notify on Completion
+            LEN = 0x06    // 4B (command) + 2B (payload)
+            FLGS = 0x01   // Set Notify on Completion
 
             /*
              * All done. Now write to the command field to begin transmission of
@@ -1979,24 +2002,23 @@ platform as follows::
              * read power sensor of CPU cluster 0 and return the power consumption
              * reading in the Operation Region itself
              */
-            CMD = 0x15 // READ_POWER_SENSOR command = 0x15
+            CMD = 0x15          // READ_POWER_SENSOR command = 0x15
 
             If(LEqual( LAnd (CHANNEL_STATUS_REG, ERROR_STATUS_BIT), 0x01)
             {
-                Return (Ones). // Return invalid, so that the caller can take remedial steps
+                Return (Ones).  // Return invalid, so that the caller can take remedial steps
             }
 
             BUFF = DATA
             CreateDWordField(BUFF, 0x00, PCL1) // Power consumed by CPU cluster 1
             CreateDWordField(BUFF, 0x01, STAT) // Return status
-            If (STAT == 0x0)) // Successful?
+            If (STAT == 0x0))                  // Successful?
             {
-                Return (PCL1) // Return the power measurement for CPU cluster 1
+                Return (PCL1)  // Return the power measurement for CPU cluster 1
             }
             Else
             {
-                Return (Ones) // Return invalid
+                Return (Ones)  // Return invalid
             }
         }
     }
-

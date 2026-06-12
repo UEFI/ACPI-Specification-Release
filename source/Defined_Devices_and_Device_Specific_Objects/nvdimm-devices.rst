@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _nvdimm-devices:
 
 NVDIMM Devices
@@ -18,12 +20,10 @@ NVDIMM and driver loading, ACPI namespace devices are used.
 NVDIMM Root Device
 ####################
 
-The NVDIMM root device is represented by an ACPI namespace device with a _HID of "ACPI0012" (see :ref:`hid-hardware-id` and :ref:`acpi-device-ids`). If the platform supports NVDIMMs, then platform firmware shall report one NVDIMM root device in the \SB scope (see :ref:`predefined-root-namespaces`). This device allows the OS to trigger enumeration of NVDIMMs through NFIT (see :numref:`nvdimm-firmware-interface-table-nfit-table`) at boot time and re-enumeration at root level via the _FIT method (see Section 6.5.9) during runtime.
-
-.. todo: change section references to links above. 
+The NVDIMM root device is represented by an ACPI namespace device with an _HID of "ACPI0012" (see :numref:`hid-hardware-id` and :numref:`acpi-device-ids`). If the platform supports NVDIMMs, then platform firmware shall report one NVDIMM root device in the \SB scope (see :numref:`predefined-root-namespaces`). This device allows the OS to trigger enumeration of NVDIMMs through NFIT (see :numref:`nvdimm-firmware-interface-table-nfit-table`) at boot time and re-enumeration at root level via the :numref:`fit-firmware-interface-table` during runtime.
 
 For each NVDIMM present or intended to be supported by platform,
-platform firmware also exposes an NVDIMM device (see :ref:`nvdimm-device`)
+platform firmware also exposes an NVDIMM device (see :numref:`nvdimm-device`)
 under the NVDIMM root device.
 
 
@@ -32,10 +32,7 @@ under the NVDIMM root device.
 NVDIMM Device
 ###############
 
-Each NVDIMM is represented by an ACPI namespace device under the NVDIMM
-root device (see :ref:`nvdimm-root-device` )
-with an \_ADR (see :ref:`adr-address` ) containing the
-NFIT Device Handle.
+Each NVDIMM is represented by an ACPI namespace device under the NVDIMM root device (see :numref:`nvdimm-root-device`) with an \_ADR (see :numref:`adr-address`) containing the NFIT Device Handle.
 
 The NFIT Device Handle is constructed as follows:
 
@@ -46,13 +43,9 @@ The NFIT Device Handle is constructed as follows:
 -  Bits [27:16] node controller ID, if any
 -  Bits [31:28] Reserved
 
-Table 5-174 defines NVDIMM Device Notification Values for an NVDIMM device.
+:numref:`nvdimm-device-notification-values` defines NVDIMM Device Notification Values for an NVDIMM device.
 
-.. todo: replace table reference with link above. 
-
-Information about the Label Storage Area on the NVDIMM is provided by the _LSI (see Section 6.5.10.1) method. The OSPM uses the methods _LSR (see Section 6.5.10.2) and _LSW (see Section 6.5.10.3) to read and write to the Label Storage Area. The format of the Label Storage Area data is defined in UEFI.
-
-.. todo: change section references to links above. 
+Information about the Label Storage Area on the NVDIMM is provided by the _LSI (see :numref:`lsi-label-storage-information`) method. The OSPM uses the methods _LSR (see :numref:`lsr-label-storage-read`) and _LSW (see :numref:`lsw-label-storage-write`) to read and write to the Label Storage Area. The format of the Label Storage Area data is defined in UEFI.
 
 
 .. _nvdimm-devices-example:
@@ -96,9 +89,7 @@ version of the vendor). For example, the command and status values
 supported by a Block Control Window are vendor specific and possibly
 even vary for a given vendor.
 
-The NVDIMM Control Region Structure (see Section 5.2.25.6) includes a Vendor ID, Device ID, and Revision ID. Because an NVDIMM could be a combination device consisting of different region types (e.g., Persistent Memory and Block), a Region Format Interface Code is also included to indicate the region type as well as the specific implementation within that type. This allows for variability across vendors as well as within vendor offerings.
-
-.. todo: change section reference to link above
+The NVDIMM Control Region Structure (see :numref:`nvdimm-control-region-structure`) includes a Vendor ID, Device ID, and Revision ID. Because an NVDIMM could be a combination device consisting of different region types (e.g. Persistent Memory and Block), a Region Format Interface Code is also included to indicate the region type as well as the specific implementation within that type. This allows for variability across vendors as well as within vendor offerings.
 
 These fields enable loading of drivers for managing the NVDIMM as well
 as for handling the address ranges supported by the NVDIMM. The Region
@@ -119,6 +110,7 @@ discovery. This scheme is as shown in the following figure.
 
 .. figure:: Images/ACPIdefined_Devices_and_DeviceSpecificObjects-9.png
    :name: vendordevice-specific-driver-loading
+   :scale: 80 %
 
    **Vendor/Device Specific Driver Loading**
    
@@ -241,19 +233,19 @@ Arg2 - *Function Index*
      - **Description**
    *
      - 0
-     - Query command implemented (see section 9.1.1)
+     - Query command implemented (see :numref:`dsm-device-specific-method`)
    *
      - 1
-     - Query Address Range Scrub (ARS) Capabilities (see section 9.20.7.4)
+     - Query Address Range Scrub (ARS) Capabilities (see :numref:`function-index-1-query-ars-capabilities`)
    *
      - 2
-     - Start Address Range Scrub (ARS) (see section 9.20.7.5)
+     - Start Address Range Scrub (ARS) (see :numref:`function-index-2-start-ars`)
    *
      - 3
-     - Query Address Range Scrub (ARS) Status (see section 9.20.7.6)
+     - Query Address Range Scrub (ARS) Status (see :numref:`function-index-3-query-ars-status`)
    *
      - 4
-     - Clear Uncorrectable Error (see section 9.20.7.7)
+     - Clear Uncorrectable Error (see :numref:`function-index-4-clear-uncorrectable-error`)
    *
      - 5
      - Translate SPA
@@ -276,7 +268,6 @@ Arg2 - *Function Index*
      - 0xB - 0xFFFF
      - Reserved
 
-.. todo: change section references to links above. 
 
 Arg3 - a package containing parameters for the function specified by the
 *UUID*, *Revision ID*, and *Function Index*. The layout of the package for each
@@ -319,8 +310,8 @@ to OSPM one of the following:
 -  There has been no ARS since the platform was booted so there are no
    ARS results returned. A new **Start ARS** function may be issued.
 -  An ARS stopped prematurely and partial results are returned. If the
-   platform has more data to return than will fit in the **Max Query ARS
-   Status Output Buffer Size** (see :ref:`function-index-1-query-ars-capabilities`). 
+   platform has more data to return than will fit in the Max Query ARS
+   Status Output Buffer Size (see :numref:`function-index-1-query-ars-capabilities`). 
    OSPM may issue **Start ARS** and **Query ARS Status** functions in a loop and
    retrieve all of the ARS Error Records, modifying the ARS Start SPA
    Address and length with each iteration.
@@ -385,7 +376,7 @@ The expected OSPM ARS Error Injection flow is:
 
 .. list-table:: **Status and Extended Status Field Generic Interpretations**
    :name: status-and-extended-status-field-generic-interpretations
-   :widths: auto
+   :widths: 10 20 70
 
    *
      - **Bytes**
@@ -394,7 +385,15 @@ The expected OSPM ARS Error Injection flow is:
    *
      - 1-0
      - Status
-     - 0 - Success  1 - Function Not Supported  2 - Invalid Input Parameters  3 - Hardware Error  4 - Retry Suggested; it is up to the OSPM regarding the number of retries to perform.  5 - Error - Unknown Reason  6 - Function-Specific Error Code  7 - FFFFh Reserved for errors
+     - 
+	   | 0 - Success  
+	   | 1 - Function Not Supported  
+	   | 2 - Invalid Input Parameters  
+	   | 3 - Hardware Error  
+	   | 4 - Retry Suggested; it is up to the OSPM regarding the number of retries to perform.  
+	   | 5 - Error - Unknown Reason  
+	   | 6 - Function-Specific Error Code  
+	   | 7 - FFFFh Reserved for errors
    *
      - 3-2
      - Extended Status
@@ -435,8 +434,8 @@ Function Input
      - 8
      - 8
      - 
-	 
-	 
+
+
 .. _function-output:
 
 Function Output
@@ -444,6 +443,7 @@ Function Output
 
 .. list-table:: **Query ARS Capabilities - Output Buffer**
    :name: query-ars-capabilities-output-buffer
+   :class: longtable
    :widths: 20 10 10 60
 
    *
@@ -455,12 +455,14 @@ Function Output
      - Status
      - 2
      - 0
-     - Defined in :ref:`status-and-extended-status-field-generic-interpretations`.  All other fields in this structure are Reserved if Status is not set to 0 (i.e., Success).
+     - Defined in :ref:`status-and-extended-status-field-generic-interpretations`. All other fields in this structure are Reserved if Status is not set to 0 (i.e., Success).
    *
      - Extended Status
      - 2
      - 2
-     - Bit[0] - If set to 1, indicates scrub of Volatile Memory is supported. Volatile memory is any region that is not marked as Persistent Memory in UEFI or in an ACPI Address Range Type.  Bit[1] - If set to 1, indicates scrub of Persistent Memory is supported. Persistent Memory is any region that has one of the following memory range types:  -  UEFI memory type of EfiPersisten tMemory -  Any UEFI memory type that has the EFI_MEMORY_N V memory attribute set -  ACPI Address Range Type of AddressRange PersistentMemor y  Bits[15:2] - Reserved
+     - | Bit[0] - If set to 1, indicates scrub of Volatile Memory is supported. Volatile memory is any region that is not marked as Persistent Memory in UEFI or in an ACPI Address Range Type.
+       | Bit[1] - If set to 1, indicates scrub of Persistent Memory is supported. Persistent Memory is any region that has one of the following memory range types:  -  UEFI memory type of EfiPersisten tMemory -  Any UEFI memory type that has the EFI_MEMORY_N V memory attribute set -  ACPI Address Range Type of AddressRange PersistentMemory
+       | Bits[15:2] - Reserved
    *
      - Max Query ARS Status Output Buffer Size
      - 4
@@ -475,13 +477,15 @@ Function Output
      - Flags
      - 2
      - 12
-     - Bit[0] - Unconsumed Uncorrectable Memory Error Detected Notification flag. If set to 1, indicates platform supports the ACPI NVDIMM Root Device Unconsumed Error Notification (0x81) as described in nvdimm-root-device-notification-values. If set to 0, the platform doesn't support this notification mechanism.  Bit[1] - ARS Stopped Notification flag. If set to 1, indicates the platform supports ARS Stopped Notification (0x82) as described in :ref:`nvdimm-root-device-notification-values`. If set to 0, the platform does not support this notification.  Bit[15-2] - Reserved.
+     - | Bit[0] - Unconsumed Uncorrectable Memory Error Detected Notification flag. If set to 1, indicates platform supports the ACPI NVDIMM Root Device Unconsumed Error Notification (0x81) as described in nvdimm-root-device-notification-values. If set to 0, the platform doesn't support this notification mechanism.
+       | Bit[1] - ARS Stopped Notification flag. If set to 1, indicates the platform supports ARS Stopped Notification (0x82) as described in :ref:`nvdimm-root-device-notification-values`. If set to 0, the platform does not support this notification.
+       | Bit[15-2] - Reserved.
    *
      - Reserved
      - 2
      - 14
      - 
-	 
+
 
 .. _function-index-2-start-ars:
 
@@ -522,12 +526,15 @@ Function Input
      - Type
      - 2
      - 16
-     - Bit[0] - If set to 1, Scrub Volatile Memory  Bit[1] - If set to 1, Scrub Persistent Memory  Bits[15:2] Reserved  Note: If the range provided includes both volatile and persistent sub-ranges, only the types indicated here will be scrubbed.
+     - | Bit[0] - If set to 1, Scrub Volatile Memory
+       | Bit[1] - If set to 1, Scrub Persistent Memory
+       | Bits[15:2] Reserved - Note: If the range provided includes both volatile and persistent sub-ranges, only the types indicated here will be scrubbed.
    *
      - Flags
      - 1
      - 18
-     - Bit[0] - If set to 1 specifies that the platform may cause delays in processing other operations while performing the ARS (e.g., for use during system boot). If set to 0 specifies that the platform shall not cause delays in processing other operations while performing the ARS (e.g., for use during run time).  Bit[1]: If set to 1 the firmware shall return data from a previous scrub, if any, without starting a new scrub. If set to 0 firmware shall start a new ARS.
+     - | Bit[0] - If set to 1 specifies that the platform may cause delays in processing other operations while performing the ARS (e.g., for use during system boot). If set to 0 specifies that the platform shall not cause delays in processing other operations while performing the ARS (e.g., for use during run time).
+       | Bit[1]: If set to 1 the firmware shall return data from a previous scrub, if any, without starting a new scrub. If set to 0 firmware shall start a new ARS.
    *
      - Reserved
      - 5
@@ -575,14 +582,10 @@ The *Query ARS Status* command allows software to get the status of ARS.
 If the platform supports ARS error injection, then it shall also include
 injected errors as part of its payload.
 
-.. _function-input-2:
-
 Function Input
 %%%%%%%%%%%%%%%
 
 None
-
-.. _function-output-2:
 
 Function Output
 %%%%%%%%%%%%%%%
@@ -605,14 +608,16 @@ Function Output
      - Extended Status
      - 2
      - 2
-     - 0 - ARS complete  1 - ARS in progress. Any returned ARS data shall be all zeros.  2 - No ARS performed for current boot. Any returned ARS data shall be all zeros.  3 - ARS Stopped Prematurely - This may occur when the implementation reaches the maximum number of errors that can be reported.  4 ..0xFFFF- Reserved. Any returned ARS Data shall be all zeros.
+     - | 0 - ARS complete
+       | 1 - ARS in progress. Any returned ARS data shall be all zeros.
+       | 2 - No ARS performed for current boot. Any returned ARS data shall be all zeros.
+       | 3 - ARS Stopped Prematurely - This may occur when the implementation reaches the maximum number of errors that can be reported.
+       | 4 ..0xFFFF- Reserved. Any returned ARS Data shall be all zeros.
    *
      - ARS Data
      - Varies
      - 4
      - See *ARS Data*. 
-	 
-.. todo: replace references with links above
 
 
 The output SPA range return indicates the scope of the ARS scrub for the specified type.
@@ -655,12 +660,15 @@ The output SPA range return indicates the scope of the ARS scrub for the specifi
      - Type
      - 2
      - 36
-     - Bit[0] - Volatile Memory range if set to 1  Bit[1] - Persistent Memory range if set to 1  If both bit[0] and bit[1] are set, both Persistent Memory and volatile memory are in this range.  Bits[15:2] - Reserved
+     - | Bit[0] - Volatile Memory range if set to 1
+       | Bit[1] - Persistent Memory range if set to 1. If both bit[0] and bit[1] are set, both Persistent Memory and volatile memory are in this range.
+       | Bits[15:2] - Reserved
    *
      - Flags
      - 2
      - 38
-     - Bit[0] - If set to 1, indicates an overflow condition has occurred. This means that more errors were reported in the error log than will fit in the maximum total buffer size of Max Query ARS Status Data Size from the Query ARS Capabilities. The returned Extended Status should be ARS Stopped Prematurely when this bit is set to 1.  Bits[15:1] Reserved
+     - | Bit[0] - If set to 1, indicates an overflow condition has occurred. This means that more errors were reported in the error log than will fit in the maximum total buffer size of Max Query ARS Status Data Size from the Query ARS Capabilities. The returned Extended Status should be ARS Stopped Prematurely when this bit is set to 1.
+       | Bits[15:1] Reserved
    *
      - Number of Error Records
      - 4
@@ -759,7 +767,7 @@ Function Input
 %%%%%%%%%%%%%%%%
 
 .. list-table:: **Clear Uncorrectable Error - Input Buffer**
-   :name: clear-uncorrectable-error--input-buffer
+   :name: clear-uncorrectable-error-input-buffer
    :widths: 20 10 10 60
 
    *
@@ -813,16 +821,16 @@ Function Output
      - 8
      - 8
      - The range of errors actually cleared by the platform, starting from the requested Clear Uncorrectable Error SPA Range Base. This length shall be an integer multiple of the Clear Uncorrectable Error Range Length Unit Size reported in the Query ARS Capabilities function (see *Function Index 1 - Query ARS Capabilities* Note: This range length may be smaller than the length requested by the input range length.
-	 
 
-.. _function-index-5---translate-spa:
+
+.. _function-index-5-translate-spa:
 
 Function Index 5 - Translate SPA
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 This command instructs the platform to translate the requested System
 Physical Address (SPA) in to one or more NVDIMM devices consisting of an
-NFIT Device Handle and DIMM Physical Address (DPA) on that device.
+NFIT Device Handle and Device Physical Address (DPA) on that device.
 
 -  The SPA address to translate must lie within one of the SPA ranges
    described in the NFIT System Physical Address Range table.
@@ -840,7 +848,7 @@ The following table outlines the expected input payload for this
 command.
 
 .. list-table:: **Translate SPA - Input Payload Format**
-   :name: translate-spa---input-payload-format
+   :name: translate-spa-input-payload-format
    :widths: 20 10 10 60
 
    *
@@ -861,7 +869,7 @@ Function Output
 The following tables outline the expected output payload for this command.
 
 .. list-table:: **Translate SPA - Output Payload Format**
-   :name: translate-spa---output-payload-format
+   :name: translate-spa-output-payload-format
    :widths: 20 10 10 60
 
    *
@@ -905,6 +913,7 @@ The following tables outline the expected output payload for this command.
      - 20
      - List of one or more Translated NVDIMM Devices
 
+.. _translated-nvdimm-device:
 
 Translated NVDIMM Device
 %%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -932,9 +941,9 @@ Translated NVDIMM Device
      - DPA
      - 8
      - 8
-     - DIMM Physical Address that the SPA translates to.
-	 
-	 
+     - Device Physical Address that the SPA translates to.
+
+
 .. _function-index-7---ars-error-inject:
 
 Function Index 7 - ARS Error Inject
@@ -970,7 +979,10 @@ Input (Arg3)
      - ARS Error Inject Options
      - 1
      - 16
-     - Bit 0: Unconsumed Uncorrectable Memory Error Detected Notification. Set to 1 Firmware shall notify the OSPM. Set to 0 the notification will not occur.  Bit 1: Force Overflow. Set to 1 to trigger a Query ARS Status overflow condition with this range. A value of 0 is ignored. See below for details.  Bit 2: Persistent Error. Set to 1 to persist this error across reboots. These are uncorrectable errors injected to specified memory locations. Set to 0 to ensure this error is cleared on reboot.  Bits 7-3: Reserved.
+     - | Bit 0: Unconsumed Uncorrectable Memory Error Detected Notification. Set to 1 Firmware shall notify the OSPM. Set to 0 the notification will not occur.
+       | Bit 1: Force Overflow. Set to 1 to trigger a Query ARS Status overflow condition with this range. A value of 0 is ignored. See below for details.
+       | Bit 2: Persistent Error. Set to 1 to persist this error across reboots. These are uncorrectable errors injected to specified memory locations. Set to 0 to ensure this error is cleared on reboot.
+       | Bits 7-3: Reserved.
 
 OSPM can trigger a Query ARS Status overflow condition by setting the
 Force Overflow bit (bit 1) in the ARS Error Inject Options in the input
@@ -1035,7 +1047,7 @@ Return Value for this function is a buffer formatted as shown in
 the table below.
 
 .. list-table:: **ARS Error Inject - Output Format**
-   :name: ars-error-inject---output-format
+   :name: ars-error-inject-output-format
    :widths: 20 10 10 60
    
    *
@@ -1047,13 +1059,16 @@ the table below.
      - Status
      - 2
      - 0
-     - Bytes[1-0]  0 - Success  1 - Not Supported. The ARS Error Inject method is not supported by the platform.  2 - Invalid Input Parameters. Platform reports that the SPA range parameters passed to the ARS Error Inject method are invalid or if notification is not supported.
+     - | Bytes[1-0]
+       | 0 - Success
+       | 1 - Not Supported. The ARS Error Inject method is not supported by the platform.
+       | 2 - Invalid Input Parameters. Platform reports that the SPA range parameters passed to the ARS Error Inject method are invalid or if notification is not supported.
    *
      - Extended Status
      - 2
      - 2
      - Reserved
-	 
+
 
 .. _function-index-8-ars-error-inject-clear:
 
@@ -1063,8 +1078,6 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 ARS Error Clear allows the clearing of the injected error state in the
 persistent memory range in the defined input payload.
 
-.. _input-arg3-1:
-
 Input (Arg3)
 %%%%%%%%%%%%%
 
@@ -1073,7 +1086,7 @@ formatted as shown in the table below.
 
 .. list-table:: **ARS Error Inject Clear - Input Format**
    :name: ars-error-inject-clear-input-format
-   :widths: 20 10 10 60
+   :widths: 40 10 10 20
 
    *
      - **Field**
@@ -1090,8 +1103,6 @@ formatted as shown in the table below.
      - 8
      - 8
      - In bytes
-
-.. _output-1:
 
 Output
 %%%%%%%
@@ -1112,13 +1123,16 @@ in the table below.
      - Status
      - 2
      - 0
-     - Bytes[1-0]  0 - Success  1 - Not Supported. The ARS Error Inject Clear method is not supported by the platform.  2 - Invalid Input Parameters. Platform reports that the SPA range parameters passed to the ARS Error Inject method are invalid or the specified range does not have an injected error.
+     - | Bytes[1-0]
+       | 0 - Success
+       | 1 - Not Supported. The ARS Error Inject Clear method is not supported by the platform.
+       | 2 - Invalid Input Parameters. Platform reports that the SPA range parameters passed to the ARS Error Inject method are invalid or the specified range does not have an injected error.
    *
      - Extended Status
      - 2
      - 2
      - Reserved
-	 
+
 
 .. _function-index-9-ars-error-inject-status-query:
 
@@ -1133,14 +1147,10 @@ This ARS Error Inject Status Query allows the OSPM to list the currently
 active injected errors in the persistent memory ranges presented in the
 output buffer payload.
 
-.. _input-arg3-2:
-
 Input (Arg3)
 %%%%%%%%%%%%%%
 
 None.
-
-.. _output-2:
 
 Output
 %%%%%%%%
@@ -1160,7 +1170,9 @@ Return Value for this function is a buffer, formatted as shown below.
      - Status
      - 2
      - 0
-     - Bytes[1-0]  0 - Success.  1 - Not Supported. The ARS Error Inject Status Query method is not supported by the platform.
+     - | Bytes[1-0]
+       | 0 - Success.
+       | 1 - Not Supported. The ARS Error Inject Status Query method is not supported by the platform.
    *
      - Extended Status
      - 2
@@ -1170,7 +1182,7 @@ Return Value for this function is a buffer, formatted as shown below.
      - Injected Error Record Count
      - 4
      - 4
-     - Number of Error Records in the following array of Error Records.  If no ARS injected error, the Injected Error Count field is 0.
+     - Number of Error Records in the following array of Error Records. If no ARS injected error, the Injected Error Count field is 0.
    *
      - ARS Error Inject Status Query Error Records
      - Varies
@@ -1196,7 +1208,7 @@ Return Value for this function is a buffer, formatted as shown below.
      - 8
      - 8
      - Length in bytes of the injected error starting at the SPA range.
-	 
+
 
 .. _function-index-0xa-query-ars-error-inject-capabilities:
 
@@ -1206,14 +1218,10 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 Query ARS Error Inject Capabilities is used by software to detect the
 system platforms capabilities related to injecting ARS errors.
 
-.. _function-input-arg3:
-
 Function Input (Arg3)
 %%%%%%%%%%%%%%%%%%%%%%
 
 None.
-
-.. _function-output-arg3:
 
 Function Output
 %%%%%%%%%%%%%%%%%
@@ -1241,13 +1249,17 @@ Function Output
      - Platform Support
      - 4
      - 4
-     - Bit 0: Injected ARS Error Persistence. This bit only applies if Bit 2 of the ARS Error Inject Options Support, Persistent Error Support, is 0. If set to 1, all injected ARS errors persist across reboots and the OSPM must explicitly clear them. These are uncorrectable errors injected to specified memory locations. If set to 0, all injected ARS errors are cleared on reboot.  Bits 31-1: Reserved
+     - | Bit 0: Injected ARS Error Persistence. This bit only applies if Bit 2 of the ARS Error Inject Options Support, Persistent Error Support, is 0. If set to 1, all injected ARS errors persist across reboots and the OSPM must explicitly clear them. These are uncorrectable errors injected to specified memory locations. If set to 0, all injected ARS errors are cleared on reboot.  
+       | Bits 31-1: Reserved
    *
      - ARS Error Inject Options Support
      - 1
      - 8
-     - Bit 0: Unconsumed Uncorrectable Memory Error Detected Notification Support. If set to 1, indicates system platform supports Bit 0 in the ARS Error Inject Options field in the ARS Error Inject input structure. | Bit 1: Force Overflow Support. If set to 1, indicates system platform supports Bit 1 in the ARS Error Inject Options field in the ARS Error Inject input structure. | Bit 2: Persistent Error Support. If set to 1, indicates system platform supports Bit 2 in the ARS Error Inject Options field in the ARS Error Inject input structure.  Bits 7-3: Reserved
-	 
+     - | Bit 0: Unconsumed Uncorrectable Memory Error Detected Notification Support. If set to 1, indicates system platform supports Bit 0 in the ARS Error Inject Options field in the ARS Error Inject input structure. 
+       | Bit 1: Force Overflow Support. If set to 1, indicates system platform supports Bit 1 in the ARS Error Inject Options field in the ARS Error Inject input structure. 
+       | Bit 2: Persistent Error Support. If set to 1, indicates system platform supports Bit 2 in the ARS Error Inject Options field in the ARS Error Inject input structure.
+       | Bits 7-3: Reserved
+
 
 .. _nvdimm-device-methods:
 
@@ -1270,27 +1282,29 @@ following table.
      - Status
      - 2
      - 0
-     - 0 - Success  1 - Not Implemented  2 - Invalid Input Parameters  3 - Hardware Error  4 - Retry Suggested  5 - Error - Unknown Reason  6 - Method Specific Error Code  7 - FFFFh Reserved
+     - | 0 - Success
+       | 1 - Not Implemented
+       | 2 - Invalid Input Parameters
+       | 3 - Hardware Error
+       | 4 - Retry Suggested
+       | 5 - Error - Unknown Reason
+       | 6 - Method Specific Error Code
+       | 7 - FFFFh Reserved
    *
      - Extended Status
      - 2
      - 2
      - Method Specific
-	 
-	 
+
+
 .. _nch-get-nvdimm-current-health-information:
 
 \_NCH (Get NVDIMM Current Health Information)
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-This method provides current health information of the NVDIMM device. The platform notifies OSPM by NVDIMM Device NFIT Health Event Notification (see Table 5-174) whenever anything happens that can impact health of NVDIMM device (see Table 9-321). When OSPM receives the notification, it can get the current health information by calling this method. Regardless of health notification, OSPM can call this method at any time to get the current health of the NVDIMM device.
+This method provides current health information of the NVDIMM device. The platform notifies OSPM by NVDIMM Device NFIT Health Event Notification (see :numref:`nvdimm-device-notification-values`) whenever anything happens that can impact health of NVDIMM device (see :numref:`nch-return-value`). When OSPM receives the notification, it can get the current health information by calling this method. Regardless of health notification, OSPM can call this method at any time to get the current health of the NVDIMM device.
 
-.. todo: replace references with links above
-
-During boot time, the OSPM can call this method to get the current
-health of NVDIMM device and take appropriate action. During OSPM
-runtime, if a health problem gets corrected then also the platform shall
-notify OSPM by the NVDIMM Device NFIT Health Event Notification.
+During boot time, the OSPM can call this method to get the current health of NVDIMM device and take appropriate action. During OSPM runtime, if a health problem gets corrected then also the platform shall notify OSPM by the NVDIMM Device NFIT Health Event Notification.
 
 **Arguments:**
 
@@ -1304,7 +1318,8 @@ notify OSPM by the NVDIMM Device NFIT Health Event Notification.
 
 .. list-table:: **NCH Return Value**
    :name: nch-return-value
-   :widths: 20 10 10 60
+   :class: longtable
+   :widths: 14 8 8 70
 
    *
      - **Field**
@@ -1325,60 +1340,38 @@ notify OSPM by the NVDIMM Device NFIT Health Event Notification.
      - Validation Flags
      - 2
      - 4
-     - Bit [0] - Set to 1 to indicate that the Overall Health Status Flags field is valid. This bit is set to 1.  Bit [1] - Set to 1 to indicate that the Overall Health Status Attributes field is valid.  Bit [2-15] - Reserved
+     - | Bit [0] - Set to 1 to indicate that the Overall Health Status Flags field is valid. This bit is set to 1.
+       | Bit [1] - Set to 1 to indicate that the Overall Health Status Attributes field is valid.
+       | Bit [2-15] - Reserved
    *
      - Overall Health Status Flags
      - 4
      - 6
-     - Multiple bits may be set as appropriate. A bit set to 0 means the respective health problem does not exist or the bit is not applicable to the NVDIMM. If all bits are 0, the NVDIMM is healthy. ::
-
-	   Bit [0] - MAINTENANCE NEEDED. This bit is set to 1 to indicate that maintenance is required
-	   e.g. temperature alarm tripped, energy source lifetime alarm tripped.  
-	 
-	   Bit [1] - PERFORMANCE DEGRADED. This bit is set to 1 to indicate that performance is degraded.  
-	 
-	   Bits [2-7] - Reserved  Following bits indicate situations where the OSPM should assume 
-	   write persistency loss but reads still function properly:  
-	   
-	   Bit [8] - WRITE PERSISTENCY LOSS IN EVENT OF POWER LOSS. This bit is set to 1 to indicate that 
-	   the OSPM should assume that all the writes since last time the NVDIMM was brought online may be 
-	   lost in event of power loss.  
-	   
-	   Bit [9] - WRITE PERSISTENCY LOSS IN EVENT OF OFFLINE. This bit is set to 1 to indicate that the 
-	   OSPM should assume that all the writes since last time the NVDIMM was brought online may be lost 
-	   when any subsequent offline operation is attempted.  
-	   
-	   Bit [10] - WRITE PERSISTENCY LOSS IMMINENT. This bit is set to 1 to indicate that the OSPM should 
-	   assume that subsequent writes may not persist.  
-	   
-	   Bit [11-15] - Reserved  Following bits indicate situations where the OSPM should assume all data loss:  
-	   
-	   Bit [16] - ALL DATA LOSS IN THE EVENT OF POWER LOSS. This bit is set to 1 to indicate that the OSPM 
-	   should assume that all data may be lost in the event of power loss.  
-	   
-	   Bit [17] - ALL DATA LOSS IN THE EVENT OF OFFLINE. This bit is set to 1 to indicate that the OSPM should 
-	   assume that all data may be lost when any subsequent offline operation is attempted.  
-	   
-	   Bit [18] - ALL DATA LOSS IMMINENT. This bit is set to 1 to indicate that the OSPM should assume that 
-	   subsequent reads may fail or return invalid data and subsequent writes may not persist.  
-	   
-	   Bit [19-31] - Reserved
-	   
+     - | Multiple bits may be set as appropriate. A bit set to 0 means the respective health problem does not exist or the bit is not applicable to the NVDIMM. If all bits are 0, the NVDIMM is healthy.
+       | Bit [0] - MAINTENANCE NEEDED. This bit is set to 1 to indicate that maintenance is required - e.g. temperature alarm tripped, energy source lifetime alarm tripped.
+       | Bit [1] - PERFORMANCE DEGRADED. This bit is set to 1 to indicate that performance is degraded.
+       | Bits [2-7] - Reserved  Following bits indicate situations where the OSPM should assume write persistency loss but reads still function properly.
+       | Bit [8] - WRITE PERSISTENCY LOSS IN EVENT OF POWER LOSS. This bit is set to 1 to indicate that the OSPM should assume that all the writes since last time the NVDIMM was brought online may be lost in event of power loss.
+       | Bit [9] - WRITE PERSISTENCY LOSS IN EVENT OF OFFLINE. This bit is set to 1 to indicate that the OSPM should assume that all the writes since last time the NVDIMM was brought online may be lost when any subsequent offline operation is attempted.
+       | Bit [10] - WRITE PERSISTENCY LOSS IMMINENT. This bit is set to 1 to indicate that the OSPM should assume that subsequent writes may not persist.
+       | Bit [11-15] - Reserved  The gollowing bits indicate situations where the OSPM should assume all data loss.
+       | Bit [16] - ALL DATA LOSS IN THE EVENT OF POWER LOSS. This bit is set to 1 to indicate that the OSPM should assume that all data may be lost in the event of power loss.  
+       | Bit [17] - ALL DATA LOSS IN THE EVENT OF OFFLINE. This bit is set to 1 to indicate that the OSPM should assume that all data may be lost when any subsequent offline operation is attempted.  
+       | Bit [18] - ALL DATA LOSS IMMINENT. This bit is set to 1 to indicate that the OSPM should assume that subsequent reads may fail or return invalid data and subsequent writes may not persist.  
+       | Bit [19-31] - Reserved
    *
      - Overall Health Status Attributes
      - 4
      - 10
-     - Bit [0] - PERMANENT HEALTH CONDITION - This bit is set to 1 to indicate that the health problem(s) reported in Overall Health Status Flags are permanent. If all the bits of Overall Health Status Flags are 0's, then NVDIMM is healthy and this bit shall be ignored by OSPM.  Bit [1-31] - Reserved
+     - | Bit [0] - PERMANENT HEALTH CONDITION - This bit is set to 1 to indicate that the health problem(s) reported in Overall Health Status Flags are permanent. If all the bits of Overall Health Status Flags are 0's, then NVDIMM is healthy and this bit shall be ignored by OSPM.
+       | Bit [1-31] - Reserved
    *
      - Reserved
      - 50
      - 14
      - Reserved
 
-.. Note:: These fields do not track data loss during the previous shutdown
-   or any failures during boot time. If the condition that caused those
-   failures still exists when _NCH method is called, then platform shall
-   reflect appropriately in the fields of this method.*
+.. Note:: These fields do not track data loss during the previous shutdown or any failures during boot time. If the condition that caused those failures still exists when _NCH method is called, then platform shall reflect appropriately in the fields of this method.
 
 
 .. _nbs-get-nvdimm-boot-status:
@@ -1401,7 +1394,8 @@ during boot and remains unchanged during runtime.
 **Return Value Information:**
 
 .. list-table:: **\_NBS Return Value**
-   :name: nbs-return-value:
+   :name: nbs-return-value
+   :class: longtable
    :widths: 20 10 10 60
 
    *
@@ -1413,7 +1407,7 @@ during boot and remains unchanged during runtime.
      - Status
      - 2
      - 0
-     - See :ref:`nvdimm-device-method-return-status-code`
+     - See :numref:`nvdimm-device-method-return-status-code`
    *
      - Extended Status
      - 2
@@ -1423,7 +1417,8 @@ during boot and remains unchanged during runtime.
      - Validation Flags
      - 2
      - 4
-     - Bit [0] - Set to 1 to indicate that Data Loss Count field is valid. This bit is set to 1.  Bit [1-15] - Reserved
+     - | Bit [0] - Set to 1 to indicate that Data Loss Count field is valid. This bit is set to 1.
+       | Bit [1-15] - Reserved
    *
      - Data Loss Count
      - 4
@@ -1451,10 +1446,11 @@ are same as those mentioned in the :ref:`\_NCH method <nch-get-nvdimm-current-he
 
 **Return Value:**
 
-   See Table below.
+   See :numref:`nic-output-buffer` below.
 
 .. list-table:: **\_NIC Output Buffer**
    :name: nic-output-buffer
+   :class: longtable
    :widths: 20 10 10 60
 
    *
@@ -1466,7 +1462,7 @@ are same as those mentioned in the :ref:`\_NCH method <nch-get-nvdimm-current-he
      - Status
      - 2
      - 0
-     - See :ref:`nvdimm-device-method-return-status-code`
+     - See :numref:`nvdimm-device-method-return-status-code`
    *
      - Extended Status
      - 2
@@ -1476,41 +1472,30 @@ are same as those mentioned in the :ref:`\_NCH method <nch-get-nvdimm-current-he
      - Health Error Injection Capabilities
      - 4
      - 4
-     - A bit is set to 1 if the respective health error injection is supported, otherwise the bit is set to 0. ::
-
-         Bit [0] - MAINTENANCE NEEDED  
-	   
-         Bit [1] - PERFORMANCE DEGRADED  
-	   
-         Bits [2-7] - Reserved  
-	   
-         Bit [8] - WRITE PERSISTENCY LOSS IN EVENT OF POWER LOSS  
-	   
-         Bit [9] - WRITE PERSISTENCY LOSS IN EVENT OF OFFLINE  
-	   
-         Bit [10] - WRITE PERSISTENCY LOSS IMMINENT  
-	   
-         Bit [11-15] - Reserved  
-	   
-         Bit [16] - ALL DATA LOSS IN THE EVENT OF POWER LOSS  
-	   
-         Bit [17] - ALL DATA LOSS IN THE EVENT OF OFFLINE  
-	   
-         Bit [18] - ALL DATA LOSS IMMINENT  
-	   
-         Bits [19-31] - Reserved
-	   
+     - | A bit is set to 1 if the respective health error injection is supported, otherwise the bit is set to 0:
+       | Bit [0] - MAINTENANCE NEEDED  
+       | Bit [1] - PERFORMANCE DEGRADED  
+       | Bits [2-7] - Reserved  
+       | Bit [8] - WRITE PERSISTENCY LOSS IN EVENT OF POWER LOSS  
+       | Bit [9] - WRITE PERSISTENCY LOSS IN EVENT OF OFFLINE  
+       | Bit [10] - WRITE PERSISTENCY LOSS IMMINENT  
+       | Bit [11-15] - Reserved  
+       | Bit [16] - ALL DATA LOSS IN THE EVENT OF POWER LOSS  
+       | Bit [17] - ALL DATA LOSS IN THE EVENT OF OFFLINE  
+       | Bit [18] - ALL DATA LOSS IMMINENT  
+       | Bits [19-31] - Reserved
    *
      - Overall Health Status Attributes Capabilities
      - 4
      - 8
-     - Bit [0] - PERMANENT HEALTH CONDITION. This bit is set to 1 if permanent health errors can be injected, otherwise the bit is set to 0.  Bit [1-31] - Reserved
+     - | Bit [0] - PERMANENT HEALTH CONDITION. This bit is set to 1 if permanent health errors can be injected, otherwise the bit is set to 0.
+       | Bit [1-31] - Reserved
    *
      - Reserved
      - 52
      - 12
      - 
-	 
+
 
 .. _nih-nvdimm-injectclear-health-errors:
 
@@ -1531,12 +1516,11 @@ single call. Unless errors are cleared, the platform shall accumulate
 the injected errors and attributes through subsequent calls of this
 method.
 
-If a platform can inject at least one error or set at least one attribute, then the platform shall send NVDIMM Device Health Event Notification if supported (see Table 5-174) . The OSPM can call _NCH (see Section 9.20.8.1) and the platform shall report the currently injected errors and attributes in the return buffer.
+If a platform can inject at least one error or set at least one attribute, then the platform shall send NVDIMM Device Health Event Notification if supported (see :numref:`NVDIMM-Device-Notification-Values`). The OSPM can call _NCH (see :numref:`nch-return-value`) and the platform shall report the currently injected errors and attributes in the return buffer.
 
-If a platform can inject only a subset of OSPM requested errors or set only a subset of OSPM requested attributes, then the platform shall return an output buffer with Status set to 6 (see Table 9-320) and Extended Status set to 1 (see Table 9-325). At that time, the OSPM can call the _NIG method (see
-Section 9.20.8.5) to get currently injected errors. If the OPSM requests to inject errors which is already injected, then the platform shall return Success. If the OSPM requests to inject an error or set an attribute which is not supported by method _NIC, then that method shall return output buffer with Status set to 2 (see Table 9-320).
+If a platform can inject only a subset of OSPM requested errors or set only a subset of OSPM requested attributes, then the platform shall return an output buffer with Status set to 6 (see :numref:`nvdimm-device-method-return-status-code`) and Extended Status set to 1 (see :numref:`nih-output-buffer`). At that time, the OSPM can call the _NIG method (see :numref:`nig-get-nvdimm-inject-health-error-status`) to get currently injected errors. If the OPSM requests to inject errors which is already injected, then the platform shall return Success. If the OSPM requests to inject an error or set an attribute which is not supported by method _NIC, then that method shall return output buffer with Status set to 2 (see :numref:`nvdimm-device-method-return-status-code`).
 
-The impact of the injected errors on fields reported by the method _NCH, NVDIMM State Flags of NVDIMM Region Mapping Structure (see Table 5-133) and on fields reported by NVDIMM device method _NBS (see Section 9.20.8.2) after a reset is implementation specific.
+The impact of the injected errors on fields reported by the method _NCH, NVDIMM State Flags of NVDIMM Region Mapping Structure (see :numref:`nvdimm-region-mapping-structure`) and on fields reported by NVDIMM device method _NBS (see :numref:`nbs-get-nvdimm-boot-status`) after a reset is implementation specific.
 
 In Clear mode, the OSPM can request the platform to:
 
@@ -1544,20 +1528,18 @@ In Clear mode, the OSPM can request the platform to:
 -  clear one or more "Overall Health Status Attributes" of currently injected error(s)
 -  The OSPM can request either or both the items mentioned above in a single call.
 
-If platform can clear at least one error or one attribute, then it shall send NVDIMM Device Health Event Notification (see Table 5-174) if supported. The OSPM can call _NCH (see Section 9.20.8.1) and the platform shall report any remaining injected errors and the attributes in the return buffer.
+If platform can clear at least one error or one attribute, then it shall send NVDIMM Device Health Event Notification (see :numref:`NVDIMM-Device-Notification-Values`) if supported. The OSPM can call _NCH (see :numref:`nch-return-value`) and the platform shall report any remaining injected errors and the attributes in the return buffer.
 
-If a platform can clear only a subset of OSPM requested errors and attributes, then the platform shall return an output buffer with Status set to 6 (see Table 9-320) and Extended Status set to 1 (see Table 9-325). At that time, the OSPM can call _NIG method (see Section 9.20.8.5) to get currently injected errors. If the OPSM requests to clear error(s) which are not currently injected or requests to clear attribute(s) which are not currently set, then the platform shall return Success. If the OSPM requests to clear an error or clear an attribute which is not supported by method _NIC, then this method shall return output buffer with Status set to 2 (see Table 9-320).
+If a platform can clear only a subset of OSPM requested errors and attributes, then the platform shall return an output buffer with Status set to 6 (see :numref:`nvdimm-device-method-return-status-code`) and Extended Status set to 1 (see:numref:`nih-output-buffer`). At that time, the OSPM can call _NIG method (see :numref:`nig-get-nvdimm-inject-health-error-status`) to get currently injected errors. If the OPSM requests to clear error(s) which are not currently injected or requests to clear attribute(s) which are not currently set, then the platform shall return Success. If the OSPM requests to clear an error or clear an attribute which is not supported by method _NIC, then this method shall return output buffer with Status set to 2 (see :numref:`nvdimm-device-method-return-status-code`).
 
-One implementation of the health error injection is to emulate at
-firmware level without injecting any errors in real hardware.
-
-.. todo: replace references with links in several paragraphs above. 
+One implementation of the health error injection is to emulate at firmware level without injecting any errors in real hardware.
 
 
 **Arguments:**
 
 .. list-table:: **\_NIH Input Buffer**
    :name: nih-input-buffer
+   :class: longtable
    :widths: 20 10 10 60
 
    *
@@ -1569,7 +1551,10 @@ firmware level without injecting any errors in real hardware.
      - Mode
      - 1
      - 0
-     - 0 - Reserved | 1 - Inject error(s) | 2 - Clear error(s) | 3 - 255 - Reserved
+     - | 0 - Reserved
+       | 1 - Inject error(s)
+       | 2 - Clear error(s)
+       | 3 - 255 - Reserved
    *
      - Reserved
      - 3
@@ -1579,44 +1564,37 @@ firmware level without injecting any errors in real hardware.
      - Overall Health Status Errors
      - 4
      - 4
-     - These bits are used to inject/clear health error(s) reported by \_NIC method (see Section 9.20.8.4). If Mode is set to 1, a bit is set to 1 to inject the respective error. OSPM can set one or more error bits to 1.  If Mode is set to 2, a bit is set to 1 to clear the respective error. OSPM can set one or more error bits to 1.  ::
-	 
-         Bit [0] - MAINTENANCE NEEDED  
-	   
-         Bit [1] - PERFORMANCE DEGRADED  
-	   
-         Bit [2-7] - Reserved  
-	   
-         Bit [8] - WRITE PERSISTENCY LOSS IN EVENT OF POWER LOSS  
-	   
-         Bit [9] - WRITE PERSISTENCY LOSS IN EVENT OF OFFLINE  
-	   
-         Bit [10] - WRITE PERSISTENCY LOSS IMMINENT  
-	   
-         Bit [11-15] - Reserved  
-	   
-         Bit [16] - ALL DATA LOSS IN THE EVENT OF POWER LOSS  
-	   
-         Bit [17] - ALL DATA LOSS IN THE EVENT OF OFFLINE  
-	   
-         Bit [18] - ALL DATA LOSS IMMINENT  Bit [19-31] - Reserved
-	   
+     - | These bits are used to inject/clear health error(s) reported by \_NIC method (see :numref:`nih-nvdimm-injectclear-health-errors`). If Mode is set to 1, a bit is set to 1 to inject the respective error. OSPM can set one or more error bits to 1.  If Mode is set to 2, a bit is set to 1 to clear the respective error. OSPM can set one or more error bits to 1 (see below).
+       | Bit [0] - MAINTENANCE NEEDED  
+       | Bit [1] - PERFORMANCE DEGRADED  
+       | Bit [2-7] - Reserved  
+       | Bit [8] - WRITE PERSISTENCY LOSS IN EVENT OF POWER LOSS  
+       | Bit [9] - WRITE PERSISTENCY LOSS IN EVENT OF OFFLINE  
+       | Bit [10] - WRITE PERSISTENCY LOSS IMMINENT  
+       | Bit [11-15] - Reserved  
+       | Bit [16] - ALL DATA LOSS IN THE EVENT OF POWER LOSS  
+       | Bit [17] - ALL DATA LOSS IN THE EVENT OF OFFLINE  
+       | Bit [18] - ALL DATA LOSS IMMINENT
+       | Bit [19-31] - Reserved
+
    *
      - Overall Health Status Attributes
      - 4
      - 8
-     - Bit [0] - PERMANENT HEALTH CONDITION. If Mode is set to 1, this bit is set to 1 to inject health errors as permanent errors, otherwise the bit is set to 0. If Mode is set to 2, this bit is set to 1 to clear the "Permanent Health Condition" of the injected errors.  Bit [1-31] - Reserved
+     - | Bit [0] - PERMANENT HEALTH CONDITION. If Mode is set to 1, this bit is set to 1 to inject health errors as permanent errors, otherwise the bit is set to 0. If Mode is set to 2, this bit is set to 1 to clear the "Permanent Health Condition" of the injected errors.
+       | Bit [1-31] - Reserved
    *
      - Reserved
      - 52
      - 12
      - Reserved
-	 
+
 
 Return Value:
 
 .. list-table:: **\_NIH Output Buffer**
    :name: nih-output-buffer
+   :class: longtable
    :widths: 20 10 10 60
 
    *
@@ -1633,7 +1611,9 @@ Return Value:
      - Extended Status
      - 2
      - 2
-     - 0 - Reserved  1 - If Mode is 1, only a subset of requested errors is injected or only a subset of requested attributes is set. If Mode is 2, only a subset of requested errors is cleared or only a subset of requested attributes is cleared.  2 - FFFFh Reserved
+     - | 0 - Reserved  
+       | 1 - If Mode is 1, only a subset of requested errors is injected or only a subset of requested attributes is set. If Mode is 2, only a subset of requested errors is cleared or only a subset of requested attributes is cleared.  
+       | 2 - FFFFh Reserved
 
 
 .. _nig-get-nvdimm-inject-health-error-status:
@@ -1652,6 +1632,7 @@ attributes that are injected by NVDIMM device method \_NIH.
 
 .. list-table:: **\_NIG Output Buffer**
    :name: nig-output-buffer
+   :class: longtable
    :widths: 20 10 10 60
 
    - 
@@ -1673,57 +1654,33 @@ attributes that are injected by NVDIMM device method \_NIH.
       - Validation Flags
       - 2
       - 4
-      - ::
-	  
-           Bit [0] - Set to 1 to indicate that the *Injected Overall 
-		   Health Status Flags* field is valid. This bit is set to 1.
-
-           Bit [1] - Set to 1 to indicate that the *Overall Health 
-		   Status Attributes of Injected Errors" field is valid.
-
-           Bit [2-15] - Reserved
+      - | Bit [0] - Set to 1 to indicate that the Injected Overall Health Status Flags field is valid. This bit is set to 1.
+        | Bit [1] - Set to 1 to indicate that the *Overall Health Status Attributes of Injected Errors* field is valid.
+        | Bit [2-15] - Reserved
    - 
       - Injected Overall Health Status Errors
       - 4
       - 6
-      - If a bit is set to 1 then the respective error is currently injected. ::
-
-          Bit [0] - MAINTENANCE NEEDED
-
-          Bit [1] - PERFORMANCE DEGRADED
-
-          Bit [2-7] - Reserved
-
-          Bit [8] - WRITE PERSISTENCY LOSS IN EVENT OF POWER LOSS
-
-          Bit [9] - WRITE PERSISTENCY LOSS IN EVENT OF OFFLINE
-
-          Bit [10] - WRITE PERSISTENCY LOSS IMMINENT
-
-          Bit [11-15] - Reserved
-
-          Bit [16] - ALL DATA LOSS IN THE EVENT OF POWER LOSS
-
-          Bit [17] - ALL DATA LOSS IN THE EVENT OF OFFLINE
-
-          Bit [18] - ALL DATA LOSS IMMINENT
-
-          Bit [19-31] - Reserved
+      - | If a bit is set to 1 then the respective error is currently injected:
+        | Bit [0] - MAINTENANCE NEEDED
+        | Bit [1] - PERFORMANCE DEGRADED
+        | Bit [2-7] - Reserved
+        | Bit [8] - WRITE PERSISTENCY LOSS IN EVENT OF POWER LOSS
+        | Bit [9] - WRITE PERSISTENCY LOSS IN EVENT OF OFFLINE
+        | Bit [10] - WRITE PERSISTENCY LOSS IMMINENT
+        | Bit [11-15] - Reserved
+        | Bit [16] - ALL DATA LOSS IN THE EVENT OF POWER LOSS
+        | Bit [17] - ALL DATA LOSS IN THE EVENT OF OFFLINE
+        | Bit [18] - ALL DATA LOSS IMMINENT
+        | Bit [19-31] - Reserved
    - 
       - Overall Health Status Attributes of Injected Errors
       - 4
       - 10
-      - ::
-	  
-           Bit [0] - PERMANENT HEALTH CONDITION. This bit is set to 1 to indicate that the 
-		   injected error(s) are permanent health error(s), otherwise the bit is set to 0.
-
-           Bit [1-31] - Reserved
+      - | Bit [0] - PERMANENT HEALTH CONDITION. This bit is set to 1 to indicate that the injected error(s) are permanent health error(s), otherwise the bit is set to 0.
+        | Bit [1-31] - Reserved
    - 
       - Reserved
       - 50
       - 14
       - Reserved
-		
-		
-.. <end of file>

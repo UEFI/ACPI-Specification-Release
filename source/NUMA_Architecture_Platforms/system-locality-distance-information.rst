@@ -43,17 +43,17 @@ it is provided alongside with the \_PXM method.
 Online Hot Plug
 ################
 
-In the case of online devide addition, the Bus Check notification (0x0)
+In the case of online device addition, the Bus Check notification (0x0)
 is performed on a device object to indicate to OSPM that it needs to
 perform the Plug and Play re-enumeration operation on the device tree
 starting from the point where it has been notified. OSPM needs to
-evaluate all \_PXM objects associated with the added devices, or \_SLI
+evaluate all \_PXM objects associated with the added devices, and \_SLI
 objects if the SLIT is present.
 
 In the case of online device removal, OSPM needs to perform the Plug and
 Play ejection operation when it receives the Eject Request notification
 (0x03). OSPM needs to remove the relative distance information from its
-internal dta structure for the removed devices.
+internal data structure for the removed devices.
 
 
 .. _impact-to-existing-localities:

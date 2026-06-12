@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _declaring-processors:
 
 Declaring Processors
@@ -66,18 +68,17 @@ information across S1-S3 sleep state transitions.
 
 **Arguments: (1)**
 
-      Arg0 - A variable-length Buffer containing a list of capabilities as
-      described below
+  Arg0 - A variable-length Buffer containing a list of capabilities as described below.
 
 **Return Value:**
 
-      None
-      
-      The buffer argument contains a list of DWORDs in the following format::
+  None
 
-         RevisionId -            Revision of the buffer format
-         Count -                 The number of capability values in the capabilities array
-         Capabilities[Count] -   Capabilities array
+  The buffer argument contains a list of DWORDs in the following format:
+
+    * RevisionId - Revision of the buffer format
+    * Count - The number of capability values in the capabilities array
+    * Capabilities[Count] - Capabilities array
 
 Each DWORD entry in the capabilities array is a bitfield that defines
 capabilities and features supported by OSPM for processor configuration
@@ -94,39 +95,33 @@ follows:
          CreateDWordField (Arg0, 0, REVS)
          CreateDWordField (Arg0, 4, SIZE)
  
-
          //
          // Local0 = Number of bytes for Arg0
          //
          Store (SizeOf (Arg0), Local0)
  
-
          //
          // Local1 = Number of Capabilities bytes in Arg0
          //
          Store (Subtract (Local0, 8), Local1)
- 
 
          //
          // TEMP = Temporary field holding Capability DWORDs
          //
          CreateField (Arg0, 64, Multiply (Local1, 8), TEMP)
  
-
          //
          // Create the Status (STS0) buffer with the first DWORD = 0
          // This is required to return errors defined by \_OSC.
          //
          Name (STS0, Buffer () {0x00, 0x00, 0x00, 0x00})
  
-
          //
          // Concatenate the \_PDC capabilities bytes to the STS0 Buffer
          // and store them in a local variable for calling OSC
          //
          Concatenate (STS0, TEMP, Local2)
  
-
          //
          // Note: The UUID passed into \_OSC is CPU vendor specific. Consult CPU
          // vendor documentation for UUID and Capabilities Buffer bit
@@ -207,25 +202,25 @@ for C1 C2 and C3 as described in :numref:`processor-power-state-c1` through :num
 .. Code-block::
 
    Package {
-      Count                                  // Integer
-      CStates[0]                             // Package
+      Count                           // Integer
+      CStates[0]                      // Package
       ...
-      CStates[Count-1]                       // Package
+      CStates[Count-1]                // Package
    }
 
 Each fixed-length Cstate sub-Package contains the elements described below::
 
    Package {
-      Register                               // Buffer (Resource Descriptor)
-      Type                                   // Integer (BYTE)
-      Latency                                // Integer (WORD)
-      Power                                  // Integer (DWORD)
+      Register                        // Buffer (Resource Descriptor)
+      Type                            // Integer (BYTE)
+      Latency                         // Integer (WORD)
+      Power                           // Integer (DWORD)
    }
 
 
 .. list-table:: **Cstate Package Values**
    :name: cstate-package-values
-   :widths: auto
+   :widths: 10 20 70
 
    - 
       - **Element**
@@ -282,16 +277,15 @@ The fields in the processor structure remain for backward compatibility.
 .. Code-block::
 
    Processor (
-     \_SB.CPU0,                                      // Processor Name
-     1,                                              // ACPI Processor number
-     0x120,                                          // PBlk system IO address
-     6 )                                             // PBlkLen
+     \_SB.CPU0,         // Processor Name
+     1,                 // ACPI Processor number
+     0x120,             // PBlk system IO address
+     6 )                // PBlkLen
    {
      Name(_CST, Package()
      {
-       4,                                            // There are four C-states defined here with three semantics
-                                                     // The third and fourth C-states defined have the same C3 entry
-       semantics
+       4,               // There are four C-states defined here with three semantics
+                        // The third and fourth C-states defined have the same C3 entry semantics
        Package(){ResourceTemplate(){Register(FFixedHW, 0, 0, 0)}, 1, 20, 1000},
        Package(){ResourceTemplate(){Register(SystemIO, 8, 0, 0x161)}, 2, 40, 750},
        Package(){ResourceTemplate(){Register(SystemIO, 8, 0, 0x162)}, 3, 60, 500},
@@ -311,14 +305,14 @@ This is an example usage of the \_CST object using the typical values as defined
 .. Code-block::
 
    Processor (
-     \\_SB.CPU0,                                 // Processor Name
-     1,                                          // ACPI Processor number
-     0x120,                                      // PBLK system IO address
-     6 )                                         // PBLK Len
+     \\_SB.CPU0,         // Processor Name
+     1,                  // ACPI Processor number
+     0x120,              // PBLK system IO address
+     6 )                 // PBLK Len
    {
      Name(_CST, Package()
      {
-       2,                                        // There are two C-states defined here - C2 and C3
+       2,                // There are two C-states defined here - C2 and C3
        Package(){ResourceTemplate(){Register(SystemIO, 8, 0, 0x124)}, 2, 2, 750},
        Package(){ResourceTemplate(){Register(SystemIO, 8, 0, 0x125)}, 3, 65, 500}
      })
@@ -360,9 +354,9 @@ CStateIndex value.
 .. Code-block:: 
 
    Package {
-      CStateDependency[0]                             // Package
+      CStateDependency[0]     // Package
       ...
-      CStateDependency[n]                             // Package
+      CStateDependency[n]     // Package
    }
 
 Each CstateDependency sub-Package contains the elements described below:
@@ -370,18 +364,18 @@ Each CstateDependency sub-Package contains the elements described below:
 .. Code-block:: 
 
    Package {
-      NumEntries                                      // Integer
-      Revision                                        // Integer (BYTE)
-      Domain                                          // Integer (DWORD)
-      CoordType                                       // Integer (DWORD)
-      NumProcessors                                   // Integer (DWORD)
-      Index                                           // Integer (DWORD)   
+      NumEntries              // Integer
+      Revision                // Integer (BYTE)
+      Domain                  // Integer (DWORD)
+      CoordType               // Integer (DWORD)
+      NumProcessors           // Integer (DWORD)
+      Index                   // Integer (DWORD)   
    }
 
 
 .. list-table:: **CStateDependency Package Values**
-   :name: cstatedependency-package-values			
-   :widths: auto
+   :name: cstatedependency-package-values
+   :widths: 15 15 70
 
    - 
       - **Element**
@@ -448,45 +442,45 @@ target C-state.
 .. Code-block::
 
    Processor (
-   \_SB.CPU0,                                   // Processor Name
-   1,                                           // ACPI Processor number
-   0x120,                                       // PBlk system IO address
-   6 )                                          // PBlkLen
+   \_SB.CPU0,                          // Processor Name
+   1,                                  // ACPI Processor number
+   0x120,                              // PBlk system IO address
+   6 )                                 // PBlkLen
    {
    Name (_CST, Package()
    {
-      3,                                        // There are three C-states defined here with three semantics
+      3,                               // There are three C-states defined here with three semantics
       Package(){ResourceTemplate(){Register(FFixedHW, 0, 0, 0)}, 1, 20,1000},
       Package(){ResourceTemplate(){Register(SystemIO, 8, 0, 0x161)}, 2, 40, 750},
       Package(){ResourceTemplate(){Register(SystemIO, 8, 0, 0x162)}, 3, 60, 500}
    })
    Name(_CSD, Package()
    {
-      Package(){6, 0, 0, 0xFD, 2, 1} ,          // 6 entries,Revision 0,Domain 0,OSPM Coordinate
-                                                // Initiate on Any Proc,2 Procs, Index 1 (C2-type)
-      Package(){6, 0, 0, 0xFD, 2, 2}            // 6 entries,Revision 0 Domain 0,OSPM Coordinate
-                                                // Initiate on Any Proc,2 Procs, Index 2 (C3-type)
+      Package(){6, 0, 0, 0xFD, 2, 1} , // 6 entries,Revision 0,Domain 0,OSPM Coordinate
+                                       // Initiate on Any Proc,2 Procs, Index 1 (C2-type)
+      Package(){6, 0, 0, 0xFD, 2, 2}   // 6 entries,Revision 0 Domain 0,OSPM Coordinate
+                                       // Initiate on Any Proc,2 Procs, Index 2 (C3-type)
    })
    }
    Processor (
-   \_SB.CPU1,                                   // Processor Name
-   2,                                           // ACPI Processor number
-   ,                                            // PBlk system IO address
-   )                                            // PBlkLen
+   \_SB.CPU1,                          // Processor Name
+   2,                                  // ACPI Processor number
+   ,                                   // PBlk system IO address
+   )                                   // PBlkLen
    {
    Name(_CST, Package()
    {
-      3,                                        // There are three C-states defined here with three semantics
+      3,                // There are three C-states defined here with three semantics
       Package(){ResourceTemplate(){Register(FFixedHW, 0, 0, 0)}, 1, 20, 1000},
       Package(){ResourceTemplate(){Register(SystemIO, 8, 0, 0x161)}, 2, 40, 750},
       Package(){ResourceTemplate(){Register(SystemIO, 8, 0, 0x162)}, 3, 60, 500}
    })
    Name(_CSD, Package()
    {
-      Package(){6, 0, 0, 0xFD, 2, 1},           // 6 entries,Revision 0,Domain 0,OSPM Coordinate
-                                                // Initiate on any Proc,2 Procs, Index 1 (C2-type)
-      Package(){6, 0, 0, 0xFD, 2, 2}            // 6 entries,Revision 0,Domain 0,OSPM Coordinate
-                                                // Initiate on any Proc,2 Procs,Index 2 (C3-type)
+      Package(){6, 0, 0, 0xFD, 2, 1},  // 6 entries,Revision 0,Domain 0,OSPM Coordinate
+                                       // Initiate on any Proc,2 Procs, Index 1 (C2-type)
+      Package(){6, 0, 0, 0xFD, 2, 2}   // 6 entries,Revision 0,Domain 0,OSPM Coordinate
+                                       // Initiate on any Proc,2 Procs,Index 2 (C3-type)
    })
    }
 
@@ -515,7 +509,8 @@ to a container if they are associated in some way, such as a shared
 cache or a low power mode which affects them all.
 
 .. figure:: Processor_Configuration_and_Control-7.png
-   :name: processor-hierarchy-1
+   :name: processor-hierarchy-figure
+   :scale: 150 %
 
    **Processor Hierarchy**
 
@@ -532,7 +527,7 @@ processors in different containers or an asymmetric hierarchy where one
 side of the topology tree is deeper than another. Also note that while
 this example includes a single top level processor container
 encompassing all processors, this is not a requirement. It is legal for
-a system to be described using a collection of trees. *(See Note below)*
+a system to be described using a collection of trees. (*See Note below*)
 
 .. Note:: The processor hierarchy can be used to describe a number of different
    characteristics of system topology. The main example is shared power
@@ -640,6 +635,7 @@ for each affected level in the processor hierarchy.
 
 .. figure:: Processor_Configuration_and_Control-8.png
    :name: power-states-for-processor-hierarchy
+   :scale: 150 %
 
    **Power states for processor hierarchy**
 
@@ -834,7 +830,7 @@ The main motivations for OS Initiated coordination are:
 
 Using the above example in a simple flow would look like the following.
 
-.. table:: **OS Inititiated Flow**
+.. table:: **OS Initiated Flow**
    :name: os-initiated-flow
    :widths: auto
 
@@ -904,9 +900,10 @@ intended then it may put the platform into the wrong state. Consider
 this scenario in our example system in :ref:`power-states-for-processor-hierarchy`, 
 as shown in the following table.
 
-.. table:: **OS Initiated Request Semantics**
-   :name: os-initiated-request-semantics-table
-   :widths: auto
+.. table:: **Example of incorrect platform state in OS Initiated Request without Dependency Check**
+   :name: example-of-incorrect-platform-state-without-dependency-check
+   :class: longtable
+   :widths: 10 40 25 25
 
    +------+-------------------+-------------------+-------------------+
    | Step |                   | OS View of power  | Platform view of  |
@@ -964,6 +961,8 @@ as shown in the following table.
    |      | to retention.     | Note)             | Note)             |
    +------+-------------------+-------------------+-------------------+
 
+.. Note:: In the last row of the table above, the Cluster0 values are mismatched.
+
 The key issue here is the race condition between the requests from the
 two cores; there is no guarantee that they reach the platform in the
 same order the OS made them. It is not expected to be common, but
@@ -993,7 +992,9 @@ to the OS after it wakes up from an idle state.
 With this dependency check, the above example would change as follows:
 
 .. table:: **OS Initiated Request Semantics with Dependency Check**
-   :widths: auto
+   :name: os-initiated-request-semantics-with-dependency-check
+   :class: longtable
+   :widths: 10 40 25 25
 
    +------+-------------------+-------------------+-------------------+
    | Step |                   | OS View of power  | Platform view of  |
@@ -1052,8 +1053,10 @@ It is possible that the OS may choose to keep a particular hierarchy
 node running even if all CPUs underneath it are asleep. This gives rise
 to another potential corner case - see below.
 
-.. table:: **OS Initiated Request Semantics Corner Case**
-   :widths: auto
+.. table:: **Example of incorrect platform state in OS Initiated Request without Hierarchy Parameter**
+   :name: example-of-incorrect-platform-state-without-hierarchy-parameter
+   :class: longtable
+   :widths: 10 40 25 25
 
    +------+-------------------+-------------------+-------------------+
    | Step |                   | OS View of power  | Platform view of  |
@@ -1119,6 +1122,8 @@ to another potential corner case - see below.
    |      | to retention.     | Note, below)      | Note, below)      |
    +------+-------------------+-------------------+-------------------+
 
+.. Note:: In the last row of the table above, the Cluster0 values are mismatched.
+
 The fundamental issue is that the platform cannot infer what hierarchy
 level a request is for, based on what levels are being placed into a low
 power mode. To mitigate this, each idle state command must include a
@@ -1132,8 +1137,10 @@ if the OS requests a particular node to stay running.
 
 This enhancement is illustrated in the following table.
 
-.. table:: **OS Initiated Request Semantics Enhancement**
-   :widths: auto
+.. table:: **OS Initiated Request Semantics with Hierarchy Parameter**
+   :name: os-initiated-request-semantics-with-hierarchy-parameter
+   :class: longtable
+   :widths: 10 40 25 25
 
    +------+-------------------+-------------------+-------------------+
    | Step |                   | OS View of power  | Platform view of  |
@@ -1246,16 +1253,17 @@ declaration. \_LPI takes the following format:
 .. Code-block::
 
    Package {
-      Revision,                                    // Integer (WORD)
-      LevelID,                                     // Integer (QWORD)
-      Count,                                       // Integer (WORD)
-      LPI[1],                                      // Package
+      Revision,            // Integer (WORD)
+      LevelID,             // Integer (QWORD)
+      Count,               // Integer (WORD)
+      LPI[1],              // Package
       ...
-      LPI[N]                                       // Package
+      LPI[N]               // Package
       }
  
 .. list-table:: **Local Power States for the Parent Processor or Processor Container**
-   :widths: auto
+   :name: local-power-states-for-the-parent-processor-or-processor-container
+   :widths: 15 20 65
 
    *
      - **Element**
@@ -1287,17 +1295,17 @@ Each LPI sub-Package contains the elements described below:
 .. Code-block::
 
    Package() {
-      Min Residency,                                     // Integer (DWORD)
-      Worst case wakeup latency,                         // Integer (DWORD)
-      Flags,                                             // Integer (DWORD)
-      Arch. Context Lost Flags,                          // Integer (DWORD)
-      Residency Counter Frequency,                       // Integer (DWORD)
-      Enabled Parent State,                              // Integer (DWORD)
-      Entry Method,                                      // Buffer (ResourceDescriptor) or
-                                                         // Integer (QWORD)
-      Residency Counter Register                         // Buffer (ResourceDescriptor)
-      Usage Counter Register                             // Buffer (ResourceDescriptor)
-      State Name                                         // String (ASCIIZ)
+      Min Residency,                 // Integer (DWORD)
+      Worst case wakeup latency,     // Integer (DWORD)
+      Flags,                         // Integer (DWORD)
+      Arch. Context Lost Flags,      // Integer (DWORD)
+      Residency Counter Frequency,   // Integer (DWORD)
+      Enabled Parent State,          // Integer (DWORD)
+      Entry Method,                  // Buffer (ResourceDescriptor) or
+                                     // Integer (QWORD)
+      Residency Counter Register     // Buffer (ResourceDescriptor)
+      Usage Counter Register         // Buffer (ResourceDescriptor)
+      State Name                     // String (ASCIIZ)
       }
 
 
@@ -1305,7 +1313,8 @@ Each LPI sub-Package contains the elements described below:
 
 .. list-table:: **Extended LPI Fields**
    :name: extended-lpi-fields-table
-   :widths: auto
+   :class: longtable
+   :widths: 25 25 50
 
    *
      - **Element**
@@ -1408,18 +1417,16 @@ support enumeration of the correct combinations through the Enabled
 Parent State (EPS) property.
 
 LPI States are 1-indexed. Much like C and S states, LPI0 is considered
-to be a running state. For a given LPI, the EPS is a 1 based index into
+to be a running state. For a given LPI, the EPS is a 1-based index into
 the processor containers' \_LPI states. The index points at the deepest
 local power state of the parent processor that the given LPI state
 enables. Every shallower power state in the parent is also enabled.
-Taking the system described in Figure 8-42, the states and EPS value for the states is described in Table 8-271.
-
-.. TODO: convert references to links in paragraph above
-
+Taking the system described in :numref:`power-states-for-processor-hierarchy`, 
+the states and EPS value for the states is described in :numref:`enabled-parent-state-values-for-example-system` below.
 
 .. table:: **Enabled Parent State values for example system**
    :name: enabled-parent-state-values-for-example-system
-   :widths: auto
+   :widths: 30 10 60
 
    +--------------------------+--------------+--------------------------+
    | System Level Processor   |              | Enabled Parent State     |
@@ -1507,6 +1514,7 @@ latency.
 
 .. figure:: Processor_Configuration_and_Control-10.png
    :name: energy-of-states-ab-and-c-versus-sleep-duration
+   :scale: 150 %
 
    **Energy of states A,B and C versus sleep duration**
 
@@ -1669,7 +1677,7 @@ modified as follows::
    MR = SelectedLocalState(CurrentProcessor).MR
 
    RegDecided = False
-                                             // Retrieve Level Index from Processor's \_LPI object
+                         // Retrieve Level Index from Processor's \_LPI object
    LastLevel = GetLevelIDOfLevel(CurrentProcessor)
 
    for level = Parent(CurrentProcessor) to system
@@ -1684,13 +1692,13 @@ modified as follows::
          If IsInteger(EM)
             Reg.Addr = Reg.Addr+ZeroExtend(EM)
          Else
-                                             // Entry method is register
+                         // Entry method is register
             Reg = EM
 
    If IsProcessorLastInLevel(CurrentProcessor,level)
-                                             // If calling processor is last one to go idle in
-                                             // current level, retrieve Level Index from
-                                             // the container's \_LPI object
+                         // If calling processor is last one to go idle in
+                         // current level, retrieve Level Index from
+                         // the container's \_LPI object
             LastLevel = GetLevelIDOfLevel(level)
 
    Reg.Addr = Reg.Addr+LastLevel
@@ -1715,89 +1723,89 @@ This is described in the following example:
 
 .. Code-block::
 
-   Device (SYSM) {                                       // System level states
+   Device (SYSM) {                   // System level states
       Name (_HID, "ACPI0010")
       Name (_UID, 0)
       Name (_LPI,
          Package() {
-            0,                                           // Version
-            0,                                           // Level ID
-            1,                                           // Count
+            0,                       // Version
+            0,                       // Level ID
+            1,                       // Count
 
-            Package () {                                 // Power gating state for system
-               900,                                      // Min residency (uS)
-               400,                                      // Wake latency (uS)
-               0,                                        // Enabled Parent State
-               ...                                       // (skipped fields). . .
+            Package () {             // Power gating state for system
+               900,                  // Min residency (uS)
+               400,                  // Wake latency (uS)
+               0,                    // Enabled Parent State
+               ...                   // (skipped fields). . .
                ResourceTemplate () {
-                                                         // Register Entry method
+                                     // Register Entry method
                   Register(FFH,0x20,0x00,0x00000000DECEA5ED,0x3)
                },
-               ...                                       // (skipped fields). . .
+               ...                   // (skipped fields). . .
             }
          )
 
-         Device (CLU0) {                                 // Package0 state
+         Device (CLU0) {             // Package0 state
             Name (_HID, "ACPI0010")
             Name (_UID, 1)
             Name (_LPI,
                Package() {
-                  0,                                     // Version
-                  0,                                     // Level ID
-                  2,                                     // Count
-                  Package () {                           // Retention state for Cluster
-                     40,                                 // Min residency (uS)
-                     20,                                 // Wake latency (uS)
-                     ...                                 // (skipped fields). . .
-                     0,                                  // System must be running
-                     0,                                  // Integer Entry method
-                     ...                                 // (skipped fields). . .
+                  0,                 // Version
+                  0,                 // Level ID
+                  2,                 // Count
+                  Package () {       // Retention state for Cluster
+                     40,             // Min residency (uS)
+                     20,             // Wake latency (uS)
+                     ...             // (skipped fields). . .
+                     0,              // System must be running
+                     0,              // Integer Entry method
+                     ...             // (skipped fields). . .
                      },
-                  Package () {                           // Power Gating state for Cluster
-                     100,                                // Min residency (uS)
-                     80,                                 // Wake latency (uS)
-                     ...                                 // (skipped fields). . .
-                     1,                                  // System may power down
-                     0x1020000,                          // Integer Entry method
-                     ...                                 // (skipped fields). . .
+                  Package () {       // Power Gating state for Cluster
+                     100,            // Min residency (uS)
+                     80,             // Wake latency (uS)
+                     ...             // (skipped fields). . .
+                     1,              // System may power down
+                     0x1020000,      // Integer Entry method
+                     ...             // (skipped fields). . .
                      }
                   }
                )
             Name(PLPI,
                Package() {
-                  0,                                     // Version
-                  0,                                     // Level ID
-                  2,                                     // Count
-                  Package () {                           // Retention state for CPU
-                     40,                                 // Min residency (uS)
-                     20,                                 // Wake latency (uS)
-                     ...                                 // (skipped fields). . .
-                     1,                                  // Parent node can be
-                                                         // in retention or running
+                  0,                 // Version
+                  0,                 // Level ID
+                  2,                 // Count
+                  Package () {       // Retention state for CPU
+                     40,             // Min residency (uS)
+                     20,             // Wake latency (uS)
+                     ...             // (skipped fields). . .
+                     1,              // Parent node can be
+                                     // in retention or running
                      ResourceTemplate () {
-                                                         // Register Entry method
+                                     // Register Entry method
                         Register(FFH,
                            0x20,0x00,
                            0x000000000000DEAF,0x3),
                         }
-                     ...                                 // (skipped fields). . .
+                     ...             // (skipped fields). . .
                      },
-                  Package () {                           // Power Gating state for CPU
-                     100,                                // Min residency (uS)
-                     80,                                 // Wake latency (uS)
-                     ...                                 // (skipped fields). . .
-                     2,                                  // Parent node can be in any state
+                  Package () {       // Power Gating state for CPU
+                     100,            // Min residency (uS)
+                     80,             // Wake latency (uS)
+                     ...             // (skipped fields). . .
+                     2,              // Parent node can be in any state
                      ResourceTemplate () {
-                                                         // Register Entry method
+                                     // Register Entry method
                         Register(FFH,
                            0x20,0x00,
                            0x0000000000000DEAD,0x3),
                         }
-                     ...                                 // (skipped fields). . .
+                     ...             // (skipped fields). . .
                      }
                   }
                )
-            Device (CPU0) {                              // Core0
+            Device (CPU0) {          // Core0
                   Name (_HID, "ACPI0007")
                   Method (_LPI, 0, NotSerialized)
                {
@@ -1811,8 +1819,8 @@ This is described in the following example:
                      return(PLPI)
                }
             }
-      }                                                  // end of NOD0
-      Device (CLU1) {                                    // Package1 state
+      }                              // end of NOD0
+      Device (CLU1) {                // Package1 state
             Name (_HID, "ACPI0010")
             Name (_UID, 2)
          ....
@@ -1824,7 +1832,7 @@ In the example above, the OSPM on CPU0 and CPU1 would be able to select the foll
 
 .. list-table:: **Entry method example**
    :name: entry-method-example
-   :widths: auto
+   :widths: 20 20 20 40
 
    *
      - **Core LPI**
@@ -1906,9 +1914,7 @@ reset/S-state exit is implementation defined so OSPM should
 resynchronize its baseline on any reset or Sx exit.
 
 The registers are optional, and if the feature is not present the
-platform must use a NULL register of the following form:
-
-.. Code-block::
+platform must use a NULL register of the following form::
 
    ResourceTemplate() {Register {(SystemMemory, 0, 0, 0, 0)}} 
 
@@ -1983,27 +1989,27 @@ This is illustrated in the following example:
    }
    Device (BAH) {
       Name(_S0W, 0) // This device can only wake the system from
-                                                   // S0-idle if it is in D0
+                               // S0-idle if it is in D0
       Name(_PR0,Package(){PWRA, PWRB, PWRC})
    }
    Device (SYM) {
       Name(_RDI,
          Package() {
-            0,                                     // Version
-            Package(){}                            // Local State 1 is Shallow;
-                                                   // Devices FOO, BAR and BAH can wake
-                                                   // the system if enabled for wake
-            Package(){PWRA, PWRB} // RDI for Local State 2. State is deeper
-                                                   // Device BAH cannot wake the system if this
-                                                   // state is used, as it needs PWRA and PWRB
-                                                   // to be able to wake the system
-            Package(){PWRA, PWRB, PWRC} // RDI for Local State 3.
-                                                   // Devices BAH and BAR cannot wake
-                                                   // the system, BAH needs PWRA, PWRB
-                                                   // and PWRC, and BAR needs PWRC
-                                                   // for all devices
-         Package(){PWRA, PWRB, PWRC, PWRD}         // None of the devices listed
-                                                   // above could wake the system
+            0,                              // Version
+            Package(){}                     // Local State 1 is Shallow;
+                                            // Devices FOO, BAR and BAH can wake
+                                            // the system if enabled for wake
+            Package(){PWRA, PWRB}           // RDI for Local State 2. State is deeper
+                                            // Device BAH cannot wake the system if this
+                                            // state is used, as it needs PWRA and PWRB
+                                            // to be able to wake the system
+            Package(){PWRA, PWRB, PWRC}     // RDI for Local State 3.
+                                            // Devices BAH and BAR cannot wake
+                                            // the system, BAH needs PWRA, PWRB
+                                            // and PWRC, and BAR needs PWRC
+                                            // for all devices
+         Package(){PWRA, PWRB, PWRC, PWRD}  // None of the devices listed
+                                            // above could wake the system
          })
       ...
 
@@ -2086,14 +2092,15 @@ states/power resources.
 .. Code-block::
 
    Package {
-      Revision, // Integer (WORD)
-      RDI[1], // Package
+      Revision,   // Integer (WORD)
+      RDI[1],     // Package
       ...
-      RDI[N] // Package
+      RDI[N]      // Package
    }
 
 
 .. list-table:: **\_RDI package return values**
+   :name: rdi-package-return-values
    :widths: auto
 
    *
@@ -2165,20 +2172,20 @@ states:
 
 .. Code-block::
 
-   PowerResource(PWRA,0,0) {                       // power rail local to DEVA
-      Method(_ON) {...}                            // active power resource (_OFF turns rail off)
+   PowerResource(PWRA,0,0) {         // power rail local to DEVA
+      Method(_ON) {...}              // active power resource (_OFF turns rail off)
       Method(_OFF) {...}
       Method(_STA) {...}
    }
 
-   PowerResource(PWRB,0,0) {                       // power rail shared between DEVB and the processor
-      Method(_ON) {...}                            // active power resource (_OFF drives platform vote)
+   PowerResource(PWRB,0,0) {         // power rail shared between DEVB and the processor
+      Method(_ON) {...}              // active power resource (_OFF drives platform vote)
       Method(_OFF) {...}
       Method(_STA) {...}
    }
 
-   PowerResource(PWRC,0,0) {}                      // clock rail shared between DEVC and the processor
-                                                   // passive power resource
+   PowerResource(PWRC,0,0) {}        // clock rail shared between DEVC and the processor
+                                     // passive power resource
    Device (DEVA) {
       Name(_PR0,Package(){PWRA})
    }
@@ -2194,15 +2201,15 @@ states:
    Device (SYM) {
       Name(_RDI,
          Package() {
-            0,                                     // Revision
-            Package(){}                            // Local State 1 has no power resource
-                                                   // dependencies
-            Package(){PWRA} // Local State 2 cannot be entered if DEVA
-                                                   // is in D0 due to PWRA
+            0,                          // Revision
+            Package(){}                 // Local State 1 has no power resource
+                                        // dependencies
+            Package(){PWRA}             // Local State 2 cannot be entered if DEVA
+                                        // is in D0 due to PWRA
             Package(){PWRA, PWRB, PWRC} // Local State 3 cannot be entered if
-                                                   // DEVA is in D0 (due to PWRA), DEVB is in
-                                                   // D0 (due to PWRB) or DEVC is in D0
-                                                   // (due to PWRC)
+                                        // DEVA is in D0 (due to PWRA), DEVB is in
+                                        // D0 (due to PWRB) or DEVC is in D0
+                                        // (due to PWRC)
          })
       ...
 
@@ -2340,8 +2347,8 @@ processor throttling state.
 
    Package
    {
-      ControlRegister // Buffer (Resource Descriptor)
-      StatusRegister // Buffer (Resource Descriptor)
+      ControlRegister    // Buffer (Resource Descriptor)
+      StatusRegister     // Buffer (Resource Descriptor)
    }
 
 
@@ -2377,17 +2384,17 @@ This is an example usage of the \_PTC object in a Processor object list:
 .. Code-block::
 
    Processor (
-         \_SB.CPU0,                                   // Processor Name
-         1,                                           // ACPI Processor number
-         0x120,                                       // PBlk system IO address
-         6 )                                          // PBlkLen
-    {                                                 // Object List
-      Name(_PTC, Package ()                           // Processor Throttling Control object
+         \_SB.CPU0,                    // Processor Name
+         1,                            // ACPI Processor number
+         0x120,                        // PBlk system IO address
+         6 )                           // PBlkLen
+    {                                  // Object List
+      Name(_PTC, Package ()            // Processor Throttling Control object
          {
                ResourceTemplate(){Register(FFixedHW, 0, 0, 0)}, // Throttling_CTRL
               ResourceTemplate(){Register(FFixedHW, 0, 0, 0)} // Throttling_STATUS
-         })                                           // End of \_PTC object
-   }                                                  // End of Object List
+         })                            // End of \_PTC object
+   }                                   // End of Object List
 
 **Example**
 
@@ -2398,18 +2405,18 @@ with well-known values.
 .. Code-block::
 
    Processor (
-         \\_SB.CPU0,                                  // Processor Name
-         1,                                           // ACPI Processor number
-         0x120,                                       // PBLK system IO address
-         6 )                                          // PBLK Len
-       {                                              // Object List
-         Name(_PTC, Package ()                        // Processor Throttling Control object -
-                                             // 32 bit wide IO space-based register at the <p_blk> address
+         \\_SB.CPU0,                 // Processor Name
+         1,                          // ACPI Processor number
+         0x120,                      // PBLK system IO address
+         6 )                         // PBLK Len
+       {                             // Object List
+         Name(_PTC, Package ()       // Processor Throttling Control object -
+              // 32 bit wide IO space-based register at the <p_blk> address
          {
-            ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)}, // Throttling_CTRL
-           ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)} // Throttling_STATUS
-         })                                           // End of \_PTC object
-      }                                               // End of Object List
+            ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)},  // Throttling_CTRL
+           ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)}    // Throttling_STATUS
+         })                          // End of \_PTC object
+      }                              // End of Object List
 
 
 .. _tss-throttling-supported-states:
@@ -2447,9 +2454,9 @@ throttling and achieve maximum performance.
 .. Code-block:: 
 
    Package {
-      TState [0]                                // Package - Throttling state 0
+      TState [0] // Package - Throttling state 0
       ....
-      TState [n]                                // Package - Throttling state n
+      TState [n] // Package - Throttling state n
    }
 
 Each Tstate **sub-Package** contains the elements described below.
@@ -2457,16 +2464,16 @@ Each Tstate **sub-Package** contains the elements described below.
 .. Code-block::
 
    Package {
-      Percent                                   // Integer (DWORD)
-      Power                                     // Integer (DWORD)
-      Latency                                   // Integer (DWORD)
-      Control                                   // Integer (DWORD)
-      Status                                    // Integer (DWORD)
+      Percent    // Integer (DWORD)
+      Power      // Integer (DWORD)
+      Latency    // Integer (DWORD)
+      Control    // Integer (DWORD)
+      Status     // Integer (DWORD)
    }
 
 .. list-table:: **TState Package Values**
    :name: tstate-package-values
-   :widths: auto
+   :widths: 15 15 70
 
    *
      - **Element**
@@ -2492,7 +2499,7 @@ Each Tstate **sub-Package** contains the elements described below.
      - Status
      - Integer (DWORD)
      - Indicates the value that OSPM will compare to a value read from the Throttle Status Register (THROTTLE_STATUS) to ensure that the transition to the throttling state was successful. OSPM may always place the CPU in the lowest power throttling state, but additional states are only available when indicated by the \_TPC control method. A value of zero indicates the transition to the Throttling state is asynchronous, and as such no status value comparison is required.
-	 
+
 
 .. _tpc-throttling-present-capabilities:
 
@@ -2561,21 +2568,22 @@ dependency among a set of logical processors.
 .. Code-block::
 
    Package {
-      TStateDependency[0]                                   // Package
+      TStateDependency[0]    // Package
    }
 
    The TStateDependency sub-Package contains the elements described below:
    Package {
-      NumEntries                                            // Integer
-      Revision                                              // Integer (BYTE)
-      Domain                                                // Integer (DWORD)
-      CoordType                                             // Integer (DWORD)
-      NumProcessors                                         // Integer (DWORD)
+      NumEntries             // Integer
+      Revision               // Integer (BYTE)
+      Domain                 // Integer (DWORD)
+      CoordType              // Integer (DWORD)
+      NumProcessors          // Integer (DWORD)
    }
 
 
 .. list-table:: **TStateDependency Package Values**
-   :widths: auto
+   :name: tstatedependency-package-values
+   :widths: 15 15 70
 
    *
      - **Element**
@@ -2601,7 +2609,7 @@ dependency among a set of logical processors.
      - Num Processors
      - Integer (DWORD)
      - The number of processors belonging to the domain for this logical processor's T-states. OSPM will not start performing power state transitions to a particular T-state until this number of processors belonging to the same domain have been detected and started.
-	 
+
 
 **Example**
 
@@ -2618,127 +2626,127 @@ target T-state.
 .. Code-block::
 
    Processor (
-      \_SB.CPU0,                                         // Processor Name
-      1,                                                 // ACPI Processor number
-      0x120,                                             // PBlk system IO address
-      6)                                                 // PBlkLen
-   {                                                     //Object List
+      \_SB.CPU0,              // Processor Name
+      1,                      // ACPI Processor number
+      0x120,                  // PBlk system IO address
+      6)                      // PBlkLen
+   {                          //Object List
     
-      Name(_PTC, Package ()                              // Processor Throttling Control object -
+      Name(_PTC, Package ()   // Processor Throttling Control object -
       // 32 bit wide IO space-based register at the <p_blk> address
       {
-         ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)}, //   Throttling_CTRL
-         ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)} //   Throttling_STATUS
-      })                                                 // End of \_PTC object    
+         ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)},  //   Throttling_CTRL
+         ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)}   //   Throttling_STATUS
+      })                      // End of \_PTC object    
 
       Name (_TSS, Package()
       {
          Package() {
-            0x64,                                         // Frequency Percentage (100%, Throttling OFF state)
-            0x0,                                          // Power
-            0x0,                                          // Transition Latency
-            0x7,                                          // Control THT_EN:0 THTL_DTY:111
-            0x0,                                          // Status
+            0x64,              // Frequency Percentage (100%, Throttling OFF state)
+            0x0,               // Power
+            0x0,               // Transition Latency
+            0x7,               // Control THT_EN:0 THTL_DTY:111
+            0x0,               // Status
          }
   
          Package() {
-            0x58,                                         // Frequency Percentage (87.5%)
-            0x0,                                          // Power
-            0x0,                                          // Transition Latency
-            0xF,                                          // Control THT_EN:1 THTL_DTY:111
-            0x0,                                          // Status
+            0x58,              // Frequency Percentage (87.5%)
+            0x0,               // Power
+            0x0,               // Transition Latency
+            0xF,               // Control THT_EN:1 THTL_DTY:111
+            0x0,               // Status
          }    
 
          Package() {
-            0x4B,                                        // Frequency Percentage (75%)
-            0x0,                                         // Power
-            0x0,                                         // Transition Latency
-            0xE,                                         // Control THT_EN:1 THTL_DTY:110
-            0x0,                                         // Status
+            0x4B,             // Frequency Percentage (75%)
+            0x0,              // Power
+            0x0,              // Transition Latency
+            0xE,              // Control THT_EN:1 THTL_DTY:110
+            0x0,              // Status
          }
       })
 
       Name (_TSD, Package()
       {
-         Package(){5, 0, 0, 0xFD, 2}                     // 5 entries, Revision 0, Domain 0,
-                                                         // OSPM Coordinate, 2 Procs
-      })                                                 // End of \_TSD object    
+         Package(){5, 0, 0, 0xFD, 2}    // 5 entries, Revision 0, Domain 0,
+                                        // OSPM Coordinate, 2 Procs
+      })                                // End of \_TSD object    
 
-      Method (_TPC, 0)                                   // Throttling Present Capabilities method
+      Method (_TPC, 0)        // Throttling Present Capabilities method
       {
          If (\_SB.AC)
          {
-            Return(0)                                    // All Throttle States are available for use.
+            Return(0)         // All Throttle States are available for use.
          }
          Else
          {
-            Return(2)                                    // Throttle States 0 an 1 won't be used.
+            Return(2)         // Throttle States 0 an 1 won't be used.
          }
-      }                                                  // End of \_TPC method
-   }                                                     // End of processor object list    
+      }                       // End of \_TPC method
+   }                          // End of processor object list    
 
    Processor (
-      \_SB.CPU1,                                         // Processor Name
-      2,                                                 // ACPI Processor number
-      ,                                                  // PBlk system IO address
-      )                                                  // PBlkLen
+      \_SB.CPU1,              // Processor Name
+      2,                      // ACPI Processor number
+      ,                       // PBlk system IO address
+      )                       // PBlkLen
    { //Object List    
 
-      Name(_PTC, Package ()                              // Processor Throttling Control object -
-                                                         // 32 bit wide IO space-based register at the
-                                                         // <p_blk> address
+      Name(_PTC, Package ()     // Processor Throttling Control object -
+                                // 32 bit wide IO space-based register at the
+                                // <p_blk> address
       {
 
       ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)}, //   Throttling_CTRL
-      ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)} //   Throttling_STATUS
-      })                                                   // End of \_PTC object    
+      ResourceTemplate(){Register(SystemIO, 32, 0, 0x120)}  //   Throttling_STATUS
+      })                                                    // End of \_PTC object    
 
       Name (_TSS, Package()
       {
          Package() {
-            0x64,                                         // Frequency Percentage (100%, Throttling OFF state)
-            0x0,                                          // Power
-            0x0,                                          // Transition Latency
-            0x7,                                          // Control THT_EN:0 THTL_DTY:111
-            0x0,                                          // Status
+            0x64,                // Frequency Percentage (100%, Throttling OFF state)
+            0x0,                 // Power
+            0x0,                 // Transition Latency
+            0x7,                 // Control THT_EN:0 THTL_DTY:111
+            0x0,                 // Status
          }    
 
          Package() {
-            0x58,                                         // Frequency Percentage (87.5%)
-            0x0,                                          // Power
-            0x0,                                          // Transition Latency
-            0xF,                                          // Control THT_EN:1 THTL_DTY:111
-            0x0,                                          // Status
+            0x58,                // Frequency Percentage (87.5%)
+            0x0,                 // Power
+            0x0,                 // Transition Latency
+            0xF,                 // Control THT_EN:1 THTL_DTY:111
+            0x0,                 // Status
          }\'    
 
          Package() {
-            0x4B,                                         // Frequency Percentage (75%)
-            0x0,                                          // Power
-            0x0,                                          // Transition Latency
-            0xE,                                          // Control THT_EN:1 THTL_DTY:110
-            0x0,                                          // Status
+            0x4B,                // Frequency Percentage (75%)
+            0x0,                 // Power
+            0x0,                 // Transition Latency
+            0xE,                 // Control THT_EN:1 THTL_DTY:110
+            0x0,                 // Status
          }
       })    
 
       Name (_TSD, Package()
       {
-         Package(){5, 0, 0, 0xFD, 2}                      // 5 entries, Revision 0, Domain 0,
-                                                          // OSPM Coordinate, 2 Procs
+         Package(){5, 0, 0, 0xFD, 2}   // 5 entries, Revision 0, Domain 0,
+                                       // OSPM Coordinate, 2 Procs
       }) // End of \_TSD object
        
 
-      Method (_TPC, 0)                                    // Throttling Present Capabilities method
+      Method (_TPC, 0)           // Throttling Present Capabilities method
       {
          If (\_SB.AC)
          {
-            Return(0)                                     // All Throttle States are available for use.
+            Return(0)            // All Throttle States are available for use.
          }
          Else
          {
-            Return(2)                                     // Throttle States 0 an 1 won't be used.
+            Return(2)            // Throttle States 0 an 1 won't be used.
          }
-      }                                                   // End of \_TPC method
-   }                                                      // End of processor object list
+      }                          // End of \_TPC method
+   }                             // End of processor object list
 
 
 .. _tdl-t-state-depth-limit:
@@ -2854,13 +2862,14 @@ the value read from PERF_STATUS will match the "Status" field in the
 
    Package
    {
-      ControlRegister                                          // Buffer (Resource Descriptor)
-      StatusRegister                                           // Buffer (Resource Descriptor)
+      ControlRegister        // Buffer (Resource Descriptor)
+      StatusRegister         // Buffer (Resource Descriptor)
    }
 
 
 .. list-table:: **PCT Package Values**
-   :widths: auto
+   :name: pct-package-values
+   :widths: 15 10 75
 
    *
      - **Element**
@@ -2882,8 +2891,8 @@ the value read from PERF_STATUS will match the "Status" field in the
  
    Name (_PCT, Package()
    {
-      ResourceTemplate(){Perf_Ctrl_Register},                     //Generic Register Descriptor
-      ResourceTemplate(){Perf_Status_Register}                    //Generic Register Descriptor
+      ResourceTemplate(){Perf_Ctrl_Register},    //Generic Register Descriptor
+      ResourceTemplate(){Perf_Status_Register}   //Generic Register Descriptor
    }) // End of \_PCT
 
 
@@ -2917,9 +2926,9 @@ result, the zeroth entry describes the highest performance state and the
 .. Code-block::
  
    Package {
-      PState [0]                                      // Package - Performance state 0
+      PState [0]             // Package - Performance state 0
       ....
-      PState [n]                                      // Package - Performance state n
+      PState [n]             // Package - Performance state n
    }
 
 Each Pstate sub-Package contains the elements described below:
@@ -2927,16 +2936,17 @@ Each Pstate sub-Package contains the elements described below:
 .. Code-block::
  
    Package {
-      CoreFrequency                                   // Integer (DWORD)
-      Power                                           // Integer (DWORD)
-      Latency                                         // Integer (DWORD)
-      BusMasterLatency                                // Integer (DWORD)
-      Control                                         // Integer (DWORD)
-      Status                                          // Integer (DWORD)
+      CoreFrequency          // Integer (DWORD)
+      Power                  // Integer (DWORD)
+      Latency                // Integer (DWORD)
+      BusMasterLatency       // Integer (DWORD)
+      Control                // Integer (DWORD)
+      Status                 // Integer (DWORD)
    }
 
 .. list-table:: **PState Package Values**
-   :widths: auto
+   :name: pstate-package-values
+   :widths: 20 20 60
 
    *
      - **Element**
@@ -2966,7 +2976,7 @@ Each Pstate sub-Package contains the elements described below:
      - Status
      - Integer (DWORD)
      - Indicates the value that OSPM will compare to a value read from the Performance Status Register (PERF_STATUS) to ensure that the transition to the performance state was successful. OSPM may always place the CPU in the lowest power state, but additional states are only available when indicated by the \_PPC method.
-	 
+
 
 .. _ppc-performance-present-capabilities:
 
@@ -3066,40 +3076,40 @@ The following ASL objects are implemented within the system:
 .. Code-block-asl::
 
    Processor (
-      \_SB.CPU0,                                                  // Processor Name
-      1,                                                          // ACPI Processor number
-      0x120,                                                      // PBlk system IO address
-      6 )                                                         // PBlkLen
+      \_SB.CPU0,                         // Processor Name
+      1,                                 // ACPI Processor number
+      0x120,                             // PBlk system IO address
+      6 )                                // PBlkLen
    {
-      Name(_PCT, Package ()                                       // Performance Control object
+      Name(_PCT, Package ()              // Performance Control object
       {
          ResourceTemplate(){Register(FFixedHW, 0, 0, 0)},         // PERF_CTRL
          ResourceTemplate(){Register(FFixedHW, 0, 0, 0)}          // PERF_STATUS
-      })                                                          // End of \_PCT object 
+      })                                 // End of \_PCT object 
 
       Name (_PSS, Package()
       {
-         Package(){650, 21500, 500, 300, 0x00, 0x08},             // Performance State zero (P0)
-         Package(){600, 14900, 500, 300, 0x01, 0x05},             // Performance State one (P1)
-         Package(){500, 8200, 500, 300, 0x02, 0x06}               // Performance State two (P2)
-      })                                                          // End of \_PSS object
+         Package(){650, 21500, 500, 300, 0x00, 0x08},   // Performance State zero (P0)
+         Package(){600, 14900, 500, 300, 0x01, 0x05},   // Performance State one (P1)
+         Package(){500, 8200, 500, 300, 0x02, 0x06}     // Performance State two (P2)
+      })                                                // End of \_PSS object
 
-      Method (_PPC, 0)                                            // Performance Present Capabilities method
+      Method (_PPC, 0)                   // Performance Present Capabilities method
       {
          If (\_SB.DOCK)
          {
-            Return(0)                                             // All \_PSS states available (650, 600, 500).
+            Return(0)                    // All \_PSS states available (650, 600, 500).
          }
          If (\_SB.AC)
          {
-            Return(1)                                             // States 1 and 2 available (600, 500).
+            Return(1)                    // States 1 and 2 available (600, 500).
          }
          Else
          {
-            Return(2)                                             // State 2 available (500)
+            Return(2)                    // State 2 available (500)
          }
-      }                                                           // End of \_PPC method
-   }                                                              // End of processor object list
+      }                                  // End of \_PPC method
+   }                                     // End of processor object list
 
 
 The platform will issue a Notify(\_SB.CPU0, 0x80) to inform OSPM to
@@ -3131,7 +3141,7 @@ the performance control dependency among a set of logical processors.
 .. Code-block::
 
    Package {
-      PStateDependency[0]                             // Package
+      PStateDependency[0]    // Package
    }
 
 The PStateDependency sub-Package contains the elements described below:
@@ -3139,16 +3149,17 @@ The PStateDependency sub-Package contains the elements described below:
 .. Code-block::
 
    Package {
-      NumEntries                                      // Integer
-      Revision                                        // Integer (BYTE)
-      Domain                                          // Integer (DWORD)
-      CoordType                                       // Integer (DWORD)
-      NumProcessors                                   // Integer (DWORD)
+      NumEntries             // Integer
+      Revision               // Integer (BYTE)
+      Domain                 // Integer (DWORD)
+      CoordType              // Integer (DWORD)
+      NumProcessors          // Integer (DWORD)
    }
 
  
 .. list-table:: **PStateDependency Package Values**
-   :widths: auto
+   :name: pstatedependency-package-values
+   :widths: 15 15 70
 
    *
      - Element
@@ -3174,7 +3185,7 @@ The PStateDependency sub-Package contains the elements described below:
      - Num Processors
      - Integer (DWORD)
      - The number of processors belonging to the domain for this logical processor's P-states. OSPM will not start performing power state transitions to a particular P-state until this number of processors belonging to the same domain have been detected and started.
-	 
+
 
 **Example**
 
@@ -3191,64 +3202,64 @@ both to transition to the common target P-state.
 .. Code-block-asl::                          
 
    Processor (
-      \_SB.CPU0,                                                  // Processor Name
-      1,                                                          // ACPI Processor number
-      0x120,                                                      // PBlk system IO address
-      6 )                                                         // PBlkLen
+      \_SB.CPU0,              // Processor Name
+      1,                      // ACPI Processor number
+      0x120,                  // PBlk system IO address
+      6 )                     // PBlkLen
    {
-      Name(_PCT, Package ()                                       // Performance Control object
+      Name(_PCT, Package ()   // Performance Control object
       {
-         ResourceTemplate(){Register(FFixedHW, 0, 0, 0)},         // PERF_CTRL
-         ResourceTemplate(){Register(FFixedHW, 0, 0, 0)}          // PERF_STATUS
-      })                                                          // End of \_PCT object
+         ResourceTemplate(){Register(FFixedHW, 0, 0, 0)},  // PERF_CTRL
+         ResourceTemplate(){Register(FFixedHW, 0, 0, 0)}   // PERF_STATUS
+      })                      // End of \_PCT object
 
       Name (_PSS, Package()
       {
-         Package(){650, 21500, 500, 300, 0x00, 0x08},             // Performance State zero (P0)
-         Package(){600, 14900, 500, 300, 0x01, 0x05},             // Performance State one (P1)
-         Package(){500, 8200, 500, 300, 0x02, 0x06}               // Performance State two (P2)
-      })                                                          // End of \_PSS object
+         Package(){650, 21500, 500, 300, 0x00, 0x08},  // Performance State zero (P0)
+         Package(){600, 14900, 500, 300, 0x01, 0x05},  // Performance State one (P1)
+         Package(){500, 8200, 500, 300, 0x02, 0x06}    // Performance State two (P2)
+      })                                               // End of \_PSS object
 
-      Method (_PPC, 0)                                            // Performance Present Capabilities method
+      Method (_PPC, 0)        // Performance Present Capabilities method
       {
-      }                                                           // End of \_PPC method
+      }                       // End of \_PPC method
 
        Name (_PSD, Package()
       {
-         Package(){5, 0, 0, 0xFD, 2}                              // 5 entries, Revision 0), Domain 0, OSPM  
-                                                                  // Coordinate, Initiate on any Proc, 2 Procs
-      })                                                          // End of \_PSD object
-   }                                                              // End of processor object list
+         Package(){5, 0, 0, 0xFD, 2}     // 5 entries, Revision 0), Domain 0, OSPM  
+                                         // Coordinate, Initiate on any Proc, 2 Procs
+      })                                 // End of \_PSD object
+   }                                     // End of processor object list
 
    Processor (
-      \_SB.CPU1,                                                  // Processor Name 
-      2,                                                          // ACPI Processor number
-      ,                                                           // PBlk system IO address
-      )                                                           // PBlkLen
+      \_SB.CPU1,                         // Processor Name 
+      2,                                 // ACPI Processor number
+      ,                                  // PBlk system IO address
+      )                                  // PBlkLen
    {
-      Name(_PCT, Package ()                                       // Performance Control object
+      Name(_PCT, Package ()              // Performance Control object
       {
-         ResourceTemplate(){Register(FFixedHW, 0, 0, 0)},         // PERF_CTRL
-         ResourceTemplate(){Register(FFixedHW, 0, 0, 0)}          // PERF_STATUS
-      })                                                          // End of \_PCT object
+         ResourceTemplate(){Register(FFixedHW, 0, 0, 0)},  // PERF_CTRL
+         ResourceTemplate(){Register(FFixedHW, 0, 0, 0)}   // PERF_STATUS
+      })                                                   // End of \_PCT object
 
       Name (_PSS, Package()
       {
-         Package(){650, 21500, 500, 300, 0x00, 0x08},             // Performance State zero (P0)
-         Package(){600, 14900, 500, 300, 0x01, 0x05},             // Performance State one (P1)
-         Package(){500, 8200, 500, 300, 0x02, 0x06}               // Performance State two (P2)
-      })                                                          // End of \_PSS object
+         Package(){650, 21500, 500, 300, 0x00, 0x08},      // Performance State zero (P0)
+         Package(){600, 14900, 500, 300, 0x01, 0x05},      // Performance State one (P1)
+         Package(){500, 8200, 500, 300, 0x02, 0x06}        // Performance State two (P2)
+      })                                                   // End of \_PSS object
 
-      Method (_PPC, 0)                                            // Performance Present Capabilities method
+      Method (_PPC, 0)                   // Performance Present Capabilities method
       {
-      }                                                           // End of \_PPC method
+      }                                  // End of \_PPC method
 
       Name (_PSD, Package()
       {
-         Package(){5, 0, 0, 0xFD, 2}                              // 5 entries, Revision 0, Domain 0, OSPM   
-                                                                  // Coordinate, Initiate on any Proc, 2 Procs
-      })                                                          // End of \_PSD object
-   }                                                              // End of processor object list
+         Package(){5, 0, 0, 0xFD, 2}     // 5 entries, Revision 0, Domain 0, OSPM   
+                                         // Coordinate, Initiate on any Proc, 2 Procs
+      })                                 // End of \_PSD object
+   }                                     // End of processor object list
 
 
 .. _pdl-p-state-depth-limit:
@@ -3397,34 +3408,36 @@ The performance control package contains the elements described below:
 
    Package
    {
-   NumEntries,                                           // Integer
-   Revision,                                             // Integer
-   HighestPerformance,                                   // Integer or Buffer (Resource Descriptor)
-   NominalPerformance,                                   // Integer or Buffer (Resource Descriptor)
-   LowestNonlinearPerformance,                           // Integer or Buffer (Resource Descriptor)
-   LowestPerformance,                                    // Integer or Buffer (Resource Descriptor)
-   GuaranteedPerformanceRegister,                        // Buffer (Resource Descriptor)
-   DesiredPerformanceRegister ,                          // Buffer (Resource Descriptor)
-   MinimumPerformanceRegister ,                          // Buffer (Resource Descriptor)
-   MaximumPerformanceRegister ,                          // Buffer (Resource Descriptor)
-   PerformanceReductionToleranceRegister,                // Buffer (Resource Descriptor)
-   TimeWindowRegister,                                   // Buffer (Resource Descriptor)
-   CounterWraparoundTime,                                // Integer or Buffer (Resource Descriptor)
-   ReferencePerformanceCounterRegister,                  // Buffer (Resource Descriptor)
-   DeliveredPerformanceCounterRegister,                  // Buffer (Resource Descriptor)
-   PerformanceLimitedRegister,                           // Buffer (Resource Descriptor)
-   CPPCEnableRegister                                    // Buffer (Resource Descriptor)
-   AutonomousSelectionEnable,                            // Integer or Buffer (Resource Descriptor)
-   AutonomousActivityWindowRegister,                     // Buffer (Resource Descriptor)
-   EnergyPerformancePreferenceRegister,                  // Buffer (Resource Descriptor)
-   ReferencePerformance                                  // Integer or Buffer (Resource Descriptor)
-   LowestFrequency,                                      // Integer or Buffer (Resource Descriptor)
-   NominalFrequency                                      // Integer or Buffer (Resource Descriptor)
+      NumEntries,                              // Integer
+      Revision,                                // Integer
+      HighestPerformance,                      // Integer or Buffer (Resource Descriptor)
+      NominalPerformance,                      // Integer or Buffer (Resource Descriptor)
+      LowestNonlinearPerformance,              // Integer or Buffer (Resource Descriptor)
+      LowestPerformance,                       // Integer or Buffer (Resource Descriptor)
+      GuaranteedPerformanceRegister,           // Buffer (Resource Descriptor)
+      DesiredPerformanceRegister ,             // Buffer (Resource Descriptor)
+      MinimumPerformanceRegister ,             // Buffer (Resource Descriptor)
+      MaximumPerformanceRegister ,             // Buffer (Resource Descriptor)
+      PerformanceReductionToleranceRegister,   // Buffer (Resource Descriptor)
+      TimeWindowRegister,                      // Buffer (Resource Descriptor)
+      CounterWraparoundTime,                   // Integer or Buffer (Resource Descriptor)
+      ReferencePerformanceCounterRegister,     // Buffer (Resource Descriptor)
+      DeliveredPerformanceCounterRegister,     // Buffer (Resource Descriptor)
+      PerformanceLimitedRegister,              // Buffer (Resource Descriptor)
+      CPPCEnableRegister                       // Buffer (Resource Descriptor)
+      AutonomousSelectionEnable,               // Integer or Buffer (Resource Descriptor)
+      AutonomousActivityWindowRegister,        // Buffer (Resource Descriptor)
+      EnergyPerformancePreferenceRegister,     // Buffer (Resource Descriptor)
+      ReferencePerformance                     // Integer or Buffer (Resource Descriptor)
+      LowestFrequency,                         // Integer or Buffer (Resource Descriptor)
+      NominalFrequency                         // Integer or Buffer (Resource Descriptor)
    }
 
 
 .. list-table:: **Continuous Performance Control Package Values**
-   :widths: auto
+   :name: continuous performance-control-package-values
+   :class: longtable
+   :widths: 30 20 50
 
    *
      - Element
@@ -3503,11 +3516,11 @@ The performance control package contains the elements described below:
      - Integer (DWORD) or Buffer
      - Optional. If supported, contains a resource descriptor with a single Register() descriptor that describes a register to which OSPM writes a One to enable autonomous performance level selection. Platforms that exclusively support Autonomous Selection must populate this field as an Integer with a value of 1.
    *
-     - AutonomousActivityWin dowRegister
+     - AutonomousActivity\-WindowRegister
      - Buffer
      - Optional. If supported, contains a resource descriptor with a single Register() descriptor that describes a register to which OSPM writes a time value that indicates a moving utilization sensitivity window for the autonomous selection policy.
    *
-     - EnergyPerformancePref erenceRegister
+     - EnergyPerformance\-PreferenceRegister
      - Buffer
      - Optional. If supported, contains a resource descriptor with a single Register() descriptor that describes a register to which OSPM writes a value to control the Energy vs. Performance preference of the platform's energy efficiency and performance optimization policies when Autonomous Selection is enabled
    *
@@ -3522,7 +3535,6 @@ The performance control package contains the elements described below:
      - Nominal Frequency
      - Integer (DWORD) or Buffer
      - Optional. If supported, indicates the nominal frequency for this processor in MHz. It should correspond roughly to the Nominal Performance value, but is not guaranteed to have any precise correlation. This value should only be used for the purpose of reporting processor performance in absolute frequency rather than on an abstract scale, and not for functional decisions or platform communication. If this element is an Integer, OSPM reads the integer value directly. If this element is a Buffer (and supported), it must contain a Resource Descriptor with a single Register() to read the value from.
-	 
 
 The \_CPC object provides OSPM with platform-specific performance
 capabilities / thresholds and control registers that OSPM uses to
@@ -3554,6 +3566,7 @@ guaranteed performance threshold.
 
 .. figure:: Processor_Configuration_and_Control-11.png
    :name: platform-performance-thresholds
+   :scale: 150 %
 
    **Platform performance thresholds**
 
@@ -3565,11 +3578,10 @@ guaranteed performance threshold.
 Highest Performance
 ^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Register or DWORD
-   Attribute: Read
-   Size: 8-32 bits
+   Register or DWORD Attribute:  Read
+   Size:                         8-32 bits
 
 Highest performance is the absolute maximum performance an individual
 processor may reach, assuming ideal conditions. This performance level
@@ -3588,11 +3600,10 @@ a result of the notification.
 Nominal Performance
 ^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Register or DWORD
-   Attribute: Read
-   Size: 8-32 bits
+   Register or DWORD Attribute:  Read
+   Size:                         8-32 bits
 
 Nominal Performance is the maximum sustained performance level of the
 processor, assuming ideal operating conditions. In absence of an
@@ -3607,12 +3618,10 @@ state simultaneously.
 Reference Performance
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Optional
-   Register or DWORD
-   Attribute: Read
-   Size: 8-32 bits
+   Optional Register or DWORD Attribute:  Read
+   Size:                                  8-32 bits
 
 If supported by the platform, Reference Performance is the rate at which
 the Reference Performance Counter increments. If not implemented (or
@@ -3625,11 +3634,10 @@ corresponding to the Nominal Performance level.
 Lowest Nonlinear Performance
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Register or DWORD
-   Attribute: Read
-   Size: 8-32 bits
+   Register or DWORD Attribute:  Read
+   Size:                         8-32 bits
 
 Lowest Nonlinear Performance is the lowest performance level at which
 nonlinear power savings are achieved, for example, due to the combined
@@ -3647,11 +3655,10 @@ to OSPM.
 Lowest Performance
 ^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Register or DWORD
-   Attribute: Read
-   Size: 8-32 bits
+   Register or DWORD Attribute:  Read
+   Size:                         8-32 bits
 
 Lowest Performance is the absolute lowest performance level of the
 platform. Selecting a performance level lower than the lowest nonlinear
@@ -3666,11 +3673,10 @@ levels.
 Guaranteed Performance Register
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Optional
-   Attribute: Read
-   Size: 8-32 bits
+   Optional Attribute:  Read
+   Size:                8-32 bits
 
 Guaranteed Performance Register conveys to OSPM a Guaranteed Performance
 level, which is the current maximum sustained performance level of a
@@ -3681,9 +3687,7 @@ performance levels simultaneously. The guaranteed performance level is
 required to fall in the range [Lowest Performance, Nominal performance],
 inclusive.
 
-If this register is not implemented, and Autonomous Selection is not
-enabled, OSPM assumes guaranteed performance is always equal to nominal
-performance.
+If this register is not implemented, OSPM assumes guaranteed performance is always equal to nominal performance.
 
 Notify events of type 0x83 to the processor device object will cause
 OSPM to re-evaluate the Guaranteed Performance Register. Changes to
@@ -3700,12 +3704,10 @@ conditions.
 Lowest Frequency and Nominal Frequency
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Optional
-   Register or DWORD
-   Attribute: Read
-   Size: 32 bits
+   Optional Register or DWORD Attribute:  Read
+   Size:                                  32 bits
 
 If supported by the platform, Lowest Frequency and Nominal Frequency
 values convey are the lowest and nominal CPU frequencies of the
@@ -3742,6 +3744,7 @@ control inputs are outlined in the following figure.
 
 .. figure:: Processor_Configuration_and_Control-12.png
    :name: ospm-performance-controls
+   :scale: 150 %
 
    **OSPM performance controls**
 
@@ -3782,11 +3785,10 @@ performance may only be actually limited when allowed by hardware coordination.*
 Maximum Performance Register
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Optional
-   Attribute: Read/Write
-   Size: 8-32 bits
+   Optional Attribute:  Read/Write
+   Size:                8-32 bits
 
 Maximum Performance Register conveys the maximum performance level at
 which the platform may run. Maximum performance may be set to any
@@ -3817,11 +3819,10 @@ always deliver the desired performance.
 Minimum Performance Register
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Optional
-   Attribute: Read/Write
-   Size: 8-32 bits
+   Optional Attribute:  Read/Write
+   Size:                8-32 bits
 
 The Minimum Performance Register allows OSPM to convey the minimum
 performance level at which the platform may run. Minimum performance may
@@ -3847,11 +3848,10 @@ always deliver the desired performance.
 Desired Performance Register
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Optional (depending on Autonomous Selection support)
-   Attribute: Read/Write
-   Size: 8-32 bits
+   Optional Attribute (depending on Autonomous Selection support):  Read/Write
+   Size:                                                            8-32 bits
 
 When Autonomous Selection is disabled, the Desired Performance Register
 is required and conveys the performance level OSPM is requesting from
@@ -3891,11 +3891,10 @@ appropriate to the current workload.
 Performance Reduction Tolerance Register
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Optional
-   Attribute: Read/Write
-   Size: 8-32 bits
+   Optional Attribute:  Read/Write
+   Size:                8-32 bits
 
 The Performance Reduction Tolerance Register is used by OSPM to convey
 the deviation below the Desired Performance that is tolerable. It is
@@ -3916,12 +3915,11 @@ Reduction Tolerance Register are ignored.
 Time Window Register
 ^^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Optional
-   Attribute: Read/Write
-   Size: 8-32 bits
-   Units: milliseconds
+   Optional  Attribute:  Read/Write
+   Size:                 8-32 bits
+   Units:                milliseconds
 
 When Autonomous Selection is not enabled, OSPM may write a value to the
 Time Window Register to indicate a time window over which the platform
@@ -3994,21 +3992,21 @@ on delivered performance apply
    level in accordance to the algorithm prescribed in the OSPM controls
    section.
 -  Delivered performance may be lower than the OSPM desired performance
-   if the platform's efficiency optimizations caused the delievered
+   if the platform's efficiency optimizations caused the delivered
    performance to be less than desired performance. However, the
-   delivered performance should never be lower than the OSPM specified.
--  Performance Reduction Tolerance. The Performance Reduction Tolerance
-   provides a bound to the platform on how aggressive it can be when
-   optimizing performance delivery. The platform should not perform any
-   optimization that would cause delivered performance to be lower than
+   delivered performance should never be lower than the OSPM specified
+   Performance Reduction Tolerance. The Performance Reduction Tolerance 
+   provides a bound to the platform on how aggressive it can be when 
+   optimizing performance delivery. The platform should not perform any 
+   optimization that would cause delivered performance to be lower than 
    the OSPM specified Performance Reduction Tolerance.
 
 **Reference Performance Counter Register**
 
-.. Code-block::
+::
 
-   Attribute: Read
-   Size: 32 or 64 bits
+   Attribute:  Read
+   Size:       32 or 64 bits
 
 The Reference Performance Counter Register counts at a fixed rate any
 time the processor is active. It is not affected by changes to Desired
@@ -4018,12 +4016,10 @@ corresponding to the Reference Performance level. Otherwise, the
 Reference Performance Counter accumulates at the Nominal performance
 level.
 
-**Delivered Performance Counter Register**
+**Delivered Performance Counter Register**::
 
-.. Code-block::
-
-   Attribute: Read
-   Size: 32 or 64 bits
+   Attribute:  Read
+   Size:       32 or 64 bits
 
 The Delivered Performance Counter Register increments any time the
 processor is active, at a rate proportional to the current performance
@@ -4032,15 +4028,11 @@ processor is operating at its reference performance level, the delivered
 performance counter must increment at the same rate as the reference
 performance counter.
 
-**Counter Wraparound Time**
+**Counter Wraparound Time**::
 
-.. Code-block::
-
-   Optional
-   Register or DWORD
-   Attribute: Read
-   Size: 32 or 64 bits
-   Units: seconds
+   Optional Register or DWORD Attribute:  Read
+   Size:                                  32 or 64 bits
+   Units:                                 seconds
 
 Counter Wraparound Time provides a means for the platform to specify a
 rollover time for the Reference/Delivered performance counters. If
@@ -4057,23 +4049,26 @@ never wrap during the lifetime of the platform.
 Performance Limited Register
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. Code-block::
+::
 
-   Attribute: Read/Write
-   Size: >=2 bit(s)
+   Attribute:  Read/Write
+   Size:       >=2 bit(s)
 
-In the event that the platform must constrain the delivered performance
+In the event that the platform constrains the delivered performance
 to less than the minimum performance or the desired performance (or,
 less than the guaranteed performance, if desired performance is greater
-than guaranteed performance) due to an unpredictable event, the platform
-must set the performance limited indicator to a non-zero value. This
+than guaranteed performance) due to an unpredictable event, the platform 
+sets the performance limited indicator to a non-zero value. This
 indicates to OSPM that an unpredictable event has limited processor
 performance, and the delivered performance may be less than desired /
-minimum performance.
+minimum performance. If the platform does not support signaling performance 
+limited events, this register is permitted to always return zero when read.
 
 
 .. list-table:: **Performance Limited Register Status Bits**
-   :widths: auto
+   :name: performance-limited-register-status-bits
+   :class: longtable
+   :widths: 10 25 70
 
    *
      - **Bit**
@@ -4118,11 +4113,10 @@ conditions.
 CPPC Enable Register
 %%%%%%%%%%%%%%%%%%%%%%
 
-.. Code-block::
+::
 
-   Optional
-   Attribute: Read/Write
-   Size: >=1 bit(s)
+   Optional Attribute:  Read/Write
+   Size:                >=1 bit(s)
 
 If supported by the platform, OSPM writes a one to this register to
 enable CPPC on this processor.
@@ -4135,12 +4129,10 @@ If not implemented, OSPM assumes the platform always has CPPC enabled.
 Autonomous Selection Enable Register
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-.. Code-block::
+::
 
-   Optional
-   Register or DWORD
-   Attribute: Read/Write
-   Size: >=1 bit(s)
+   Optional Register or DWORD Attribute:  Read/Write
+   Size:                                  >=1 bit(s)
 
 If supported by the platform, OSPM writes a one to this register to
 enable Autonomous Performance Level Selection on this processor. CPPC
@@ -4160,13 +4152,12 @@ delivery request to the platform via the Desired Performance Register.
 Autonomous Activity Window Register
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-.. Code-block::
+::
 
-   Optional
-   Attribute: Read/Write
-   Size: 10 bit(s)
-   Units: Bits 06:00 - Significand, Bits 09:07 - 
-   Exponent, Base_Time_Unit = 1E-6 seconds (1 microsecond)
+   Optional Attribute:  Read/Write
+   Size:                10 bit(s)
+   Units:               Bits 06:00 - Significand, 
+                        Bits 09:07 - Exponent, Base_Time_Unit = 1E-6 seconds (1 microsecond)
 
 If supported by the platform, OSPM may write a time value (10^3-bit exp
 \* 7-bit mantissa in 1µsec units: 1us to 1270 sec) to this field to
@@ -4185,11 +4176,10 @@ enabled.
 Energy Performance Preference Register
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-.. Code-block::
+::
 
-   Optional
-   Attribute: Read/Write
-   Size: 4-8 bit(s
+   Optional Attribute:  Read/Write
+   Size:                4-8 bit(s
 
 If supported by the platform, OSPM may write a range of values from 0
 (performance preference) to 0xFF (energy efficiency preference) that
@@ -4236,20 +4226,22 @@ produce more optimal results.*
 Using PCC Registers
 %%%%%%%%%%%%%%%%%%%%%%%
 
-If the PCC register space is used, all PCC registers, for all processors
+If the PCC register space is used, then all PCC registers for all processors
 in the same performance domain (as defined by \_PSD), must be defined to
 be in the same subspace. If \_PSD is not used, the restriction applies
-to all registers within a given \_CPC object. OSPM will write registers
-by filling in the register value and issuing a PCC write command (see
-PCC Commands Codes used by Collaborative Processor Performance Control.
-It may read static registers, counters, and the performance limited register by
-issuing a read command (see table mentioned above). To amortize the
-cost of PCC transactions, OSPM should read or write all PCC registers
+to all registers within a given \_CPC object. 
+
+OSPM will write registers by filling in the register value and issuing a PCC write command. 
+It may also read static registers, counters, and the performance limited register by issuing a read command 
+(see :numref:`pcc-command-codes-used-by-collaborative-processor-performance-control`). 
+
+To amortize the cost of PCC transactions, OSPM should read or write all PCC registers
 via a single read or write command when possible.
 
 
-.. list-table:: **PCC Commands Codes used by Collaborative Processor Performance Control**
-   :widths: auto
+.. list-table:: **PCC Command Codes Used by Collaborative Processor Performance Control**
+   :name: pcc-command-codes-used-by-collaborative-processor-performance-control
+   :widths: 15 85
 
    *
      - Command
@@ -4263,7 +4255,7 @@ via a single read or write command when possible.
    *
      - 0x02-0xFF
      - All other values are reserved.
-	 
+
 
 .. _relationship-to-other-acpi-defined-objects-and-notifications:
 
@@ -4420,5 +4412,3 @@ CPEP, if supplied. See :ref:`corrected-platform-error-polling-table-cpep`.
 
 OSPM evaluates the \_PPE object during processor object initialization
 and Bus Check notification processing.
-
-.. <end of file>

@@ -13,6 +13,7 @@ cannot be shared).
 
 .. figure:: ACPI_Embedded_Controller_Interface_Specification-4.png
    :name: interrupt-model-diagram
+   :scale: 80 %
 
    **Interrupt Model**
    
@@ -27,7 +28,7 @@ following table.
 
 .. list-table:: **Events for Which Embedded Controller Must Generate SCIs**
    :name: events-for-which-embedded-controller-must-generate-scis
-   :widths: auto
+   :widths: 20 80
 
    - 
       - **Event**
@@ -61,9 +62,9 @@ The embedded controller must generate SCIs for commands as follows:
    :widths: auto
 
    - 
-      - Byte #1
-      - (Command byte Header)
-      - Interrupt on IBF=0
+      - **Byte #1**
+      - **(Command byte Header)**
+      - **Interrupt on IBF=0**
    - 
       - Byte #2
       - (Address byte to read)
@@ -121,7 +122,7 @@ The embedded controller must generate SCIs for commands as follows:
 
 
 .. list-table:: **Burst Disable Command (1 Byte)**
-   :name: burst-disable-command-1-byte			
+   :name: burst-disable-command-1-byte
    :widths: auto
 
    - 

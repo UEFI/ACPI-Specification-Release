@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _device-object-name-collision:
 
 Device Object Name Collision
@@ -40,7 +42,7 @@ driver.
 
 **Argument Information:**
 
-      Arg0: UUID - A Buffer containing the UUID (see Universally Unique Identifiers: Section 5.2.4) (16 Bytes)
+      Arg0: UUID - A Buffer containing the 16-byte UUID (see :numref:`universally-unique-identifiers-uuids`)
 
       Arg1: Revision ID - the function's revision. This revision is specific to the UUID.
 
@@ -49,10 +51,8 @@ driver.
       1. Function number zero is a query function (see the special return code
       defined below).
 
-      Arg3: *Function Argum* ents - a package containing the parameters for
+      Arg3: Function Arguments - a package containing the parameters for
       the function specified by the UUID, Revision ID and Function Index.
-
-.. todo: Check link in Arg0
 
 Successive revisions of Function Arguments must be backward compatible
 with earlier revisions. New UUIDs may also be created by OEMs and IHVs

@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _notation-conventions:
 
 Notation Conventions
@@ -8,7 +10,8 @@ the AML formal grammar.
 
 .. list-table:: **AML Grammar Notation Conventions**
    :name: aml-grammar-notation-conventions
-   :widths: auto
+   :class: longtable
+   :widths: 25 25 50
 
    *
      - 0xdd
@@ -41,7 +44,10 @@ the AML formal grammar.
    *
      - Bar symbol ( \| )
      - Separates alternatives.
-     - aterm := bterm \| [cterm dterm] means the following constructs are possible:  bterm cterm dterm  aterm := [bterm \| cterm] dterm means the following constructs are possible:  bterm dterm cterm dterm
+     - | aterm := bterm \| [cterm dterm] means the following constructs are possible:  
+       |   bterm cterm dterm  
+       | aterm := [bterm \| cterm] dterm means the following constructs are possible:  
+       |   bterm dterm cterm dterm
    *
      - Dash character ( - )
      - Indicates a range.
@@ -50,5 +56,3 @@ the AML formal grammar.
      - Parenthesized term following another term.
      - The parenthesized term is the repeat count of the previous term.
      - aterm(3) means aterm aterm aterm.  bterm(n) means n number of bterms.
-
-.. <end of file>

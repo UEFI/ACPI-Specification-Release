@@ -8,23 +8,29 @@ embedded controllers. ACPI defines the commands and their byte encodings
 for use with the embedded controller that are shown in the following
 table.
 
-Embedded Controller Commands
+.. list-table:: **Embedded Controller Commands**
+   :name: embedded-controller-commands
+   :widths: auto
 
-+-----------------------------------+-----------------------------------+
-| Embedded Controller Command       | Command Byte Encoding             |
-+-----------------------------------+-----------------------------------+
-| Read Embedded Controller (RD_EC)  | 0x80                              |
-+-----------------------------------+-----------------------------------+
-| Write Embedded Controller (WR_EC) | 0x81                              |
-+-----------------------------------+-----------------------------------+
-| Burst Enable Embedded Controller  | 0x82                              |
-| (BE_EC)                           |                                   |
-+-----------------------------------+-----------------------------------+
-| Burst Disable Embedded Controller | 0x83                              |
-| (BD_EC)                           |                                   |
-+-----------------------------------+-----------------------------------+
-| Query Embedded Controller (QR_EC) | 0x84                              |
-+-----------------------------------+-----------------------------------+
+   - 
+      - **Embedded Controller Command**
+      - **Command Byte Encoding**
+   - 
+      - Read Embedded Controller (RD_EC)
+      - 0x80
+   - 
+      - Write Embedded Controller (WR_EC)
+      - 0x81
+   - 
+      - Burst Enable Embedded Controller (BE_EC)
+      - 0x82
+   - 
+      - Burst Disable Embedded Controller (BD_EC)
+      - 0x83
+   - 
+      - Query Embedded Controller (QR_EC)
+      - 0x84
+
 
 .. _read-embedded-controller-rd_ec-0x80:
 

@@ -58,7 +58,7 @@ fan). See the figure below for more details.
 
 
 .. figure:: Thermal_management-6.png
-   :name: cooling-preferences-1
+   :name: cooling-preferences-figure
    :scale: 67 %
 
    **Cooling Preferences**
@@ -122,6 +122,3 @@ Fan Device Notifications
 
 Notify events of type 0x80 will cause OSPM to evaluate the \_FST object
 to evaluate the fan's current speed.
-
-
-.. <end of file>

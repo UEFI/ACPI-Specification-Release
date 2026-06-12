@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _the-acpi-hardware-model:
 
 The ACPI Hardware Model
@@ -89,11 +91,11 @@ case, an ACPI-only system will re-enter the G0 state directly (hardware
 returns the SCI_EN bit set), while an ACPI/Legacy system transitions to
 the Legacy state (SCI_EN bit is clear).
 
-.. _global-states-and-their-transitions:
+.. figure:: Images/Global_system_power_states.png
+   :name: global-states-and-their-transitions
+   :scale: 75 %
 
-.. figure:: Images/ACPI_Hardware_Specification-7.png
-
-   Global States and Their Transitions
+   **Global States and Their Transitions**
 
 The ACPI architecture defines mechanisms for hardware to generate events
 and control logic to implement this behavior model. Events are used to
@@ -120,9 +122,9 @@ systems support a way of re-mapping the interrupt events between SMIs
 and SCIs when switching between ACPI and legacy models. This is
 illustrated in the following block diagram.
 
-.. _example-event-structure-for-a-legacyacpi-compatible-event-model:
-
-.. figure:: Images/ACPI_Hardware_Specification-8.png
+.. figure:: Images/Example_event_structure.PNG
+   :name: example-event-structure-for-a-legacyacpi-compatible-event-model
+   :scale: 80 %
 
    Example Event Structure for a Legacy/ACPI Compatible Event Model
 
@@ -208,8 +210,7 @@ however, their use is limited by the defined ACPI control methods (for
 more information, see :ref:`acpi-defined-devices-and-device-specific-objects`).
 Generic hardware usually controls power planes, buffer isolation, and device
 reset resources.  Additionally, "child" interrupt status bits can be accessed
-via generic hardware interfaces; however, they have a "parent" interrupt status bit
-in the GP_STS register. ACPI defines eight address spaces that may be
+via generic hardware interfaces; however, they have a "parent" interrupt status bit in the GP_STS register. ACPI defines eight address spaces that may be
 accessed by generic hardware implementations. These include:
 
 -  System I/O space

@@ -27,7 +27,7 @@ included in Appendix A of this specification, describe which of these
 power states are defined for a given type (class) of device and define
 the specific details of each power state for that device class. For a
 list of the available Device Class Power Management Specifications, see
-:ref:`device-class-specifications`. 
+:ref:`appendix-a`. 
 
 .. glossary::
 
@@ -121,6 +121,6 @@ active device states, care must be taken to ensure that performance
 state transitions do not adversely impact the system.
 
 Device performance states, when necessary, are defined on a per device
-class basis (See :ref:`device-class-specifications`  for
+class basis (See :ref:`appendix-a`  for
 more information).
 

@@ -3,10 +3,9 @@
 ASL Operator Summary by Type
 ------------------------------
 
-**ASL compiler controls**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **ASL compiler controls**
+   :name: asl-compiler-controls
+   :widths: 20 40
 
    * - *Operator Name*
      - *Description*
@@ -15,10 +14,9 @@ ASL Operator Summary by Type
    * - Include 
      - Include another ASL file 
 
-**ACPI table management**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **ACPI table management**
+   :name: acpi-table-management
+   :widths: 20 40
  
    * - *Operator Name*
      - *Description*
@@ -29,13 +27,12 @@ ASL Operator Summary by Type
    * - Load 
      - Load Table from RSDT/XSDT 
 
-**Miscellaneous named object creation**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **Miscellaneous named object creation**
+   :name: misc-named-object-creation
+   :widths: 20 60
 
    * - *Operator Name*
-     - *Description*	 
+     - *Description*
    * - Alias
      - Define a name alias 
    * - Buffer 
@@ -61,13 +58,12 @@ ASL Operator Summary by Type
    * - ThermalZone 
      - Declare a thermal zone package
 
-**Operation Regions and Fields**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **Operation Regions and Fields**
+   :name: operation-regions-and-fields
+   :widths: 20 60
 
    * - *Operator Name*
-     - *Description*	  
+     - *Description*
    * - AccessAs
      - Change Field Access
    * - BankField 
@@ -85,13 +81,12 @@ ASL Operator Summary by Type
    * - OperationRegion 
      - Declare an operational region
 
-**Buffer Fields**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **Buffer Fields**
+   :name: buffer-fields
+   :widths: 20 60
 
    * - *Operator Name*
-     - *Description*	
+     - *Description*
    * - CreateBitField 
      - Declare a bit field object of a buffer object
    * - CreateByteField 
@@ -105,13 +100,12 @@ ASL Operator Summary by Type
    * - CreateWordField 
      - Declare a Word field object of a buffer object 
 
-**Synchronization**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **Synchronization**
+   :name: synchronization
+   :widths: 20 60
 
    * - *Operator Name*
-     - *Description*	
+     - *Description*
    * - Acquire 
      - Acquire a mutex 
    * - Event 
@@ -128,11 +122,10 @@ ASL Operator Summary by Type
      - Signal a synchronization object 
    * - Wait 
      - Wait on an Event 
- 
-**Object references**
 
-.. list-table::
-   :widths: auto
+.. list-table:: **Object references**
+   :name: object-references
+   :widths: 20 40
 
    * - *Operator Name*
      - *Description*
@@ -143,10 +136,9 @@ ASL Operator Summary by Type
    * - RefOf 
      - Create Reference to an object 
 
-**Integer arithmetic**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **Integer arithmetic**
+   :name: integer-arithmetic
+   :widths: 20 60
 
    * - *Operator Name*
      - *Description*
@@ -185,10 +177,9 @@ ASL Operator Summary by Type
    * - Xor 
      - Integer Bitwise Xor 
 
-**Logical operators**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **Logical operators**
+   :name: logical-operators
+   :widths: 30 30
 
    * - *Operator Name*
      - *Description*
@@ -211,10 +202,9 @@ ASL Operator Summary by Type
    * - LOr 
      - Logical Or 
 
-**Method execution control**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **Method execution control**
+   :name: method-execution-control
+   :widths: 20 80
 
    * - *Operator Name*
      - *Description*
@@ -249,10 +239,9 @@ ASL Operator Summary by Type
    * - While 
      - Conditional loop 
 
-**Data type conversion and manipulation**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **Data type conversion and manipulation**
+   :name: data-type-conversion-and-manipulation
+   :widths: 20 80
 
    * - *Operator Name*
      - *Description*
@@ -303,10 +292,9 @@ ASL Operator Summary by Type
    * - Unicode 
      - String to Unicode conversion macro 
 
-**Resource Descriptor macros**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **Resource Descriptor macros**
+   :name: resource-descriptor-macros
+   :widths: 20 60
 
    * - *Operator Name*
      - *Description* 
@@ -378,11 +366,10 @@ ASL Operator Summary by Type
      - Word IO Resource Descriptor macro
    * - WordSpace 
      - Word Space Resource Descriptor macro 
-	 
-**Constants**
 
-.. list-table::
-   :widths: auto
+.. list-table:: **Constants**
+   :name: constants
+   :widths: 20 40
 
    * - *Operator Name*
      - *Description* 
@@ -395,10 +382,9 @@ ASL Operator Summary by Type
    * - Zero 
      - Constant Zero object (0) 
 
-**Control method objects**
-
-.. list-table::
-   :widths: auto
+.. list-table:: **Control method objects**
+   :name: control-method-objects
+   :widths: 20 40
 
    * - *Operator Name*
      - *Description*
@@ -406,5 +392,3 @@ ASL Operator Summary by Type
      - Method argument data objects 
    * - LocalX 
      - Method local data objects 
-
-.. <end of file>

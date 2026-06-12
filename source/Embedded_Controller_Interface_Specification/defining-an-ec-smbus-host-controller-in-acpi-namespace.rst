@@ -9,7 +9,8 @@ EC-SMB- HC's device object requires the following elements:
 
 .. list-table:: **EC SMBus HC Device Objects**
    :name: ec-smbus-hc-device-objects
-   :widths: auto
+   :class: longtable
+   :widths: 15 85
 
    *
      - **Object**

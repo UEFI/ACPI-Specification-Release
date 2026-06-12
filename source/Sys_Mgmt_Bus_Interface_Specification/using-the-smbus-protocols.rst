@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _using-the-smbus-protocols:
 
 Using the SMBus Protocols
@@ -65,32 +67,32 @@ Send/Receive Byte protocol should be accessed:
 
 .. Code-block-asl::
 
-    OperationRegion(SMBD, SMBus, 0x4200, 0x100)     // SMBus device at slave address 0x42
+    OperationRegion(SMBD, SMBus, 0x4200, 0x100) // SMBus device at slave address 0x42
     Field(SMBD, BufferAcc, NoLock, Preserve)
     {
-    AccessAs(BufferAcc, SMBSendReceive)             // Use the SMBus Send/Receive Byte protocol
-    FLD0, 8 // Virtual register at command value 0.
+    AccessAs(BufferAcc, SMBSendReceive)    // Use the SMBus Send/Receive Byte protocol
+    FLD0, 8                                // Virtual register at command value 0.
     }
 
     // Create the SMBus data buffer
 
-    Name(BUFF, Buffer(34){})                        // Create SMBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT)               // STAT = Status (Byte)
-    CreateByteField(BUFF, 0x02, DATA)               // DATA = Data (Byte)
+    Name(BUFF, Buffer(34){})               // Create SMBus data buffer as BUFF
+    CreateByteField(BUFF, 0x00, STAT)      // STAT = Status (Byte)
+    CreateByteField(BUFF, 0x02, DATA)      // DATA = Data (Byte)
 
     // Receive a byte of data from the device
 
-    Store(FLD0, BUFF) // Invoke a Receive Byte transaction
+    Store(FLD0, BUFF)                      // Invoke a Receive Byte transaction
 
-    If(LEqual(STAT, 0x00)) // Successful?
+    If(LEqual(STAT, 0x00))                 // Successful?
 
     {
-                                                    // DATA = Received byte...
+                                           // DATA = Received byte...
     }
 
     // Send the byte '0x16' to the device
-    Store(0x16, DATA)                               // Save 0x16 into the data buffer
-    Store(BUFF, FLD0)                               // Invoke a Send Byte transaction
+    Store(0x16, DATA)                      // Save 0x16 into the data buffer
+    Store(BUFF, FLD0)                      // Invoke a Send Byte transaction
 
 
 In this example, a single field element (FLD0) at offset 0 is defined to
@@ -113,16 +115,16 @@ Read/Write Byte protocol should be accessed:
 
 .. Code-block-asl::
 
-    OperationRegion(SMBD, SMBus, 0x4200, 0x100)         // SMBus device at slave address 0x42
+    OperationRegion(SMBD, SMBus, 0x4200, 0x100)  // SMBus device at slave address 0x42
     Field(SMBD, BufferAcc, NoLock, Preserve)
     {
-        AccessAs(BufferAcc, SMBByte)                    // Use the SMBus Read/Write Byte protocol
-        FLD0, 8,                                        // Virtual register at command value 0.
-        FLD1, 8,                                        // Virtual register at command value 1.
-        FLD2, 8                                         // Virtual register at command value 2.
+        AccessAs(BufferAcc, SMBByte)             // Use the SMBus Read/Write Byte protocol
+        FLD0, 8,                                 // Virtual register at command value 0.
+        FLD1, 8,                                 // Virtual register at command value 1.
+        FLD2, 8                                  // Virtual register at command value 2.
     }
 
-                                                        // Create the SMBus data buffer
+                                                 // Create the SMBus data buffer
     Name(BUFF, Buffer(34){}) // Create SMBus data buffer as BUFF
     CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
     CreateByteField(BUFF, 0x02, DATA) // DATA = Data (Byte)
@@ -131,12 +133,12 @@ Read/Write Byte protocol should be accessed:
     Store(FLD1, BUFF) // Invoke a Read Byte transaction
     If(LEqual(STAT, 0x00)) // Successful?
     {
-                                                        // DATA = Byte read from FLD1...
+                                                 // DATA = Byte read from FLD1...
     }
 
     // Write the byte '0x16' to the device using command value 2
-    Store(0x16, DATA)                                   // Save 0x16 into the data buffer
-    Store(BUFF, FLD2)                                   // Invoke a Write Byte transaction
+    Store(0x16, DATA)                            // Save 0x16 into the data buffer
+    Store(BUFF, FLD2)                            // Invoke a Write Byte transaction
 
 In this example, three field elements (FLD0, FLD1, and FLD2) are defined
 to represent the virtual registers for command values 0, 1, and 2.
@@ -160,30 +162,30 @@ Read/Write Word protocol should be accessed:
 
 .. Code-block-asl::
 
-    OperationRegion(SMBD, SMBus, 0x4200, 0x100)     // SMBus device at slave address 0x42
+    OperationRegion(SMBD, SMBus, 0x4200, 0x100)  // SMBus device at slave address 0x42
     Field(SMBD, BufferAcc, NoLock, Preserve)
     {
-        AccessAs(BufferAcc, SMBWord)                // Use the SMBus Read/Write Word protocol
-        FLD0, 8,                                    // Virtual register at command value 0.
-        FLD1, 8,                                    // Virtual register at command value 1.
-        FLD2, 8                                     // Virtual register at command value 2.
+        AccessAs(BufferAcc, SMBWord)         // Use the SMBus Read/Write Word protocol
+        FLD0, 8,                             // Virtual register at command value 0.
+        FLD1, 8,                             // Virtual register at command value 1.
+        FLD2, 8                              // Virtual register at command value 2.
     }
 
-                                                    // Create the SMBus data buffer
-    Name(BUFF, Buffer(34){})                        // Create SMBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT)               // STAT = Status (Byte)
-    CreateWordField(BUFF, 0x02, DATA)               // DATA = Data (Word)
+                                             // Create the SMBus data buffer
+    Name(BUFF, Buffer(34){})                 // Create SMBus data buffer as BUFF
+    CreateByteField(BUFF, 0x00, STAT)        // STAT = Status (Byte)
+    CreateWordField(BUFF, 0x02, DATA)        // DATA = Data (Word)
 
     // Read two bytes of data from the device using command value 1
-    Store(FLD1, BUFF)                               // Invoke a Read Word transaction
-    If(LEqual(STAT, 0x00))                          // Successful?
+    Store(FLD1, BUFF)                        // Invoke a Read Word transaction
+    If(LEqual(STAT, 0x00))                   // Successful?
     {
-                                                    // DATA = Word read from FLD1...
+                                             // DATA = Word read from FLD1...
     }
 
     // Write the word '0x5416' to the device using command value 2
-    Store(0x5416, DATA)                             // Save 0x5416 into the data buffer
-    Store(BUFF, FLD2)                               // Invoke a Write Word transaction
+    Store(0x5416, DATA)                      // Save 0x5416 into the data buffer
+    Store(BUFF, FLD2)                        // Invoke a Write Word transaction
 
  
 In this example, three field elements (FLD0, FLD1, and FLD2) are defined
@@ -214,33 +216,34 @@ Read/Write Block protocol should be accessed:
 
 .. Code-block-asl::
 
-    OperationRegion(SMBD, SMBus, 0x4200, 0x100)                 // SMBus device at slave address 0x42
-    Field(SMBD, BufferAcc, NoLock, Preserve)
-    {
-        AccessAs(BufferAcc, SMBBlock)                           // Use the SMBus Read/Write Block protocol
-        FLD0, 8,                                                // Virtual register at command value 0.
-        FLD1, 8,                                                // Virtual register at command value 1.
-        FLD2, 8                                                 // Virtual register at command value 2.
-    }
+   OperationRegion(SMBD, SMBus, 0x4200, 0x100) // SMBus device at slave address 0x42
+   Field(SMBD, BufferAcc, NoLock, Preserve)
+   {
+     AccessAs(BufferAcc, SMBBlock)           // Use the SMBus Read/Write Block protocol
+     FLD0, 8,                                // Virtual register at command value 0.
+     FLD1, 8,                                // Virtual register at command value 1.
+     FLD2, 8                                 // Virtual register at command value 2.
+   }
 
-    // Create the SMBus data buffer
-    Name(BUFF, Buffer(34){})                                    // Create SMBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT)                           // STAT = Status (Byte)
-    CreateByteField(BUFF, 0x01, SIZE)                           // SIZE = Length (Byte)
-    CreateField(BUFF, 0x10, 256, DATA)                          // DATA = Data (Block)
+   // Create the SMBus data buffer
+   Name(BUFF, Buffer(34){})                  // Create SMBus data buffer as BUFF
+   CreateByteField(BUFF, 0x00, STAT)         // STAT = Status (Byte)
+   CreateByteField(BUFF, 0x01, SIZE)         // SIZE = Length (Byte)
+   CreateField(BUFF, 0x10, 256, DATA)        // DATA = Data (Block)
 
-    // Read block data from the device using command value 1
-    Store(FLD1, BUFF)                                           // Invoke a Read Block transaction
-    If(LEqual(STAT, 0x00))                                      // Successful?
-    {
-                                                                // SIZE = Size (number of bytes) of the block data read from FLD1...
-                                                                // DATA = Block data read from FLD1...
+   // Read block data from the device using command value 1
+   Store(FLD1, BUFF)                         // Invoke a Read Block transaction
+   If(LEqual(STAT, 0x00))                    // Successful?
+   {
+                                             // SIZE = Size (number of bytes) 
+                                             // of the block data read from FLD1...
+                                             // DATA = Block data read from FLD1...
     }
 
     // Write the block 'TEST' to the device using command value 2
-    Store("TEST", DATA)                                         // Save "TEST" into the data buffer
-    Store(4, SIZE)                                              // Length of valid data in the data buffer
-    Store(BUFF, FLD2)                                           // Invoke a Write Word transaction
+    Store("TEST", DATA)                       // Save "TEST" into the data buffer
+    Store(4, SIZE)                            // Length of valid data in the data buffer
+    Store(BUFF, FLD2)                         // Invoke a Write Word transaction
 
 In this example, three field elements (FLD0, FLD1, and FLD2) are defined
 to represent the virtual registers for command values 0, 1, and 2.
@@ -265,26 +268,26 @@ Call protocol should be accessed:
 
 .. Code-block-asl::
 
-    OperationRegion(SMBD, SMBus, 0x4200, 0x100)             // SMBus device at slave address 0x42
+    OperationRegion(SMBD, SMBus, 0x4200, 0x100) // SMBus device at slave address 0x42
     Field(SMBD, BufferAcc, NoLock, Preserve)
     {
-        AccessAs(BufferAcc, SMBProcessCall)                 // Use the SMBus Process Call protocol
-        FLD0, 8,                                            // Virtual register at command value 0.
-        FLD1, 8,                                            // Virtual register at command value 1.
-        FLD2, 8                                             // Virtual register at command value 2.
+        AccessAs(BufferAcc, SMBProcessCall)     // Use the SMBus Process Call protocol
+        FLD0, 8,                                // Virtual register at command value 0.
+        FLD1, 8,                                // Virtual register at command value 1.
+        FLD2, 8                                 // Virtual register at command value 2.
     }
 
     // Create the SMBus data buffer
-    Name(BUFF, Buffer(34){})                                // Create SMBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT)                       // STAT = Status (Byte)
-    CreateWordField(BUFF, 0x02, DATA)                       // DATA = Data (Word)
+    Name(BUFF, Buffer(34){})                    // Create SMBus data buffer as BUFF
+    CreateByteField(BUFF, 0x00, STAT)           // STAT = Status (Byte)
+    CreateWordField(BUFF, 0x02, DATA)           // DATA = Data (Word)
 
     // Process Call with input value '0x5416' to the device using command value 1
-    Store(0x5416, DATA)                                     // Save 0x5416 into the data buffer
-    Store(Store(BUFF, FLD1), BUFF)                          // Invoke a Process Call transaction
-    If(LEqual(STAT, 0x00))                                  // Successful?
+    Store(0x5416, DATA)                         // Save 0x5416 into the data buffer
+    Store(Store(BUFF, FLD1), BUFF)              // Invoke a Process Call transaction
+    If(LEqual(STAT, 0x00))                      // Successful?
     {
-                        // DATA = Word returned from FLD1...
+                                                // DATA = Word returned from FLD1...
     }
 
 In this example, three field elements (FLD0, FLD1, and FLD2) are defined
@@ -315,30 +318,28 @@ Call protocol should be accessed:
 
 .. Code-block-asl:: 
 
-    OperationRegion(SMBD, SMBus, 0x4200, 0x100)         // SMbus device at slave address 0x42
+    OperationRegion(SMBD, SMBus, 0x4200, 0x100)  // SMbus device at slave address 0x42
     Field(SMBD, BufferAcc, NoLock, Preserve)
     {
-        AccessAs(BufferAcc, SMBBlockProcessCall)        // Use the Block Process Call protocol
+        AccessAs(BufferAcc, SMBBlockProcessCall) // Use the Block Process Call protocol
         FLD0, 8, // Virtual register representing a command value of 0
         FLD1, 8 // Virtual register representing a command value of 1
     }
 
     // Create the SMBus data buffer as BUFF
-    Name(BUFF, Buffer(34)())                            // Create SMBus data buffer as BUFF
-    CreateByteField(BUFF, 0x00, STAT)                   // STAT = Status (Byte)
-    CreateByteField(BUFF, 0x01, SIZE)                   // SIZE = Length (Byte)
-    CreateField(BUFF, 0x10, 256, DATA)                  // Data (Block)
+    Name(BUFF, Buffer(34)())           // Create SMBus data buffer as BUFF
+    CreateByteField(BUFF, 0x00, STAT)  // STAT = Status (Byte)
+    CreateByteField(BUFF, 0x01, SIZE)  // SIZE = Length (Byte)
+    CreateField(BUFF, 0x10, 256, DATA) // Data (Block)
 
     // Process Call with input value "ACPI" to the device using command value 1
 
-    Store("ACPI", DATA)                                 // Fill in outgoing data
-    Store(8, SIZE)                                      // Length of the valid data
-    Store(Store(BUFF, FLD1), BUFF)                      // Execute the PC
-    if (LEqual(STAT, 0x00))                             // Test the status
+    Store("ACPI", DATA)                // Fill in outgoing data
+    Store(8, SIZE)                     // Length of the valid data
+    Store(Store(BUFF, FLD1), BUFF)     // Execute the PC
+    if (LEqual(STAT, 0x00))            // Test the status
     {
-                                                        // BUFF now contains information returned from PC
-                                                        // SIZE now equals size of data returned
+                                       // BUFF now contains information returned 
+                                       // from PC
+                                       // SIZE now equals size of data returned
     }
-
-
-.. <end of file>

@@ -5,7 +5,8 @@ Extended PCC Subspace Shared Memory Region
 
 .. list-table:: Master Slave Communications Channel Shared Memory Region
    :name: master-slave-communications-channel-shared-memory-region
-   :widths: auto
+   :class: longtable
+   :widths: 15 10 10 65
    
    *
      - **Field**
@@ -47,7 +48,8 @@ that was sent. The format for the flags field is shown in the table below.
 
 .. list-table:: Master Slave Communications Channel Flags
    :name: master-slave-communications-channel-flags
-   :widths: auto
+   :class: longtable
+   :widths: 20 10 10 60
 
    *
      - **Field**

@@ -1,7 +1,12 @@
+.. sectnum:: 
+   :prefix: A-
+   :start: 10
+   
 .. _pc-card-controller-device-class:
 
 PC Card Controller Device Class
----------------------------------
+-------------------------------------
+
 The requirements expressed in this section apply to PC Card controller
 devices and the PC Card slots.
 
@@ -11,11 +16,15 @@ specification for the card's device class (for example, network, modem,
 and so on), in conjunction with the PC Card standard (for 16-bit cards)
 or the PCI Power Management Specification (for CardBus cards).
 
-PC Card Controller Power State Definitions
-###########################################
+.. _pc-card-controller-device-power-state-definitions:
+
+PC Card Controller Device Power State Definitions
+##################################################
+
+**Table A-20: PC Card Controller Device Power State Definitions**
 
 .. list-table::
-   :widths: auto
+   :widths: 15 15 70
    
    *
      - **State**
@@ -38,8 +47,10 @@ PC Card Controller Power State Definitions
      - Required
      - Card status change interrupt: Disabled and need not be detected.  Card functional interrupt: Disabled and need not be detected.  Controller context (for example, memory, I/O windows): Lost.  Controller interface: Non-functional (processor can not access cards).  Clock to controller: Off.  Power to cards (slots): Off (card context lost).  Note: If Vcc is removed (for example, PCI Bus B3) while the device is in the D3 state, a bus-specific reset (for example, PCI RST#) must be asserted when power is restored and functions will then return to the D0 state with a full power-on reset sequence. Whenever the transition from D3 to D0 is initiated through assertion of a bus-specific reset, the power-on defaults will be restored to the function by hardware just as at initial power up. The function must then be fully initialized and reconfigured by software.
 
-PC Card Controller Power Management Policy
-###########################################
+.. _pc-card-controller-device-power-management-policy:
+
+PC Card Controller Device Power Management Policy
+##################################################
 
 The PC Card controller is a bus controller. As such, its power state is
 dependent on the devices plugged into the bus (child devices). OSPM will
@@ -48,8 +59,10 @@ best possible power state based on the current device requirements on
 that bus. For example, if the PC Card cards are all in the D1 state,
 OSPM will put the PC Card controller in the D1 state.
 
+**Table A-21: PC Card Controller Device Power Management Policy**
+
 .. list-table::
-   :widths: auto
+   :widths: 15 15 70
    
    *
      - **Present State**
@@ -85,6 +98,3 @@ PC Card Controller Minimum Power Capabilities
 A PC Card controller device conforming to this specification must
 support the D0 and D3 states. Support for the D1 or D2 states is
 optional.
-
-
-.. <end of file>

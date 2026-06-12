@@ -21,6 +21,7 @@ OSPM will invoke \_PTS, \_TTS,and \_WAK in the following order:
 
 .. figure:: Power_and_Performance_Mgmt-2.png
    :name: working-sleeping-state-object-evaluation-flow
+   :scale: 200 %
 
    **Working / Sleeping State object evaluation flow**
 

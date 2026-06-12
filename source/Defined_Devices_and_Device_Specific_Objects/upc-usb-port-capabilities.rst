@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _upc-usb-port-capabilities:
 
 \_UPC (USB Port Capabilities)
@@ -35,7 +37,7 @@ as ports that are implemented through integrated USB hubs.
 
 .. list-table:: **UPC Return Package Values**
    :name: upc-return-package-values
-   :widths: auto
+   :widths: 15 15 70
 
    *
      - **Element**
@@ -101,9 +103,8 @@ These implement the USB2 signal pair and a Functional Switch by
 connecting each receptacle SuperSpeed signal pair to a separate USB Host
 Controller port.
 
-.. Note:: Refer to section 4.5.1.1 in the USB Type-C Specification for more information.
+.. Note:: See the USB Type-C Specification at https://www.usb.org/documents for more information.
 
-.. todo: need section link above. 
 
 **Example**
 
@@ -129,70 +130,66 @@ for a USB host controller's root hub where:
 .. Code-block::
 
    //
-   // Root hub device for this host controller. This controller implements 3 root hub ports.
+   // Root hub device for this host controller. 
+   // This controller implements 3 root hub ports.
    //
    Device( RHUB) {
-      Name( \_ADR, 0x00000000) // Value of 0 is reserved for root HUB
+      Name( \_ADR, 0x00000000)         // Value of 0 is reserved for root HUB
+      //
       // Root hub, port 1
+      //
       Device( PRT1) {
-         // Address object for port 1. This value must be 1
+         // Address object for port 1. This value must be 1.
          Name( \_ADR, 0x00000001)
          // USB port capabilities object. This object returns the system
          // specific USB port configuration information for port number 1
          // Because this port is not connectable it is assumed to be not visible.
          // Therefore a \_PLD descriptor is not required.
          Name( \_UPC, Package(){
-            0x00, // Port is not connectable
-            0xFF, // Connector type (N/A for non-visible ports)
-            0x00000000, // Reserved 0 - must be zero
-            0x00000000}) // Reserved 1 - must be zero
-      } // Device( PRT1)
-
-    
-            //
-            // Root Hub, Port 2
-            //
+            0x00,                      // Port is not connectable
+            0xFF,                      // Connector type (N/A for non-visible ports)
+            0x00000000,                // Reserved 0 - must be zero
+            0x00000000})               // Reserved 1 - must be zero
+      }                                // Device( PRT1)
+      //
+      // Root Hub, Port 2
+      //
       Device( PRT2) {
-            // Address object for port 2. This value must be 2
+         // Address object for port 2. This value must be 2
          Name(_ADR, 0x00000002)
          Name( \_UPC, Package(){
-            0xFF, // Port is connectable
-            0x00, // Connector type - Type 'A'
-            0x00000000, // Reserved 0 - must be zero
-            0x00000000}) // Reserved 1 - must be zero
-
-               // provide physical port location info
+            0xFF,                      // Port is connectable
+            0x00,                      // Connector type - Type 'A'
+            0x00000000,                // Reserved 0 - must be zero
+            0x00000000})               // Reserved 1 - must be zero
+                                       // provide physical port location info
          Name( \_PLD, Package(1) {
             Buffer(0x14) {
-               0x82,0x00,0x00,0x00, // Revision 2, Ignore color
-               // Color (ignored), width and height not
-               0x00,0x00,0x00,0x00, // required as this is a standard USB 'A' type
-               // connector
-
-               0x69,0x0c,0x00,0x00, // User visible, Back panel, Vertical
-               // Center, shape = vert. rectangle
-               0x03,0x00,0x00,0x00, // ejectable, requires OPSM eject assistance
-               0xFF,0xFF,0xFF,0xFF})} // Vert. and Horiz. Offsets not supplied
-      } // Device( PRT2)
-
-                  //
-                  // Root Hub, Port 3
-                  //
-      Device( PRT3) {
-                  // This device is the integrated USB hub.
-                  // Address object for port 3. This value must be 3
+               0x82,0x00,0x00,0x00,    // Revision 2, Ignore color
+                                       // Color (ignored), width and height not
+               0x00,0x00,0x00,0x00,    // required as this is a standard USB 'A' type
+                                       // connector
+               0x69,0x0c,0x00,0x00,    // User visible, Back panel, Vertical
+                                       // Center, shape = vert. rectangle
+               0x03,0x00,0x00,0x00,    // ejectable, requires OPSM eject assistance
+               0xFF,0xFF,0xFF,0xFF})}  // Vert. and Horiz. Offsets not supplied
+      }                                // Device( PRT2)
+      //
+      // Root Hub, Port 3
+      //
+      Device( PRT3) {                  // This device is the integrated USB hub.
+                                       // Address object for port 3. This value must be 3
          Name(_ADR, 0x00000003)
          // Because this port is not connectable it is assumed to be not visible.
          // Therefore a \_PLD descriptor is not required.
          Name( \_UPC, Package(){
-            0xFF, // Port is connectable
-            0xFF, // Connector type (N/A for non-visible ports)
-            0x00000000, // Reserved 0 - must be zero
-            0x00000000}) // Reserved 1 - must be zero
-
-                  //
-                  // Integrated hub, port 1
-                  //
+            0xFF,                      // Port is connectable
+            0xFF,                      // Connector type (N/A for non-visible ports)
+            0x00000000,                // Reserved 0 - must be zero
+            0x00000000})               // Reserved 1 - must be zero
+            //
+            // Integrated hub, port 1
+            //
             Device( PRT1) {
             // Address object for the port. Because the port is implemented on
             // integrated hub port #1, this value must be 1
@@ -201,53 +198,50 @@ for a USB host controller's root hub where:
             // specific USB port configuration information for integrated hub port
             // number 1
             Name( \_UPC, Package(){
-               0xFF, // Port is connectable
-               0x00, // Connector type - Type 'A'
-               0x00000000, // Reserved 0 - must be zero
-   0x00000000}) // Reserved 1 - must be zero
-
-                  // provide physical port location info
+               0xFF,                   // Port is connectable
+               0x00,                   // Connector type - Type 'A'
+               0x00000000,             // Reserved 0 - must be zero
+               0x00000000})            // Reserved 1 - must be zero
+                                       // provide physical port location info
             Name( \_PLD, Package(1) {
                Buffer(0x14) {
-               0x82,0x00,0x00,0x00,, // Revision 2, Ignore color
-               // Color (ignored), width and height not
-               0x00,0x00,0x00,0x00, // required as this is a standard USB 'A' type
-                  // connector
-
-   0xa1,0x10,0x00,0x00, // User visible, front panel, Vertical
-                  // lower, horz. Left, shape = horz. rectangle
-               0x03,0x00,0x00,0x00, // ejectable, requires OPSM eject assistance
-               0xFF,0xFF,0xFF,0xFF})} // Vert. and Horiz. Offsets not supplied
-            } // Device( PRT1)
-                  //
-                  // Integrated hub, port 2
-                  //
-            Device( PRT2) {
-                  // Address object for the port. Because the port is implemented on
-                  // integrated hub port #2, this value must be 2
+               0x82,0x00,0x00,0x00,,   // Revision 2, Ignore color
+                                       // Color (ignored), width and height not
+               0x00,0x00,0x00,0x00,    // required as this is a standard USB 'A' type
+                                       // connector
+               0xa1,0x10,0x00,0x00,    // User visible, front panel, Vertical
+                                       // lower, horz. Left, shape = horz. rectangle
+               0x03,0x00,0x00,0x00,    // ejectable, requires OPSM eject assistance
+               0xFF,0xFF,0xFF,0xFF})}  // Vert. and Horiz. Offsets not supplied
+            }                          // Device( PRT1)
+            //
+            // Integrated hub, port 2
+            //
+            Device( PRT2) {            // Address object for the port. Because the port
+                                       // is implemented on integrated hub port #2,
+                                       // this value must be 2
                Name( \_ADR, 0x00000002)
-                     // USB port characteristics object. This object returns the system
-                     // specific USB port configuration information for integrated hub port
-                     // number 2
+                                       // USB port characteristics object. This object 
+                                       // returns the system-specific USB port configuration 
+                                       // information for integrated hub port number 2
                Name( \_UPC, Package(){
-                  0xFF, // Port is connectable
-                  0x00, // Connector type - Type 'A'
-                  0x00000000, // Reserved 0 - must be zero
-                  0x00000000}) // Reserved 1 - must be zero
+                  0xFF,                // Port is connectable
+                  0x00,                // Connector type - Type 'A'
+                  0x00000000,          // Reserved 0 - must be zero
+                  0x00000000})         // Reserved 1 - must be zero
                Name( \_PLD, Package(1) {
                   Buffer(0x14) {
                   0x82,0x00,0x00,0x00, // Revision 2, Ignore color
-                  // Color (ignored), width and height not
+                                       // Color (ignored), width and height not
                   0x00,0x00,0x00,0x00, // required as this is a standard USB 'A' type
-                  // connector
-
+                                       // connector
                   0xa1,0x12,0x00,0x00, // User visible, front panel, Vertical
-                  // lower, horz. right, shape = horz. rectangle
+                                       // lower, horz. right, shape = horz. rectangle
                   0x03,0x00,0x00,0x00, // ejectable, requires OPSM eject assistance
                   0xFF,0xFF,0xFF,0xFF}) // Vert. and Horiz. Offsets not supplied
-         } // Device( PRT2)
-      } // Device( PRT3)
-   } // Device( RHUB)
+         }                             // Device( PRT2)
+      }                                // Device( PRT3)
+   }                                   // Device( RHUB)
 
 
 .. _usb-2.0-host-controllers-and-_upc-and-_pld:
@@ -364,5 +358,3 @@ child object.
       }                // Device( USB1)
       }                // Device( PCI0)
       }                // Scope( \_\SB)
-
-.. <end of file>

@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _time-and-alarm-device:
 
 Time and Alarm Device
@@ -27,9 +29,7 @@ wake a sleep system. On Hardware-reduced ACPI platforms, _PRW is only
 required if the device depends on ACPI-defined power resources. _PRW's
 *GPEInfo* structure is ignored by OSPM. For enabling Wakeup, _DSW and
 _SxW are used, and the wakeup event is signaled by the GPIO-signaled
-ACPI event mechanism [*See Section*: GPIO-signaled ACPI Events].
-
-.. Text: the above link refers to Section 5.6.5
+ACPI event mechanism (see :numref:`gpio-signaled-acpi-events`).
 
 The Plug and Play ID of the Time and Wake Alarm device is ACPI000E.
 
@@ -112,17 +112,14 @@ timer expiration events will persist. This means that if the OSPM
 programs a wake timer that expires before the OSPM completes the
 transition into S3 (or S4/S5 if supported) the time and alarm device
 will wake the system immediately after the OSPM completes the
-transition. Figure *System transitions with WakeAlarm -- Timer* 
-illustrates this behavior.
-
-.. todo: For link the figure mentioned above is Figure 9-52. 
+transition. :numref:`system-transitions-with-wakealarm-timer` illustrates this behavior.
 
 
 .. figure:: Images/ACPIdefined_Devices_and_DeviceSpecificObjects-6.png
    :name: persistence-of-expired-timer-events
+   :scale: 80 %
 
    **Persistence of expired timer events**
-
 
 The time and alarm device will provide the OSPM with an interface to
 query the status of the wake timers and discover what timers have
@@ -158,7 +155,8 @@ illustrates the above example.
 
 
 .. figure:: Images/ACPIdefined_Devices_and_DeviceSpecificObjects-7.png
-   :name: system-transitions-with-wakealarm----timer
+   :name: system-transitions-with-wakealarm-timer
+   :scale: 80 %
 
    **System transitions with WakeAlarm — Timer**
 
@@ -169,7 +167,8 @@ setting. The following graph illustrates this.
 
 
 .. figure:: Images/ACPIdefined_Devices_and_DeviceSpecificObjects-8.png
-   :name: system-transitions-with-wakealarm----policy
+   :name: system-transitions-with-wakealarm-policy
+   :scale: 80 %
 
    **System transitions with WakeAlarm — Policy**
    
@@ -594,77 +593,76 @@ example.
 .. Code-block::
 
    Device(\_SB.AWAK){
-   Name(_HID, "ACPI000E") //device ID
-   Name(_PRW, Package(){...})//enable or disable to wake up the system
-   OperationRegion(CMOP, EmbeddedControl, ...)
-   Field(CMOP, ByteAcc, ...){
-   ........ //timer status and policies
-   }
-   Method(_GCP) {
-   Return (0x03) //Both AC and DC alarms are implemented; Time capability is NOT supported
-   }
-   Method(_STP, 2){
-   If(LEqual(Arg0, 0) {
-   Store(Arg1, ...) //Set AC timer policy
-   }
-   Else {
-   Store(Arg1, ...) //Set DC timer policy
-   }
-   Return(0)
-   }
-   Method(_TIP, 1){
-   If(LEqual(Arg0, 1) {
-   Store(..., Local0) //Get DC timer policy
-   }
-   Else {
-   Store(..., Local0) //Get AC timer policy
-   }
-   Return (Local0)
-   }
-   Method(_STV, 2){
-   If(LEqual(Arg0, 0) {
-   Store(Arg1, ...) //Set AC timer value
-   }
-   Else {
-   Store(Arg1, ...) //Set DC timer value
-   }
-   Return(0)
-   } 
-
-   Method(_TIV, 1){
-   If(LEqual(Arg0, 1) {
-   Store(..., Local0) //Get DC timer value
-   }
-   Else {
-   Store(..., Local0) //Get AC timer value
-   }
-   Return (Local0)
-   } 
-
-   Method(_GWS, 1){
-   If(LEqual(Arg0, 1) {
-   Store(..., Local0) //Get DC timer wake status
-   }
-   Else {
-   Store(..., Local0) //Get AC timer wake status
-   }
-   Return (Local0)
-   }
-   Method(_CWS, 2){
-   If(LEqual(Arg0, 0) {
-   Store(0, ...) //Clear AC Wake status
-   }
-   Else {
-   Store(0, ...) //Clear DC Wake status
-   }
-   Return(0)
-   }
-   } // end of ACPI Wake Alarm device object
-   Scope(\_GPE) { // Root level event handlers
-   Method(_Lxx){
-   Store(One, ...)
-   Notify(\_SB.AWA, 0x2) //notify the OSPM of device wake
-   }
+     Name(_HID, "ACPI000E")            //device ID
+     Name(_PRW, Package(){...})        //enable or disable to wake up the system
+     OperationRegion(CMOP, EmbeddedControl, ...)
+     Field(CMOP, ByteAcc, ...){
+       // timer status and policies
+     }
+     Method(_GCP) {
+       Return (0x03)                   // Both AC and DC alarms are implemented; 
+                                       // Time capability is NOT supported
+     }
+     Method(_STP, 2){
+       If(LEqual(Arg0, 0) {
+         Store(Arg1, ...)              // Set AC timer policy
+       }
+       Else {
+         Store(Arg1, ...)              // Set DC timer policy
+       }
+       Return(0)
+     }
+     Method(_TIP, 1){
+       If(LEqual(Arg0, 1) {
+         Store(..., Local0)            // Get DC timer policy
+       }
+       Else {
+         Store(..., Local0)            // Get AC timer policy
+       }
+       Return (Local0)
+     }
+     Method(_STV, 2){
+       If(LEqual(Arg0, 0) {
+         Store(Arg1, ...)              // Set AC timer value
+       }
+       Else {
+        Store(Arg1, ...)               //Set DC timer value
+       }
+       Return(0)
+     } 
+     Method(_TIV, 1){
+       If(LEqual(Arg0, 1) {
+         Store(..., Local0)            //Get DC timer value
+       }
+       Else {
+         Store(..., Local0)            //Get AC timer value
+       }
+       Return (Local0)
+     }
+     Method(_GWS, 1){
+       If(LEqual(Arg0, 1) {
+         Store(..., Local0)            //Get DC timer wake status
+       }
+       Else {
+         Store(..., Local0)            //Get AC timer wake status
+       }
+       Return (Local0)
+     }
+     Method(_CWS, 2){
+       If(LEqual(Arg0, 0) {
+         Store(0, ...)                 //Clear AC Wake status
+       }
+       Else {
+         Store(0, ...)                 //Clear DC Wake status
+       }
+       Return(0)
+     }
+   }                                   // end of ACPI Wake Alarm device object
+   Scope(\_GPE) {                      // Root level event handlers
+     Method(_Lxx){
+       Store(One, ...)
+       Notify(\_SB.AWA, 0x2)           //notify the OSPM of device wake
+     }
    } // end of \_GPE scope
 
 
@@ -672,105 +670,107 @@ example.
 
 .. Code-block::
 
-   Device(\_SB.I2C1) //The controller used to access the RTC hardware
+   Device(\_SB.I2C1)                   //The controller used to access the RTC hardware
    {
-      Name (_HID, ...)
-      ...// Other objects required for this I2C controller
-      // Track status of SPB OpRegion availability for this controller
-      Name(AVBL, 0)
-      Method(_REG,2)
-      {
-         /* 9 is the OpRegion type for SPB. (8 == GPIO, etc) */
-         If (Lequal(Arg0, 9))
-   1{
-            Store(Arg1, ^AVBL)
-         }
-      }
+     Name (_HID, ...)
+     ...                               // Other objects required for this I2C controller
+     // Track status of SPB OpRegion availability for this controller
+     Name(AVBL, 0)
+     Method(_REG,2)
+     {
+       /* 9 is the OpRegion type for SPB. (8 == GPIO, etc) */
+       If (Lequal(Arg0, 9))
+       1{
+         Store(Arg1, ^AVBL)
+       }
+     }
    }
-   Device(\_SB.TAAD) //The Time and Alarm Device{
-      Name (_HID, "ACPI000E")
-      Scope(\_SB.I2C1) //OpRegion declaration must appear under the controller
-      {
-         OperationRegion(TOP1, GenericSerialBus, 254, 0x100)
-         Field(TOP1, BufferAcc, NoLock, Preserve)
-         {
-            Connection(I2CSerialBusV2(0x4a,,400000,,"\\_SB.I2C1",,,,,)), //Connection to the controller for the following field accesses
-            AccessAs(BufferAcc, AttribWord), //AccessProtocol for the following
-            field(s)
-            Y, 8,
-            AccessAs(BufferAcc, AttribByte),
-            M, 8,
-            D, 8,
-            H, 8,
-            Mi,8,
-            S, 8,
-            P, 8,
-            AccessAs(BufferAcc, AttribWord),
-            Ms, 8,
-            Tz, 8,
-            AccessAs(BufferAcc, AttribByte),
-            Dl, 8,
-            P2, 8
-         }
-         }
-         Method (_GCP, 0x0, NotSerialized)
-         {
-            Return(0x4) //Implements Real Time interface, but no alarms
-         }
-         Method(_GRT, 0x0, NotSerialized)
-         {
-            If(LNotEqual(\_SB.TC1.AVBL, 1)) // Verify that SPB OpRegion is available for this access
-            {
-               Return(0)
-            }
-            Name(BUFF, Buffer(4){}) // Create SerialBus data buffer as BUFF
-            CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
-            CreateWordField(BUFF, 0x02, DATA) // DATA = Data (Byte)
-            Name(BUF2,Buffer(0x10){}) // Create buffer to hold the Real Time structure as BUF2
-            CreateWordField(BUF2, 0x0,Y) //year
-            CreateByteField(BUF2,0x2,M) //Month
-         ...
-            CreateByteField(BUF2,0xc,Dl) //Dl
-            CreateByteField(BUF2,0xd,P2) //Pad2
-            Store(\_SB.I2C1.Y, BUFF) //Get each member from the OpRegion and store in the structure
-            Store(DATA,Y)
-            Store(\_SB.I2C1.M, BUFF)
-            Store(DATA,M)
-         ...
-            Store(\_SB.I2C1.Dl, BUFF)
-            Store(DATA,Dl)
-            Store(\_SB.I2C1.P2, BUFF)
-            Store(DATA,P2)
-            Return(BUF2) // Success -> return what was last in buffer
-         }
-         Method(_SRT,0x1, NotSerialized)
-         {
-            Name(BUFF, Buffer(4){}) // Create SerialBus data buffer as BUFF
-            CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
-            CreateWordField(BUFF, 0x02, DATA) // DATA = Data (Byte)
-            // Verify that SPB OpRegion is available for this access
-            If(LNotEqual(\_SB.I2C1.AVBL, 1))
-         {
-               Return(0)
-            }
-            CreateWordField(Arg0,0x0,Y) //Create Fields to access each member of the input data
-         ...
-            CreateByteField(Arg0,0xd,P2)
-         Store(Store(Y, \\_SB.I2C1.Y), BUFF) //Store each input member into the hardware, and
-                                 //set the transaction status into BUFF
-            If(LEqual(STAT, 0x00)) //Transaction was \_NOT_successful
-         {
-            Return(0xFFFFFFFF)
-         }
-
-         ...
-         Store(Store(P2, \\_SB.I2C1.P2), BUFF)
-         If(LEqual(STAT, 0x00)) //Transaction was \_NOT_successful
-      {
-            Return(0xFFFFFFFF)
-         }
-      }
-      Name(_DEP, Package() {"\\_SB.I2C1"}) //Identify the OpRegion dependency for this device
-   }
-
-.. <end of file>
+   Device(\_SB.TAAD) {                 //The Time and Alarm Device
+     Name (_HID, "ACPI000E")
+     Scope(\_SB.I2C1)                  //OpRegion declaration must appear under the controller
+     {
+       OperationRegion(TOP1, GenericSerialBus, 254, 0x100)
+       Field(TOP1, BufferAcc, NoLock, Preserve)
+       {
+         Connection(I2CSerialBusV2(0x4a,,400000,,"\\_SB.I2C1",,,,,)), 
+           //Connection to the controller for the following field accesses
+         AccessAs(BufferAcc, AttribWord),  //AccessProtocol for the following field(s)
+         Y, 8,
+         AccessAs(BufferAcc, AttribByte),
+         M, 8,
+         D, 8,
+         H, 8,
+         Mi,8,
+         S, 8,
+         P, 8,
+         AccessAs(BufferAcc, AttribWord),
+         Ms, 8,
+         Tz, 8,
+         AccessAs(BufferAcc, AttribByte),
+         Dl, 8,
+         P2, 8
+       }                                 // End of Field
+     }                                   // End of Scope
+     Method (_GCP, 0x0, NotSerialized)
+     {
+       Return(0x4)                       //Implements Real Time interface, but no alarms
+     }
+     Method(_GRT, 0x0, NotSerialized)
+     {
+       If(LNotEqual(\_SB.TC1.AVBL, 1))   // Verify that SPB OpRegion is available 
+                                         // for this access
+       {
+         Return(0)
+       }
+       Name(BUFF, Buffer(4){})           // Create SerialBus data buffer as BUFF
+       CreateByteField(BUFF, 0x00, STAT) // STAT = Status (Byte)
+       CreateWordField(BUFF, 0x02, DATA) // DATA = Data (Byte)
+       Name(BUF2,Buffer(0x10){})         // Create buffer to hold the Real Time structure 
+                                         //as BUF2
+       CreateWordField(BUF2, 0x0,Y)      // Year
+       CreateByteField(BUF2,0x2,M)       // Month
+       ...
+       CreateByteField(BUF2,0xc,Dl)      // Dl
+       CreateByteField(BUF2,0xd,P2)      // Pad2
+       Store(\_SB.I2C1.Y, BUFF)          // Get each member from the OpRegion and store 
+                                         // in the structure
+       Store(DATA,Y)
+       Store(\_SB.I2C1.M, BUFF)
+       Store(DATA,M)
+       ...
+       Store(\_SB.I2C1.Dl, BUFF)
+       Store(DATA,Dl)
+       Store(\_SB.I2C1.P2, BUFF)
+       Store(DATA,P2)
+       Return(BUF2)                        // Success -> return what was last in buffer
+     }
+     Method(_SRT,0x1, NotSerialized)
+     {
+       Name(BUFF, Buffer(4){})             // Create SerialBus data buffer as BUFF
+       CreateByteField(BUFF, 0x00, STAT)   // STAT = Status (Byte)
+       CreateWordField(BUFF, 0x02, DATA)   // DATA = Data (Byte)
+         // Verify that SPB OpRegion is available for this access
+       If(LNotEqual(\_SB.I2C1.AVBL, 1))
+       {
+          Return(0)
+       }
+       CreateWordField(Arg0,0x0,Y)         // Create Fields to access each member of the 
+                                           // input data
+       ...
+       CreateByteField(Arg0,0xd,P2)
+       Store(Store(Y, \\_SB.I2C1.Y), BUFF) // Store each input member into the hardware, 
+                                           // and set the transaction status into BUFF
+       If(LEqual(STAT, 0x00))              // transaction was *NOT* successful
+       {
+         Return(0xFFFFFFFF)
+       }
+       ...
+       Store(Store(P2, \\_SB.I2C1.P2), BUFF)
+       If(LEqual(STAT, 0x00))              // Transaction was \_NOT_successful
+       {
+         Return(0xFFFFFFFF)
+       }
+     }
+     Name(_DEP, Package() {"\\_SB.I2C1"})  // Identify the OpRegion dependency for 
+                                           // this device
+   }                                       // End of Time and Alarm Device definition

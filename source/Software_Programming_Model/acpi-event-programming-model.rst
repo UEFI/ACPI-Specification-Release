@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _acpi-event-programming-model:
 
 ACPI Event Programming Model
@@ -31,9 +33,9 @@ The components of the ACPI event programming model are the following:
 The role of each component in the ACPI event programming model is
 described in the following table.
 
-.. list-table:: ACPI Event Programming Model Components
-   :name: acpi-event-programming-model-components-1
-   :widths: 20 80
+.. list-table:: **ACPI Event Programming Model Components**
+   :name: acpi-event-programming-model-components-table
+   :widths: 40 60
    
    - 
       - Component
@@ -122,7 +124,7 @@ When OSPM receives a fixed ACPI event, it directly reads and handles the
 event registers itself. The following table lists the fixed ACPI events.
 For a detailed specification of each event, see the :ref:`acpi-hardware-specification` 
 
-.. list-table:: Fixed ACPI Events
+.. list-table:: **Fixed ACPI Events**
    :name: fixed-acpi-events
    :widths: 35 65
 
@@ -453,10 +455,9 @@ claimed by peripheral devices or used in operation region accesses.
 \_AEI Object for GPIO-signaled Events
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-The \_AEI object designates those GPIO interrupts that shall be handled
-by OSPM as ACPI events (See Section 5.6.5). This object appears within
-the scope of the GPIO controller device whose pins are to be used as
-GPIO-signaled events.
+The \_AEI object designates those GPIO interrupts that shall be handled by OSPM
+as ACPI events (see :numref:`gpio-signaled-acpi-events`). This object appears within
+the scope of the GPIO controller device whose pins are to be used as GPIO-signaled events.
 
 **Arguments:**
 
@@ -471,16 +472,16 @@ GPIO-signaled events.
   Device (\_SB.GPI2)
   {
     Name(_HID, "XYZ0003")
-    Name(_UID, 2)                                    //Third instance of this controller on the platform
+    Name(_UID, 2)                     //Third instance of this controller on the platform
     Name(_CRS, ResourceTemplate ()
-    {                                                //Register Interface
+    {                                 //Register Interface
       MEMORY32FIXED(ReadWrite, 0x30000000, 0x200, )  //Interrupt line (GSIV 21)
       Interrupt(ResourceConsumer, Level, ActiveHigh, Exclusive) {21}
     })
     Name(_AEI, ResourceTemplate ()
-    {                                                //Thermal Zone Event
+    {                                 //Thermal Zone Event
       GpioInt(Edge, ActiveHigh, Exclusive, PullDown, , " \\\_SB.GPI2") {14}
-      //Power Button
+                                      //Power Button
       GpioInt(Edge, ActiveLow, ExclusiveAndWake, PullUp, , " \\\_SB.GPI2") {36}
     })
   }
@@ -532,7 +533,7 @@ For GPIO-signaled events, the Event (_EVT) method is used. \_EVT is defined as f
      mechanisms are used to notify the driver of the event.
   -  For event numbers less than 255, \_Exx and \_Lxx methods may be used
      instead. In this case, they take precedence and \_EVT will not be invoked.
-	 
+
 .. Note:: For event numbers less than 255, _Exx and _Lxx methods may be used instead. In this case, they take precedence and _EVT will not be invoked.
 
 **Example**::
@@ -574,12 +575,13 @@ across all device object types. Notification values of 0xC0 and above
 are reserved for definition by hardware vendors for hardware specific
 notifications. Notification values from 0x80 to 0xBF are device-specific
 and defined by each such device. For more information on the Notify
-operator, see Section 19.6.93, "Notify".
+operator, see :numref:`notify-notify-object-of-event`.
 
-.. list-table:: Device Object Notification Values
+.. list-table:: **Device Object Notification Values**
    :name: device-object-notification-values
-   :widths: 10 90
-   
+   :class: longtable
+   :widths: 15 85
+
    - 
      - **Value**
      - **Description**
@@ -634,14 +636,14 @@ operator, see Section 19.6.93, "Notify".
    - 
      - 0x10-0xFF
      - Reserved.
-	 
+
 Below are the notification values defined for specific ACPI devices. For
 more information concerning the object-specific notification, see the
 section for the corresponding device/object.
 
-.. list-table:: System Bus Notification Values
+.. list-table:: **System Bus Notification Values**
    :name: system-bus-notification-values
-   :widths: 10 90
+   :widths: 15 85
 
    -
      - **Hex value**
@@ -651,31 +653,31 @@ section for the corresponding device/object.
      - Reserved.
    - 
      - 0x81
-     - **Graceful Shutdown Request**. Used to notify OSPM that a graceful shutdown of the operating system has been requested. Once the operating system has finished its graceful shutdown procedure it should initiate a transition to the G2 "soft off" state. The Notify operator must target the System Bus: (\_SB). See Section 6.3.5 for a description of shutdown processing.
+     - **Graceful Shutdown Request**. Used to notify OSPM that a graceful shutdown of the operating system has been requested. Once the operating system has finished its graceful shutdown procedure it should initiate a transition to the G2 "soft off" state. The Notify operator must target the System Bus: (\_SB). See :numref:`ost-ospm-status-indication` for a description of shutdown processing.
 
-.. list-table:: Control Method Battery Device Notification Values
+.. list-table:: **Control Method Battery Device Notification Values**
    :name: control-method-battery-device-notification-values
-   :widths: 10 90
+   :widths: 15 85
 
    - 
      - **Hex value**
      - **Description**
    - 
      - 0x80
-     - **Battery Status Changed.** Used to notify OSPM that the Control Method Battery device status has changed.
+     - **Battery Status Changed**. Used to notify OSPM that the Control Method Battery device status has changed.
    - 
      - 0x81
-     - **Battery Information Changed.** Used to notify OSPM that the Control Method Battery device information has changed. This only occurs when a battery is replaced.
+     - **Battery Information Changed**. Used to notify OSPM that the Control Method Battery device information has changed. This only occurs when a battery is replaced.
    - 
      - 0x82 
-     - **Battery Maintenance Data Status Flags Check.** Used to notify OSPM that the Control Method Battery device battery maintenance data status flags should be checked.
+     - **Battery Maintenance Data Status Flags Check**. Used to notify OSPM that the Control Method Battery device battery maintenance data status flags should be checked.
    - 
      - 0x83-0xBF
      - *Reserved*
 
-.. list-table:: Power Source Object Notification Values
+.. list-table:: **Power Source Object Notification Values**
    :name: power-source-object-notification-values
-   :widths: 10 90
+   :widths: 15 85
 
    - 
      - **Hex value**
@@ -685,275 +687,275 @@ section for the corresponding device/object.
      - **Power Source Status Changed**. Used to notify OSPM that the power source status has changed.
    - 
      - 0x81
-     - **Power Source Information Changed.** Used to notify OSPM that the power source information has changed.
+     - **Power Source Information Changed**. Used to notify OSPM that the power source information has changed.
    - 
      - 0x82-0xBF
      - *Reserved*
  
-.. list-table:: Thermal Zone Object Notification Values
+.. list-table:: **Thermal Zone Object Notification Values**
    :name: thermal-zone-object-notification-values
-   :widths: 10 90
+   :widths: 15 85
+
+   - 
+     - **Hex value**
+     - **Description**
+   - 
+     - 0x80 
+     - **Thermal Zone Status Changed**. Used to notify OSPM that the thermal zone temperature has changed.
+   - 
+     - 0x81 
+     - **Thermal Zone Trip points Changed**. Used to notify OSPM that the thermal zone trip points have changed.	 
+   - 
+     - 0x82
+     - **Device Lists Changed**. Used to notify OSPM that the thermal zone device lists (_ALx, \_PSL, \_TZD) have changed.	 
+   - 
+     - 0x83
+     - **Thermal / Active Cooling Relationship Table Changed**. Used to notify OSPM that values in the either the thermal relationship table or the active cooling relationship table have changed.	 
+   - 
+     - 0x84-0xBF
+     - *Reserved*     
+     
+  
+.. list-table:: **Control Method Power Button Notification Values**
+   :name: control-method-power-button-notification-values
+   :widths: 15 85
+   
+   - 
+     - **Hex value**
+     - **Description** 
+   - 
+     - 0x80 
+     - **S0 Power Button Pressed**. Used to notify OSPM that the power button has been pressed while the system is in the S0 state. Notice that when the button is pressed while the system is in the S1-S4 state, a Device Wake notification must be issued instead.
+   - 
+     - 0x81-0xBF
+     - *Reserved*
+
+     
+.. list-table:: **Control Method Sleep Button Notification Values**
+   :name: control-method-sleep-button-notification-values
+   :widths: 15 85
+
+   - 
+     - **Hex value**
+     - **Description** 
+   - 
+     - 0x80
+     - **S0 Sleep Button Pressed**. Used to notify OSPM that the sleep button has been pressed while the system is in the S0 state. Notice that when the button is pressed while the system is in the S1-S4 state, a Device Wake notification must be issued instead.
+   - 
+     - 0x81-0xBF
+     - 	*Reserved*    
+
+
+.. list-table:: **Control Method Lid Notification Values**
+   :name: control-method-lid-notification-values
+   :widths: 15 85
    
    - 
      - **Hex value**
      - **Description**
    - 
      - 0x80 
-     - **Thermal Zone Status Changed.** Used to notify OSPM that the thermal zone temperature has changed.
-   - 
-     - 0x81 
-     - **Thermal Zone Trip points Changed.** Used to notify OSPM that the thermal zone trip points have changed.	 
-   - 
-     - 0x82
-     - **Device Lists Changed.** Used to notify OSPM that the thermal zone device lists (_ALx, \_PSL, \_TZD) have changed.	 
-   - 
-     - 0x83
-     - **Thermal / Active Cooling Relationship Table Changed.** Used to notify OSPM that values in the either the thermal relationship table or the active cooling relationship table have changed.	 
-   - 
-     - 0x84-0xBF
-     - *Reserved*     
-     
-  
-.. list-table:: Control Method Power Button Notification Values
-   :name: control-method-power-button-notification-values
-   :widths: 10 90
-   
-   - 
-     - **Hex value**
-     - **Description** 
-   - 
-     - 0x80 
-     - **S0 Power Button Pressed.** Used to notify OSPM that the power button has been pressed while the system is in the S0 state. Notice that when the button is pressed while the system is in the S1-S4 state, a Device Wake notification must be issued instead.
+     - **Lid Status Changed**. Used to notify OSPM that the control method lid device status has changed.
    - 
      - 0x81-0xBF
-     - *Reserved*	 
+     - *Reserved*
 
-     
-.. list-table:: Control Method Sleep Button Notification Values
-   :name: control-method-sleep-button-notification-values
-   :widths: 10 90
-   
+
+.. list-table:: **NVDIMM Root Device Notification Values**
+   :name: nvdimm-root-device-notification-values
+   :widths: 15 85
+
    - 
      - **Hex value**
      - **Description** 
    - 
      - 0x80
-     - **S0 Sleep Button Pressed.** Used to notify OSPM that the sleep button has been pressed while the system is in the S0 state. Notice that when the button is pressed while the system is in the S1-S4 state, a Device Wake notification must be issued instead.
+     - **NFIT Update Notification**. Used to notify OSPM that it needs to re-evaluate the \_FIT method under the NVDIMM root device (see:numref:`nvdimm-root-device`).
    - 
-     - 0x81-0xBF
-     - 	*Reserved*    
-
-
-.. list-table:: Control Method Lid Notification Values
-   :name: control-methold-lid-notification-values
-   :widths: 10 90
-
+     - 0x81
+     - **Unconsumed Uncorrectable Memory Error Detected**. Used to pro-actively notify OSPM of uncorrectable memory errors detected (for example a memory scrubbing engine that continuously scans the NVDIMMs memory). This is an optional notification. Only locations that were mapped in to SPA by the platform will generate a notification.
    - 
-     - **Hex value**
-     - **Description** 
-   - 
-     - 0x80 
-     - **Lid Status Changed.** Used to notify OSPM that the control method lid device status has changed.
-   - 
-     - 0x81-0xBF
-     - *Reserved*	 
-	 
-
-.. list-table:: NVDIMM Root Device Notification Values
-   :name: nvdimm-root-device-notification-values
-   :widths: 10 90
-   
-   - 
-     - **Hex value**
-     - **Description** 
-   - 
-     - 0x80 
-     - **NFIT Update Notification.** Used to notify OSPM that it needs to re-evaluate the \_FIT method under the NVDIMM root device (see Section 9.20.2).
-   - 
-     - 0x81 
-     - **Unconsumed Uncorrectable Memory Error Detected.** Used to pro-actively notify OSPM of uncorrectable memory errors detected (for example a memory scrubbing engine that continuously scans the NVDIMMs memory). This is an optional notification. Only locations that were mapped in to SPA by the platform will generate a notification.	    
-   - 
-     - 0x82   
-     - **ARS Stopped Notification**. This is an optional notification, used to notify OSPM when the platform completes ARS or when ARS has stopped prematurely for any ARS that was either started by the platform or by OSPM via **Start ARS** (see Section 9.20.7.5). The OSPM can evaluate **Query ARS Status** on receiving this event notification.   
+     - 0x82
+     - **ARS Stopped Notification**. This is an optional notification, used to notify OSPM when the platform completes ARS or when ARS has stopped prematurely for any ARS that was either started by the platform or by OSPM via **Start ARS** (see :numref:`function-index-2-start-ars`). The OSPM can evaluate **Query ARS Status** on receiving this event notification.
    -     
      - 0x83-0xBF 
      - *Reserved*
 
-     
-.. list-table:: NVDIMM Device Notification Values
+
+.. list-table:: **NVDIMM Device Notification Values**
    :name: nvdimm-device-notification-values
-   :widths: 10 90
+   :widths: 15 85
 
    - 
      - **Hex value**
-     - **Description** 
+     - **Description**
    - 
      - 0x80
      - *Reserved*
    - 
      - 0x81 
-     - **NFIT Health Event Notification.** Used to notify OSPM of health event(s) for the NVDIMM device (see Section 9.20.3). On receiving the NFIT Health Event Notification, the OSPM is required to determine new health event by re-enumerating the health of the corresponding NVDIMM device. This could be accomplished by evaluating \_NCH method (see Section 9.20.8.1) or \_DSM method under the NVDIMM device. This is also used to notify OSPM of a change in "Overall Health Status Attributes" field reported by \_NCH method.	 
+     - **NFIT Health Event Notification**. Used to notify OSPM of health event(s) for the NVDIMM device (see :numref:`nvdimm-device`). On receiving the NFIT Health Event Notification, the OSPM is required to determine new health event by re-enumerating the health of the corresponding NVDIMM device. This could be accomplished by evaluating the \_NCH method (see :numref:`nch-get-nvdimm-current-health-information`) or \_DSM method under the NVDIMM device. This is also used to notify OSPM of a change in the "Overall Health Status Attributes" field reported by the \_NCH method.
    -
      - 0x82-0xBF
      - *Reserved*
       
      
-.. list-table:: Processor Device Notification Values
+.. list-table:: **Processor Device Notification Values**
    :name: processor-device-notification-values
-   :widths: 10 90
+   :widths: 15 85
 
    - 
      - **Hex value**
      - **Description** 
    - 
      - 0x80 
-     - **Performance Present Capabilities Changed**. Used to notify OSPM that the number of supported processor performance states has changed. This notification causes OSPM to re-evaluate the \_PPC object. See Section 8 "Processor Configuration and Control," for more information.
+     - **Performance Present Capabilities Changed**. Used to notify OSPM that the number of supported processor performance states has changed. This notification causes OSPM to re-evaluate the \_PPC object. See :numref:`ppc-performance-present-capabilities` for more information.
    - 
      - 0x81 
-     - **C States Changed.** Used to notify OSPM that the number or type of supported processor C States has changed. This notification causes OSPM to re-evaluate the \_CST object. See Section 8, "Processor Configuration and Control," for more information.	 
+     - **C States Changed**. Used to notify OSPM that the number or type of supported processor C States has changed. This notification causes OSPM to re-evaluate the \_CST object. See :numref:`cst-c-states` for more information.
    - 
      - 0x82 
-     - **Throttling Present Capabilities Changed**. Used to notify OSPM that the number of supported processor throttling states has changed. This notification causes OSPM to re-evaluate the \_TPC object. See Section 8, "Processor Configuration and Control," for more information.
+     - **Throttling Present Capabilities Changed**. Used to notify OSPM that the number of supported processor throttling states has changed. This notification causes OSPM to re-evaluate the \_TPC object. See :numref:`tpc-throttling-present-capabilities` for more information.
    - 
      - 0x83 
-     - **Guaranteed Changed.** Used to notify OSPM that the value of the CPPC Guaranteed Register has changed.
+     - **Guaranteed Changed**. Used to notify OSPM that the value of the CPPC Guaranteed Register has changed.
    - 
      - 0x84
-     - **Minimum Excursion.** Used to notify OSPM that an excursion to CPPC Minimum has occurred.
+     - **Minimum Excursion**. Used to notify OSPM that an excursion to CPPC Minimum has occurred.
    - 
      - 0x85 
-     - **Highest Performance Changed.** Used to notify OSPM that the value of the CPPC Highest Performance Register has changed.		 
+     - **Highest Performance Changed**. Used to notify OSPM that the value of the CPPC Highest Performance Register has changed.
    - 
      - 0x86-0xBF
      - *Reserved*
 
 
-.. list-table:: User Presence Device Notification Values
+.. list-table:: **User Presence Device Notification Values**
    :name: user-presence-device-notification-values
-   :widths: 10 90
+   :widths: 15 85
 
    - 
      - **Hex value**
      - **Description** 
    - 
      - 0x80
-     - **User Presence Changed.** Used to notify OSPM that a meaningful change in user presence has occurred, causing OSPM to re-evaluate the \_UPD object.
+     - **User Presence Changed**. Used to notify OSPM that a meaningful change in user presence has occurred, causing OSPM to re-evaluate the \_UPD object.
    - 
      - 0x81-0xBF
      - *Reserved* 
 
 
-.. list-table:: Ambient Light Sensor Device Notification Values
+.. list-table:: **Ambient Light Sensor Device Notification Values**
    :name: ambient-light-sensor-device-notification-values
-   :widths: 10 90
+   :widths: 15 85
 
    - 
      - **Hex value**
      - **Description** 
    - 
      - 0x80
-     - **ALS Illuminance Changed.** Used to notify OSPM that a meaningful change in ambient light illuminance has occurred, causing OSPM to re-evaluate the \_ALI object.
+     - **ALS Illuminance Changed**. Used to notify OSPM that a meaningful change in ambient light illuminance has occurred, causing OSPM to re-evaluate the \_ALI object.
    - 
      - 0x81 
-     - **ALS Color Temperature Changed.** Used to notify OSPM that a meaningful change in ambient light color temperature or chromaticity has occurred, causing OSPM to re-evaluate the \_ALT and/or \_ALC objects.	 
+     - **ALS Color Temperature Changed**. Used to notify OSPM that a meaningful change in ambient light color temperature or chromaticity has occurred, causing OSPM to re-evaluate the \_ALT and/or \_ALC objects.	 
    - 
      - 0x82
-     - **ALS Response Changed.** Used to notify OSPM that the set of points used to convey the ambient light response has changed, causing OSPM to re-evaluate the \_ALR object.
+     - **ALS Response Changed**. Used to notify OSPM that the set of points used to convey the ambient light response has changed, causing OSPM to re-evaluate the \_ALR object.
    - 
      - 0x83-0xBF
      - *Reserved*
 
       
-.. list-table:: Power Meter Object Notification Values
+.. list-table:: **Power Meter Object Notification Values**
    :name: power-meter-object-notification-values
-   :widths: 10 90
+   :widths: 15 85
    
    - 
      - **Hex value**
      - **Description** 
    - 
      - 0x80 
-     - **Power Meter Capabilities Changed.** Used to notify OSPM that the power meter information has changed.
+     - **Power Meter Capabilities Changed**. Used to notify OSPM that the power meter information has changed.
    - 
      - 0x81
-     - **Power Meter Trip Points Crossed.** Used to notify OSPM that one of the power meter trip points has been crossed.	 
+     - **Power Meter Trip Points Crossed**. Used to notify OSPM that one of the power meter trip points has been crossed.	 
    - 
      - 0x82
-     - **Power Meter Hardware Limit Changed.** Used to notify OSPM that the hardware limit has been changed by the platform.
+     - **Power Meter Hardware Limit Changed**. Used to notify OSPM that the hardware limit has been changed by the platform.
    - 
      - 0x83
-     - **Power Meter Hardware Limit Enforced.** Used to notify OSPM that the hardware limit has been enforced by the platform.   
+     - **Power Meter Hardware Limit Enforced**. Used to notify OSPM that the hardware limit has been enforced by the platform.   
    - 
      - 0x84
      - Power Meter Averaging Interval Changed. Used to notify OSPM that the power averaging interval has changed.
    - 
      - 0x85-0xBF
-     - *Reserved*	 
+     - *Reserved*
 
 
-.. list-table:: Processor Aggregator Device Notification Values
+.. list-table:: **Processor Aggregator Device Notification Values**
    :name: processor-aggregator-device-notification-values
-   :widths: 10 90
+   :widths: 15 85
 
    - 
      - **Hex value**
      - **Description** 
    - 
      - 0x80
-     - **Processor Utilisation Request.** Used to notify OSPM that OSPM evaluates the \_PUR object which indicates to OSPM the number of logical processors to be idled.
+     - **Processor Utilisation Request**. Used to notify OSPM that OSPM evaluates the \_PUR object which indicates to OSPM the number of logical processors to be idled.
    - 
      - 0x81-0xBF
-     - *Reserved*	 
+     - *Reserved*
 
 
-.. list-table:: Error Device Notification Values
+.. list-table:: **Error Device Notification Values**
    :name: error-device-notification-values
-   :widths: 10 90
+   :widths: 15 85
 
    - 
      - **Hex value**
      - **Description** 
    - 
      - 0x80 
-     - **Notification For Generic Error Sources.** Used to notify OSPM to respond to this notification by checking the error status block of all generic error sources to identify the source reporting the error.
+     - **Notification For Generic Error Sources**. Used to notify OSPM to respond to this notification by checking the error status block of all generic error sources to identify the source reporting the error.
    - 
      - 0x81-0xBF
-     - *Reserved*	 
+     - *Reserved*
    
  
-.. list-table:: Fan Device Notification Values
+.. list-table:: **Fan Device Notification Values**
    :name: fan-device-notification-values
-   :widths: 10 90
+   :widths: 15 85
 
    - 
      - **Hex value**
      - **Description** 
    - 
      - 0x80 
-     - **Low Fan Speed.** Used to notify OSPM of a low (errant) fan speed. Causes OSPM to re-evaluate the \_FSL object.
+     - **Low Fan Speed**. Used to notify OSPM of a low (errant) fan speed. Causes OSPM to re-evaluate the \_FSL object.
    - 
      - 0x81-0xBF 
-     - *Reserved*	 
+     - *Reserved*
 
 
-.. list-table:: Memory Device Notification Values
+.. list-table:: **Memory Device Notification Values**
    :name: memory-device-notification-values
-   :widths: 10 90
+   :widths: 15 85
    
    - 
      - **Hex value**
      - **Description** 
    - 
      - 0x80
-     - **Memory Bandwidth Low Threshold crossed.** Used to notify OSPM that bandwidth of memory described by the memory device has been reduced by the platform to less than the low memory bandwidth threshold.
+     - **Memory Bandwidth Low Threshold crossed**. Used to notify OSPM that bandwidth of memory described by the memory device has been reduced by the platform to less than the low memory bandwidth threshold.
    - 
      - 0x81
-     - **Memory Bandwidth High Threshold crossed.** Used to notify OSPM that bandwidth of memory described by the memory device has been increased by the platform to greater than or equal to the high memory bandwidth threshold.	 
+     - **Memory Bandwidth High Threshold crossed**. Used to notify OSPM that bandwidth of memory described by the memory device has been increased by the platform to greater than or equal to the high memory bandwidth threshold.	 
    - 
      - 0x82-0xBF
      - *Reserved*
-	
-	
+
+
 .. _device-class-specific-objects:
      
 Device Class-Specific Objects
@@ -979,7 +981,7 @@ Plug and Play IDs defined by the ACPI specification.
    (http://uefi.org/acpi) under the heading "Legacy PNP Guidelines".
 
 
-.. list-table:: ACPI Device IDs
+.. list-table:: **ACPI Device IDs**
    :name: acpi-device-ids
    :widths: 15 85
 
@@ -988,104 +990,108 @@ Plug and Play IDs defined by the ACPI specification.
      - **Description**
    - 
      - PNP0C08
-     - 	 **ACPI.** Not declared in ACPI as a device. This ID is used by OSPM for the hardware resources consumed by the ACPI fixed register spaces, and the operation regions used by AML code. It represents the core ACPI hardware itself.
+     - 	 **ACPI**. Not declared in ACPI as a device. This ID is used by OSPM for the hardware resources consumed by the ACPI fixed register spaces, and the operation regions used by AML code. It represents the core ACPI hardware itself.
    - 
      - PNP0A05
-     - **Generic Container Device.** A device whose settings are totally controlled by its ACPI resource information, and otherwise needs no device or bus-specific driver support. This was originally known as Generic ISA Bus Device. This ID should only be used for containers that do not produce resources for consumption by child devices. Any system resources claimed by a PNP0A05 device's \_CRS object must be consumed by the container itself.
+     - **Generic Container Device**. A device whose settings are totally controlled by its ACPI resource information, and otherwise needs no device or bus-specific driver support. This was originally known as Generic ISA Bus Device. This ID should only be used for containers that do not produce resources for consumption by child devices. Any system resources claimed by a PNP0A05 device's \_CRS object must be consumed by the container itself.
    - 
      - PNP0A06
-     - **Generic Container Device.** This device behaves exactly the same as the PNP0A05 device. This was originally known as Extended I/O Bus. This ID should only be used for containers that do not produce resources for consumption by child devices. Any system resources claimed by a PNP0A06 device's \_CRS object must be consumed by the container itself.	
+     - **Generic Container Device**. This device behaves exactly the same as the PNP0A05 device. This was originally known as Extended I/O Bus. This ID should only be used for containers that do not produce resources for consumption by child devices. Any system resources claimed by a PNP0A06 device's \_CRS object must be consumed by the container itself.	
    - 
      - PNP0C09
-     - **Embedded Controller Device.** A host embedded controller controlled through an ACPI-aware driver.
+     - **Embedded Controller Device**. A host embedded controller controlled through an ACPI-aware driver.
    - 
      - PNP0C0A
-     - **Control Method Battery.** A device that solely implements the ACPI Control Method Battery functions. A device that has some other primary function would use its normal device ID. This ID is used when the devices primary function is that of a battery.	 
+     - **Control Method Battery**. A device that solely implements the ACPI Control Method Battery functions. A device that has some other primary function would use its normal device ID. This ID is used when the devices primary function is that of a battery.	 
    - 
      - PNP0C0B
-     - **Fan.** A device that causes cooling when "on" (D0 device state).
+     - **Fan**. A device that causes cooling when "on" (D0 device state).
    - 
      - PNP0C0C
-     - **Power Button Device.** A device controlled through an ACPI-aware driver that provides power button functionality. This device is only needed if the power button is not supported using the fixed register space.    
+     - **Power Button Device**. A device controlled through an ACPI-aware driver that provides power button functionality. This device is only needed if the power button is not supported using the fixed register space.    
    - 
      - PNP0C0D
-     - **Lid Device.** A device controlled through an ACPI-aware driver that provides lid status functionality. This device is only needed if the lid state is not supported using the fixed register space.
+     - **Lid Device**. A device controlled through an ACPI-aware driver that provides lid status functionality. This device is only needed if the lid state is not supported using the fixed register space.
    - 
      - PNP0C0E
-     - **Sleep Button Device.** A device controlled through an ACPI-aware driver that provides power button functionality. This device is optional.
+     - **Sleep Button Device**. A device controlled through an ACPI-aware driver that provides power button functionality. This device is optional.
 
    - 
      - PNP0C0F
-     - **PCI Interrupt Link Device.** A device that allocates an interrupt connected to a PCI interrupt pin. See Section 6., "Device Configuration," for more details.
+     - **PCI Interrupt Link Device**. A device that allocates an interrupt connected to a PCI interrupt pin. See :numref:`prt-pci-routing-table` for more details.
    - 
      - PNP0C80
-     - **Memory Device.** This device is a memory subsystem.	
+     - **Memory Device**. This device is a memory subsystem.
    - 
      - ACPI0001
-     - **SMBus 1.0 Host Controller.** An SMBus host controller (SMB-HC) compatible with the embedded controller-based SMB-HC interface (as specified in Section 12.9 "SMBus Host Controller Interface via Embedded Controller") and implementing the SMBus 1.0 Specification.
+     - **SMBus 1.0 Host Controller**. An SMBus host controller (SMB-HC) compatible with the embedded controller-based SMB-HC interface 
+       (see :numref:`smbus-host-controller-interface-via-embedded-controller`), and implementing the SMBus 1.0 Specification.
    - 
      - ACPI0002
-     - **Smart Battery Subsystem.** The Smart battery Subsystem specified in Section 10, "Power Source Devices."	 
+     - **Smart Battery Subsystem**. The Smart battery Subsystem specified in Section 10, "Power Source Devices."
    - 
      - ACPI0003
-     - **Power Source Device.** The Power Source device specified in Section 10, "Power Source Devices." This can represent either an AC Adapter (on mobile platforms) or a fixed Power Supply.
+     - **Power Source Device**. The Power Source device specified in Section 10, "Power Source Devices." This can represent either an AC Adapter (on mobile platforms) or a fixed Power Supply.
    - 
      - ACPI0004
-     - **Module Device.** This device is a container object that acts as a bus node in a namespace. A Module Device without any of the \_CRS, \_PRS and \_SRS methods behaves the same way as the Generic Container Devices (PNP0A05 or PNP0A06). If the Module Device contains a \_CRS method, only these resources described in the \_CRS are available for consumption by its child devices. Also, the Module Device can support \_PRS and \_SRS methods if \_CRS is supported.	          
+     - **Module Device**. This device is a container object that acts as a bus node in a namespace. A Module Device without any of the \_CRS, \_PRS and \_SRS methods behaves the same way as the Generic Container Devices (PNP0A05 or PNP0A06). If the Module Device contains a \_CRS method, only these resources described in the \_CRS are available for consumption by its child devices. Also, the Module Device can support \_PRS and \_SRS methods if \_CRS is supported.	          
    - 
      - ACPI0005
-     - **SMBus 2.0 Host Controller.** An SMBus host controller (SMB-HC compatible with the embedded controller-based SMB-HC interface (as specified in Section 12.9, "SMBus Host Controller Interface via Embedded Controller") and implementing the SMBus 2.0 Specification.
+     - **SMBus 2.0 Host Controller**. An SMBus host controller (SMB-HC compatible with the embedded controller-based SMB-HC interface 
+       (see :numref:`smbus-host-controller-interface-via-embedded-controller`), and implementing the SMBus 2.0 Specification.
    - 
      - ACPI0006
-     - **GPE Block Device.** This device allows a system designer to describe GPE blocks beyond the two that are described in the FADT.
+     - **GPE Block Device**. This device allows a system designer to describe GPE blocks beyond the two that are described in the FADT.
    - 
      - ACPI0007
-     - **Processor Device.** This device provides an alternative to declaring processors using the **Processor** ASL statement. See Section 8.4, "Declaring Processors", for more details.
+     - **Processor Device**. This device provides an alternative to declaring processors using the processor ASL statement. See :numref:`declaring-processors` for more details.
 
    - 
      - ACPI0008
-     - **Ambient Light Sensor Device.** This device is an ambient light sensor. See Section 9.3, "Ambient Light Sensor Device".
-	          
+     - **Ambient Light Sensor Device**. This device is an ambient light sensor. See :numref`ambient-light-sensor-device`.
+
    - 
      - ACPI0009
-     - **I/OxAPIC Device.** This device is an I/O unit that complies with both the APIC and SAPIC interrupt models.
+     - **I/OxAPIC Device**. This device is an I/O unit that complies with both the APIC and SAPIC interrupt models.
 
    - 
      - ACPI000A
-     - **I/O APIC Device.** This device is an I/O unit that complies with the APIC interrupt model.
-	 
+     - **I/O APIC Device**. This device is an I/O unit that complies with the APIC interrupt model.
+
    - 
      - ACPI000B
-     - **I/O SAPIC Device.** This device is an I/O unit that complies with the SAPIC interrupt model.
+     - **I/O SAPIC Device**. This device is an I/O unit that complies with the SAPIC interrupt model.
 
    - 
      - ACPI000C
-     - **Processor Aggregator Device.** This device provides a control point for all processors in the platform. See Section 8.5, "Processor Aggregator Device".
+     - **Processor Aggregator Device**. This device provides a control point for all processors in the platform. See :numref:`processor-aggregator-device`.
    - 
      - ACPI000D
-     - **Power Meter Device.** This device is a power meter. See Section 10.4. "Power Meters".
+     - **Power Meter Device**. This device is a power meter. See :numref:`power-meters`.
    - 
      - ACPI000E
-     - **Time and Alarm Device.** This device is a control method-based real-time clock and wake alarm. See Section 9.18. "Time and Alarm Device".	 
+     - **Time and Alarm Device**. This device is a control method-based real-time clock and wake alarm. See :numref:`time-and-alarm-device`.
    - 
      - ACPI000F
-     - **User Presence Detection Device.** This device senses user presence (proximity). See Section 9.16, "User Presence Detection Device")
+     - **User Presence Detection Device**. This device senses user presence (proximity). See :numref:`user-presence-detection-device`)
    - 
      - ACPI0010
-     - **Processor container device**. Used to declare hierarchical processor topologies (See Section 8.5 "Processor Hierarchy", and Section 8.4.3.1, "Processor Container Device".)	
+     - **Processor container device**. Used to declare hierarchical processor topologies (see :numref:`processor-hierarchy`, and :numref:`processor-container-device`).
    - 
      - ACPI0011
-     - Generic Buttons Device. This device reports button events corresponding to Human Interface Device (HID) control descriptors. (See Section 9.19, "Generic Button Device")
+     - Generic Buttons Device. This device reports button events corresponding to Human Interface Device (HID) control descriptors (see :numref:`generic-buttons-device`).
    - 
      - ACPI0012
-     - NVDIMM Root Device. This device contains the NVDIMM devices. See Section 9.20 "NVDIMM Devices" and Section 5.2.25 for :ref:`nvdimm-firmware-interface-table-nfit-table`.	 
+     - NVDIMM Root Device. This device contains the NVDIMM devices. See :numref:`nvdimm-devices` and :numref:`nvdimm-firmware-interface-table-nfit-table`.
    - 
      - ACPI0013
-     - **Generic Event Device**. This device maps Interrupt-signaled events. See Section 5.6.9.
+     - **Generic Event Device**. This device maps Interrupt-signaled events. See :numref:`interrupt-signaled-acpi-events`.
    - 
      - ACPI0014
      - **Wireless Power Calibration Device**. This device uses user presence and notification.
- 
+
+
+.. _predefined-acpi-names-for-objects-methods-and-resources:
 
 Predefined ACPI Names for Objects, Methods, and Resources
 ###########################################################
@@ -1099,1368 +1105,287 @@ specifications are also listed along with their corresponding
 specification reference.
 
 .. Note:: All names that begin with an underscore are reserved for ACPI use only.
-
-.. table:: Predefined ACPI Names
+   
+.. csv-table:: **Predefined ACPI Names**
    :name: predefined-acpi-names
-   :widths: 10 80 10
-  
-   +-----------+---------------------------+---------------------------+
-   | **Name**  | **Description**           | **References**            |
-   +-----------+---------------------------+---------------------------+
-   | \_ACx     | *A*\ ctive Cooling –      | Section 11.4.1            |
-   |           | returns the active        |                           |
-   |           | cooling policy threshold  |                           |
-   |           | values.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ADR     | *Ad*\ dress – (1) returns | Section 6.1.1             |
-   |           | the address of a device   | Section 6.1               |
-   |           | on its parent bus.        | Section 19.2.8            |
-   |           | (2) returns a unique ID   |                           |
-   |           | for the display output    |                           |
-   |           | device.                   |                           |
-   |           | (3) resource descriptor   |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_AEI     | Designates those GPIO     | Section 5.6.5.2           |
-   |           | interrupts that shall be  |                           |
-   |           | handled by OSPM as ACPI   |                           |
-   |           | events                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ALC     | *A*\ mbient Light         | Section 9.3.4             |
-   |           | Chromaticity – returns    |                           |
-   |           | the ambient light color   |                           |
-   |           | chromaticity.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ALI     | *A*\ mbient Light         | Section 9.3.2             |
-   |           | Illuminance – returns the |                           |
-   |           | ambient light brightness. |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ALN     | *Al*\ ignment – base      | Section 19.2.8            |
-   |           | alignment, resource       |                           |
-   |           | descriptor field.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ALP     | *A*\ mbient Light Polling | Section 9.3.6             |
-   |           | – returns the ambient     |                           |
-   |           | light sensor polling      |                           |
-   |           | frequency.                |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ALR     | *A*\ mbient Light         | Section 9.3.5             |
-   |           | Response – returns the    |                           |
-   |           | ambient light brightness  |                           |
-   |           | to display brightness     |                           |
-   |           | mappings.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ALT     | *A*\ mbient Light         | Section 9.3.3             |
-   |           | Temperature – returns the |                           |
-   |           | ambient light color       |                           |
-   |           | temperature.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_AL\ *x* | *A*\ ctive List – returns | Section 11.4.2            |
-   |           | a list of active cooling  |                           |
-   |           | device objects.           |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ART     | *A*\ ctive cooling        | Section 11.4.3            |
-   |           | Relationship Table –      |                           |
-   |           | returns thermal           |                           |
-   |           | relationship information  |                           |
-   |           | between platform devices  |                           |
-   |           | and fan devices.          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ASI     | *A*\ ddress Space Id –    | Section 19.2.8            |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ASZ     | *A*\ ccess Size –         | Section 19.2.8            |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ATT     | *Type-Specific* Attribute | Section 19.2.8            |
-   |           | – resource descriptor     |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BAS     | *B*\ ase Address – range  | Section 19.2.8            |
-   |           | base address, resource    |                           |
-   |           | descriptor field.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BBN     | *B*\ ios Bus Number –     | Section 6.5.5             |
-   |           | returns the PCI bus       |                           |
-   |           | number returned by the    |                           |
-   |           | platform firmware.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BCL     | *B*\ rightness Control    | Section 6.2               |
-   |           | Levels – returns a list   |                           |
-   |           | of supported brightness   |                           |
-   |           | control levels.           |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BCM     | *B*\ rightness Control    | Section 6.3               |
-   |           | Method – sets the         |                           |
-   |           | brightness level of the   |                           |
-   |           | display device.           |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BCT     | *B*\ attery Charge Time – | Section 10.2.2.10         |
-   |           | returns time remaining to |                           |
-   |           | complete charging         |                           |
-   |           | battery.                  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BDN     | *B*\ ios Dock Name –      | Section 6.5.3             |
-   |           | returns the Dock ID       |                           |
-   |           | returned by the platform  |                           |
-   |           | firmware.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BIF     | *B*\ attery Information – | Section 10.2.2.1          |
-   |           | returns a Control Method  |                           |
-   |           | Battery information       |                           |
-   |           | block.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BIX     | *B*\ attery Information   | Section 10.2.2.2          |
-   |           | *E*\ xtended – returns a  |                           |
-   |           | Control Method Battery    |                           |
-   |           | extended information      |                           |
-   |           | block.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BLT     | *B*\ attery Level         | Section 19.6.114          |
-   |           | Threshold – set battery   |                           |
-   |           | level threshold           |                           |
-   |           | preferences.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BM      | *B*\ us Master – resource | Section 19.2.8            |
-   |           | descriptor field.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BMA     | *B*\ attery Measurement   | Section 10.2.2.4          |
-   |           | Averaging Interval – Sets |                           |
-   |           | battery measurement       |                           |
-   |           | averaging interval.       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BMC     | *B*\ attery Maintenance   | Section 10.2.2.12         |
-   |           | Control – Sets battery    |                           |
-   |           | maintenance and control   |                           |
-   |           | features.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BMD     | *B*\ attery Maintenance   | Section 10.2.2.11         |
-   |           | Data – returns battery    |                           |
-   |           | maintenance, control, and |                           |
-   |           | state data.               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BMS     | *B*\ attery Measurement   | Section 10.2.2.5          |
-   |           | Sampling Time – Sets the  |                           |
-   |           | battery measurement       |                           |
-   |           | sampling time.            |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BQC     | *B*\ rightness Query      | Section 6.4               |
-   |           | Current – returns the     |                           |
-   |           | current display           |                           |
-   |           | brightness level.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BST     | *B*\ attery Status –      | Section 10.2.2.6          |
-   |           | returns a Control Method  |                           |
-   |           | Battery status block.     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BTH     | Battery Throttle Limit -  | Section 10.2.2.7          |
-   |           | specifies the thermal     |                           |
-   |           | throttle limit of battery |                           |
-   |           | for the firmware when     |                           |
-   |           | engaging charging.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BTM     | *B*\ attery Time –        | Section 10.2.2.9          |
-   |           | returns the battery       |                           |
-   |           | runtime.                  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_BTP     | *B*\ attery Trip Point –  | Section 10.2.2.8          |
-   |           | sets a Control Method     |                           |
-   |           | Battery trip point.       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CBA     | *C*\ onfiguration Base    |                           |
-   |           | Address – sets the CBA    |                           |
-   |           | for a PCI Express host    |                           |
-   |           | bridge. See the PCI       |                           |
-   |           | Firmware Specification,   |                           |
-   |           | Revision 3.0 at "Links to |                           |
-   |           | ACPI-Related Documents"   |                           |
-   |           | (http://uefi.org/acpi)    |                           |
-   |           | under the heading "PCI    |                           |
-   |           | Sig".                     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CCA     | *C*\ ache Coherency       | Section 6.2.17            |
-   |           | Attribute -- specifies    |                           |
-   |           | whether a device and its  |                           |
-   |           | descendants support       |                           |
-   |           | hardware managed cache    |                           |
-   |           | coherency.                |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CDM     | *C*\ lock Domain –        | Section 6.2.1             |
-   |           | returns a logical         |                           |
-   |           | processor's clock domain  |                           |
-   |           | identifier.               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CID     | *C*\ ompatible ID –       | Section 6.1.2             |
-   |           | returns a device's Plug   |                           |
-   |           | and Play Compatible ID    |                           |
-   |           | list.                     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CLS     | *Cl*\ ass Code – supplies | Section 6.1.3             |
-   |           | OSPM with the PCI-defined |                           |
-   |           | class, sub\ `class        |                           |
-   |           | and <http:/               |                           |
-   |           | /www.pcisig.com/home/>`__ |                           |
-   |           | programming interface for |                           |
-   |           | a device. Optional.       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CPC     | *C*\ ontinuous            | Section 8.4.7.1           |
-   |           | Performance Control –     |                           |
-   |           | declares an interface     |                           |
-   |           | that allows OSPM to       |                           |
-   |           | transition the processor  |                           |
-   |           | into a performance state  |                           |
-   |           | based on a continuous     |                           |
-   |           | range of allowable        |                           |
-   |           | values.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CRS     | *C*\ urrent Resource      | Section 6.2.2             |
-   |           | Settings – returns the    |                           |
-   |           | current resource settings |                           |
-   |           | for a device.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CRT     | *Cr*\ itical Temperature  | Section 11.4.4            |
-   |           | – returns the shutdown    |                           |
-   |           | critical temperature.     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CSD     | *C* State Dependencies –  | Section 8.4.2.2           |
-   |           | returns a list of C-state |                           |
-   |           | dependencies.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CST     | *C* States – returns a    | Section 8.4.2.1           |
-   |           | list of supported         |                           |
-   |           | C-states.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_CWS     | *C*\ lear Wake Status –   | Section 9.18.6            |
-   |           | Clears the wake status of |                           |
-   |           | a Time and Alarm Control  |                           |
-   |           | Method Device.            |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DBT     | *D*\ ebounce Timeout      | Section 19.6.55           |
-   |           | -Debounce timeout setting |                           |
-   |           | for a GPIO input          |                           |
-   |           | connection, resource      |                           |
-   |           | descriptor field          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DCK     | *D*\ ock – sets docking   | Section 6.5.2             |
-   |           | isolation. Presence       |                           |
-   |           | indicates device is a     |                           |
-   |           | docking station.          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DCS     | *D*\ isplay Current       | Section 6.6               |
-   |           | Status – returns status   |                           |
-   |           | of the display output     |                           |
-   |           | device.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DDC     | *D*\ isplay Data Current  | Section 6.5               |
-   |           | – returns the EDID for    |                           |
-   |           | the display output        |                           |
-   |           | device.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DDN     | *D*\ os Device Name –     | Section 6.1.4             |
-   |           | returns a device logical  |                           |
-   |           | name.                     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DEC     | *Dec*\ ode – device       | Section 19.2.8            |
-   |           | decoding type, resource   |                           |
-   |           | descriptor field.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DEP     | Operation Region          | Section 6.5.8             |
-   |           | *Dep*\ endencies --       |                           |
-   |           | evaluates to a package    |                           |
-   |           | and designates device     |                           |
-   |           | objects that OSPM should  |                           |
-   |           | assign a higher priority  |                           |
-   |           | in start ordering due to  |                           |
-   |           | future operation region   |                           |
-   |           | accesses.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DGS     | *D*\ isplay Graphics      | Section 6.7               |
-   |           | State – returns the       |                           |
-   |           | current state of the      |                           |
-   |           | output device.            |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DIS     | *Dis*\ able – disables a  | Section 6.2.3             |
-   |           | device.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DLM     | *D*\ evice Lock Mutex-    | Section 5.7.5             |
-   |           | Designates a mutex as a   |                           |
-   |           | Device Lock               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DMA     | *D*\ irect Memory Access  | Section 6.2.4             |
-   |           | – returns a device's      |                           |
-   |           | current resources for DMA |                           |
-   |           | transactions.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DOD     | *D*\ isplay Output        | Section 4.2               |
-   |           | Devices – enumerate all   |                           |
-   |           | devices attached to the   |                           |
-   |           | display adapter.          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DOS     | *D*\ isable Output        | Section 4.1               |
-   |           | Switching – sets the      |                           |
-   |           | display output switching  |                           |
-   |           | mode.                     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DPL     | *D*\ evice Selection      | Section 19.6              |
-   |           | Polarity - The polarity   |                           |
-   |           | of the Device Selection   |                           |
-   |           | signal on a SPISerialBus  |                           |
-   |           | connection, resource      |                           |
-   |           | descriptor field          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DRS     | *D*\ rive Strength –      | Section 19.6.56           |
-   |           | Drive strength setting    |                           |
-   |           | for a GPIO output         |                           |
-   |           | connection, resource      |                           |
-   |           | descriptor field          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DSD     | *D*\ evice Specific Data– | Section 6.2.5             |
-   |           | returns device-specific   |                           |
-   |           | information.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DSM     | *D*\ evice Specific       | Section 9.1.1             |
-   |           | Method – executes         |                           |
-   |           | device-specific           |                           |
-   |           | functions.                |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DSS     | *D*\ evice Set State –    | Section 6.8               |
-   |           | sets the display device   |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DSW     | *D*\ evice Sleep Wake –   | Section 7.3.1             |
-   |           | sets the sleep and wake   |                           |
-   |           | transition states for a   |                           |
-   |           | device.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_DTI     | *D*\ evice Temperature    | Section 11.4.6            |
-   |           | Indication – conveys      |                           |
-   |           | native device temperature |                           |
-   |           | to the platform.          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_Exx     | *E*\ dge GPE – method     | Section 5.6.4.1           |
-   |           | executed as a result of a |                           |
-   |           | general-purpose event.    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_EC      | *E*\ mbedded Controller – | Section 12.12             |
-   |           | returns EC offset and     |                           |
-   |           | query information.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_EDL     | *E*\ ject Device List –   | Section 6.3.1             |
-   |           | returns a list of devices |                           |
-   |           | that are dependent on a   |                           |
-   |           | device (docking).         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_EJD     | *E*\ jection Dependent    | Section 6.3.2             |
-   |           | Device – returns the name |                           |
-   |           | of dependent (parent)     |                           |
-   |           | device (docking).         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_EJx     | *Ej*\ ect – begin or      | Section 6.3.3             |
-   |           | cancel a device ejection  |                           |
-   |           | request (docking).        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_END     | *End*\ ian-ness – Endian  | Section 19.6              |
-   |           | orientation of a UART     |                           |
-   |           | SerialBus connection,     |                           |
-   |           | resource descriptor field |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_EVT     | *Ev*\ ent Method - Event  | Section 5.6.5.3           |
-   |           | method for GPIO-signaled  |                           |
-   |           | events numbered larger    |                           |
-   |           | than 255.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_FDE     | *F*\ loppy Disk Enumerate | Section 9.10.1            |
-   |           | – returns floppy disk     |                           |
-   |           | configuration             |                           |
-   |           | information.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_FDI     | *F*\ loppy Drive          | Section 9.10.2            |
-   |           | Information – returns a   |                           |
-   |           | floppy drive information  |                           |
-   |           | block.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_FDM     | *F*\ loppy Drive Mode –   | Section 9.10.3            |
-   |           | sets a floppy drive       |                           |
-   |           | speed.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_FIF     | *F*\ an Information –     | Section 11.3.1.1          |
-   |           | returns fan device        |                           |
-   |           | information.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_FIT     | *Firmware Interface       | Section 6.5.9             |
-   |           | Table* - returns a list   |                           |
-   |           | of NFIT Structures.       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_FIX     | *Fix*\ ed Register        | Section 6.2.5             |
-   |           | Resource Provider –       |                           |
-   |           | returns a list of devices |                           |
-   |           | that implement FADT       |                           |
-   |           | register blocks.          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_FLC     | *Fl*\ ow Control – Flow   | Section 19.6              |
-   |           | Control mechanism for a   |                           |
-   |           | UART SerialBus            |                           |
-   |           | connection, resource      |                           |
-   |           | descriptor field          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_FPS     | *F*\ an Performance       | Section 11.3.1.2          |
-   |           | States – returns a list   |                           |
-   |           | of supported fan          |                           |
-   |           | performance states.       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_FSL     | *F*\ an Set Level –       | Section 11.3.1.3          |
-   |           | Control method that sets  |                           |
-   |           | the fan device's speed    |                           |
-   |           | level (performance        |                           |
-   |           | state).                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_FST     | *F*\ an Status – returns  | Section 11.3.1.4          |
-   |           | current status            |                           |
-   |           | information for a fan     |                           |
-   |           | device.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GAI     | *G*\ et Averaging         | Section 10.4.5            |
-   |           | Interval – returns the    |                           |
-   |           | power meter averaging     |                           |
-   |           | interval.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GCP     | *G*\ et Capabilities –    | Section 9.18.2            |
-   |           | Returns the capabilities  |                           |
-   |           | of a Time and Alarm       |                           |
-   |           | Control Method Device     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GHL     | *G*\ et Hardware Limit –  | Section 10.4.7            |
-   |           | returns the hardware      |                           |
-   |           | limit enforced by the     |                           |
-   |           | power meter.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GL      | *G*\ lobal Lock –         | Section 5.7.1             |
-   |           | OS-defined Global Lock    |                           |
-   |           | mutex object.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GLK     | *G*\ lobal Lock – returns | Section 6.5.7             |
-   |           | a device's Global Lock    |                           |
-   |           | requirement for device    |                           |
-   |           | access.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GPD     | *G*\ et Post Data –       | Section 4.4               |
-   |           | returns the value of the  |                           |
-   |           | VGA device that will be   |                           |
-   |           | posted at boot.           |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GPE     | *G*\ eneral Purpose       | Section 5.3.1             |
-   |           | Events – (1) predefined   |                           |
-   |           | Scope (\_GPE.)            | Section 12.11             |
-   |           | (2) Returns the SCI       |                           |
-   |           | interrupt associated with |                           |
-   |           | the Embedded Controller.  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GRA     | *Gra*\ nularity – address | Section 19.2.8            |
-   |           | space granularity,        |                           |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GRT     | *G*\ et Real Time –       | Section 9.18.3            |
-   |           | Returns the current time  |                           |
-   |           | from a Time and Alarm     |                           |
-   |           | Control Method Device.    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GSB     | *G*\ lobal System         | Section 6.2.7             |
-   |           | Interrupt Base – returns  |                           |
-   |           | the GSB for a I/O APIC    |                           |
-   |           | device.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GTF     | *G*\ et Task File –       | Section 9.9.1.1           |
-   |           | returns a list of ATA     |                           |
-   |           | commands to restore a     |                           |
-   |           | drive to default state.   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GTM     | *G*\ et Timing Mode –     | Section 9.9.2.1.1         |
-   |           | returns a list of IDE     |                           |
-   |           | controller timing         |                           |
-   |           | information.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_GWS     | *G*\ et Wake Status –     | Section 9.18.5            |
-   |           | Gets the wake status of a |                           |
-   |           | Time and Alarm Control    |                           |
-   |           | Method Device.            |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_HE      | *H*\ igh-Edge – interrupt | Section 19.2.8            |
-   |           | triggering, resource      |                           |
-   |           | descriptor field.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_HID     | *H*\ ardware ID – returns | Section 6.1.5             |
-   |           | a device's Plug and Play  |                           |
-   |           | Hardware ID.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_HMA     | Heterogeneous Memory      | Section 6.2.18            |
-   |           | Attributes - returns a    |                           |
-   |           | list of HMAT structures.  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_HOT     | *Hot* Temperature –       | Section 11.4.7            |
-   |           | returns the critical      |                           |
-   |           | temperature for sleep     |                           |
-   |           | (entry to S4).            |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_HPP     | *H*\ ot Plug Parameters – | Section 6.2.8             |
-   |           | returns a list of         |                           |
-   |           | hot-plug information for  |                           |
-   |           | a PCI device.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_HPX     | *H*\ ot Plug Parameter    | Section 6.2.9             |
-   |           | Extensions – returns a    |                           |
-   |           | list of hot-plug          |                           |
-   |           | information for a PCI     |                           |
-   |           | device. Supersedes \_HPP. |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_HRV     | *H*\ ardware Revision–    | Section 6.1.6             |
-   |           | supplies OSPM with the    |                           |
-   |           | device's hardware         |                           |
-   |           | revision. Optional        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_IFT     | *I*\ PMI Interface Type.  | Section 19.6              |
-   |           | See the Intelligent       |                           |
-   |           | Platform Management       |                           |
-   |           | Interface Specification   |                           |
-   |           | at "Links to ACPI-Related |                           |
-   |           | Documents"                |                           |
-   |           | (http://uefi.org/acpi)    |                           |
-   |           | under the heading "Server |                           |
-   |           | Platform Management       |                           |
-   |           | Interface Table".         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_INI     | *Ini*\ tialize – performs | Section 6.5.1             |
-   |           | device specific           |                           |
-   |           | initialization.           |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_INT     | *Int*\ errupts –          | Section 19.2.8            |
-   |           | interrupt mask bits,      |                           |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_IOR     | *IO R*\ estriction – IO   | Section 19.6.56           |
-   |           | restriction setting for a |                           |
-   |           | GPIO IO connection,       |                           |
-   |           | resource descriptor field |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_IRC     | *I*\ nrush Current –      | Section 7.3.15            |
-   |           | presence indicates that a |                           |
-   |           | device has a significant  |                           |
-   |           | inrush current draw.      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_Lxx     | *L*\ evel GPE – Control   | Section 5.6.4.1           |
-   |           | method executed as a      |                           |
-   |           | result of a               |                           |
-   |           | general-purpose event.    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_LCK     | *L*\ ock – locks or       | Section 6.3.4             |
-   |           | unlocks a device          |                           |
-   |           | (docking).                |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_LEN     | *Len*\ gth – range        | Section 19.2.8            |
-   |           | length, resource          |                           |
-   |           | descriptor field.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_LID     | *Lid* – returns the       | Section 9.5.1             |
-   |           | open/closed status of the |                           |
-   |           | lid on a mobile system.   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_LIN     | *L*\ ines in Use -        | Section 19.6              |
-   |           | Handshake lines in use in |                           |
-   |           | a UART SerialBus          |                           |
-   |           | connection, resource      |                           |
-   |           | descriptor field          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_LL      | *L*\ ow Level – interrupt | Section 19.2.8            |
-   |           | polarity, resource        |                           |
-   |           | descriptor field.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_LPI     | *L*\ ow Power Idle States | Section 8.4.4.3           |
-   |           | – returns the list of low |                           |
-   |           | power idle states         |                           |
-   |           | supported by a processor  |                           |
-   |           | or processor container.   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_LSI     | *L*\ abel *S*\ torage     | Section 6.5.10.1          |
-   |           | *I*\ nformation – Returns |                           |
-   |           | information about the     |                           |
-   |           | Label Storage Area        |                           |
-   |           | associated with the       |                           |
-   |           | NVDIMM object, including  |                           |
-   |           | its size.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_LSR     | *L*\ abel *S*\ torage     | Section 6.5.10.2          |
-   |           | *R*\ ead – Returns label  |                           |
-   |           | data from the Label       |                           |
-   |           | Storage Area of the       |                           |
-   |           | NVDIMM object.            |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_LSW     | *L*\ abel *S*\ torage     | Section 6.5.10.3          |
-   |           | *W*\ rite – Writes label  |                           |
-   |           | data in to the Label      |                           |
-   |           | Storage Area of the       |                           |
-   |           | NVDIMM object.            |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MAF     | *M*\ aximum Address Fixed | Section 19.2.8            |
-   |           | – resource descriptor     |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MAT     | *M*\ ultiple Apic Table   | Section 6.2.10            |
-   |           | Entry – returns a list of |                           |
-   |           | Interrupt Controller      |                           |
-   |           | Structures.               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MAX     | *Max*\ imum Base Address  | Section 19.2.8            |
-   |           | – resource descriptor     |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MBM     | *M*\ emory Bandwidth      | Section 9.13.2.1          |
-   |           | Monitoring Data – returns |                           |
-   |           | bandwidth monitoring data |                           |
-   |           | for a memory device.      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MEM     | *Mem*\ ory Attributes –   | Section 19.2.8            |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MIF     | *Mi*\ nimum Address Fixed | Section 19.2.8            |
-   |           | – resource descriptor     |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MIN     | *Min*\ imum Base Address  | Section 19.2.8            |
-   |           | – resource descriptor     |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MLS     | *M*\ ultiple Language     | Section 6.1.7             |
-   |           | String – returns a device |                           |
-   |           | description in multiple   |                           |
-   |           | languages.                |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MOD     | *Mod*\ e –Resource        | Section 19.6,             |
-   |           | descriptor field          | Section 19.6.55           |
-   +-----------+---------------------------+---------------------------+
-   | \_MSG     | *M*\ essage – sets the    | Section 9.2.2             |
-   |           | system message waiting    |                           |
-   |           | status indicator.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MSM     | *M*\ emory Set Monitoring | Section 9.13.2.2          |
-   |           | – sets bandwidth          |                           |
-   |           | monitoring parameters for |                           |
-   |           | a memory device.          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MTL     | *M*\ inimum Throttle      | Section 11.4.8            |
-   |           | Limit – returns the       |                           |
-   |           | minimum throttle limit of |                           |
-   |           | a specific thermal        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_MTP     | *M*\ emory Type –         | Section 19.2.8            |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_NTT     | *N*\ otification          | Section 11.4.9            |
-   |           | Temperature Threshold –   |                           |
-   |           | returns a threshold for   |                           |
-   |           | device temperature change |                           |
-   |           | that requires platform    |                           |
-   |           | notification.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_OFF     | *Off* – sets a power      | Section 7.2.2             |
-   |           | resource to the off       |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ON      | *On* – sets a power       | Section 7.2.3             |
-   |           | resource to the on state. |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_OS      | *O*\ perating System –    | Section 5.7.3             |
-   |           | returns a string that     |                           |
-   |           | identifies the operating  |                           |
-   |           | system.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_OSC     | *O*\ perating System      | Section 6.2.11            |
-   |           | Capabilities – inform AML |                           |
-   |           | of host features and      |                           |
-   |           | capabilities.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_OSI     | *O*\ perating System      | Section 5.7.2             |
-   |           | Interfaces – returns      |                           |
-   |           | supported interfaces,     |                           |
-   |           | behaviors, and features.  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_OST     | *O*\ spm Status           | Section 6.3.5             |
-   |           | Indication – inform AML   |                           |
-   |           | of event processing       |                           |
-   |           | status.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PAI     | *P*\ ower Averaging       | Section 10.4.4            |
-   |           | Interval – sets the       |                           |
-   |           | averaging interval for a  |                           |
-   |           | power meter.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PAR     | *P*\ arity – Parity for a | Section 19.6              |
-   |           | UART SerialBus            |                           |
-   |           | connection, resource      |                           |
-   |           | descriptor field          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PCL     | *P*\ ower Consumer List – | Section 10.3.2            |
-   |           | returns a list of devices |                           |
-   |           | powered by a power        |                           |
-   |           | source.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PCT     | *P*\ erformance Control – | Section 8.4.6.1           |
-   |           | returns processor         |                           |
-   |           | performance control and   |                           |
-   |           | status registers.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PDC     | *P*\ rocessor Driver      | Section 8.4.1             |
-   |           | Capabilities – inform AML |                           |
-   |           | of processor driver       |                           |
-   |           | capabilities.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PDL     | *P*-state Depth Limit –   | Section 8.4.6.6           |
-   |           | returns the lowest        |                           |
-   |           | available performance     |                           |
-   |           | P-state.                  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PHA     | *Clock* Phase – Clock     | Section 19.6              |
-   |           | phase for a SPISerialBus  |                           |
-   |           | connection, resource      |                           |
-   |           | descriptor field          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PIC     | *PIC* – inform AML of the | Section 5.8.1             |
-   |           | interrupt model in use.   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PIF     | *P*\ ower Source          | Section 10.3.3            |
-   |           | Information – returns a   |                           |
-   |           | Power Source information  |                           |
-   |           | block.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PIN     | *Pin* List – List of GPIO | Section 19.6.55           |
-   |           | pins described, resource  |                           |
-   |           | descriptor field.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PLD     | *P*\ hysical Location of  | Section 6.1.8             |
-   |           | Device – returns a        |                           |
-   |           | device's physical         |                           |
-   |           | location information.     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PMC     | *P*\ ower Meter           | Section 10.4.1            |
-   |           | Capabilities – returns a  |                           |
-   |           | list of Power Meter       |                           |
-   |           | capabilities info.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PMD     | *P*\ ower Metered Devices | Section 10.4.8            |
-   |           | – returns a list of       |                           |
-   |           | devices that are measured |                           |
-   |           | by the power meter        |                           |
-   |           | device.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PMM     | *P*\ ower Meter           | Section 10.4.3            |
-   |           | Measurement – returns the |                           |
-   |           | current value of the      |                           |
-   |           | Power Meter.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_POL     | *Pol*\ arity – Resource   | Section 19.6              |
-   |           | descriptor field          |                           |
-   |           |                           | Section 19.6.55           |
-   +-----------+---------------------------+---------------------------+
-   | \_PPC     | *P*\ erformance Present   | Section 8.4.6.3           |
-   |           | Capabilites – returns a   |                           |
-   |           | list of the performance   |                           |
-   |           | states currently          |                           |
-   |           | supported by the          |                           |
-   |           | platform.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PPE     | *P*\ olling for Platform  | Section 8.4.8             |
-   |           | Error – returns the       |                           |
-   |           | polling interval to       |                           |
-   |           | retrieve Corrected        |                           |
-   |           | Platform Error            |                           |
-   |           | information.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PPI     | *P*\ in Configuration –   | Section 19.6.55           |
-   |           | Pin configuration for a   |                           |
-   |           | GPIO connection, resource |                           |
-   |           | descriptor field          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PR      | *Pr*\ ocessor –           | Section 5.3.1             |
-   |           | predefined scope for      |                           |
-   |           | processor objects.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PR0     | *P*\ ower Resources for   | Section 7.3.8             |
-   |           | D0 – returns a list of    |                           |
-   |           | dependent power resources |                           |
-   |           | to enter state D0 (fully  |                           |
-   |           | on).                      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PR1     | *P*\ ower Resources for   | Section 7.3.9             |
-   |           | D1 – returns a list of    |                           |
-   |           | dependent power resources |                           |
-   |           | to enter state D1.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PR2     | *P*\ ower Resources for   | Section 7.3.10            |
-   |           | D2 – returns a list of    |                           |
-   |           | dependent power resources |                           |
-   |           | to enter state D2.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PR3     | *P*\ ower Resources for   | Section 7.3.11            |
-   |           | D3hot – returns a list of |                           |
-   |           | dependent power resources |                           |
-   |           | to enter state D3hot.     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PRE     | *P*\ ower Resources for   | Section 7.3.12            |
-   |           | Enumeration - Returns a   |                           |
-   |           | list of dependent power   |                           |
-   |           | resources to enumerate    |                           |
-   |           | devices on a bus.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PRL     | *P*\ ower Source          | Section 10.3.4            |
-   |           | Redundancy List – returns |                           |
-   |           | a list of power source    |                           |
-   |           | devices in the same       |                           |
-   |           | redundancy grouping.      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PRR     | *Power Resource for       | Section 7.3.26            |
-   |           | Reset* – executes a reset |                           |
-   |           | on the associated device  |                           |
-   |           | or devices.               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PRS     | *P*\ ossible Resource     | Section 6.2.12            |
-   |           | Settings – returns a list |                           |
-   |           | of a device's possible    |                           |
-   |           | resource settings.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PRT     | *P*\ ci Routing Table –   | Section 6.2.13            |
-   |           | returns a list of PCI     |                           |
-   |           | interrupt mappings.       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PRW     | *P*\ ower Resources for   | Section 7.3.12            |
-   |           | Wake – returns a list of  |                           |
-   |           | dependent power resources |                           |
-   |           | for waking.               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PS0     | *P*\ ower State 0 – sets  | Section 7.3.2             |
-   |           | a device's power state to |                           |
-   |           | D0 (device fully on).     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PS1     | *P*\ ower State 1 – sets  | Section 7.3.3             |
-   |           | a device's power state to |                           |
-   |           | D1.                       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PS2     | *P*\ ower State 2 – sets  | Section 7.3.4             |
-   |           | a device's power state to |                           |
-   |           | D2.                       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PS3     | *P*\ ower State 3 – sets  | Section 7.3.5             |
-   |           | a device's power state to |                           |
-   |           | D3 (device off).          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PSC     | *P*\ ower State Current – | Section 7.3.6             |
-   |           | returns a device's        |                           |
-   |           | current power state.      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PSD     | *P*\ ower State           | Section 8.4.6.5           |
-   |           | Dependencies – returns    |                           |
-   |           | processor P-State         |                           |
-   |           | dependencies.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PSE     | Power State for           | Section 7.3.14            |
-   |           | Enumeration               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PSL     | *P*\ assive List –        | Section 11.4.10           |
-   |           | returns a list of passive |                           |
-   |           | cooling device objects.   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PSR     | *P*\ ower Source –        | Section 10.3.1            |
-   |           | returns the power source  |                           |
-   |           | device currently in use.  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PSS     | *P*\ erformance Supported | Section 8.4.6.2           |
-   |           | States – returns a list   |                           |
-   |           | of supported processor    |                           |
-   |           | performance states.       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PSV     | *P*\ assive – returns the | Section 11.4.11           |
-   |           | passive trip point        |                           |
-   |           | temperature.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PSW     | *P*\ ower State Wake –    | Section 7.3.14            |
-   |           | sets a device's wake      |                           |
-   |           | function.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PTC     | *P*\ rocessor Throttling  | Section 8.4.5.1           |
-   |           | Control – returns         |                           |
-   |           | throttling control and    |                           |
-   |           | status registers.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PTP     | *P*\ ower Trip Points –   | Section 10.4.2            |
-   |           | sets trip points for the  |                           |
-   |           | Power Meter device.       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PTS     | *P*\ repare To Sleep –    | Section 7.4.1             |
-   |           | inform the platform of an |                           |
-   |           | impending sleep           |                           |
-   |           | transition.               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PUR     | *P*\ rocessor Utilization | Section 8.5.1.1           |
-   |           | Request – returns the     |                           |
-   |           | number of processors that |                           |
-   |           | the platform would like   |                           |
-   |           | to idle.                  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_PXM     | *P*\ roximity – returns a | Section 6.2.14            |
-   |           | device's proximity domain |                           |
-   |           | identifier.               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_Q\ *xx* | *Q*\ uery – Embedded      | Section 5.6.4.1           |
-   |           | Controller query and      |                           |
-   |           | SMBus Alarm control       |                           |
-   |           | method.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_RBO     | *R*\ egister Bit Offset – | Section 19.2.8            |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_RBW     | *R*\ egister Bit Width –  | Section 19.2.8            |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_RDI     | **R**\ esource            | Section 8.5               |
-   |           | **D**\ ependencies for    |                           |
-   |           | **I**\ dle - returns the  |                           |
-   |           | list of power resource    |                           |
-   |           | dependencies for system   |                           |
-   |           | level low power idle      |                           |
-   |           | states.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_REG     | *Reg*\ ion – inform AML   | Section 6.5.4             |
-   |           | code of an operation      |                           |
-   |           | region availability       |                           |
-   |           | change.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_REV     | *Rev*\ ision – returns    | Section 5.7.4             |
-   |           | the revision of the ACPI  |                           |
-   |           | specification that is     |                           |
-   |           | implemented.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_RMV     | *R*\ emove – returns a    | Section 6.3.6             |
-   |           | device's removal ability  |                           |
-   |           | status (docking).         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_RNG     | *R*\ ange – memory range  | Section 19.2.8            |
-   |           | type, resource descriptor |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_ROM     | *R*\ ead-Only Memory –    | Section 4.3               |
-   |           | returns a copy of the ROM |                           |
-   |           | data for a display        |                           |
-   |           | device.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_RST     | *Device Reset* – executes | Section 7.3.25            |
-   |           | a reset on the associated |                           |
-   |           | device or devices.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_RT      | *R*\ esource Type –       | Section 19.2.8            |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_RTV     | *R*\ elative Temperature  | Section 11.4.12           |
-   |           | Values – returns          |                           |
-   |           | temperature value         |                           |
-   |           | information.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_RW      | *R*\ ead-Write Status –   | Section 19.2.8            |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_RXL     | *R*\ eceive Buffer Size - | Section 19.6              |
-   |           | Size of the receive       |                           |
-   |           | buffer in a UART          |                           |
-   |           | Serialbus connection,     |                           |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S0      | *S0* System State –       | Section 7.4.2             |
-   |           | returns values to enter   |                           |
-   |           | the system into the S0    |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S1      | *S1* System State –       | Section 7.4.2             |
-   |           | returns values to enter   |                           |
-   |           | the system into the S1    |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S2      | *S2* System State –       | Section 7.4.2             |
-   |           | returns values to enter   |                           |
-   |           | the system into the S2    |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S3      | *S3* System State –       | Section 7.4.2             |
-   |           | returns values to enter   |                           |
-   |           | the system into the S3    |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S4      | *S4* System State –       | Section 7.4.2             |
-   |           | returns values to enter   |                           |
-   |           | the system into the S4    |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S5      | *S5* System State –       | Section 7.4.2             |
-   |           | returns values to enter   |                           |
-   |           | the system into the S5    |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S1D     | *S1* Device State –       | Section 7.3.16            |
-   |           | returns the highest       |                           |
-   |           | D-state supported by a    |                           |
-   |           | device when in the S1     |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S2D     | *S2* Device State –       | Section 7.3.17            |
-   |           | returns the highest       |                           |
-   |           | D-state supported by a    |                           |
-   |           | device when in the S2     |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S3D     | *S3* Device State –       | Section 7.3.18            |
-   |           | returns the highest       |                           |
-   |           | D-state supported by a    |                           |
-   |           | device when in the S3     |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S4D     | *S4* Device State –       | Section 7.3.19            |
-   |           | returns the highest       |                           |
-   |           | D-state supported by a    |                           |
-   |           | device when in the S4     |                           |
-   |           | state.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S0W     | *S0* Device Wake State –  | Section 7.3.20            |
-   |           | returns the lowest        |                           |
-   |           | D-state that the device   |                           |
-   |           | can wake itself from S0.  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S1W     | *S1* Device Wake State –  | Section 7.3.21            |
-   |           | returns the lowest        |                           |
-   |           | D-state for this device   |                           |
-   |           | that can wake the system  |                           |
-   |           | from S1.                  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S2W     | *S2* Device Wake State –  | Section 7.3.22            |
-   |           | returns the lowest        |                           |
-   |           | D-state for this device   |                           |
-   |           | that can wake the system  |                           |
-   |           | from S2.                  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S3W     | *S3* Device Wake State –  | Section 7.3.23            |
-   |           | returns the lowest        |                           |
-   |           | D-state for this device   |                           |
-   |           | that can wake the system  |                           |
-   |           | from S3.                  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_S4W     | *S4* Device Wake State –  | Section 7.3.24            |
-   |           | returns the lowest        |                           |
-   |           | D-state for this device   |                           |
-   |           | that can wake the system  |                           |
-   |           | from S4.                  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SB      | *S*\ ystem Bus – scope    | Section 5.3.1             |
-   |           | for device and bus        |                           |
-   |           | objects.                  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SBS     | *S*\ mart Battery         | Section 10.1.3            |
-   |           | Subsystem – returns the   |                           |
-   |           | subsystem configuration.  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SCP     | *S*\ et Cooling Policy –  | Section 11.4.13           |
-   |           | sets the cooling policy   |                           |
-   |           | (active or passive).      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SDD     | *S*\ et Device Data –     | Section 9.9.3.3.1         |
-   |           | sets data for a SATA      |                           |
-   |           | device.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SEG     | *Seg*\ ment – returns a   | Section 6.5.6             |
-   |           | device's PCI Segment      |                           |
-   |           | Group number.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SHL     | *S*\ et Hardware Limit –  | Section 10.4.6            |
-   |           | sets the hardware limit   |                           |
-   |           | enforced by the Power     |                           |
-   |           | Meter.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SHR     | *Sh*\ arable – interrupt  | Section 19.2.8            |
-   |           | share status, resource    |                           |
-   |           | descriptor field.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SI      | *S*\ ystem Indicators –   | Section 5.3.1             |
-   |           | predefined scope.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SIZ     | *Siz*\ e – DMA transfer   | Section 19.2.8            |
-   |           | size, resource descriptor |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SLI     | *S*\ ystem Locality       | Section 6.2.15            |
-   |           | Information – returns a   |                           |
-   |           | list of NUMA system       |                           |
-   |           | localities.               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SLV     | *Sl*\ ave Mode – Slave    | Section 19.6              |
-   |           | mode setting for a        |                           |
-   |           | SerialBus connection,     |                           |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SPD     | *S*\ et Post Device –     | Section 4.5               |
-   |           | sets which video device   |                           |
-   |           | will be posted at boot.   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SPE     | *Connection Speed* –      | Section 19.6              |
-   |           | Connection speed for a    |                           |
-   |           | SerialBus connection,     |                           |
-   |           | resource descriptor field |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SRS     | *S*\ et Resource Settings | Section 6.2.16            |
-   |           | – sets a device's         |                           |
-   |           | resource allocation.      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SRT     | *S*\ et Real Time – Sets  | Section 9.18.4            |
-   |           | the current time to a     |                           |
-   |           | Time and Alarm Control    |                           |
-   |           | Method Device.            |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SRV     | *IPMI* Spec Revision. See |                           |
-   |           | the Intelligent Platform  |                           |
-   |           | Management Interface      |                           |
-   |           | Specification at "Links   |                           |
-   |           | to ACPI-Related           |                           |
-   |           | Documents"                |                           |
-   |           | (http://uefi.org/acpi)    |                           |
-   |           | under the heading "Server |                           |
-   |           | Platform Management       |                           |
-   |           | Interface Table".         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SST     | *S*\ ystem Status – sets  | Section 9.2.1             |
-   |           | the system status         |                           |
-   |           | indicator.                |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_STA     | *Sta*\ tus – (1) returns  | Section 6.3.7             |
-   |           | the current status of a   |                           |
-   |           | device.                   | Section 7.2.4             |
-   |           | (2) Returns the current   |                           |
-   |           | on or off state of a      |                           |
-   |           | Power Resource.           |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_STB     | *St*\ op Bits - Number of | Section 19.6              |
-   |           | stop bits used in a UART  |                           |
-   |           | SerialBus connection,     |                           |
-   |           | resource descriptor field |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_STM     | *S*\ et Timing Mode –     | Section 9.9.2.1.2         |
-   |           | sets an IDE controller    |                           |
-   |           | transfer timings.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_STP     | *S*\ et Expired Timer     | Section 9.18.7            |
-   |           | Wake Policy – sets        |                           |
-   |           | expired timer policies of |                           |
-   |           | the wake alarm device.    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_STR     | *Str*\ ing – returns a    | Section 6.1.10            |
-   |           | device's description      |                           |
-   |           | string.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_STV     | *S*\ et Timer Value – set | Section 9.18.8            |
-   |           | timer values of the wake  |                           |
-   |           | alarm device.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SUB     | Supplies OSPM with the    | Section 6.1.9             |
-   |           | device's Subsystem ID.    |                           |
-   |           | Optional.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SUN     | *S*\ lot User Number –    | Section 6.1.11            |
-   |           | returns the slot unique   |                           |
-   |           | ID number.                |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_SWS     | *S*\ ystem Wake Source –  | Section 7.4.3             |
-   |           | returns the source event  |                           |
-   |           | that caused the system to |                           |
-   |           | wake.                     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_T_x     | *T*\ emporary – reserved  | Section 19.3.1.1          |
-   |           | for use by ASL compilers. |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TC1     | *T*\ hermal Constant 1 –  | Section 11.4.15           |
-   |           | returns TC1 for the       |                           |
-   |           | passive cooling formula.  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TC2     | *T*\ hermal Constant 2 –  | Section 11.4.16           |
-   |           | returns TC2 for the       |                           |
-   |           | passive cooling formula.  |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TDL     | *T*-State Depth Limit –   | Section 8.4.5.5           |
-   |           | returns the \_TSS entry   |                           |
-   |           | number of the lowest      |                           |
-   |           | power throttling state.   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TFP     | *Thermal Fast Sampling    | Section 11.4.17           |
-   |           | Period* - returns the     |                           |
-   |           | thermal sampling period   |                           |
-   |           | for passive cooling.      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TIP     | *Expired* Timer Wake      | Section 9.18.9            |
-   |           | Policy – returns timer    |                           |
-   |           | policies of the wake      |                           |
-   |           | alarm device.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TIV     | *Ti*\ mer Values –        | Section 9.18.10           |
-   |           | returns remaining time of |                           |
-   |           | the wake alarm device.    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TMP     | *T*\ emperature – returns | Section 11.4.18           |
-   |           | a thermal zone's current  |                           |
-   |           | temperature.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TPC     | *T*\ hrottling Present    | Section 8.4.5.3           |
-   |           | Capabilities – returns    |                           |
-   |           | the current number of     |                           |
-   |           | supported throttling      |                           |
-   |           | states.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TPT     | *T*\ rip Point            | Section 11.4.19           |
-   |           | Temperature – inform AML  |                           |
-   |           | that a devices' embedded  |                           |
-   |           | temperature sensor has    |                           |
-   |           | crossed a temperature     |                           |
-   |           | trip point.               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TRA     | *Tra*\ nslation – address | Section 19.2.8            |
-   |           | translation offset,       |                           |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TRS     | *Tr*\ anslation Sparse –  | Section 19.2.8            |
-   |           | sparse/dense flag,        |                           |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TRT     | *T*\ hermal Relationship  | Section 11.4.20           |
-   |           | Table – returns thermal   |                           |
-   |           | relationships between     |                           |
-   |           | platform devices.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TSD     | *T*\ hrottling State      | Section 8.4.5.4           |
-   |           | Dependencies – returns a  |                           |
-   |           | list of T-state           |                           |
-   |           | dependencies.             |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TSF     | *T*\ ype-Specific Flags – | Section 19.2.8            |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TSN     | *Thermal Sensor Device* - | Section 11.4.21           |
-   |           | returns a reference to    |                           |
-   |           | the thermal sensor        |                           |
-   |           | reporting a zone          |                           |
-   |           | temperature               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TSP     | *T*\ hermal Sampling      | Section 11.4.22           |
-   |           | Period – returns the      |                           |
-   |           | thermal sampling period   |                           |
-   |           | for passive cooling.      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TSS     | *T*\ hrottling Supported  | Section 8.4.5.2           |
-   |           | States – returns          |                           |
-   |           | supported throttling      |                           |
-   |           | state information.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TST     | *T*\ emperature Sensor    | Section 11.4.23           |
-   |           | Threshold – returns the   |                           |
-   |           | minimum separation for a  |                           |
-   |           | device's temperature trip |                           |
-   |           | points.                   |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TTP     | *T*\ ranslation Type –    | Section 19.2.8            |
-   |           | translation/static flag,  |                           |
-   |           | resource descriptor       |                           |
-   |           | field.                    |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TTS     | *T*\ ransition To State – | Section 7.4.4             |
-   |           | inform AML of an S-state  |                           |
-   |           | transition.               |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TXL     | *T*\ ransmit Buffer Size  | Section 19.6              |
-   |           | – Size of the transmit    |                           |
-   |           | buffer in a UART          |                           |
-   |           | Serialbus connection,     |                           |
-   |           | resource descriptor field |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TYP     | *Typ*\ e – DMA channel    | Section 19.2.8            |
-   |           | type (speed), resource    |                           |
-   |           | descriptor field.         |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TZ      | *T*\ hermal Zone –        | Section 5.3.1             |
-   |           | predefined scope: ACPI    |                           |
-   |           | 1.0.                      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TZD     | *T*\ hermal Zone Devices  | Section 11.4.24           |
-   |           | – returns a list of       |                           |
-   |           | device names associated   |                           |
-   |           | with a Thermal Zone.      |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TZM     | *T*\ hermal Zone Member – | Section 11.4.25           |
-   |           | returns a reference to    |                           |
-   |           | the thermal zone of which |                           |
-   |           | a device is a member.     |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_TZP     | *T*\ hermal Zone Polling  | Section 11.4.26           |
-   |           | – returns a Thermal       |                           |
-   |           | zone's polling frequency. |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_UID     | *U*\ nique ID – return a  | Section 6.1.12            |
-   |           | device's unique           |                           |
-   |           | persistent ID.            |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_UPC     | *U*\ SB Port Capabilities | Section 9.14              |
-   |           | – returns a list of USB   |                           |
-   |           | port capabilities.        |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_UPD     | *U*\ ser Presence Detect  | Section 9.16.1            |
-   |           | – returns user detection  |                           |
-   |           | information.              |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_UPP     | *U*\ ser Presence Polling | Section 9.16.2            |
-   |           | – returns the recommended |                           |
-   |           | user presence polling     |                           |
-   |           | interval.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_VEN     | *Ven*\ dor-defined Data – | Section 19.6.55           |
-   |           | Vendor-defined data for a |                           |
-   |           | GPIO or SerialBus         |                           |
-   |           | connection, resource      |                           |
-   |           | descriptor field          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_VPO     | *V*\ ideo Post Options –  | Section 4.6               |
-   |           | returns the implemented   |                           |
-   |           | video post options.       |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_WAK     | *Wak*\ e – inform AML     | Section 7.4.5             |
-   |           | that the system has just  |                           |
-   |           | awakened.                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_WPC     | *W*\ ireless *P*\ ower    | Section 10.5.1            |
-   |           | *C*\ alibration - returns |                           |
-   |           | the notifier to wireless  |                           |
-   |           | power controller          |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_WPP     | *W*\ ireless *P*\ ower    | Section 10.5.3            |
-   |           | *P*\ olling - returns the |                           |
-   |           | recommended polling       |                           |
-   |           | frequency                 |                           |
-   +-----------+---------------------------+---------------------------+
-   | \_Wxx     | *W*\ ake Event – method   | Section 5.6.4.2.2         |
-   |           | executed as a result of a |                           |
-   |           | wake event.               |                           |
-   +-----------+---------------------------+---------------------------+
+   :delim: |
+   :widths: 15 85
+
+   **Name**|**Description**
+   \_ACx|Active Cooling – returns the active cooling policy threshold values.
+   \_ADR|Address: (1) returns the address of a device on its parent bus. (2) returns a unique ID for the display output device. (3) resource descriptor field.
+   \_AEI|Designates those GPIO interrupts that shall be handled by OSPM as ACPI events.
+   \_ALC|Ambient Light Chromaticity – returns the ambient light color chromaticity.
+   \_ALI|Ambient Light Illuminance – returns the ambient light brightness.
+   \_ALN|Alignment – base alignment, resource descriptor field.
+   \_ALP|Ambient Light Polling – returns the ambient light sensor polling frequency.
+   \_ALR|Ambient Light Response – returns the ambient light brightness to display brightness mappings.
+   \_ALT|Ambient Light Temperature – returns the ambient light color temperature.
+   \_ALx|Active List – returns a list of active cooling device objects.
+   \_ART|Active cooling Relationship Table – returns thermal relationship information between platform devices and fan devices.
+   \_ASI|Address Space Id – resource descriptor field.
+   \_ASZ|Access Size – resource descriptor field.
+   \_ATT|Type-Specific Attribute – resource descriptor field.
+   \_BAS|Base Address – range base address, resource descriptor field.
+   \_BBN|Bios Bus Number – returns the PCI bus number returned by the platform firmware.
+   \_BCL|Brightness Control Levels – returns a list of supported brightness control levels.
+   \_BCM|Brightness Control Method – sets the brightness level of the display device.
+   \_BCT|Battery Charge Time – returns time remaining to complete charging battery.
+   \_BDN|Bios Dock Name – returns the Dock ID returned by the platform firmware.
+   \_BIF|Battery Information – returns a Control Method Battery information block.
+   \_BIX|Battery Information Extended – returns a Control Method Battery extended information block.
+   \_BLT|Battery Level Threshold – set battery level threshold preferences.
+   \_BM|Bus Master – resource descriptor field.
+   \_BMA|Battery Measurement Averaging Interval – Sets battery measurement averaging interval.
+   \_BMC|Battery Maintenance Control – Sets battery maintenance and control features.
+   \_BMD|Battery Maintenance Data – returns battery maintenance, control, and state data.
+   \_BMS|Battery Measurement Sampling Time – Sets the battery measurement sampling time.
+   \_BQC|Brightness Query Current – returns the current display brightness level.
+   \_BST|Battery Status – returns a Control Method Battery status block.
+   \_BTH|Battery Throttle Limit - specifies the thermal throttle limit of battery for the firmware when engaging charging.
+   \_BTM|Battery Time – returns the battery runtime.
+   \_BTP|Battery Trip Point – sets a Control Method Battery trip point.
+   \_CBA|Configuration Base Address – returns the base address of the MMIO range corresponding to the Enhanced Configuration Access Mechanism for a PCI Express or Compute Express Link host bus. The full description for the _CBA object resides in the PCI Firmware Specification. A reference to that specification is found in the “Links to ACPI-Related Documents” (http://uefi.org/acpi) under the heading "PCI SIG".
+   \_CCA|Cache Coherency Attribute -- specifies whether a device and its descendants support hardware managed cache coherency.
+   \_CDM|Clock Domain – returns a logical processor’s clock domain identifier.
+   \_CID|Compatible ID – returns a device’s Plug and Play Compatible ID list.
+   \_CLS|Class Code – supplies OSPM with the PCI-defined class, subclass and programming interface for a device. Optional.
+   \_CPC|Continuous Performance Control – declares an interface that allows OSPM to transition the processor into a performance state based on a continuous range of allowable values.
+   \_CRS|Current Resource Settings – returns the current resource settings for a device.
+   \_CRT|Critical Temperature – returns the shutdown critical temperature.
+   \_CSD|C State Dependencies – returns a list of C-state dependencies.
+   \_CST|C States – returns a list of supported C-states.
+   \_CWS|Clear Wake Status – Clears the wake status of a Time and Alarm Control Method Device.
+   \_DBT|Debounce Timeout -Debounce timeout setting for a GPIO input connection, resource descriptor field
+   \_DCK|Dock – sets docking isolation. Presence indicates device is a docking station.
+   \_DCS|Display Current Status – returns status of the display output device.
+   \_DDC|Display Data Current – returns the EDID for the display output device.
+   \_DDN|Dos Device Name – returns a device logical name.
+   \_DEC|Decode – device decoding type, resource descriptor field.
+   \_DEP|Operation Region Dependencies -- evaluates to a package and designates device objects that OSPM should assign a higher priority in start ordering due to future operation region accesses.
+   \_DGS|Display Graphics State – returns the current state of the output device.
+   \_DIS|Disable – disables a device.
+   \_DLM|Device Lock Mutex- Designates a mutex as a Device Lock.
+   \_DMA|Direct Memory Access – returns a device’s current resources for DMA transactions.
+   \_DOD|Display Output Devices – enumerate all devices attached to the display adapter.
+   \_DOS|Disable Output Switching – sets the display output switching mode.
+   \_DPL|Device Selection Polarity - The polarity of the Device Selection signal on a SPISerialBus connection, resource descriptor field
+   \_DRS|Drive Strength – Drive strength setting for a GPIO output connection, resource descriptor field
+   \_DSD|Device Specific Data– returns device-specific information.
+   \_DSM|Device Specific Method – executes device-specific functions.
+   \_DSS|Device Set State – sets the display device state.
+   \_DSW|Device Sleep Wake – sets the sleep and wake transition states for a device.
+   \_DTI|Device Temperature Indication – conveys native device temperature to the platform.
+   \_Exx|Edge GPE – method executed as a result of a general-purpose event.
+   \_EC|Embedded Controller – returns EC offset and query information.
+   \_EDL|Eject Device List – returns a list of devices that are dependent on a device (docking).
+   \_EJD|Ejection Dependent Device – returns the name of dependent (parent) device (docking).
+   \_EJx|Eject – begin or cancel a device ejection request (docking).
+   \_END|Endian-ness – Endian orientation of a UART SerialBus connection, resource descriptor field
+   \_EVT|Event Method - Event method for GPIO-signaled events numbered larger than 255.
+   \_FDE|Floppy Disk Enumerate – returns floppy disk configuration information.
+   \_FDI|Floppy Drive Information – returns a floppy drive information block.
+   \_FDM|Floppy Drive Mode – sets a floppy drive speed.
+   \_FIF|Fan Information – returns fan device information.
+   \_FIT|Firmware Interface Table - returns a list of NFIT Structures.
+   \_FIX|Fixed Register Resource Provider – returns a list of devices that implement FADT register blocks.
+   \_FLC|Flow Control – Flow Control mechanism for a UART SerialBus connection, resource descriptor field
+   \_FPS|Fan Performance States – returns a list of supported fan performance states.
+   \_FSL|Fan Set Level – Control method that sets the fan device’s speed level (performance state).
+   \_FST|Fan Status – returns current status information for a fan device.
+   \_GAI|Get Averaging Interval – returns the power meter averaging interval.
+   \_GCP| Get Capabilities – Returns the capabilities of a Time and Alarm Control Method Device
+   \_GHL|Get Hardware Limit – returns the hardware limit enforced by the power meter.
+   \_GL|Global Lock – OS-defined Global Lock mutex object.
+   \_GLK|Global Lock – returns a device’s Global Lock requirement for device access.
+   \_GPD|Get Post Data – returns the value of the VGA device that will be posted at boot.
+   \_GPE|General Purpose Events: (1) predefined Scope (\_GPE). (2) Returns the SCI interrupt associated with the Embedded Controller.
+   \_GRA|Granularity – address space granularity, resource descriptor field.
+   \_GRT | Get Real Time – Returns the current time from a Time and Alarm Control Method Device.
+   \_GSB|Global System Interrupt Base – returns the GSB for a I/O APIC device.
+   \_GTF|Get Task File – returns a list of ATA commands to restore a drive to default state.
+   \_GTM|Get Timing Mode – returns a list of IDE controller timing information.
+   \_GWS |Get Wake Status – Gets the wake status of a Time and Alarm Control Method Device.
+   \_HE|High-Edge – interrupt triggering, resource descriptor field.
+   \_HID|Hardware ID – returns a device’s Plug and Play Hardware ID.
+   \_HMA|Heterogeneous Memory Attributes - returns a list of HMAT structures.
+   \_HOT|Hot Temperature – returns the critical temperature for sleep (entry to S4).
+   \_HPP|Hot Plug Parameters – returns a list of hot-plug information for a PCI device.
+   \_HPX|Hot Plug Parameter Extensions – returns a list of hot-plug information for a PCI device. Supersedes _HPP.
+   \_HRV|Hardware Revision– supplies OSPM with the device’s hardware revision. Optional.
+   \_IFT|IPMI Interface Type. See the Intelligent Platform Management Interface Specification at “Links to ACPI-Related Documents” (http://uefi.org/acpi) under the heading "Server Platform Management Interface Table".
+   \_INI|Initialize – performs device specific initialization.
+   \_INT|Interrupts – interrupt mask bits, resource descriptor field.
+   \_IOR|IO Restriction – IO restriction setting for a GPIO IO connection, resource descriptor field
+   \_IRC|Inrush Current – presence indicates that a device has a significant inrush current draw.
+   \_Lxx|Level GPE – Control method executed as a result of a general-purpose event.
+   \_LCK|Lock – locks or unlocks a device (docking).
+   \_LEN|Length – range length, resource descriptor field.
+   \_LID|Lid – returns the open/closed status of the lid on a mobile system.
+   \_LIN|Lines in Use - Handshake lines in use in a UART SerialBus connection, resource descriptor field
+   \_LL|Low Level – interrupt polarity, resource descriptor field.
+   \_LPI|Low Power Idle States – returns the list of low power idle states supported by a processor or processor container.
+   \_LSI|Label Storage Information – Returns information about the Label Storage Area associated with the NVDIMM object, including its size.
+   \_LSR|Label Storage Read – Returns label data from the Label Storage Area of the NVDIMM object.
+   \_LSW|Label Storage Write – Writes label data in to the Label Storage Area of the NVDIMM object.
+   \_MAF|Maximum Address Fixed – resource descriptor field.
+   \_MAT|Multiple Apic Table Entry – returns a list of Interrupt Controller Structures.
+   \_MAX|Maximum Base Address – resource descriptor field.
+   \_MBM|Memory Bandwidth Monitoring Data – returns bandwidth monitoring data for a memory device.
+   \_MEM|Memory Attributes – resource descriptor field.
+   \_MIF|Minimum Address Fixed – resource descriptor field.
+   \_MIN|Minimum Base Address – resource descriptor field.
+   \_MLS|Multiple Language String – returns a device description in multiple languages.
+   \_MOD|Mode –Resource descriptor field
+   \_MSG|Message – sets the system message waiting status indicator.
+   \_MSM|Memory Set Monitoring – sets bandwidth monitoring parameters for a memory device.
+   \_MTL|Minimum Throttle Limit – returns the minimum throttle limit of a specific thermal.
+   \_MTP|Memory Type – resource descriptor field.
+   \_NTT|Notification Temperature Threshold – returns a threshold for device temperature change that requires platform notification.
+   \_OFF|Off – sets a power resource to the off state.
+   \_ON|On – sets a power resource to the on state.
+   \_OS|Operating System – returns a string that identifies the operating system.
+   \_OSC|Operating System Capabilities – inform AML of host features and capabilities.
+   \_OSI|Operating System Interfaces – returns supported interfaces, behaviors, and features.
+   \_OST|Ospm Status Indication – inform AML of event processing status.
+   \_PAI|Power Averaging Interval – sets the averaging interval for a power meter.
+   \_PAR|Parity – Parity for a UART SerialBus connection, resource descriptor field
+   \_PCL|Power Consumer List – returns a list of devices powered by a power source.
+   \_PCT|Performance Control – returns processor performance control and status registers.
+   \_PDC|Processor Driver Capabilities – inform AML of processor driver capabilities.
+   \_PDL|P-state Depth Limit – returns the lowest available performance P-state.
+   \_PHA|Clock Phase – Clock phase for a SPISerialBus connection, resource descriptor field
+   \_PIC|PIC – inform AML of the interrupt model in use.
+   \_PIF|Power Source Information – returns a Power Source information block.
+   \_PIN| Pin List – List of GPIO pins described, resource descriptor field.
+   \_PLD|Physical Location of Device  – returns a device’s physical location information.
+   \_PMC|Power Meter Capabilities – returns a list of Power Meter capabilities info.
+   \_PMD|Power Metered Devices – returns a list of devices that are measured by the power meter device.
+   \_PMM|Power Meter Measurement – returns the current value of the Power Meter.
+   \_POL|Polarity – Resource descriptor field
+   \_PPC|Performance Present Capabilites – returns a list of the performance states currently supported by the platform.
+   \_PPE|Polling for Platform Error – returns the polling interval to retrieve Corrected Platform Error information.
+   \_PPI|Pin Configuration – Pin configuration for a GPIO connection, resource descriptor field
+   \_PR|Processor – predefined scope for processor objects.
+   \_PR0|Power Resources for D0 – returns a list of dependent power resources to enter state D0 (fully on).
+   \_PR1|Power Resources for D1 – returns a list of dependent power resources to enter state D1.
+   \_PR2|Power Resources for D2 – returns a list of dependent power resources to enter state D2.
+   \_PR3|Power Resources for D3hot – returns a list of dependent power resources to enter state D3hot.
+   \_PRE|Power Resources for Enumeration - Returns a list of dependent power resources to enumerate devices on a bus.
+   \_PRL|Power Source Redundancy List – returns a list of power source devices in the same redundancy grouping.
+   \_PRR|Power Resource for Reset – executes a reset on the associated device or devices.
+   \_PRS|Possible Resource Settings – returns a list of a device’s possible resource settings.
+   \_PRT|Pci Routing Table – returns a list of PCI interrupt mappings.
+   \_PRW|Power Resources for Wake – returns a list of dependent power resources for waking.
+   \_PS0|Power State 0 – sets a device’s power state to D0 (device fully on).
+   \_PS1|Power State 1 – sets a device’s power state to D1.
+   \_PS2|Power State 2 – sets a device’s power state to D2.
+   \_PS3|Power State 3 – sets a device’s power state to D3 (device off).
+   \_PSC|Power State Current – returns a device’s current power state.
+   \_PSD|Power State Dependencies – returns processor P-State dependencies.
+   \_PSE|Power State for Enumeration
+   \_PSL|Passive List – returns a list of passive cooling device objects.
+   \_PSR|Power Source – returns the power source device currently in use.
+   \_PSS|Performance Supported States – returns a list of supported processor performance states.
+   \_PSV|Passive – returns the passive trip point temperature.
+   \_PSW|Power State Wake – sets a device’s wake function.
+   \_PTC|Processor Throttling Control – returns throttling control and status registers.
+   \_PTP|Power Trip Points – sets trip points for the Power Meter device.
+   \_PTS|Prepare To Sleep – inform the platform of an impending sleep transition.
+   \_PUR|Processor Utilization Request – returns the number of processors that the platform would like to idle.
+   \_PXM|Proximity – returns a device’s proximity domain identifier.
+   \_Qxx|Query – Embedded Controller query and SMBus Alarm control method.
+   \_RBO|Register Bit Offset – resource descriptor field.
+   \_RBW|Register Bit Width – resource descriptor field.
+   \_RDI|Resource Dependencies for Idle - returns the list of power resource dependencies for system level low power idle states.
+   \_REG|Region – inform AML code of an operation region availability change.
+   \_REV|Revision – returns the revision of the ACPI specification that is implemented.
+   \_RMV|Remove – returns a device’s removal ability status (docking).
+   \_RNG|Range – memory range type, resource descriptor field.
+   \_ROM|Read-Only Memory – returns a copy of the ROM data for a display device.
+   \_RST|Device Reset   – executes a reset on the associated device or devices.
+   \_RT|Resource Type – resource descriptor field.
+   \_RTV|Relative Temperature Values – returns temperature value information.
+   \_RW|Read-Write Status – resource descriptor field.
+   \_RXL|Receive Buffer Size - Size of the receive buffer in a UART Serialbus connection, resource descriptor field.
+   \_S0|S0 System State – returns values to enter the system into the S0 state.
+   \_S1|S1 System State – returns values to enter the system into the S1 state.
+   \_S2|S2 System State – returns values to enter the system into the S2 state.
+   \_S3|S3 System State – returns values to enter the system into the S3 state.
+   \_S4|S4 System State – returns values to enter the system into the S4 state.
+   \_S5|S5 System State – returns values to enter the system into the S5 state.
+   \_S1D|S1 Device State – returns the highest D-state supported by a device when in the S1 state.
+   \_S2D|S2 Device State – returns the highest D-state supported by a device when in the S2 state.
+   \_S3D|S3 Device State – returns the highest D-state supported by a device when in the S3 state.
+   \_S4D|S4 Device State – returns the highest D-state supported by a device when in the S4 state.
+   \_S0W|S0 Device Wake State – returns the lowest D-state that the device can wake itself from S0.
+   \_S1W|S1 Device Wake State – returns the lowest D-state for this device that can wake the system from S1.
+   \_S2W|S2 Device Wake State – returns the lowest D-state for this device that can wake the system from S2.
+   \_S3W|S3 Device Wake State – returns the lowest D-state for this device that can wake the system from S3.
+   \_S4W|S4 Device Wake State – returns the lowest D-state for this device that can wake the system from S4.
+   \_SB|System Bus – scope for device and bus objects.
+   \_SBS|Smart Battery Subsystem – returns the subsystem configuration.
+   \_SCP|Set Cooling Policy – sets the cooling policy (active or passive).
+   \_SDD|Set Device Data – sets data for a SATA device.
+   \_SEG|Segment – returns a device’s PCI Segment Group number.
+   \_SHL|Set Hardware Limit – sets the hardware limit enforced by the Power Meter.
+   \_SHR|Sharable – interrupt share status, resource descriptor field.
+   \_SI|System Indicators – predefined scope.
+   \_SIZ|Size – DMA transfer size, resource descriptor field.
+   \_SLI|System Locality Information – returns a list of NUMA system localities.
+   \_SLV|Slave Mode – Slave mode setting for a SerialBus connection, resource descriptor field.
+   \_SPD|Set Post Device – sets which video device will be posted at boot.
+   \_SPE|Connection Speed – Connection speed for a SerialBus connection, resource descriptor field
+   \_SRS|Set Resource Settings – sets a device’s resource allocation.
+   \_SRT |Set Real Time – Sets the current time to a Time and Alarm Control Method Device.
+   \_SRV|IPMI Spec Revision. See the Intelligent Platform Management Interface Specification at “Links to ACPI-Related Documents” (http://uefi.org/acpi) under the heading "Server Platform Management Interface Table".
+   \_SST|System Status – sets the system status indicator.
+   \_STA|Status : (1) returns the current status of a device. (2) Returns the current on or off state of a Power Resource.
+   \_STB|Stop Bits - Number of stop bits used in a UART SerialBus connection, resource descriptor field
+   \_STM|Set Timing Mode – sets an IDE controller transfer timings.
+   \_STP|Set Expired Timer Wake Policy – sets expired timer policies of the wake alarm device.
+   \_STR|String – returns a device’s description string.
+   \_STV|Set Timer Value – set timer values of the wake alarm device.
+   \_SUB|Supplies OSPM with the device's Subsystem ID. Optional.
+   \_SUN|Slot User Number – returns the slot unique ID number.
+   \_SWS|System Wake Source – returns the source event that caused the system to wake.
+   \_T_x|Temporary – reserved for use by ASL compilers.
+   \_TC1|Thermal Constant 1 – returns TC1 for the passive cooling formula.
+   \_TC2|Thermal Constant 2 – returns TC2 for the passive cooling formula.
+   \_TDL|T-State Depth Limit – returns the _TSS entry number of the lowest power throttling state.
+   \_TFP|Thermal Fast Sampling Period - returns the thermal sampling period for passive cooling.
+   \_TIP|Expired Timer Wake Policy – returns timer policies of the wake alarm device.
+   \_TIV|Timer Values – returns remaining time of the wake alarm device.
+   \_TMP|Temperature – returns a thermal zone’s current temperature.
+   \_TPC|Throttling Present Capabilities – returns the current number of supported throttling states.
+   \_TPT|Trip Point Temperature – inform AML that a devices’ embedded temperature sensor has crossed a temperature trip point.
+   \_TRA|Translation – address translation offset, resource descriptor field.
+   \_TRS|Translation Sparse – sparse/dense flag, resource descriptor field.
+   \_TRT|Thermal Relationship Table – returns thermal relationships between platform devices.
+   \_TSD|Throttling State Dependencies – returns a list of T-state dependencies.
+   \_TSF|Type-Specific Flags – resource descriptor field.
+   \_TSN|Thermal Sensor Device - returns a reference to the thermal sensor reporting a zone temperature
+   \_TSP|Thermal Sampling Period – returns the thermal sampling period for passive cooling.
+   \_TSS|Throttling Supported States – returns supported throttling state information.
+   \_TST|Temperature Sensor Threshold – returns the minimum separation for a device’s temperature trip points.
+   \_TTP|Translation Type – translation/static flag, resource descriptor field.
+   \_TTS|Transition To State – inform AML of an S-state transition.
+   \_TXL|Transmit Buffer Size – Size of the transmit buffer in a UART Serialbus connection, resource descriptor field
+   \_TYP|Type – DMA channel type (speed), resource descriptor field.
+   \_TZ|Thermal Zone – predefined scope: ACPI 1.0.
+   \_TZD|Thermal Zone Devices – returns a list of device names associated with a Thermal Zone.
+   \_TZM|Thermal Zone Member – returns a reference to the thermal zone of which a device is a member.
+   \_TZP|Thermal Zone Polling – returns a Thermal zone’s polling frequency.
+   \_UID|Unique ID – return a device’s unique persistent ID.
+   \_UPC|USB Port Capabilities – returns a list of USB port capabilities.
+   \_UPD|User Presence Detect – returns user detection information.
+   \_UPP|User Presence Polling – returns the recommended user presence polling interval.
+   \_VEN|Vendor-defined Data – Vendor-defined data for a GPIO or SerialBus connection, resource descriptor field
+   \_VPO|Video Post Options – returns the implemented video post options.
+   \_WAK|Wake – inform AML that the system has just awakened.
+   \_WPC|Wireless Power Calibration - returns the notifier to wireless power controller.
+   \_WPP|Wireless Power Polling - returns the recommended polling frequency
+   \_Wxx|Wake Event – method executed as a result of a wake event.
 
 
 .. _interrupt-signaled-acpi-events:
@@ -2485,10 +1410,10 @@ with a \_HID defined to be ACPI0013. The GED must also provide one \_CRS
 and \_EVT object for claiming interrupts and mapping them to ACPI
 events, as described in the following sections. The platform declare its
 support for the GED, and query whether an OS supports it, via the \_OSC
-method, see Section 6.2.11.2
+method, see :numref:`platform-wide-ospm-capabilities`.
 
 
-.. _crs-object-for-interrupt-signaled-events: 
+.. _crs-object-for-interrupt-signaled-events:
 
 \_CRS Object for Interrupt-signaled Events
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

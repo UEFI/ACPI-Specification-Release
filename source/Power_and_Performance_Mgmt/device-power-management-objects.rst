@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _device-power-management-objects:
 
 Device Power Management Objects
@@ -53,8 +55,9 @@ system sleeping state:
 
 .. list-table:: Device Power Management Child Objects
    :name: device-power-management-child-objects
-   :widths: auto
-			
+   :class: longtable
+   :widths: 15 85
+
    - 
       - **Object**
       - **Description**
@@ -280,6 +283,7 @@ require a \_PS0, \_PS1, \_PS2, or \_PS3 control method.
 
 .. list-table:: PSC Device State Codes
    :name: psc-device-state-codes
+   :widths: 15 15
 
    *
      - 0
@@ -308,14 +312,14 @@ referenced by the \_PRE object are all ON.
 
 **Arguments:**
 
-  Arg1 - An Integer indicating whether Enumeration power has been turned ON or will be turned OFF.
+Arg1 - An Integer indicating whether Enumeration power has been turned ON or will be turned OFF:
 
-    0 - OFF
-    1 - ON
+  * 0 - OFF
+  * 1 - ON
 
 **Return Value:**
 
-  None
+None
 
 
 .. _pr0-power-resources-for-d0:
@@ -323,9 +327,8 @@ referenced by the \_PRE object are all ON.
 \_PR0 (Power Resources for D0)
 ################################
 
-This object evaluates to a list of power resources that are dependent on
-this device. For OSPM to put the device in the D0 device state, the
-following must occur:
+This object evaluates to a list of power resources upon which this device is dependent when it is operating in the D0 state. 
+For OSPM to put the device into the D0 device state, the following must occur in this order:
 
    #. All Power Resources referenced by elements 1 through N must be in the ON state.
    #. All Power Resources no longer referenced by any device in the system must be in the OFF state.
@@ -373,10 +376,8 @@ the device from the D0 state into the D1 state, the following must
 occur, in order:
 
    #. If present, the \_PS1 control method is executed to set the device into the D1 device state.
-   #. All Power Resources referenced by elements 1 through N must be in the
-      ON state.
-   #. All Power Resources no longer referenced by any device in the system
-      must be in the OFF state.
+   #. All Power Resources referenced by elements 1 through N must be in the ON state.
+   #. All Power Resources no longer referenced by any device in the system must be in the OFF state.
 
 **Arguments:**
 
@@ -530,19 +531,19 @@ enabled by the driver. See :ref:`interrupt-based-wake-events`.
 .. code-block::
 
    Package {
-      EventInfo                                  // Integer or Package
-      DeepestSleepState                          // Integer
-      PowerResource [0]                          // Reference
+      EventInfo                      // Integer or Package
+      DeepestSleepState              // Integer
+      PowerResource [0]              // Reference
       . . .
-      PowerResource [n]                          // Reference
+      PowerResource [n]              // Reference
    }
 
 If *EventInfo* is a **Package**, it contains event block device information as
 described below::
 
    Package {
-      DeviceName                                  // Reference
-      Index                                       // Integer
+      DeviceName                      // Reference
+      Index                           // Integer
    }
 
 *EventInfo* may be either an **Integer** or a **Package**, depending on the event
@@ -883,7 +884,7 @@ This object evaluates to an integer that conveys to OSPM the shallowest
 D-state supported by this device in the S4 system sleeping state. \_S4D
 must return the same integer each time it is evaluated. This value
 overrides an S-state to D-state mapping OSPM may ascertain from the
-device's power resource declarations. See Table 7-3 for valid return values.
+device's power resource declarations. See :numref:`s4-action-result-table` for valid return values.
 
 **Arguments:**
 

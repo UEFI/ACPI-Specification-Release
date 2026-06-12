@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _device-insertion-removal-and-status-objects:
 
 Device Insertion, Removal, and Status Objects
@@ -22,27 +24,13 @@ the operating system. OSPM then shuts down the device, closes open
 files, unloads the driver, and sends a command to the hardware to eject
 the device.
 
-#. If the device is physically inserted while the system is in
-   the working state (in other words, hot insertion), the hardware
-   generates a general-purpose event.
+#. If the device is physically inserted while the system is in the working state (in other words, hot insertion), the hardware generates a general-purpose event.
 
-#. The control method servicing the event uses the Notify(device,0)
-   command to inform OSPM of the bus that the new device is on or the
-   device object for the new device. If the Notify command points to the
-   device object for the new device, the control method must have
-   changed the device's status returned by \_STA to indicate that the
-   device is now present. The performance of this process can be
-   optimized by having the object of the Notify as close as possible, in
-   the namespace hierarchy, to where the new device resides. The Notify command can also be used from the _WAK control method (for more information about _WAK, see Section 7.4.5 "\_WAK (System Wake)") to indicate device changes that may have occurred while the system was sleeping. For more information about the Notify command, see Section 5.6.3 "Device Object Notification."
-   
-   .. TODO: fix links in paragraph above. 
+#. The control method servicing the event uses the Notify(device,0) command to inform OSPM of the bus that the new device is on or the device object for the new device. If the Notify command points to the device object for the new device, the control method must have changed the device's status returned by \_STA to indicate that the device is now present. The performance of this process can be optimized by having the object of the Notify as close as possible, in the namespace hierarchy, to where the new device resides. The Notify command can also be used from the _WAK control method (see :numref:`wak-system-wake`) to indicate device changes that may have occurred while the system was sleeping. For more information about the Notify command, see :numref:`device-object-notifications`.
 
-#. OSPM uses the identification and configuration objects to identify,
-   configure, and load a device driver for the new device and any
-   devices found below the device in the hierarchy.
+#. OSPM uses the identification and configuration objects to identify, configure, and load a device driver for the new device and any devices found below the device in the hierarchy.
 
-#. If the device has a \_LCK control method, OSPM may later run this
-   control method to lock the device.
+#. If the device has a \_LCK control method, OSPM may later run this control method to lock the device.
 
 The new device referred to in step 2 need not be a single device, but
 could be a whole tree of devices. For example, it could point to the
@@ -110,7 +98,8 @@ which bus the device was removed from.
 The device insertion and removal objects are listed in the table below.
 
 .. list-table:: **Device Insertion, Removal, and Status Objects**
-   :widths: 10 90
+   :name: device-insertion-removal-and-status-objects-table
+   :widths: 15 85
 
    * - **Object**
      - **Description**
@@ -205,8 +194,6 @@ devices.
 
 .. NOTE:: An ACPI 1.0 OS evaluates the \_EJD methods only once during the table load process. This greatly restricts a table designer's freedom to describe dynamic dependencies such as those created in scenarios with multiple docking stations. This restriction is illustrated in the example below; the \_EJD information supplied via and ACPI 1.0-compatible namespace omits the IDE2 device from DOCK2's list of  ejection dependencies. Starting in ACPI 2.0, OSPM is presented with a more in-depth view of the ejection dependencies in a system by use of  the \_EDL methods.
 
-.. TODO: does the Example below need a link?
-
 **Example**
 
 An example use of \_EJD and \_EDL is as follows:
@@ -214,37 +201,37 @@ An example use of \_EJD and \_EDL is as follows:
 .. Code-block::
 
    Scope(\_SB.PCI0) {
-      Device(DOCK1) {                                 // Pass through dock - DOCK1
+      Device(DOCK1) {             // Pass through dock - DOCK1
          Name(_ADR, ...)
          Method(_EJ0, 0) {...}
          Method(_DCK, 1) {...}
          Name(_BDN, ...)
          Method(_STA, 0) {0xF}
-         Name(_EDL, Package( ) {                      // DOCK1 has two dependent devices - IDE2 and CB2
+         Name(_EDL, Package( ) {  // DOCK1 has two dependent devices - IDE2 and CB2
          \\_SB.PCI0.IDE2,
          \\_SB.PCI0.CB2})
       }
-      Device(DOCK2) {                                 // Pass through dock - DOCK2
+      Device(DOCK2) {             // Pass through dock - DOCK2
          Name(_ADR, ...)
          Method(_EJ0, 0) {...}
          Method(_DCK, 1) {...}
          Name(_BDN, ...)
          Method(_STA, 0) {0x0}
-         Name(_EDL, Package( ) {                      // DOCK2 has one dependent device - IDE2
+         Name(_EDL, Package( ) {  // DOCK2 has one dependent device - IDE2
          \\_SB.PCI0.IDE2})
       }
-      Device(IDE1) {                                  // IDE Drive1 not dependent on the dock
+      Device(IDE1) {              // IDE Drive1 not dependent on the dock
          Name(_ADR, ...)
       }
-      Device(IDE2) {                                  // IDE Drive2
-         Name(_ADR, ...)
-         Name(_EJD,"\\_SB.PCI0.DOCK1")                // Dependent on DOCK1
-      }
-      Device(CB2) {                                   // CardBus Controller
+      Device(IDE2) {              // IDE Drive2
          Name(_ADR, ...)
          Name(_EJD,"\\_SB.PCI0.DOCK1")                // Dependent on DOCK1
       }
-   }                                                  // end \\_SB.PCIO
+      Device(CB2) {               // CardBus Controller
+         Name(_ADR, ...)
+         Name(_EJD,"\\_SB.PCI0.DOCK1")                // Dependent on DOCK1
+      }
+   }                              // end \\_SB.PCIO
 
 
 .. _ejx-eject:
@@ -372,9 +359,7 @@ If OSPM is unable to identify the originating notification value, OSPM
 invokes \_OST with a value that contains all bits set (ones) for this
 parameter.
 
-Arg1 – Status Code: DWordConst. OSPM indicates a notification value specific status. See Table 6-207, Table 6-208, and Table 6-210 for status code descriptions.
-
-.. note: add links above. 
+Arg1 – Status Code: DWordConst. OSPM indicates a notification value specific status. See :numref:`general-processing-status-codes`, :numref:`operating-system-shutdown-processing`, and :numref:`insertion-processing` for status code descriptions.
 
 Arg2 - A buffer containing detailed OSPM-specific information about the
 status indication. This argument may be null.
@@ -440,11 +425,9 @@ status indication. This argument may be null.
 Processing Sequence for Graceful Shutdown Request:
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
-Following receipt of the Graceful Shutdown Request (see :ref:`system-bus-notification-values`,
-value 0x81) the OS will be responsible for responding with one of the
-following status codes:
-
-.. TODO: link in above paragraph not working
+Following receipt of the Graceful Shutdown Request 
+(see :numref:`system-bus-notification-values`, value 0x81), 
+the OS will be responsible for responding with one of the following status codes:
 
 -  0x80 (OS Shutdown Request denied) - This value will be sent if the OS
    is not capable of performing a graceful shutdown.
@@ -512,7 +495,8 @@ The figure below provides and example event flow of device ejection on a
 platform employing the \_OST object.
 
 .. figure:: Device_Configuration-7.png
-   :name: device-ejection-flow-example-using-_ost
+   :scale: 50 %
+   :name: device-ejection-flow-example-using-ost
 
    **Device Ejection Flow Example Using \_OST**
 
@@ -527,60 +511,60 @@ platform employing the \_OST object.
    Scope(\_SB.PCI4) {
       OperationRegion(LED1, SystemIO, 0x10C0, 0x20)
       Field(LED1, AnyAcc, NoLock, Preserve)
-      {                                                  // LED controls
-         S0LE, 1,                                        // Slot 0 Ejection Progress LED
-         S0LF, 1,                                        // Slot 0 Ejection Failure LED
-         S1LE, 1,                                        // Slot 1 Ejection Progress LED
-         S1LF, 1,                                        // Slot 1 Ejection Failure LED
-         S2LE, 1,                                        // Slot 2 Ejection Progress LED
-         S2LF, 1,                                        // Slot 2 Ejection Failure LED
-         S3LE, 1,                                        // Slot 3 Ejection Progress LED
-         S3LF, 1                                         // Slot 3 Ejection Failure LED
+      {                              // LED controls
+         S0LE, 1,                    // Slot 0 Ejection Progress LED
+         S0LF, 1,                    // Slot 0 Ejection Failure LED
+         S1LE, 1,                    // Slot 1 Ejection Progress LED
+         S1LF, 1,                    // Slot 1 Ejection Failure LED
+         S2LE, 1,                    // Slot 2 Ejection Progress LED
+         S2LF, 1,                    // Slot 2 Ejection Failure LED
+         S3LE, 1,                    // Slot 3 Ejection Progress LED
+         S3LF, 1                     // Slot 3 Ejection Failure LED
       }
       Device(SLT3) { // hot plug device
          Name(_ADR, 0x000C0003)
          Method(_OST, 3, Serialized) { // OS calls \_OST with notify code 3 or 0x103
-                                                         // and status codes 0x80-0x83
-                                                         // to indicate a hot remove request failure.
-                                                         // to indicate a hot remove request failure.
-                                                         // Status code 0x84 indicates an ejection
-                                                         // request pending.
-            If(LEqual(Arg0,Ones)) // Unspecified event
+                                       // and status codes 0x80-0x83
+                                       // to indicate a hot remove request failure.
+                                       // to indicate a hot remove request failure.
+                                       // Status code 0x84 indicates an ejection
+                                       // request pending.
+            If(LEqual(Arg0,Ones))      // Unspecified event
             {
-                                                         // Perform generic event processing here
+                                       // Perform generic event processing here
             }
-            Switch(And(Arg0,0xFF)) // Mask to retain low byte
+            Switch(And(Arg0,0xFF))     // Mask to retain low byte
             {
-               Case(0x03) // Ejection request
+               Case(0x03)              // Ejection request
                {
                   Switch(Arg1)
                   {
                      Case(Package(){0x80, 0x81, 0x82, 0x83})
-                     {                                   // Ejection Failure for some reason
-                        Store(Zero, ^^S3LE)              // Turn off Ejection Progress LED
-                        Store(One, ^^S3LF)               // Turn on Ejection Failure LED
+                     {                 // Ejection Failure for some reason
+                        Store(Zero, ^^S3LE)    // Turn off Ejection Progress LED
+                        Store(One, ^^S3LF)     // Turn on Ejection Failure LED
                      }
-                     Case(0x84)                          // Eject request pending
+                     Case(0x84)        // Eject request pending
                      {
-                        Store(One, ^^S3LE)               // Turn on Ejection Request LED
-                        Store(Zero, ^^S3LF)              // Turn off Ejection Failure LED
+                        Store(One, ^^S3LE)     // Turn on Ejection Request LED
+                        Store(Zero, ^^S3LF)    // Turn off Ejection Failure LED
                      }
                   }
                }
             }
-         }                                               // end \_OST
-         Method(_EJ0, 1) // Successful ejection sequence
+         }                             // end \_OST
+         Method(_EJ0, 1)               // Successful ejection sequence
          {
-            Store(Zero, ^^S3LE) // Turn off Ejection Progress LED
+            Store(Zero, ^^S3LE)        // Turn off Ejection Progress LED
          }
-      }                                                  // end SLT3
-   }                                                     // end scope \\_SB.PCI4
+      }                                // end SLT3
+   }                                   // end scope \\_SB.PCI4
    Scope (\_GPE)
    {
       Method(_E13)
       {
-         Store(One, \\_SB.PCI4.S3LE)                     // Turn on ejection request LED
-         Notify(\_SB.PCI4.SLT3, 3)                       // Ejection request driven from GPE13
+         Store(One, \\_SB.PCI4.S3LE)   // Turn on ejection request LED
+         Notify(\_SB.PCI4.SLT3, 3)     // Ejection request driven from GPE13
       }
    }
 
@@ -640,10 +624,10 @@ This method is reevaluated after a device-check notification.
 .. NOTE:: Operating Systems implementing ACPI 1.0 interpret the presence of this object to mean that the device is removable.
 
 
-.. _device-configuration-status:
+.. _sta-device-status:
 
-\_STA (Status)
-###############
+\_STA (Device Status)
+#######################
 
 This object returns the current status of a device, which can be one of
 the following: enabled, disabled, or removed.
@@ -666,14 +650,14 @@ declared available by a \_REG method.
 
 **Return Value:**
 
-   An **Integer** containing a device status bitmap::
+   An **Integer** containing a device status bitmap:
 
-      Bit [0] - Set if the device is present.
-      Bit [1] - Set if the device is enabled and decoding its resources.
-      Bit [2] - Set if the device should be shown in the UI.
-      Bit [3] - Set if the device is functioning properly (cleared if device failed its diagnostics).
-      Bit [4] - Set if the battery is present.
-      Bits [31:5] - Reserved (must be cleared).
+     - Bit [0] - Set if the device is present.
+     - Bit [1] - Set if the device is enabled and decoding its resources.
+     - Bit [2] - Set if the device should be shown in the UI.
+     - Bit [3] - Set if the device is functioning properly (cleared if device failed its diagnostics).
+     - Bit [4] - Set if the battery is present.
+     - Bits [31:5] - Reserved (must be cleared).
 
 **Return Value Information**
 

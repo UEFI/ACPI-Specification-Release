@@ -41,3 +41,4 @@ APEI consists of four separate tables:
    firmware-first-error-handling
    error-serialization
    error-injection
+   ghes-assist-error-reporting

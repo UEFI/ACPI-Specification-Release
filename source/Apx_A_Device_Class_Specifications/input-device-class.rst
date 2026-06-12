@@ -1,7 +1,11 @@
+.. sectnum:: 
+   :prefix: A-
+   :start: 7
+   
 .. _input-device-class:
 
 Input Device Class
--------------------
+-----------------------
 
 The requirements expressed in this section apply to standard types of
 input devices such as keyboards, keypads, mice, pointing devices,
@@ -9,12 +13,16 @@ joysticks, game pads, to devices that combine these kinds of input
 functionality (composite devices, and so on), and to new types of input
 devices such as virtual reality devices, simulation devices, and so on.
 
+.. _input-device-power-state-definitions:
+
 Input Device Power State Definitions
 #####################################
 
+**Table A-14: Input Device Power State Definitions**
+
 .. list-table:: 
-   :widths: auto
-   
+   :widths: 15 15 70
+
    *
      - **State**
      - **Status**
@@ -36,12 +44,16 @@ Input Device Power State Definitions
      - Required
      - Input device is off and not running. In general, the device is not delivering any functionality to the user except wake functionality if applicable. Device context and state information is lost.
 
+.. _input-device-power-management-policy:
+
 Input Device Power Management Policy
 #####################################
 
+**Table A-15: Input Device Power Management Policy**
+
 .. list-table::
-   :widths: auto
-   
+   :widths: 15 15 70
+
    *
      - **Present State**
      - **Next State**
@@ -107,5 +119,3 @@ Input Device Minimum Power Capabilities
 
 An input device conforming to this specification must support the D0 and
 D3 states. Support for the D1 state is optional.
-
-.. <end of file>

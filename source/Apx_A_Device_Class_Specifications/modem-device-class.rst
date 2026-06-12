@@ -1,7 +1,11 @@
+.. sectnum:: 
+   :prefix: A-
+   :start: 8
+   
 .. _modem-device-class:
 
 Modem Device Class
--------------------
+------------------------
 
 -  The requirements expressed in this section apply to modems and
    similar devices, such as USB controlled ISDN Terminal Adapters
@@ -89,12 +93,16 @@ A modem embedded in the motherboard is powered by controls on the
 motherboard. It should be power-managed by using control methods exposed
 via ACPI system firmware tables.
 
+.. _modem-device-power-state-definitions:
+
 Modem Device Power State Definitions
 #######################################
 
+**Table A-16: Modem Device Power State Definitions**
+
 .. list-table::
-   :widths: auto
-   
+   :widths: 15 15 70
+
    *
      - **State**
      - **Status**
@@ -116,12 +124,15 @@ Modem Device Power State Definitions
      - Required
      - Phone interface is not powered by host (on hook)  Speaker is off  Controller context may be lost  5 seconds maximum restore time
 
+.. _modem-device-power-management-policy:
 
 Modem Device Power Management Policy
 ######################################
 
+**Table A-17: Modem Device Power Management Policy**
+
 .. list-table:: 
-   :widths: auto
+   :widths: 15 15 70
 
    *
      - **Present State**
@@ -168,6 +179,3 @@ Modem Device Minimum Power Capabilities
 
 A modem or similar device conforming to this specification must support
 the D0 and D3 states. Support of the D2 state is optional.
-
-
-.. <end of file>

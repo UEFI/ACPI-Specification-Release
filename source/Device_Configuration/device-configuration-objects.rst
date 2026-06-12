@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _device-configuration-objects:
 
 Device Configuration Objects
@@ -40,6 +42,7 @@ The device configuration objects are listed in the table below.
 
 .. list-table:: **Device Configuration Objects**
    :name: device-configuration-objects-table
+   :class: longtable
    :widths: 15 85
 
    *
@@ -363,8 +366,6 @@ permitted.
 should not expect it to be evaluated every time (in case it is
 implemented as a method).
 
-.. TODO: Is an Examples link needed here that is not an underline link?
-
 **Examples:**
 
 .. NOTE:: The UUID used in the following examples is assumed to define the data
@@ -657,7 +658,7 @@ encountered.
 
 .. list-table:: **HPP Package Contents**
    :name: hpp-package-contents
-   :widths: 20 20 60
+   :widths: auto
 
    * - **Field**
      - **Object Type**
@@ -681,95 +682,95 @@ encountered.
 
     Scope(\_SB) {
         Device(PCI0) { // Root PCI Bus
-            Name(_HID, EISAID("PNP0A03")) // \_HID for root device
-            Method (_CRS,0){ // Need current resources for root dev
-                                            // Return current resources for root bridge 0
+            Name(_HID, EISAID("PNP0A03"))   // \_HID for root device
+            Method (_CRS,0){           // Need current resources for root dev
+                                       // Return current resources for root bridge 0
             }
-            Name(_PRT, Package(){ // Need PCI IRQ routing for PCI bridge
-                                            // Package with PCI IRQ routing table information
+            Name(_PRT, Package(){      // Need PCI IRQ routing for PCI bridge
+                                       // Package with PCI IRQ routing table information
             })
             Device (P2P1) { // First PCI-to-PCI bridge (No Hot Plug slots)
-                Name(_ADR,0x000C0000)       // Device#Ch, Func#0 on bus PCI0
-                Name(_PRT, Package(){       // Need PCI IRQ routing for PCI bridge
-                                            // Package with PCI IRQ routing table information
+                Name(_ADR,0x000C0000)  // Device#Ch, Func#0 on bus PCI0
+                Name(_PRT, Package(){  // Need PCI IRQ routing for PCI bridge
+                                       // Package with PCI IRQ routing table information
             })
-        }                                   // end P2P1
+        }                              // end P2P1
             Device (P2P2) { 
-                                            // Second PCI-to-PCI bridge (Bus contains Hot plug slots)
-                Name(_ADR,0x000E0000)       // Device#Eh, Func#0 on bus PCI0
-                Name(_PRT, Package(){       // Need PCI IRQ routing for PCI bridge
-                                            // Package with PCI IRQ routing table information
+                                       // Second PCI-to-PCI bridge (Bus contains Hot plug slots)
+                Name(_ADR,0x000E0000)  // Device#Eh, Func#0 on bus PCI0
+                Name(_PRT, Package(){  // Need PCI IRQ routing for PCI bridge
+                                       // Package with PCI IRQ routing table information
                 })
                 Name(_HPP, Package(){0x08,0x40, 0x01, 0x00})
                 // Device definitions for Slot 1- HOT PLUG SLOT
-                Device (S1F0) {             // Slot 1, Func#0 on bus P2P2
+                Device (S1F0) {        // Slot 1, Func#0 on bus P2P2
                     Name(_ADR,0x00020000)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S1F1) {             // Slot 1, Func#1 on bus P2P2
+                Device (S1F1) {        // Slot 1, Func#1 on bus P2P2
                     Name(_ADR,0x00020001)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S1F2) {             // Slot 1, Func#2 on bus P2P2
+                Device (S1F2) {        // Slot 1, Func#2 on bus P2P2
                     Name(_ADR,0x000200 02)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S1F3) {             // Slot 1, Func#3 on bus P2P2
+                Device (S1F3) {        // Slot 1, Func#3 on bus P2P2
                     Name(_ADR,0x00020003)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S1F4) {             // Slot 1, Func#4 on bus P2P2
+                Device (S1F4) {        // Slot 1, Func#4 on bus P2P2
                     Name(_ADR,0x00020004)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S1F5) {             // Slot 1, Func#5 on bus P2P2
+                Device (S1F5) {        // Slot 1, Func#5 on bus P2P2
                     Name(_ADR,0x00020005)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S1F6) {             // Slot 1, Func#6 on bus P2P2
+                Device (S1F6) {        // Slot 1, Func#6 on bus P2P2
                     Name(_ADR,0x00020006)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S1F7) {             // Slot 1, Func#7 on bus P2P2
+                Device (S1F7) {        // Slot 1, Func#7 on bus P2P2
                     Name(_ADR,0x00020007)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
                 // Device definitions for Slot 2- HOT PLUG SLOT
-                Device (S2F0) {             // Slot 2, Func#0 on bus P2P2
+                Device (S2F0) {        // Slot 2, Func#0 on bus P2P2
                     Name(_ADR,0x00030000)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S2F1) {             // Slot 2, Func#1 on bus P2P2
+                Device (S2F1) {        // Slot 2, Func#1 on bus P2P2
                     Name(_ADR,0x00030001)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S2F2) {             // Slot 2, Func#2 on bus P2P2
+                Device (S2F2) {        // Slot 2, Func#2 on bus P2P2
                     Name(_ADR,0x00030002)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S2F3) {             // Slot 2, Func#3 on bus P2P2
+                Device (S2F3) {        // Slot 2, Func#3 on bus P2P2
                     Name(_ADR,0x00030003)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S2F4) {             // Slot 2, Func#4 on bus P2P2
+                Device (S2F4) {        // Slot 2, Func#4 on bus P2P2
                     Name(_ADR,0x00030004)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S2F5) {             // Slot 2, Func#5 on bus P2P2
+                Device (S2F5) {        // Slot 2, Func#5 on bus P2P2
                     Name(_ADR,0x00030005)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S2F6) {             // Slot 2, Func#6 on bus P2P2
+                Device (S2F6) {        // Slot 2, Func#6 on bus P2P2
                     Name(_ADR,0x00030006)
-                    Method(_EJ0, 1) {       // Remove all power to device}
+                    Method(_EJ0, 1) {  // Remove all power to device}
                 }
-                Device (S2F7) {             // Slot 2, Func#7 on bus P2P2
+                Device (S2F7) {        // Slot 2, Func#7 on bus P2P2
                     Name(_ADR,0x00030007)
-                    Method(_EJ0, 1) {       // Remove all power to device}       
+                    Method(_EJ0, 1) {  // Remove all power to device}       
                 }
-            } // end P2P2
-        } // end PCI0
-    } // end Scope (\_SB)
+            }                          // end P2P2
+        }                              // end PCI0
+    }                                  // end Scope (\_SB)
 
 
 OSPM will configure a PCI device on a card hot-plugged into slot 1 or
@@ -1104,8 +1105,6 @@ same or different revision. Each PCI Express Descriptor setting record
 shall contain at least one, and may contain more than one, PCI Express
 Register Descriptors as defined in :ref:`pci-express-register-descriptor`.
 
-.. TODO: check link at end of above paragraph
-
 The Type 3 Setting Record allows a PCI Express-aware OS to configure the
 indicated registers of the PCI Express Function. A PCI Express-aware OS
 that does not support or does not have ownership of a register in this
@@ -1233,7 +1232,8 @@ the following algorithm:
 
 .. list-table:: **PCI Express Register Descriptor**
    :name: pci-express-register-descriptor
-   :widths: 15 10 75
+   :class: longtable
+   :widths: 25 10 65
 
    * - **Field**
      - **Object Type**
@@ -1291,77 +1291,77 @@ the following algorithm:
 
     Method (_HPX, 0) {
         Return (Package(2){
-            Package(6){                     // PCI Setting Record
-                0x00,                       // Type 0
-                0x01,                       // Revision 1
-                0x08,                       // CacheLineSize in DWORDS
-                0x40,                       // LatencyTimer in PCI clocks
-                0x01,                       // Enable SERR (Boolean)
-                0x00                        // Enable PERR (Boolean)
+            Package(6){        // PCI Setting Record
+                0x00,          // Type 0
+                0x01,          // Revision 1
+                0x08,          // CacheLineSize in DWORDS
+                0x40,          // LatencyTimer in PCI clocks
+                0x01,          // Enable SERR (Boolean)
+                0x00           // Enable PERR (Boolean)
             },
-            Package(5){                     // PCI-X Setting Record
-                0x01,                       // Type 1
-                0x01,                       // Revision 1
-                0x03,                       // Maximum Memory Read Byte Count
-                0x04,                       // Average Maximum Outstanding Split Transactions
-                0x07                        // Total Maximum Outstanding Split Transactions
+            Package(5){        // PCI-X Setting Record
+                0x01,          // Type 1
+                0x01,          // Revision 1
+                0x03,          // Maximum Memory Read Byte Count
+                0x04,          // Average Maximum Outstanding Split Transactions
+                0x07           // Total Maximum Outstanding Split Transactions
             }
-            Package(17){                    // PCI Express Descriptor setting Record (Type 3)
-                0x03,                       // Type 3
-                0x01,                       // Revision 1
-                0x01,                       // Number of Register Descriptors
-                0x01FF,                     // Device/Port Type - All types in PCIe 4.0
-                0x03,                       // Function Type - All but VFs
-                0x01,                       // Configuration Space Location - Capability Structure
-                0x10,                       // PCIe Capability ID - PCI Express Cap Struct
-                0x12,                       // PCIe Capability Version - Applies to rev 2 and higher
-                0x0000,                     // PCIe Vendor ID - N/A
-                0x00,                       // VSEC/DVSEC ID - N/A
-                0x00,                       // VSEC/DVSEC Rev - N/A
-                0x24,                       // Match Register Offset - Device Cap 2
-                0x00000002,                 // Match AND Mask - Check Range B
-                0x00000002                  // Match Value - CTO Range B supported?
-                0x28,                       // Write Register Offset - Device Ctrl 2
-                0xFFFFFFF0,                 // Write AND Mask - Clear CTO Range
-                0x00000006                  // Write OR Mask - Set CTO range 65 ms to 210 ms
+            Package(17){       // PCI Express Descriptor setting Record (Type 3)
+                0x03,          // Type 3
+                0x01,          // Revision 1
+                0x01,          // Number of Register Descriptors
+                0x01FF,        // Device/Port Type - All types in PCIe 4.0
+                0x03,          // Function Type - All but VFs
+                0x01,          // Configuration Space Location - Capability Structure
+                0x10,          // PCIe Capability ID - PCI Express Cap Struct
+                0x12,          // PCIe Capability Version - Applies to rev 2 and higher
+                0x0000,        // PCIe Vendor ID - N/A
+                0x00,          // VSEC/DVSEC ID - N/A
+                0x00,          // VSEC/DVSEC Rev - N/A
+                0x24,          // Match Register Offset - Device Cap 2
+                0x00000002,    // Match AND Mask - Check Range B
+                0x00000002     // Match Value - CTO Range B supported?
+                0x28,          // Write Register Offset - Device Ctrl 2
+                0xFFFFFFF0,    // Write AND Mask - Clear CTO Range
+                0x00000006     // Write OR Mask - Set CTO range 65 ms to 210 ms
             }
-            Package(17){                    // PCI Express Descriptor setting Record (Type 3)
-                0x03,                       // Type 3
-                0x01,                       // Revision 1
-                0x01,                       // Number of Register Descriptors
-                0x01FF,                     // Device/Port Type - All types in PCIe 4.0
-                0x03,                       // Function Type - All but VFs
-                0x01,                       // Configuration Space Location - Capability Structure
-                0x10,                       // PCIe Capability ID - PCI Express Cap Struct
-                0x12,                       // PCIe Capability Version - Applies to rev 2 and higher
-                0x0000,                     // PCIe Vendor ID - N/A
-                0x00,                       // VSEC/DVSEC ID - N/A
-                0x00,                       // VSEC/DVSEC Rev - N/A
-                0x24,                       // Match Register Offset - Device Cap 2
-                0x00000006,                 // Match AND Mask - Check Range B/C
-                0x00000004                  // Match Value - CTO Range B not supported but C is?
-                0x28,                       // Write Register Offset - Device Ctrl 2
-                0xFFFFFFF0,                 // Write AND Mask - Clear CTO Range
-                0x00000009                  // Write OR Mask - Set CTO range 260 to 900 ms
+            Package(17){       // PCI Express Descriptor setting Record (Type 3)
+                0x03,          // Type 3
+                0x01,          // Revision 1
+                0x01,          // Number of Register Descriptors
+                0x01FF,        // Device/Port Type - All types in PCIe 4.0
+                0x03,          // Function Type - All but VFs
+                0x01,          // Configuration Space Location - Capability Structure
+                0x10,          // PCIe Capability ID - PCI Express Cap Struct
+                0x12,          // PCIe Capability Version - Applies to rev 2 and higher
+                0x0000,        // PCIe Vendor ID - N/A
+                0x00,          // VSEC/DVSEC ID - N/A
+                0x00,          // VSEC/DVSEC Rev - N/A
+                0x24,          // Match Register Offset - Device Cap 2
+                0x00000006,    // Match AND Mask - Check Range B/C
+                0x00000004     // Match Value - CTO Range B not supported but C is?
+                0x28,          // Write Register Offset - Device Ctrl 2
+                0xFFFFFFF0,    // Write AND Mask - Clear CTO Range
+                0x00000009     // Write OR Mask - Set CTO range 260 to 900 ms
             }
-            Package(17){                    // PCI Express Descriptor setting Record (Type 3)
-                0x03,                       // Type 3
-                0x01,                       // Revision 1
-                0x01,                       // Number of Register Descriptors
-                0x01FF,                     // Device/Port Type - All types in PCIe 4.0
-                0x03,                       // Function Type - All but VFs
-                0x01,                       // Configuration Space Location - Capability Structure
-                0x10,                       // PCIe Capability ID - PCI Express Cap Struct
-                0x12,                       // PCIe Capability Version - Applies to rev 2 and higher
-                0x0000,                     // PCIe Vendor ID - N/A
-                0x00,                       // VSEC/DVSEC ID - N/A
-                0x00,                       // VSEC/DVSEC Rev - N/A
-                0x24,                       // Match Register Offset - Device Cap 2
-                0x00000016,                 // Match AND Mask - Check Range B/C and CTO Disable
-                0x00000010                  // Match Value - CTO Disable support but no range B/C?
-                0x28,                       // Write Register Offset - Device Ctrl 2
-                0xFFFFFFFF,                 // Write AND Mask - Don't mask anything
-                0x00000010                  // Write OR Mask - Set CTO Disable
+            Package(17){       // PCI Express Descriptor setting Record (Type 3)
+                0x03,          // Type 3
+                0x01,          // Revision 1
+                0x01,          // Number of Register Descriptors
+                0x01FF,        // Device/Port Type - All types in PCIe 4.0
+                0x03,          // Function Type - All but VFs
+                0x01,          // Configuration Space Location - Capability Structure
+                0x10,          // PCIe Capability ID - PCI Express Cap Struct
+                0x12,          // PCIe Capability Version - Applies to rev 2 and higher
+                0x0000,        // PCIe Vendor ID - N/A
+                0x00,          // VSEC/DVSEC ID - N/A
+                0x00,          // VSEC/DVSEC Rev - N/A
+                0x24,          // Match Register Offset - Device Cap 2
+                0x00000016,    // Match AND Mask - Check Range B/C and CTO Disable
+                0x00000010     // Match Value - CTO Disable support but no range B/C?
+                0x28,          // Write Register Offset - Device Ctrl 2
+                0xFFFFFFFF,    // Write AND Mask - Don't mask anything
+                0x00000010     // Write OR Mask - Set CTO Disable
             }
         })
     }
@@ -1376,11 +1376,9 @@ This optional object evaluates to a buffer returning data in the format
 of a series of Multiple APIC Description Table (MADT) APIC Structure
 entries. This object can appear under an I/O APIC or processor object
 definition as processors may contain Local APICs. Specific types of MADT
-entries are meaningful to (in other words, is processed by) OSPM when
-returned via the evaluation of this object as described in :ref:`interrupt-controller-structure-types`.
+entries are meaningful to (in other words, processed by) OSPM when
+returned via the evaluation of this object as described in :numref:`interrupt-controller-structure-types`.
 Other entry types returned by the evaluation of \_MAT are ignored by OSPM.
-
-.. TODO check link above
 
 When \_MAT appears under a Processor object, OSPM uses the ACPI
 processor ID in the entries returned from the object's evaluation to
@@ -1401,9 +1399,9 @@ Processor device.
 .. code-block-asl:: 
 
     Scope(\_SB) {
-        Device(PCI0) {                      // Root PCI Bus
+        Device(PCI0) {                 // Root PCI Bus
             Name(_HID, EISAID("PNP0A03"))   // Need \_HID for root device
-            Device (P64A) {                 // P64A ACPI
+            Device (P64A) {            // P64A ACPI
                 Name (_ADR,0)
                 OperationRegion (OPRM, SystemMemory,
                     Offset in system memory of Interrupt Controller Structures,
@@ -1415,11 +1413,11 @@ Processor device.
                     Return (MATD)
                 }
                 ...
-            }                               // end P64A
+            }                          // end P64A
             ...
-        }                                   // end PCI0
+        }                              // end PCI0
         ...
-    }                                       // end scope SB
+    }                                  // end scope SB
 
 
 .. _osc-operating-system-capabilities:
@@ -1644,18 +1642,19 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 OSPM evaluates \\_SB._OSC to convey platform-wide OSPM capabilities to
 the platform. Argument definitions are as follows:
 
-    **Arguments: (4)**
+**Arguments(4)**:
 
-    Arg0 - UUID **(Buffer)**: 0811B06E-4A27-44F9-8D60-3CBBC22E7B48
+  - Arg0 - UUID (Buffer): 0811B06E-4A27-44F9-8D60-3CBBC22E7B48
+  - Arg1 - Revision ID (Integer): 1
+  - Arg2 - Count of Entries in Arg3 (Integer): 2
+  - Arg3 - DWORD capabilities (Buffer): 
 
-    Arg1 - Revision ID **(Integer)**: 1
-
-    Arg2 - Count of Entries in Arg3 **(Integer)**: 2
-
-    Arg3 - DWORD capabilities **(Buffer)**: First DWORD: as described in :ref:`osc-operating-system-capabilities`, Second DWORD: see the following table. 
+      - First DWORD: as described in :numref:`osc-operating-system-capabilities`
+      - Second DWORD: see the following table. 
 
 .. list-table:: **Platform-Wide \_OSC Capabilities DWORD 2**
    :name: platform-wide-osc-capabilities-dword-2
+   :class: longtable
    :widths: 10 20 70
 
    * - **Bits**
@@ -1719,9 +1718,7 @@ the platform. Argument definitions are as follows:
      - 
      - Reserved (must be 0)
 
-.. NOTE:: \* As part of the handshake provided through _OSC, the OS will pass in flags to indicate whether it supports Platform Coordinated Low Power Idle or OS Initiated Low Power Idle or both (see "Idle State Coordination", Section 8.4.4.2), through flags 7 and 8. The platform will indicate which of the modes it supports in its response by clearing flags that are not supported. If both are supported, the default is platform coordinated and OSPM can switch the platform to OS Initiated via a processor architecture specific mechanism. By setting either flag 7 or 8 or both, the OSPM is asserting it supports any objects associated with Low Power Idle states (see LPI in Section 8.4.4.3, RDI in Section 8.5, and passive power resources in Section 7.2.5), and supports processor containers (see Section 8.4.3.1).
-
-.. TODO: need to replace section references above with internal links.
+.. NOTE:: \* As part of the handshake provided through _OSC, the OS will pass in flags to indicate whether it supports Platform Coordinated Low Power Idle or OS Initiated Low Power Idle or both (see :numref:`idle-state-coordination`), through flags 7 and 8. The platform will indicate which of the modes it supports in its response by clearing flags that are not supported. If both are supported, the default is platform coordinated and OSPM can switch the platform to OS Initiated via a processor architecture specific mechanism. By setting either flag 7 or 8 or both, the OSPM is asserting it supports any objects associated with Low Power Idle states (see :numref:`lpi-low-power-idle-states`, :numref:`rdi-package-return-values`, and :numref:`passive-power-resources`), and supports a :ref:`processor-container-device`.
 
 **Return Value Information**
 
@@ -1729,205 +1726,6 @@ Capabilities Buffer (Buffer) - The platform acknowledges the
 Capabilities Buffer by returning a buffer of DWORDs of the same length.
 Set bits indicate acknowledgment and cleared bits indicate that the
 platform does not support the capability.
-
-
-.. _deprecated-osc-implementation-example-for-pci-host-bridge-devices:
-
-{deprecated} OSC Implementation Example for PCI Host Bridge Devices
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-
-The following section is an excerpt from the PCI Firmware Specification
-Revision 3.0 and is reproduced with the permission of the PCI SIG.
-
-.. NOTE:: The PCI SIG owns the definition of \_OSC behavior and parameter bit
-   definitions for PCI devices. In the event of a discrepancy between
-   the following example and the PCI Firmware Specification, the latter
-   has precedence.
-
-The \_OSC interface defined in this section applies only to "Host
-Bridge" ACPI devices that originate PCI, PCI-X or PCI Express
-hierarchies. These ACPI devices must have a \_HID of (or \_CID
-including) either EISAID("PNP0A03") or EISAID("PNP0A08"). For a host
-bridge device that originates a PCI Express hierarchy, the \_OSC
-interface defined in this section is required. For a host bridge device
-that originates a PCI/PCI-X bus hierarchy, inclusion of an \_OSC object
-is optional.
-
--  The \_OSC interface for a PCI/PCI-X/PCI Express hierarchy is
-   identified by the following UUID: 33DB4D5B-1FF7-401C-9657-7441C03DD766
-
-A revision ID of 1 encompasses fields defined in this section of this
-revision of this specification, comprised of 3 DWORDs, including the
-first DWORD described by the generic ACPI definition of \_OSC.
-
-The first DWORD in the \_OSC Capabilities Buffer contain bits are
-generic to \_OSC and include status and error information.
-
-The second DWORD in the \_OSC capabilities buffer is the Support Field.
-Bits defined in the Support Field provide information regarding OS
-supported features. Contents in the Support Field are passed one-way;
-the OS will disregard any changes to this field when returned. See :ref:`pci-x-setting-record-content`  for
-descriptions of capabilities bits in this field passed as a parameter
-into the \_OSC control method.
-
-The third DWORD in the \_OSC Capabilities Buffer is the Control Field.
-Bits defined in the Control Field are used to submit request by the OS
-for control/handling of the associated feature, typically (but not
-excluded to) those features that utilize native interrupts or events
-handled by an OS-level driver. See :ref:`platform-wide-osc-capabilities-dword-2` for descriptions of
-capabilities bits in this field passed as a parameter into the \_OSC
-control method. If any bits in the Control Field are returned cleared
-(masked to zero) by the \_OSC control method, the respective feature is
-designated unsupported by the platform and must not be enabled by the
-OS. Some of these features may be controlled by platform firmware prior
-to OS boot or during runtime for a legacy OS, while others may be
-disabled/inoperative until native OS support is available. See the
-following table for descriptions of capabilities bits in this returned
-field.
-
-.. TODO: link in paragraph above not working
-
-If the \_OSC control method is absent from the scope of a host bridge
-device, then the OS must not enable or attempt to use any features
-defined in this section for the hierarchy originated by the host bridge.
-Doing so could contend with platform firmware operations, or produce
-undesired results. It is recommended that a machine with multiple host
-bridge devices should report the same capabilities for all host bridges,
-and also negotiate control of the features described in the Control
-Field in the same way for all host bridges.
-
-
-.. list-table:: **Interpretation of \_OSC Support Field**
-   :name: interpretation-of-osc-support-field
-   :widths: 15 85
-
-   * - **Support Field bit offset**
-     - **Interpretation**
-   * - 0
-     - Extended PCI Config operation regions supported  The OS sets this bit to 1 if it supports ASL accesses through PCI Config operation regions to extended configuration space (offsets greater than 0xFF). Otherwise, the OS sets this bit to 0.
-   * - 1
-     - Active State Power Management supported  The OS sets this bit to 1 if it natively supports configuration of Active State Power Management registers in PCI Express devices. Otherwise, the OS sets this bit to 0.
-   * - 2
-     - Clock Power Management Capability supported  The OS sets this bit to 1 if it supports the Clock Power Management Capability, and will enable this feature during a native hot plug insertion event if supported by the newly added device. Otherwise, the OS sets this bit to 0.  Note: The Clock Power Management Capability is defined in an errata to the PCI Express Base Specification, 1.0.
-   * - 3
-     - PCI Segment Groups supported  The OS sets this bit to 1 if it supports PCI Segment Groups as defined by the \_SEG object, and access to the configuration space of devices in PCI Segment Groups as described by this specification. Otherwise, the OS sets this bit to 0.
-   * - 4
-     - MSI supported  The OS sets this bit to 1 if it supports configuration of devices to generate message-signaled interrupts, either through the MSI Capability or the MSI-X Capability. Otherwise, the OS sets this bit to 0.
-   * - 5-31
-     - *Reserved*
-	 
-
-.. list-table:: **Interpretation of \_OSC Control Field, Passed in via Arg3**
-   :name: interpretation-of-osc-control-field-passed-in-via-arg3
-   :widths: 15 85
-
-   * - **Control Field bit offset**
-     - **Interpretation**
-   * - 0
-     - PCI Express Native Hot Plug control  The OS sets this bit to 1 to request control over PCI Express native hot plug. If the OS successfully receives control of this feature, it must track and update the status of hot plug slots and handle hot plug events as described in the PCI Express Base Specification.
-   * - 1
-     - SHPC Native Hot Plug control  The OS sets this bit to 1 to request control over PCI/PCI-X Standard Hot-Plug Controller (SHPC) hot plug. If the OS successfully receives control of this feature, it must track and update the status of hot plug slots and handle hot plug events as described in the SHPC Specification.
-   * - 2
-     - PCI Express Native Power Management Events control  The OS sets this bit to 1 to request control over PCI Express native power management event interrupts (PMEs). If the OS successfully receives control of this feature, it must handle power management events as described in the PCI Express Base Specification.
-   * - 3
-     - PCI Express Advanced Error Reporting (AER) control  The OS sets this bit to 1 to request control over PCI Express AER. If the OS successfully receives control of this feature, it must handle error reporting through the AER Capability as described in the PCI Express Base Specification.
-   * - 4
-     - PCI Express Capability Structure control  The OS sets this bit to 1 to request control over the PCI Express Capability Structures (standard and extended) defined in the PCI Express Base Specification version 1.1. These capability structures are the PCI Express Capability, the virtual channel extended capability, the power budgeting extended capability, the advanced error reporting extended capability, and the serial number extended capability. If the OS successfully receives control of this feature, it is responsible for configuring the registers in all PCI Express Capabilities in a manner that complies with the PCI Express Base Specification. Additionally, the OS is responsible for saving and restoring all PCI Express Capability register settings across power transitions when register context may have been lost.
-   * - 5-31
-     - *Reserved*
-
-
-.. list-table:: **Interpretation of \_OSC Control Field, Returned Value**
-   :name: interpretation-of-osc-control-field-returned-value
-   :widths: 15 85
-
-   * - **Control Field bit offset**
-     - **Interpretation**
-   * - 0
-     - PCI Express Native Hot Plug control  The firmware sets this bit to 1 to grant control over PCI Express native hot plug interrupts. If firmware allows the OS control of this feature, then in the context of the \_OSC method it must ensure that all hot plug events are routed to device interrupts as described in the PCI Express Base Specification. Additionally, after control is transferred to the OS, firmware must not update the state of hot plug slots, including the state of the indicators and power controller. If control of this feature was requested and denied or was not requested, firmware returns this bit set to 0.
-   * - 1
-     - SHPC Native Hot Plug control  The firmware sets this bit to 1 to grant control over control over PCI/PCI-X Standard Hot-Plug Controller (SHPC)hot plug. If firmware allows the OS control of this feature, then in the context of the \_OSC method it must ensure that all hot plug events are routed to device interrupts as described in the SHPC Specification. Additionally, after control is transferred to the OS, firmware must not update the state of hot plug slots, including the state of the indicators and power controller. If control of this feature was requested and denied or was not requested, firmware returns this bit set to 0.
-   * - 2
-     - PCI Express Native Power Management Events control  The firmware sets this bit to 1 to grant control over control over PCI Express native power management event interrupts (PMEs). If firmware allows the OS control of this feature, then in the context of the \_OSC method it must ensure that all PMEs are routed to root port interrupts as described in the PCI Express Base Specification. Additionally, after control is transferred to the OS, firmware must not update the PME Status field in the Root Status register or the PME Interrupt Enable field in the Root Control register. If control of this feature was requested and denied or was not requested, firmware returns this bit set to 0.
-   * - 3
-     - PCI Express Advanced Error Reporting control  The firmware sets this bit to 1 to grant control over PCI Express Advanced Error Reporting. If firmware allows the OS control of this feature, then in the context of the \_OSC method it must ensure that error messages are routed to device interrupts as described in the PCI Express Base Specification. Additionally, after control is transferred to the OS, firmware must not modify the Advanced Error Reporting Capability. If control of this feature was requested and denied or was not requested, firmware returns this bit set to 0.
-   * - 4
-     - PCI Express Capability Structure control  The firmware sets this bit to 1 to grant control over the PCI Express Capability. If the firmware does not grant control of this feature, firmware must handle configuration of the PCI Express Capability Structure.  If firmware grants the OS control of this feature, any firmware configuration of the PCI Express Capability may be overwritten by an OS configuration, depending on OS policy.
-   * - 5-31
-     - *Reserved*
-
-
-.. _deprecated-asl-example:
-
-{deprecated} ASL Example
-#########################
-
-A sample \_OSC implementation for a mobile system incorporating a PCI
-Express hierarchy is shown below::
-
-    Device(PCI0) // Root PCI bus
-    {
-        Name(_HID,EISAID("PNP0A08"))            // PCI Express Root Bridge
-        Name(_CID,EISAID("PNP0A03"))            // Compatible PCI Root Bridge
-        Name(SUPP,0)                            // PCI \_OSC Support Field value
-        Name(CTRL,0)                            // PCI \_OSC Control Field value
-        Method(_OSC,4)
-        {                                       // Check for proper UUID
-            If(LEqual(Arg0,ToUUID("33DB4D5B-1FF7-401C-9657-7441C03DD766")))
-            {
-                                        // Create DWord-adressable fields from the Capabilities Buffer
-                CreateDWordField(Arg3,0,CDW1)
-                CreateDWordField(Arg3,4,CDW2)
-                CreateDWordField(Arg3,8,CDW3)
-                                                // Save Capabilities DWord2 & 3
-                Store(CDW2,SUPP)
-                Store(CDW3,CTRL)
-                // Only allow native hot plug control if OS supports:
-                // \* ASPM
-                // \* Clock PM
-                // \* MSI/MSI-X
-                If(LNotEqual(And(SUPP, 0x16), 0x16))
-                {
-                    And(CTRL,0x1E,CTRL)         // Mask bit 0 (and undefined bits)
-                }
-                // Always allow native PME, AER (no dependencies)
-                // Never allow SHPC (no SHPC controller in this system)
-                And(CTRL,0x1D,CTRL)
-                If(LNot(And(CDW1,1)))           // Query flag clear?
-                {                               // Disable GPEs for features granted native control.
-                    If(And(CTRL,0x01))          // Hot plug control granted?
-                    {
-                        Store(0,HPCE)           // clear the hot plug SCI enable bit
-                        Store(1,HPCS)           // clear the hot plug SCI status bit
-                    }
-                    If(And(CTRL,0x04))          // PME control granted?
-                    {
-                        Store(0,PMCE)           // clear the PME SCI enable bit
-                        Store(1,PMCS)           // clear the PME SCI status bit
-                    }
-                    If(And(CTRL,0x10))          // OS restoring PCIe cap structure?
-                    {                           // Set status to not restore PCIe cap structure
-                                                // upon resume from S3
-                        Store(1,S3CR)
-                    }
-                }
-                If(LNotEqual(Arg1,One))
-                {                               // Unknown revision
-                    Or(CDW1,0x08,CDW1)
-                }
-                If(LNotEqual(CDW3,CTRL))
-                {                               // Capabilities bits were masked
-                    Or(CDW1,0x10,CDW1)
-                }
-                                                // Update DWORD3 in the buffer
-                Store(CTRL,CDW3)
-                Return(Arg3)
-            } Else {
-                Or(CDW1,4,CDW1)                 // Unrecognized UUID
-                Return(Arg3)
-            }
-        }                                       // End \_OSC
-    } // End PCI0
 
 
 .. _prs-possible-resource-settings: 
@@ -1945,9 +1743,7 @@ reference any operation regions that have not been declared available by
 a \_REG method.
 
 The format of the data in a \_PRS object follows the same format as the
-\_CRS object (for more information, see the \_CRS object definition.
-
-.. TODO: add link to CRS object above.
+\_CRS object (for more information, see :numref:`crs-current-resource-settings`).
 
 If the device is disabled when \_PRS is called, it must remain disabled.
 
@@ -2081,8 +1877,8 @@ Notice that the interrupts on the two PCI slots are wired differently
         }
         Device(PCI0){
             ...
-            Name(_PRT, Package{                         // A fully qualified pathname can be used,
-                                                        // or a simple name segment utilizing the search rules.
+            Name(_PRT, Package{ // A fully qualified pathname can be used, or a
+                                // osimple name segment utilizing the search rules.
                 Package{0x0004FFFF, 0, \\_SB_.LNKA, 0}, // Slot 1, INTA
                 Package{0x0004FFFF, 1, \\_SB_.LNKB, 0}, // Slot 1, INTB
                 Package{0x0004FFFF, 2, \\_SB_.LNKC, 0}, // Slot 1, INTC
@@ -2131,9 +1927,7 @@ If the Local APIC ID / Local SAPIC ID / Local x2APIC ID or the GICC ACPI
 Processor UID of a dynamically added processor is not present in the
 System Resource Affinity Table (SRAT), a \_PXM object must exist for the
 processor's device or one of its ancestors in the ACPI Namespace. See
-the System Resource Affinity Table (SRAT) for more information.
-
-.. TODO: add SRAT link above
+:numref:`system-resource-affinity-table-srat` for more information.
 
 **Arguments:**
 
@@ -2193,6 +1987,7 @@ contains these relative distances::
 
 
 .. figure:: Device_Configuration-6.png
+   :scale: 20 %
    :name: system-locality-information-table
 
    **System Locality information Table**
@@ -2457,45 +2252,46 @@ hardware cache coherent.
 .. _cca-example-asl:
 
 \_CCA Example ASL:
-############################
+$$$$$$$$$$$$$$$$$$$$$
+
 .. Code-block::
     
     Scope (\_SB) {
         ...
         Device (XHCI) {
             ...
-            Name (_CCA, ZERO)                       // Cache-incoherent bus-master, child of \\_SB
+            Name (_CCA, ZERO)     // Cache-incoherent bus-master, child of \\_SB
             ...
         }
         ...
-        Device (PCI0) {                             // Root PCI Bus
+        Device (PCI0) {           // Root PCI Bus
             ...
-            Name (_CCA, ONE)                        // Cache-coherent bus-master, child of \\_SB
+            Name (_CCA, ONE)      // Cache-coherent bus-master, child of \\_SB
             ...
             Device (PRT0) {
-                ...                                 // Bus-master-capable, not a child of \\_SB
-                ...                                 // Will inherit coherency from PCI0, no \_CCA required
+                ...               // Bus-master-capable, not a child of \\_SB
+                ...               // Will inherit coherency from PCI0, no \_CCA required
                 Device (NIC0) {
-                    ...                             // Bus-master-capable, not a child of \\_SB
-                    ...                             // Will inherit coherency from PRT0, no \_CCA required
+                    ...           // Bus-master-capable, not a child of \\_SB
+                    ...           // Will inherit coherency from PRT0, no \_CCA required
                 }
             }
         }
         ...
         Device (SDHC) {
             ...
-            Name (_CCA, ONE)                        // Cache-coherent bus-master-capable, child of \\_SB
+            Name (_CCA, ONE)      // Cache-coherent bus-master-capable, child of \\_SB
             ...
         }
         ...
         Device (GPIO) {
-            ...                                     // Not bus-master-capable
-            ...                                     // \_CCA not valid
+            ...                   // Not bus-master-capable
+            ...                   // \_CCA not valid
         }
         ...
         Device (DMAC) {
-            ...                                     // DMA controller; \_CCA must be specified
-            Name (_CCA, ONE)                        // Cache coherent bus-master, child of \\_SB
+            ...                   // DMA controller; \_CCA must be specified
+            Name (_CCA, ONE)      // Cache coherent bus-master, child of \\_SB
             ...
         }
         ...
@@ -2503,11 +2299,11 @@ hardware cache coherent.
             ...
             Name (_CRS, ResourceTemplate()
                 {
-                    FixedDMA(...)                   // Sharing the DMA, thus inherits coherency from it
+                    FixedDMA(...) // Sharing the DMA, thus inherits coherency from it
                     ...
                     ...
                 })
-            ...                                     // \_CCA not valid
+            ...                   // \_CCA not valid
           }       
         }
 
@@ -2553,4 +2349,3 @@ HMAT.
             Return (HMAD)
         }
     }                         // end of \\_SB scope
-

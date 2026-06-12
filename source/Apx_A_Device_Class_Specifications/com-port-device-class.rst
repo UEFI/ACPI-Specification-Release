@@ -1,7 +1,11 @@
+.. sectnum:: 
+   :prefix: A-
+   :start: 5
+
 .. _com-port-device-class:
 
 COM Port Device Class
-----------------------
+--------------------------
 
 The requirements expressed in this section apply to Universal
 Asynchronous Receiver/Transmitters (UARTs) such as the common NS16550
@@ -20,8 +24,10 @@ requirement, and therefore cannot be compliant with this specification.
 COM Port Power State Definitions
 #################################
 
+**Table A-5: COM Port Device Power State Definitions**
+
 .. list-table::
-   :widths: auto
+   :widths: 10 15 75
 
    *
      - **State**
@@ -50,8 +56,10 @@ COM Port Power State Definitions
 COM Power Power Management Policy
 ###################################
 
+**Table A-6: COM Port Device Power Management Policy**
+
 .. list-table:: 
-   :widths: auto
+   :widths: 10 10 80
    
    *
      - **Present State**

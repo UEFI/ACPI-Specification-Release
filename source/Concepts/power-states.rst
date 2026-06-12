@@ -6,12 +6,14 @@ Power States
 From a user-visible level, the system can be thought of as being in one
 of the states in the following diagram:
 
-.. figure:: Images/ACPI_Concepts-2.png
+.. figure:: Images/Global_system_power_states.png
    :name: global-system-power-states-and-transitions
+   :width: 600 px
+   :scale: 75 %
+   
+   **Global System Power States and Transitions**
 
-   Global System Power States and Transitions
-
-See :ref:`global-system-state-definitions` for detailed definitions of these states.
+See :numref:`global-system-state-definitions` for detailed definitions of these states.
 
 In general use, computers alternate between the Working and Sleeping
 states. In the Working state, the computer is used to do work. User-mode
@@ -88,7 +90,7 @@ functionality. Going to OSPM/ACPI will allow enhanced power savings
 techniques and more refined user policies.
 
 Aspects of mobile PC power management in the ACPI specification are
-thermal management (see :ref:`acpi-concepts-thermal-management`).
+thermal management (see :numref:`acpi-concepts-thermal-management`).
 
 .. _desktop-pcs:
 

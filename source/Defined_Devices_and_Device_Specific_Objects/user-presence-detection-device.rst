@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _user-presence-detection-device:
 
 User Presence Detection Device

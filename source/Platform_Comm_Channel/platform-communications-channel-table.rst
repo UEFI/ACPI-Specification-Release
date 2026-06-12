@@ -5,7 +5,8 @@ Platform Communications Channel Table
 
 .. list-table:: **Platform Communications Channel Table (PCCT)**
    :name: platform-communications-channel-table-pcct
-   :widths: auto
+   :class: longtable
+   :widths: 15 10 10 65
 
    *
      - **Field**
@@ -86,7 +87,7 @@ Platform Communications Channel Global Flags
 
 .. list-table:: **Platform Communications Channel Global Flags**
    :name: platform-communications-channel-global-flags-table
-   :widths: auto
+   :widths: 30 10 10 50
 
    *
      - **PCC Global Flags**
@@ -117,7 +118,8 @@ common header, followed by a set of type-specific fields:
 
 .. list-table:: **Generic PCC Subspace Structure**
    :name: generic-pcc-subspace-structure
-   :widths: auto
+   :class: longtable
+   :widths: 15 10 10 65
    
    *
      - **Field**
@@ -156,7 +158,8 @@ Generic Communications Subspace Structure (type 0)
 
 .. list-table:: **PCC Subspace Structure type 0 (Generic Communications Subspace)**
    :name: pcc-subspace-structure-type-0-generic-communications-subspace
-   :widths: auto
+   :class: longtable
+   :widths: 15 10 10 65
 
    *
      - **Field**
@@ -184,7 +187,7 @@ Generic Communications Subspace Structure (type 0)
      - 8
      - Base Address of the shared memory range, described in :ref:`generic-communications-channel-shared-memory-region-table`.
    *
-     - Length
+     - Memory Length
      - 8
      - 16
      - Length of the memory range. Must be > 8.
@@ -236,23 +239,13 @@ Generic Communications Subspace Structure (type 0)
 HW-Reduced Communications Subspace Structure (type 1)
 ######################################################
 
-The HW-Reduced Communications Subspace is defined in 
-*PCC Subspace Structure type 1 (HW-Reduced Communications Subspace)*. It is intended for use
-on HW-Reduced ACPI Platforms, which do not support the SCI. Aside from
-the interrupt change, and the allowed use of the Functional Fixed HW
-address space for the Doorbell Register, this subspace is identical to
-the Generic Communications Subspace described in 
-*Generic Communications Channel Shared Memory Region* and *Doorbell Protocol*.
-
-.. TODO: First reference above (PCC Subspace Structure type 1 
-   (HW-Reduced Communications Subspace)) is Table 14-366
-   Second reference (Generic Communications Channel Shared Memory Region) is Sectio 14.2
-   Third reference (Doorbell Protocol) is Section 14.4
-
+The HW-Reduced Communications Subspace is defined in :numref:`pcc-subspace-structure-type-1-hw-reduced-communications-subspace`. It is intended for use on HW-Reduced ACPI Platforms, which do not support the SCI. Aside from the interrupt change, and the allowed use of the Functional Fixed HW address space for the Doorbell Register, this subspace is identical to
+the Generic Communications Subspace described in :numref:`generic-communications-channel-shared-memory-region` and :numref:`doorbell-protocol`.
 
 .. list-table:: **PCC Subspace Structure type 1 (HW-Reduced Communications Subspace)**
    :name: pcc-subspace-structure-type-1-hw-reduced-communications-subspace
-   :widths: auto
+   :class: longtable
+   :widths: 15 10 10 65
 
    *
      - **Field**
@@ -278,7 +271,9 @@ the Generic Communications Subspace described in
      - Platform Interrupt Flags
      - 1
      - 6
-     - Bit [2-7] Reserved  Bit [1] Platform interrupt mode  1: Interrupt is Edge triggered  0: Interrupt is Level triggered  Bit [0] Platform interrupt polarity  1: Interrupt is Active low  0: Interrupt is Active high
+     - | Bit [2-7] Reserved
+       | Bit [1] Platform interrupt mode  1: Interrupt is Edge triggered  0: Interrupt is Level triggered
+       | Bit [0] Platform interrupt polarity  1: Interrupt is Active low  0: Interrupt is Active high
    *
      - Reserved
      - 1
@@ -290,7 +285,7 @@ the Generic Communications Subspace described in
      - 8
      - Base Address of the shared memory range, described in :ref:`generic-communications-channel-shared-memory-region-table`.
    *
-     - Length
+     - Memory Length
      - 8
      - 16
      - Length of the memory range. Must be > 8.
@@ -298,7 +293,7 @@ the Generic Communications Subspace described in
      - Doorbell Register
      - 12
      - 24
-     - Contains the processor relative address, represented in Generic Address Structure format, of the PCC doorbell.  Note: Only the System I/O, System Memory, and Functional Fixed Hardware spaces are valid for values for Address_Space_I D.
+     - Contains the processor relative address, represented in Generic Address Structure format, of the PCC doorbell. Note: Only the System I/O, System Memory, and Functional Fixed Hardware spaces are valid for values for Address_Space_I D.
    *
      - Doorbell Preserve
      - 8
@@ -337,18 +332,12 @@ the Generic Communications Subspace described in
 HW-Reduced Communications Subspace Structure (type 2)
 ######################################################
 
-The HW-Reduced Communications Subspace is defined in *PCC Subspace 
-Structure type 2 (HW-Reduced Communications Subspace)* (See below). It is intended for use
-on HW-Reduced ACPI Platforms, which require read-modify-write sequence
-to acknowledge Platform Interrupt. Aside from three Platform Ack fields
-at the bottom of the table, this subspace is identical to the HW-Reduced
-Communications Subspace Structure (type 1) described above.
-
-.. TODO: reference above is for Table 14-367
+The HW-Reduced Communications Subspace is defined below in :numref:`pcc-subspace-structure-type-2-hw-reduced-communications-subspace`. This is intended for use on HW-Reduced ACPI Platforms, which require read-modify-write sequence to acknowledge Platform Interrupt. Aside from three Platform Ack fields at the bottom of the table, this subspace is identical to :ref:`hw-reduced-communications-subspace-structure-type-1` described above.
 
 .. list-table:: **PCC Subspace Structure type 2 (HW-Reduced Communications Subspace)**
    :name: pcc-subspace-structure-type-2-hw-reduced-communications-subspace
-   :widths: auto
+   :class: longtable
+   :widths: 15 10 10 65
 
    *
      - **Field**
@@ -374,7 +363,9 @@ Communications Subspace Structure (type 1) described above.
      - Platform Interrupt Flags
      - 1
      - 6
-     - Bit [2-7] Reserved  Bit [1] Platform interrupt mode  1: Interrupt is Edge triggered  0: Interrupt is Level triggered  Bit [0] Platform interrupt polarity  1: Interrupt is Active low  0: Interrupt is Active high
+     - | Bit [2-7] Reserved
+       | Bit [1] Platform interrupt mode  1: Interrupt is Edge triggered  0: Interrupt is Level triggered
+       | Bit [0] Platform interrupt polarity  1: Interrupt is Active low  0: Interrupt is Active high
    *
      - Reserved
      - 1
@@ -386,7 +377,7 @@ Communications Subspace Structure (type 1) described above.
      - 8
      - Base Address of the shared memory range, described in :ref:`generic-communications-channel-shared-memory-region-table`. 
    *
-     - Length
+     - Memory Length
      - 8
      - 16
      - Length of the memory range. Must be > 8.
@@ -470,9 +461,10 @@ bidirectional interface between the OSPM and the platform.
 The format for PCCT entries describing master (type 3), and slave (type
 4) subspaces is shown in the following table.
 
-.. list-table:: **PCC Subspace Structure type 3 and type 4, master and slave respectively**
-   :name: pcc-subspace-structure-type-3-and-type-4-master-and-slave-respectively
-   :widths: auto
+.. list-table:: **PCC Subspace Structure type 3 and type 4**
+   :name: pcc-subspace-structure-type-3-and-type-4
+   :class: longtable
+   :widths: 15 10 10 65
 
    *
      - **Field**
@@ -488,17 +480,19 @@ The format for PCCT entries describing master (type 3), and slave (type
      - Length
      - 1
      - 1
-     - 170
+     - 164
    *
      - Platform Interrupt
      - 4
      - 2
-     - GSIV of an interrupt triggered by the platform: For master subspaces (type 3) this is raised when a command is completed on this subspace. For slave subspaces (type 4) this is raised when platform sends a notification. For a master subspace, this field is ignored if the platform interrupt flag of the :ref:`Platform-Communications-Channel-Global-Flags` is set to zero. If a slave-subspace is present in the PCCT, then the platform interrupt flag must be set to 1. Note that if interrupts are edge triggered, then each subspace must have its own unique interrupt. If interrupts are level, a GSIV may be shared by multiple subspaces, but each one must have unique Platform interrupt Ack preserve and Ack Set masks. 
+     - GSIV of an interrupt triggered by the platform: For master subspaces (type 3) this is raised when a command is completed on this subspace. For slave subspaces (type 4) this is raised when platform sends a notification. For a master subspace, this field is ignored if the platform interrupt flag in :numref:`platform-communications-channel-global-flags-table` is set to zero. If a slave-subspace is present in the PCCT, then the platform interrupt flag must be set to 1. Note that if interrupts are edge triggered, then each subspace must have its own unique interrupt. If interrupts are level, a GSIV may be shared by multiple subspaces, but each one must have unique Platform interrupt Ack preserve and Ack Set masks. 
    *
      - Platform Interrupt Flags
      - 1
      - 6
-     - Bit 7:2 Reserved  Bit 1: Platform interrupt mode  -  Set to 1 if interrupt is Edge triggered -  Set to 0 if interrupt Level triggered -  Bit 0: Platform interrupt polarity -  Set to 1 if interrupt is Active low -  Set to 0 if interrupt is Active high
+     - | Bit 7:2 Reserved
+       | Bit 1: Platform interrupt mode  -  Set to 1 if interrupt is Edge triggered -  Set to 0 if interrupt Level triggered
+       | Bit 0: Platform interrupt polarity -  Set to 1 if interrupt is Active low -  Set to 0 if interrupt is Active high
    *
      - Reserved
      - 1
@@ -507,97 +501,97 @@ The format for PCCT entries describing master (type 3), and slave (type
    *
      - Base Address
      - 8
-     - 16
+     - 8
      - Base Address of the shared memory range, described in *Master Slave Communications Channel Shared Memory Region*.
    *
-     - Length
+     - Memory Length
      - 4
-     - 24
+     - 16
      - Length of the memory range. Must be >= 16.
    *
      - Doorbell Register
      - 12
-     - 28
+     - 20
      - Contains the processor relative address, represented in Generic Address Structure (GAS) format, of the PCC doorbell.  Note: Only the System I/O, System Memory, and Functional Fixed Hardware spaces are valid values for Address_Space_I D  For slave subspaces this field is optional, if not present the field should just contain zeros.
    *
      - Doorbell Preserve
      - 8
-     - 40
+     - 32
      - Contains a mask of bits to preserve when writing the doorbell register.
    *
      - Doorbell Write
      - 8
-     - 48
+     - 40
      - Contains a mask of bits to set when writing the doorbell register.
    *
      - Nominal Latency
      - 4
-     - 56
+     - 48
      - Expected latency to process a command, in microseconds. This field is only relevant for master subspaces.
    *
      - Maximum Periodic Access Rate
      - 4
-     - 60
+     - 52
      - The maximum number of periodic requests that the subspace subspace can support, reported in commands per minute. 0 indicates no limitation. This field is only relevant for master subspaces.
    *
      - Minimum Request Turnaround Time
      - 4
-     - 64
+     - 56
      - The minimum amount of time that OSPM must wait after the completion of a command before issuing the next command, in microseconds. This field is only relevant for master subspaces.
    *
      - Platform interrupt Ack Register
      - 12
-     - 68
+     - 60
      - Contains the processor relative address, represented in Generic Address Structure (GAS) format, of the platform interrupt acknowledge register.  Note: Only the System I/O, System Memory, and Functional Fixed Hardware spaces are valid for values for Address_Space_I D.  If the subspace does not support interrupts or the interrupt is edge driven the register may be omitted. A value of 0x0 on all 12 bytes of the GAS structure indicates the register is not present.  If the subspace does support interrupts, and these are level, this register must be supplied. And is used to clear the interrupt by using a read, modify, write sequence.
    *
      - Platform interrupt Ack Preserve
      - 8
-     - 80
+     - 72
      - Contains a mask of bits to preserve when writing the platform interrupt ack register.
    *
      - Platform interrupt Ack Set
      - 8
-     - 88
+     - 80
      - Contains a mask of bits to set when writing the platform interrupt ack register.
    *
      - Reserved
      - 8
-     - 96
+     - 88
      - Reserved must be zero
    *
      - Command complete check register address
      - 12
-     - 104
+     - 96
      - Contains the processor relative address, represented in Generic Address Structure (GAS) format, of the Command complete check register.  Note: Only the System I/O, System Memory, and Functional Fixed Hardware spaces are valid for values for Address_Space_I D
    *
      - Command complete check mask
      - 8
-     - 116
+     - 108
      - Mask to determine whether a command is complete, using the command complete check register. A command is complete if the value of the register when combined through a logical AND with this mask, yields a non-zero value
    *
      - Command complete update register address
      - 12
-     - 128
+     - 116
      - Contains the processor relative address, represented in Generic Address Structure (GAS) format, of the command complete update register.  Note: Only the System I/O, System Memory, and Functional Fixed Hardware spaces are valid for values for Address_Space_I D
    *
      - Command complete update preserve mask
      - 8
-     - 136
+     - 128
      - Mask of bits to preserve in the command complete update register, when updating command complete in this subspace.
    *
      - Command complete update set mask
      - 8
-     - 142
-     - Mask of bits to set in the command complete update register, when updating command complete in this subspace.  For master subspaces the mask must indicate how to clear the command complete bit.  For slave subspaces the mask must indicate how set the command complete bit
+     - 136
+     - Mask of bits to set in the command complete update register, when updating command complete in this subspace.  For master subspaces the mask must indicate how to clear the command complete bit. For slave subspaces, the mask must indicate how to set the command complete bit. 
    *
      - Error status register
      - 12
-     - 150
+     - 144
      - Contains the processor relative address, represented in Generic Address Structure (GAS) format, of the Error status register.  This field is ignored by the OSPM on slave channels  Note: Only the System I/O, System Memory, and Functional Fixed Hardware spaces are valid for values for Address_Space_I D  Note: this register can be the same as the command complete check register.
    *
      - Error status mask
      - 8
-     - 162
+     - 156
      - The mask contained here can be combined through a logical AND with content of the Error status register to ascertain whether an error occurred in the transmission of the command through the subspace.  The logical NOT of this mask is be used to clear the error. The inverted mask is combined through a logical AND with the content of the Error status register, and the result is written back into said register.  This field is ignored for slave channels.
 
 .. Note:: Inaccurate values for the Maximum Periodic Access Rate and Minimum
@@ -619,6 +613,6 @@ A slave subspace is associated with a master, that is both a
 master/slave pair will connect the OSPM to the same processing entity in
 the platform.
 
-If a slave subspace is included in the PCCT then the global Plaform
-Interrupt flag (See Table: *Platform Communications Channel Global Flags*) must be set to 1.
+If a slave subspace is included in the PCCT, then the global Plaform Interrupt flag 
+(see :numref:`platform-communications-channel-global-flags-table`) must be set to 1.
 

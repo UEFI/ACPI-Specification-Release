@@ -50,5 +50,3 @@ observed in all the bands of operations involving the wireless devices.
    *
      - 0x92-0x95
      - Reserved for Bluetooth and LTE/3GPP interference mitigation for later use
-	 
-.. <end of file>

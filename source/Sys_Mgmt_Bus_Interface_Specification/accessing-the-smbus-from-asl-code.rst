@@ -116,10 +116,10 @@ The syntax for the OperationRegion term (from :ref:`operationregion-declare-oper
 .. Code-block-asl::
 
    OperationRegion (
-      RegionName,                                     // NameString
-      RegionSpace,                                    // RegionSpaceKeyword
-      Offset,                                         // TermArg=>Integer
-      Length                                          // TermArg=>Integer
+      RegionName,             // NameString
+      RegionSpace,            // RegionSpaceKeyword
+      Offset,                 // TermArg=>Integer
+      Length                  // TermArg=>Integer
    )
 
 Where:
@@ -166,9 +166,9 @@ describe these SMBus devices:
       Name(_HID, "ACPI0001") // EC-SMBus Host Controller
       Name(_EC, 0x2030) // EC offset 0x20, query bit 0x30
 
-   OperationRegion(SBC0, SMBus, 0x0900, 0x100)                       // Smart Battery Charger
-   OperationRegion(SBS0, SMBus, 0x0A00, 0x100)                       // Smart Battery Selector
-   OperationRegion(SBD0, SMBus, 0x0B00, 0x100)                       // Smart Battery Device(s)
+   OperationRegion(SBC0, SMBus, 0x0900, 0x100)      // Smart Battery Charger
+   OperationRegion(SBS0, SMBus, 0x0A00, 0x100)      // Smart Battery Selector
+   OperationRegion(SBD0, SMBus, 0x0B00, 0x100)      // Smart Battery Device(s)
       :
    }
 
@@ -192,10 +192,10 @@ The syntax for the Field term (from :ref:`event-declare-event-synchronization-ob
 .. Code-block-asl:: 
 
    Field(
-      *RegionName*,                                   // NameString=>OperationRegion
-      *AccessType*,                                   // AccessTypeKeyword
-      *LockRule*,                                     // LockRuleKeyword
-      *UpdateRule*                                    // UpdateRuleKeyword - *ignored*
+      RegionName,           // NameString=>OperationRegion
+      AccessType,           // AccessTypeKeyword
+      LockRule,             // LockRuleKeyword
+      UpdateRule            // UpdateRuleKeyword - *ignored*
    ) {FieldUnitList}
 
 Where:
@@ -278,15 +278,15 @@ virtual registers:
    OperationRegion(SBD0, SMBus, 0x0B00, 0x0100)
    Field(SBD0, BufferAcc, NoLock, Preserve)
    {
-      AccessAs(BufferAcc, SMBWord)                    // Use the SMBWord protocol for the following...
-      MFGA, 8,                                        // ManufacturerAccess() [command value 0x00]
-      RCAP, 8,                                        // RemainingCapacityAlarm() [command value 0x01]
-      Offset(0x08)                                    // Skip to command value 0x08...
-      BTMP, 8,                                        // Temperature() [command value 0x08]
-      Offset(0x20)                                    // Skip to command value 0x20...
-      AccessAs(BufferAcc, SMBBlock)                   // Use the SMBBlock protocol for the following...
-      MFGN, 8,                                        // ManufacturerName() [command value 0x20]
-      DEVN, 8                                         // DeviceName() [command value 0x21]
+      AccessAs(BufferAcc, SMBWord)   // Use the SMBWord protocol for the following...
+      MFGA, 8,                       // ManufacturerAccess() [command value 0x00]
+      RCAP, 8,                       // RemainingCapacityAlarm() [command value 0x01]
+      Offset(0x08)                   // Skip to command value 0x08...
+      BTMP, 8,                       // Temperature() [command value 0x08]
+      Offset(0x20)                   // Skip to command value 0x20...
+      AccessAs(BufferAcc, SMBBlock)  // Use the SMBBlock protocol for the following...
+      MFGN, 8,                       // ManufacturerName() [command value 0x20]
+      DEVN, 8                        // DeviceName() [command value 0x21]
    }
 
 Notice that command values are equivalent to the field element's byte
@@ -313,9 +313,9 @@ declaration, would be modeled as follows:
 
    typedef struct
    {
-      BYTE Status;                                       // Byte 0 of the data buffer
-      BYTE Length;                                       // Byte 1 of the data buffer
-      BYTE[32] Data;                                     // Bytes 2 through 33 of the data buffer
+      BYTE Status;               // Byte 0 of the data buffer
+      BYTE Length;               // Byte 1 of the data buffer
+      BYTE[32] Data;             // Bytes 2 through 33 of the data buffer
    }
 
 Where:
@@ -338,25 +338,25 @@ definitions for the Smart Battery device.
 .. Code-block-asl::
 
    /* Create the SMBus data buffer */
-   Name(BUFF, Buffer(34){})                                    // Create SMBus data buffer as BUFF
-   CreateByteField(BUFF, 0x00, OB1)                            // OB1 = Status (Byte)
-   CreateByteField(BUFF, 0x01, OB2)                            // OB2 = Length (Byte)
-   CreateWordField(BUFF, 0x02, OB3)                            // OB3 = Data (Word - Bytes 2 & 3)
-   CreateField(BUFF, 0x10, 256, OB4)                           // OB4 = Data (Block - Bytes 2-33)
+   Name(BUFF, Buffer(34){})            // Create SMBus data buffer as BUFF
+   CreateByteField(BUFF, 0x00, OB1)    // OB1 = Status (Byte)
+   CreateByteField(BUFF, 0x01, OB2)    // OB2 = Length (Byte)
+   CreateWordField(BUFF, 0x02, OB3)    // OB3 = Data (Word - Bytes 2 & 3)
+   CreateField(BUFF, 0x10, 256, OB4)   // OB4 = Data (Block - Bytes 2-33)
 
    /* Read the battery temperature */
    Store(BTMP, BUFF) // Invoke Read Word transaction
    If(LEqual(OB1, 0x00)) // Successful?
    {
-                                                               // OB3 = Battery temperature in 1/10th degrees Kelvin
+                                       // OB3 = Battery temperature in 1/10th degrees Kelvin
    }
 
    /* Read the battery manufacturer name */
-   Store(MFGN, BUFF)                                           // Invoke Read Block transaction
-   If(LEqual(OB1, 0x00))                                       // Successful?
+   Store(MFGN, BUFF)                   // Invoke Read Block transaction
+   If(LEqual(OB1, 0x00))               // Successful?
    {
-                                                               // OB2 = Length of the manufacturer name
-                                                               // OB4 = Manufacturer name (as a counted string)
+                                       // OB2 = Length of the manufacturer name
+                                       // OB4 = Manufacturer name (as a counted string)
    }
 
 Notice the use of the **CreateField** primitives to access the data buffer's
@@ -373,8 +373,8 @@ status code, requires an additional Store() operator, as shown below.
 
 .. Code-block-asl::
 
-   Store(Store(BUFF, MFGN), BUFF)                              // Invoke Write Block transaction
-   If(LEqual(OB1, 0x00)) {...}                                 // Transaction successful?
+   Store(Store(BUFF, MFGN), BUFF)      // Invoke Write Block transaction
+   If(LEqual(OB1, 0x00)) {...}         // Transaction successful?
 
 
 Note that the outer Store() copies the results of the Write Block

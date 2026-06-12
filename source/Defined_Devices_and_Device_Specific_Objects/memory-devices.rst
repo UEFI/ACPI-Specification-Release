@@ -1,11 +1,11 @@
+.. highlight:: none
+
 .. _memory-devices:
 
 Memory Devices
 ---------------
 
-Memory devices allow a platform to convey dynamic properties of memory to OSPM and are required when a platform supports the addition or removal of memory while the system is active or when the platform supports memory bandwidth monitoring and reporting (see Section 9.13.2, Memory Bandwidth Monitoring and Reporting). Memory devices may describe exactly the same physical memory that the System Address Map interfaces describe (see chapter 15, System Address Map Interfaces). They do not describe how that memory is, or has been, used. If a region of physical memory is marked in the System Address Map interface as AddressRangeReserved or AddressRangeNVS and it is also described in a memory device, then it is the responsibility of the OS to guarantee that the memory device is never disabled.
-
-.. todo: replace section numbers with links above
+Memory devices allow a platform to convey dynamic properties of memory to OSPM and are required when a platform supports the addition or removal of memory while the system is active or when the platform supports memory bandwidth monitoring and reporting (see :numref:`memory-bandwidth-monitoring-and-reporting`). Memory devices may describe exactly the same physical memory that the System Address Map interfaces describe (see :numref:`system-address-map-interfaces`). They do not describe how that memory is, or has been, used. If a region of physical memory is marked in the System Address Map interface as AddressRangeReserved or AddressRangeNVS and it is also described in a memory device, then it is the responsibility of the OS to guarantee that the memory device is never disabled.
 
 It is not necessary to describe all memory in the system with memory
 devices if there is some memory in the system that is static in nature. If, for instance, the
@@ -79,7 +79,7 @@ A Package containing memory device status information as described in the :ref:`
 
 .. list-table:: **MBM Package Details**
    :name: mbm-package-details
-   :widths: auto
+   :widths: 15 15 70
 
    *
      - **Field**
@@ -148,8 +148,8 @@ This optional object sets the memory bandwidth monitoring parameters described i
 
 
 .. list-table:: **MSM Result Encoding**
-   :name: `msm-result-encoding`
-   :widths: auto
+   :name: msm-result-encoding
+   :widths: 15 85
 
    *
      - **Bits**
@@ -189,21 +189,17 @@ to the platform. Argument definitions are as follows
 
     Arg3 - DWORD capabilities (Buffer):
 
-       -  First DWORD: Described in MAT (Multiple APIC Table Entry) 
+       -  First DWORD: Described in :numref:`mat-multiple-apic-table-entry` 
 
-       -  Second DWORD: See *DWORD address space descriptor definition*.
-	   
-.. todo: check link in ARG3: MAT (Multiple APIC Table Entry) above previously Section 6.2.10
-    and second link: Table 6-231 found on page 435 of May 16th edition of ACPI specs V 6.3	   
-    
+       -  Second DWORD: See :numref:`dword-address-space-descriptor`.
+
 **Return Value**
     
     A Buffer containing platform capabilities
 
-
 .. list-table:: **Memory Device \_OSC Capabilities DWORD number 2**
    :name: memory-device-_osc-capabilities-dword-number-2
-   :widths: auto
+   :widths: 10 20 70
 
    *
      - **Bits**

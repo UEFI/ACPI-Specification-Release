@@ -19,14 +19,15 @@ the thermal-coupled device. In this example, the whole notebook is
 covered as one large thermal zone. This notebook uses one fan for active
 cooling and the CPU for passive cooling.
 
-.. figure:: Images/ACPI_Concepts-8.png
+.. figure:: Images/Thermal_zone.png
    :name: thermal-zone
-   
-   Thermal Zone
+   :scale: 75 %
+
+   **Thermal Zone**
 
 The following sections are an overview of the thermal control and
 cooling characteristics of a computer. For some thermal implementation
-examples on an ACPI platform, see :ref:`thermal-zone-interface-requirements` 
+examples on an ACPI platform, see :numref:`thermal-zone-interface-requirements` 
 
 .. _active-and-passive-cooling-modes:
 
@@ -90,7 +91,7 @@ Accordingly, a user's desire for fan silence also means a preference for
 energy conservation.
 
 For more information on thermal management and examples of platform
-settings for active and passive cooling, see :ref:`acpi-concepts-thermal-management` 
+settings for active and passive cooling, see :numref:`acpi-concepts-thermal-management` 
 
 .. _multiple-thermal-zones:
 

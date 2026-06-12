@@ -17,11 +17,11 @@ occupying bits 8 through 15 at address 0x30 in PCC subspace 9:
     ResourceTemplate()
     {
       Register (
-      PCC,                                //AddressSpaceKeyword
-      8,                                  //RegisterBitWidth
-      8,                                  //RegisterBitOffset
-      0x30,                               //RegisterAddress
-      9                                   //AccessSize (subspace ID)
+      PCC,             //AddressSpaceKeyword
+      8,               //RegisterBitWidth
+      8,               //RegisterBitOffset
+      0x30,            //RegisterAddress
+      9                //AccessSize (subspace ID)
       )
     }
 

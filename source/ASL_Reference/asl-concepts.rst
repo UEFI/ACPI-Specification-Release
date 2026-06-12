@@ -19,7 +19,7 @@ upper case.
 
 .. list-table:: **Named Object Reference Encodings**
    :name: named-object-reference-encodings
-   :widths: auto
+   :widths: 30 50 20
 
    *
      - **Value**
@@ -39,7 +39,7 @@ ASL name.
 
 .. list-table:: **Definition Block Name Modifier Encodings**
    :name: definition-block-name-modifier-encodings
-   :widths: auto
+   :widths: 10 30 30 30
    
    *
      - **Value**
@@ -174,7 +174,7 @@ escape sequences are listed in the table below.
 
 .. list-table:: **ASL Escape Sequences**
    :name: asl-escape-sequences
-   :widths: auto
+   :widths: 15 30
 
    *
      - **Escape Sequence**
@@ -313,48 +313,60 @@ Each of the available ASL macros are described below.
 
 **EISAID (TextID)**
 
-      Converts and compresses the 7-character text argument into its
-      corresponding 4-byte numeric EISA ID encoding (Integer). This can be
-      used when declaring IDs for devices that are EISA IDs.
+  Converts and compresses the 7-character text argument into its corresponding 4-byte numeric EISA ID encoding (Integer). This can be used when declaring IDs for devices that are EISA IDs.
+
+  The algorithm used to convert the TextID is as shown in the following example::
+
+    Starting with a seven character input string "PNP0303", we want to create a DWordConst. 
+    This string contains a three character manufacturer code "PNP", a three character hex 
+    product identifier "030", and a one character revision identifier "3".
+
+    The compressed manufacturer code is created as follows:
+
+      1) Find hex ASCII value for each letter
+      2) Subtract 40h from each ASCII value
+      3) Retain 5 least significant bits for each letter and discard remaining 0's:
+         Byte 0:
+           Bit 7: reserved (0)
+           Bit 6-2: 1st character of compressed mfg code "P"
+           Bit 1-0: Upper 2 bits of 2nd character of mfg code "N"
+         Byte 1:
+           Bit 7-5: Lower 3 bits of 2nd character of mfg code "N"
+           Bit 4-0: 3rd character of mfg code "P"
+         Byte 2:
+           Bit 7-4: 1st hex digit of product number "0"
+           Bit 3-0: 2nd hex digit of product number "3"
+         Byte 3:
+           Bit 7-4: 3rd hex digit of product number "0"
+           Bit 3-0: 4th hex digit of product number "3"
 
 **For (Initialize, Predicate, Update) {TermList}**
 
-      Converts a format string to a series of string Concatenate operations
-      and stores the result to a Named Object (Target).
+  Implements a standard For() loop by converting the For() arguments and TermList into an AML While loop.
 
 **Fprintf (Target, FormatString, FormatArgs)**
 
-   Implements a standard For() loop by converting the For() arguments and
-   TermList into an AML While loop.
+  Converts a format string to a series of string Concatenate operations and stores the result to a Named Object (Target).
 
 **Printf (FormatString, FormatArgs)**
 
-   Converts a format string to a series of string Concatenate operations
-   and automatically stores the result to the Debug Object.
+  Converts a format string to a series of string Concatenate operations and automatically stores the result to the Debug Object.
 
 **ResourceTemplate ()**
 
-   Used to supply Plug and Play resource descriptor information in human
-   readable form, which is then translated into the appropriate binary Plug
-   and Play resource descriptor encodings in a Resource Template Buffer
-   object. For more information about resource descriptor encodings, (See: 
-   :ref:`Resource-Data-Types-for-ACPI`).
+  Used to supply Plug and Play resource descriptor information in human readable form, which is then translated into the appropriate binary Plug and Play resource descriptor encodings in a Resource Template Buffer object. For more information about resource descriptor encodings, (See: :ref:`Resource-Data-Types-for-ACPI`).
 
 **ToPLD (PLDKeywordList)**
 
-   Converts a PLD (Physical Location of Device) Keyword List into a \_PLD
-   Buffer object.
+  Converts a PLD (Physical Location of Device) Keyword List into a \_PLD Buffer object.
 
+**ToUUID (AsciiString)**
 
-**ToUUID** (*AsciiString*)
+  Converts an ASCII UUID or GUID string to an encoded 128-bit Buffer object.
 
-   Converts an ASCII UUID or GUID string to an encoded 128-bit Buffer
-   object.
+**Unicode (StringData)**
 
-**Unicode** **(StringData)**
-
-   Converts a standard ASCII string to a Unicode string returned in a
-   Buffer object.
+  Converts a standard ASCII string to a Unicode string returned in a Buffer object.
 
 
 .. _asl-data-types:
@@ -371,7 +383,8 @@ The table below describes each of the available ASL data types.
 
 .. list-table:: **Summary of ASL Data Types**
    :name: summary-of-asl-data-types
-   :widths: auto
+   :class: longtable
+   :widths: 20 80
 
    *
      - **ASL Data Type**
@@ -669,6 +682,7 @@ conversions.
 
 .. table:: **Data Types and Type Conversions**
    :name: data-types-and-type-conversions-table
+   :class: longtable
    :widths: 22 43 35
 
    +----------------------+----------------------+----------------------+
@@ -749,6 +763,7 @@ conversions.
 
 .. table:: **Object Conversion Rules**
    :name: object-conversion-rules
+   :class: longtable
    :widths: 15 15 70
 
    +----------------------+----------------------+----------------------+
@@ -1311,6 +1326,8 @@ Example method invocation for the table below::
 
 
 .. table:: **Writing to ArgX Objects**
+   :name: writing-to-argx-objects
+   :widths: 20 20 30 30
 
    +-----------------+-----------------+-----------------+-----------------+
    | Current type of | Object to be    | Write operation | Result of write |
@@ -1344,7 +1361,8 @@ LocalX Objects
    *  **All other object types** - Return a the object
 
 .. table:: **Reading from LocalX Objects**
-   :widths: auto
+   :name: reading-from-localx-objects
+   :widths: 25 50 25
    
    +-----------------------+-----------------------+-----------------------+
    | Current LocalX Type   | Read operation on     | Result of read        |
@@ -1368,6 +1386,8 @@ LocalX Objects
    *  **All object types** - Delete any existing object in LocalX first, then store a copy of the object.
 
 .. table:: **Writing to LocalX Objects**
+   :name: writing-to-localx-objects
+   :widths: 20 20 30 30
 
    +-----------------+-----------------+-----------------+-----------------+
    | Current LocalX  | Object to be    | Write operation | Result of write |
@@ -1392,7 +1412,8 @@ Named Objects
    *  **All other object types** - Return the object
 
 .. table:: **Reading from Named Objects**
-   :widths: auto
+   :name: reading-from-named-objects
+   :widths: 25 50 25
    
    +-----------------------+-----------------------+-----------------------+
    | Current NAME Type     | Read operation on     | Result of read        |
@@ -1419,7 +1440,8 @@ Named Objects
       perform an implicit store.
 
 .. table:: **Writing to Named Objects**
-   :widths: auto
+   :name: writing-to-named-objects
+   :widths: 15 15 35 35
 
    +-----------------+-----------------+-----------------+-----------------+
    | Current NAME    | Object to be    | Write operation | Result of write |
@@ -1433,5 +1455,3 @@ Named Objects
    |                 |                 |                 | Copy of Obj (No |
    |                 |                 |                 | conversion)     |
    +-----------------+-----------------+-----------------+-----------------+
-
-.. <end of file>

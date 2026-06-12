@@ -1,3 +1,5 @@
+.. highlight:: none
+
 .. _aml-specification:
 
 ACPI Machine Language (AML) Specification
